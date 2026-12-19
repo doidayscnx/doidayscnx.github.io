@@ -887,8 +887,8 @@ html.locked #gate{display:flex}
           <label class="full"><span data-i="lSvc">What do you need?</span><select id="rq-svc"></select></label>
         </div>
         <div class="g gc full" data-g="airport" style="display:contents">
-          <label><span data-i="lDir">Transfer</span><select id="rq-dir"></select></label>
-          <label><span data-i="lVeh">Car</span><select id="rq-veh"></select></label>
+          <label class="full"><span data-i="lDir">Transfer</span><select id="rq-dir"></select></label>
+          <label class="full"><span data-i="lVeh">Car</span><select id="rq-veh"></select></label>
           <label class="full"><span data-i="lFlight">Flight number (optional)</span><input type="text" id="rq-flight" autocomplete="off"></label>
           <label class="agto"><span id="lFtype">Flight type</span><select id="rq-ftype"><option value="dom">Domestic flight</option><option value="intl">International flight</option></select></label>
           <label class="agto"><span id="lFdep">Flight departure time</span><input type="time" id="rq-fdep"></label>
@@ -897,7 +897,7 @@ html.locked #gate{display:flex}
         <div class="g gc full" data-g="car" style="display:contents">
           <label class="full"><span data-i="lCar">Car</span><select id="rq-car"></select></label>
         </div>
-        <label class="g" data-g="tour dining car"><span id="lDate" data-i="lDate">Date</span><input type="date" id="rq-date"></label>
+        <label class="g" data-g="tour dining car airport"><span id="lDate" data-i="lDate">Date</span><input type="date" id="rq-date"></label>
         <label><span id="lTime" data-i="lTime">Preferred time</span><input type="time" id="rq-time"><select id="rq-slot" hidden></select><small id="rqTimeNote" class="note" style="font-weight:400"></small></label>
         <label class="g" data-g="car"><span data-i="lDate2">Return date</span><input type="date" id="rq-date2"></label>
         <label class="g" data-g="tour dining airport"><span data-i="lAdults">Adults</span><span class="step"><button type="button" data-step="rq-adults:-1" aria-label="minus">−</button><input type="number" id="rq-adults" min="1" max="30" value="2" inputmode="numeric"><button type="button" data-step="rq-adults:1" aria-label="plus">+</button></span></label>
