@@ -194,6 +194,13 @@ nav.top+.tools{margin-inline-start:8px}
 .price b{font-weight:500;color:var(--gold)}
 .more{color:var(--ink);font-weight:500;display:inline-flex;align-items:center;gap:4px}
 .ph{color:var(--soft);font-size:14px;margin:0;padding:0;list-style:none}
+.rc .body{padding-top:20px}
+.rc .tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+.rc .tag{font-size:12px;line-height:1.3;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--soft)}
+.rc .tag.gold{border-color:var(--gold);color:var(--gold)}
+.rc .ph li span:last-child{opacity:1;text-align:end}
+.rc .star{color:var(--gold)}
+.dnote{margin:18px 0 0;font-size:13px;color:var(--soft)}
 .ph li{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding:7px 0}
 .ph li span:last-child{color:var(--ink);opacity:.45}
 
@@ -633,11 +640,12 @@ html.locked #gate{display:flex}
     <div class="head">
       <div>
         <h2 data-i="diningH">Restaurant bookings</h2>
-        <p class="lead" data-i="diningLead">Boat's favourite places to eat around Chiang Mai. Pick one, or ask Boat to book any restaurant you have in mind.</p>
+        <p class="lead" data-i="diningLead">A selection of restaurants in Chiang Mai recommended by Boat. Please select a restaurant and send a request; Boat will arrange the reservation on your behalf.</p>
       </div>
       <button type="button" class="btn dark" data-req="dining" data-i="diningBtn">Ask Boat to book a table</button>
     </div>
     <div class="grid" id="dineGrid"></div>
+    <p class="dnote" data-i="diningNote">Review ratings are from Google Maps, checked on 19 December 2026. Opening hours may change; Boat will confirm every reservation directly with the restaurant.</p>
   </div>
 </section>
 
@@ -1000,9 +1008,12 @@ const S = {
     "ทริปที่แขกชอบที่สุด ตั้งแต่ปางช้างถึงวัดบนดอย เลือกโปรแกรมแล้วส่งคำขอจอง โบ๊ทจะจองกับบริษัททัวร์ที่ไว้ใจได้ และส่งใบยืนยันให้คุณ"),
   toursNote: L3("Prices and some pickup times are confirmed by Boat when you book.", "价格及部分接送时间将在预订时由 Boat 确认。", "ราคาและเวลารับของบางทัวร์ โบ๊ทจะยืนยันให้ตอนจอง"),
   diningH: L3("Restaurant bookings", "餐厅预订", "จองร้านอาหาร"),
-  diningLead: L3("Boat's favourite places to eat around Chiang Mai. Pick one, or ask Boat to book any restaurant you have in mind.",
-    "Boat 推荐的清迈美食餐厅。您可以从中选择，也可以请 Boat 为您预订任何想去的餐厅。",
-    "ร้านอาหารที่โบ๊ทแนะนำในเชียงใหม่ เลือกร้านที่ชอบ หรือให้โบ๊ทจองร้านที่คุณอยากไปก็ได้"),
+  diningLead: L3("A selection of restaurants in Chiang Mai recommended by Boat. Please select a restaurant and send a request; Boat will arrange the reservation on your behalf. Should you wish to dine elsewhere, Boat will be pleased to book any restaurant of your choice.",
+    "以下为 Boat 精心推荐的清迈餐厅。请选择餐厅并提交预订请求，Boat 将代为安排订位。如您希望前往其他餐厅，Boat 亦乐意为您预订。",
+    "ร้านอาหารในเชียงใหม่ที่โบ๊ทคัดสรรมาแนะนำ กรุณาเลือกร้านและส่งคำขอจอง โบ๊ทจะดำเนินการจองโต๊ะให้ท่าน หากท่านประสงค์จะใช้บริการร้านอื่น โบ๊ทยินดีจองให้เช่นกัน"),
+  diningNote: L3("Review ratings are from Google Maps, checked on 19 December 2026. Opening hours may change; Boat will confirm every reservation directly with the restaurant.",
+    "评分来自 Google 地图，查询日期为 2026 年 12 月 19 日。营业时间可能有所调整，Boat 将直接与餐厅确认每一笔预订。",
+    "คะแนนรีวิวจาก Google Maps ตรวจสอบเมื่อ 19 ธันวาคม 2569 เวลาเปิด-ปิดอาจมีการเปลี่ยนแปลง โบ๊ทจะยืนยันการจองกับทางร้านโดยตรงทุกครั้ง"),
   diningBtn: L3("Ask Boat to book a table", "请 Boat 订位", "ให้โบ๊ทจองโต๊ะ"),
   carsH: L3("Car rental", "租车", "เช่ารถ"),
   carsLead: L3("Prefer to explore on your own? Choose a car and your dates, and Boat will arrange the rental and delivery to the villa.",
@@ -1501,8 +1512,123 @@ const MUEANG = {
     ["ลำแต้ๆ", "Lam tae tae", L3("Really delicious", "真好吃", "อร่อยมากๆ")]
   ]
 };
-const RESTS = [1, 2, 3].map(i => ({ id: "r" + i,
-  n: L3("Restaurant " + i, "餐厅 " + i, "ร้านอาหาร " + i) }));
+const RTAG = {
+  mich27: { g: 1, l: L3("MICHELIN Guide Thailand 2027", "入选 2027 泰国米其林指南", "มิชลิน ไกด์ ประเทศไทย 2027") },
+  michPrev: { l: L3("Previously in the MICHELIN Guide", "曾入选米其林指南", "เคยได้รับการแนะนำใน มิชลิน ไกด์") },
+  keys2: { g: 1, l: L3("Hotel with Two MICHELIN Keys", "酒店荣获米其林二钥", "โรงแรมระดับ 2 MICHELIN Keys") },
+  michHotel: { l: L3("MICHELIN Guide hotel", "米其林指南推荐酒店", "โรงแรมในมิชลิน ไกด์") },
+  river: { l: L3("Riverside", "宾河畔", "ริมแม่น้ำปิง") },
+  old: { l: L3("Old City", "古城", "ในคูเมือง") },
+  fine: { l: L3("Fine dining", "精致餐饮", "ไฟน์ไดนิ่ง") },
+  music: { l: L3("Live music", "现场音乐", "ดนตรีสด") }
+};
+const RESTS = [
+  { id: "tubping", n: L3("Tubping by Anjakinn", "Tubping by Anjakinn", "ทับปิง By อันจะกิน"), tags: ["mich27", "river"], rt: "4.7", rv: "889",
+    cui: L3("Contemporary Thai", "现代泰式料理", "อาหารไทยร่วมสมัย"),
+    hrs: L3("Daily 10:00–23:00", "每日 10:00–23:00", "ทุกวัน 10:00–23:00 น."),
+    area: L3("Pa Daet, by the Ping River", "巴达区，宾河畔", "ต.ป่าแดด ริมแม่น้ำปิง"),
+    d: L3("A riverside restaurant where the owner-chef prepares Thai ingredients with European techniques. Selected in the MICHELIN Guide Thailand 2027; the riverside terrace is particularly recommended.",
+      "宾河畔的餐厅，主厨兼店主以欧式烹饪技法演绎泰国食材。入选《2027 泰国米其林指南》，尤其推荐河畔露台座位。",
+      "ร้านริมแม่น้ำปิงที่เชฟเจ้าของร้านนำวัตถุดิบไทยมาปรุงด้วยเทคนิคแบบยุโรป ได้รับการคัดเลือกใน มิชลิน ไกด์ ประเทศไทย 2027 และแนะนำที่นั่งระเบียงริมน้ำเป็นพิเศษ") },
+  { id: "samsen", n: L3("Samsen Villa Chiang Mai", "Samsen Villa Chiang Mai", "สามเสนวิลล่า ริมปิง"), tags: ["river"], rt: "4.7", rv: "6,144",
+    cui: L3("Thai", "泰式料理", "อาหารไทย"),
+    hrs: L3("Daily 11:00–23:00", "每日 11:00–23:00", "ทุกวัน 11:00–23:00 น."),
+    area: L3("Charoen Rat Road, riverside", "Charoen Rat 路，河畔", "ถ.เจริญราษฎร์ ริมแม่น้ำปิง"),
+    d: L3("A well-loved riverside garden restaurant offering an extensive Thai menu in a relaxed setting.",
+      "深受欢迎的河畔花园餐厅，提供丰富多样的泰式菜肴，环境舒适宜人。",
+      "ร้านอาหารบรรยากาศสวนริมแม่น้ำปิงที่ได้รับความนิยม มีเมนูอาหารไทยให้เลือกหลากหลาย") },
+  { id: "bodhi", n: L3("Bodhi Terrace, Anantara Chiang Mai", "Bodhi Terrace（清迈安纳塔拉）", "Bodhi Terrace อนันตรา เชียงใหม่"), tags: ["river"], rt: "4.7", rv: "202",
+    cui: L3("Regional Thai", "泰国各地风味", "อาหารไทยภาคต่างๆ"),
+    hrs: L3("Breakfast 06:30–10:30 · Lunch 12:00–14:30 · Dinner 17:30–22:30", "早餐 06:30–10:30 · 午餐 12:00–14:30 · 晚餐 17:30–22:30", "อาหารเช้า 06:30–10:30 · กลางวัน 12:00–14:30 · เย็น 17:30–22:30 น."),
+    area: L3("Charoen Prathet Road, riverside", "Charoen Prathet 路，河畔", "ถ.เจริญประเทศ ริมแม่น้ำปิง"),
+    d: L3("The riverside restaurant of Anantara Chiang Mai Resort, presenting regional dishes from across Thailand.",
+      "清迈安纳塔拉度假酒店的河畔餐厅，呈献泰国各地的地方风味。",
+      "ห้องอาหารริมแม่น้ำปิงของโรงแรมอนันตรา เชียงใหม่ รีสอร์ท นำเสนออาหารพื้นถิ่นจากทั่วประเทศไทย") },
+  { id: "landai", n: L3("Baan Landai Fine Thai Cuisine", "Baan Landai Fine Thai Cuisine", "Baan Landai Fine Thai Cuisine"), tags: ["michPrev", "old"], rt: "4.6", rv: "1,645",
+    cui: L3("Thai", "泰式料理", "อาหารไทย"),
+    hrs: L3("Opens daily from 11:00", "每日 11:00 起营业", "เปิดทุกวัน ตั้งแต่ 11:00 น."),
+    area: L3("Phra Pokklao Road, Old City", "帕博告路，古城内", "ถ.พระปกเกล้า ในคูเมือง"),
+    d: L3("Refined Thai cooking in the heart of the Old City, previously recommended by the MICHELIN Guide.",
+      "位于古城中心的精致泰式料理，曾获米其林指南推荐。",
+      "อาหารไทยปรุงประณีตใจกลางคูเมือง เคยได้รับการแนะนำใน มิชลิน ไกด์") },
+  { id: "palette", n: L3("Palette, 137 Pillars House", "Palette（137 Pillars House）", "Palette โรงแรม 137 Pillars House"), tags: ["keys2", "fine"], rt: "4.8", rv: "20",
+    cui: L3("Thai fine dining", "泰式精致料理", "อาหารไทยไฟน์ไดนิ่ง"),
+    hrs: L3("Daily 12:00–22:30", "每日 12:00–22:30", "ทุกวัน 12:00–22:30 น."),
+    area: L3("Wat Ket, near the river", "瓦格区，近宾河", "ย่านวัดเกต ใกล้แม่น้ำปิง"),
+    d: L3("An elegant dining room in the colonial-era 137 Pillars House, a hotel awarded Two MICHELIN Keys.",
+      "位于殖民时期风格的 137 Pillars House 内的雅致餐厅，该酒店荣获米其林二钥。",
+      "ห้องอาหารบรรยากาศสง่างามภายในอาคารยุคอาณานิคมของโรงแรม 137 Pillars House ซึ่งได้รับ 2 MICHELIN Keys") },
+  { id: "service1921", n: L3("The Service 1921, Anantara Chiang Mai", "The Service 1921（清迈安纳塔拉）", "The Service 1921 อนันตรา เชียงใหม่"), tags: ["river", "fine"], rt: "4.5", rv: "655",
+    cui: L3("Steakhouse and grill", "牛排及炭烤", "สเต๊กเฮาส์และอาหารย่าง"),
+    hrs: L3("Daily 12:00–22:30 (last order 22:00)", "每日 12:00–22:30（最后点餐 22:00）", "ทุกวัน 12:00–22:30 น. (สั่งอาหารรอบสุดท้าย 22:00 น.)"),
+    area: L3("Charoen Prathet Road, riverside", "Charoen Prathet 路，河畔", "ถ.เจริญประเทศ ริมแม่น้ำปิง"),
+    d: L3("A steakhouse in the historic 1921 House at Anantara Chiang Mai Resort, serving steaks dry-aged in-house. Please note that the dress code is smart casual; shorts and sandals are not permitted.",
+      "位于清迈安纳塔拉度假酒店历史建筑 1921 House 内的牛排馆，供应自家干式熟成牛排。敬请注意：着装要求为休闲正装，谢绝短裤及凉鞋。",
+      "สเต๊กเฮาส์ในอาคารประวัติศาสตร์ 1921 House ของโรงแรมอนันตรา เชียงใหม่ เสิร์ฟสเต๊กดรายเอจที่บ่มเองในร้าน โปรดทราบว่าร้านกำหนดการแต่งกายแบบสมาร์ทแคชวล ไม่อนุญาตกางเกงขาสั้นและรองเท้าแตะ") },
+  { id: "oxygen", n: L3("Oxygen Dining Room, Cross Chiang Mai Riverside", "Oxygen Dining Room（Cross Chiang Mai Riverside）", "Oxygen Dining Room โรงแรม Cross Chiang Mai Riverside"), tags: ["michHotel", "fine"], rt: "4.5", rv: "359",
+    cui: L3("French techniques, Thai flavours", "法式技法，泰式风味", "เทคนิคฝรั่งเศส รสชาติไทย"),
+    hrs: L3("Daily 11:30–22:00 · Afternoon tea 14:00–17:00", "每日 11:30–22:00 · 下午茶 14:00–17:00", "ทุกวัน 11:30–22:00 น. · ชายามบ่าย 14:00–17:00 น."),
+    area: L3("Charoen Rat Road, riverside", "Charoen Rat 路，河畔", "ถ.เจริญราษฎร์ ริมแม่น้ำปิง"),
+    d: L3("An open-air fine dining room combining French techniques with Thai flavours. Please note that groups of four or more are required to pay a deposit in advance.",
+      "开放式精致餐厅，融合法式烹饪技法与泰式风味。敬请注意：4 人及以上团体需预付订金。",
+      "ห้องอาหารไฟน์ไดนิ่งแบบเปิดโล่ง ผสานเทคนิคการปรุงแบบฝรั่งเศสกับรสชาติไทย โปรดทราบว่าการจองตั้งแต่ 4 ท่านขึ้นไปต้องชำระมัดจำล่วงหน้า") },
+  { id: "time", n: L3("TIME Riverfront Cuisine & Bar, Na Nirand", "TIME Riverfront Cuisine & Bar（Na Nirand）", "TIME Riverfront Cuisine & Bar โรงแรมณ นิรันดร์"), tags: ["river"], rt: "4.5", rv: "108",
+    cui: L3("Lanna fusion", "兰纳融合料理", "อาหารล้านนาฟิวชัน"),
+    hrs: L3("Daily from 06:30, breakfast to dinner", "每日 06:30 起，供应早餐至晚餐", "ทุกวัน ตั้งแต่ 06:30 น. อาหารเช้าถึงมื้อค่ำ"),
+    area: L3("Charoen Prathet Road, riverside", "Charoen Prathet 路，河畔", "ถ.เจริญประเทศ ริมแม่น้ำปิง"),
+    d: L3("All-day riverside dining at Na Nirand Romantic Boutique Resort, beneath a century-old rain tree.",
+      "位于 Na Nirand 浪漫精品度假酒店的全天候河畔餐厅，坐落于百年雨树之下。",
+      "ห้องอาหารริมแม่น้ำปิงตลอดวันของโรงแรมณ นิรันดร์ โรแมนติก บูทีค รีสอร์ท ใต้ต้นจามจุรีอายุกว่าร้อยปี") },
+  { id: "poonpoon", n: L3("Poon Poon Chiang Mai", "Poon Poon Chiang Mai", "พูนพูน เชียงใหม่"), tags: [], rt: "4.5", rv: "2,218",
+    cui: L3("Modern Thai", "现代泰式料理", "อาหารไทยสมัยใหม่"),
+    hrs: L3("Opens daily from 12:00", "每日 12:00 起营业", "เปิดทุกวัน ตั้งแต่ 12:00 น."),
+    area: L3("Charoen Rat Road", "Charoen Rat 路", "ถ.เจริญราษฎร์"),
+    d: L3("A restaurant, art space and lifestyle shop adorned with fresh flowers, serving modern Thai cuisine.",
+      "集餐厅、艺术空间与生活方式商店于一体，以鲜花点缀，供应现代泰式料理。",
+      "ร้านอาหาร พื้นที่ศิลปะ และร้านของแต่งบ้าน ตกแต่งด้วยดอกไม้สด เสิร์ฟอาหารไทยสมัยใหม่") },
+  { id: "vt", n: L3("VT Namnueng", "VT Namnueng（越南春卷）", "VT แหนมเนือง"), tags: [], rt: "4.4", rv: "2,596",
+    cui: L3("Vietnamese", "越南料理", "อาหารเวียดนาม"),
+    hrs: L3("Opens daily from 08:30", "每日 08:30 起营业", "เปิดทุกวัน ตั้งแต่ 08:30 น."),
+    area: L3("Chiang Mai–Lamphun Road, east bank", "清迈–南奔路，宾河东岸", "ถ.เชียงใหม่-ลำพูน ฝั่งตะวันออกของแม่น้ำปิง"),
+    d: L3("A long-established Vietnamese restaurant, best known for nam nueang, grilled pork wrapped with fresh herbs.",
+      "历史悠久的越南餐厅，以越南烤肉卷（Nam Nueang）闻名。",
+      "ร้านอาหารเวียดนามที่เปิดมายาวนาน ขึ้นชื่อเรื่องแหนมเนือง") },
+  { id: "ginger", n: L3("The House by Ginger", "The House by Ginger", "เดอะเฮาส์ บาย จินเจอร์"), tags: ["michPrev", "old"], rt: "4.3", rv: "3,746",
+    cui: L3("Thai, rustic colonial style", "泰式料理，乡村殖民风格", "อาหารไทย สไตล์โคโลเนียล"),
+    hrs: L3("Daily 11:00–23:00 (last order 22:00)", "每日 11:00–23:00（最后点餐 22:00）", "ทุกวัน 11:00–23:00 น. (สั่งอาหารรอบสุดท้าย 22:00 น.)"),
+    area: L3("Moon Muang Road, Old City", "Moon Muang 路，古城", "ถ.มูลเมือง ในคูเมือง"),
+    d: L3("A colonial-style dining room serving Thai dishes cooked from scratch with a house twist, with a cocktail lounge in the evening. Previously recommended by the MICHELIN Guide.",
+      "殖民风格的餐厅，现场烹制别具特色的泰式菜肴，晚间设有鸡尾酒酒廊。曾获米其林指南推荐。",
+      "ห้องอาหารสไตล์โคโลเนียล ปรุงอาหารไทยสูตรเฉพาะของร้าน มีเลานจ์ค็อกเทลในช่วงค่ำ เคยได้รับการแนะนำใน มิชลิน ไกด์") },
+  { id: "riverside", n: L3("The Riverside Bar & Restaurant", "The Riverside Bar & Restaurant", "เดอะ ริเวอร์ไซด์ บาร์ แอนด์ เรสเตอรองท์"), tags: ["river", "music"], rt: "4.3", rv: "2,574",
+    cui: L3("Thai and Western", "泰式及西式", "อาหารไทยและตะวันตก"),
+    hrs: L3("Open daily until 01:00", "每日营业至 01:00", "เปิดทุกวัน ถึง 01:00 น."),
+    area: L3("Charoen Rat Road, riverside", "Charoen Rat 路，河畔", "ถ.เจริญราษฎร์ ริมแม่น้ำปิง"),
+    d: L3("A long-established riverfront restaurant with a terrace on the Ping River and live music nightly from about 20:00.",
+      "历史悠久的河畔餐厅，设有宾河露台，每晚约 20:00 起有现场音乐演出。",
+      "ร้านริมแม่น้ำปิงที่เปิดมายาวนาน มีระเบียงริมน้ำและดนตรีสดทุกคืน ตั้งแต่ประมาณ 20:00 น.") },
+  { id: "deck1", n: L3("Deck 1", "Deck 1", "Deck 1"), tags: ["river"], rt: "4.3", rv: "620",
+    cui: L3("Modern Asian fusion and Thai", "现代亚洲融合及泰式", "อาหารเอเชียฟิวชันและอาหารไทย"),
+    hrs: L3("Daily 07:00–22:00", "每日 07:00–22:00", "ทุกวัน 07:00–22:00 น."),
+    area: L3("Charoen Rat Road, riverside", "Charoen Rat 路，河畔", "ถ.เจริญราษฎร์ ริมแม่น้ำปิง"),
+    d: L3("An all-day riverside eatery offering modern Asian fusion and traditional dishes, with a deck overlooking the Ping River.",
+      "全天营业的河畔餐厅，供应现代亚洲融合料理与传统菜肴，设有俯瞰宾河的露台。",
+      "ร้านอาหารริมแม่น้ำปิงเปิดตลอดวัน เสิร์ฟอาหารเอเชียฟิวชันและอาหารดั้งเดิม พร้อมระเบียงชมวิวแม่น้ำ") },
+  { id: "gallery", n: L3("The Gallery Bar & Restaurant", "The Gallery Bar & Restaurant", "The Gallery Bar & Restaurant"), tags: ["river"], rt: "4.2", rv: "221",
+    cui: L3("Thai", "泰式料理", "อาหารไทย"),
+    hrs: L3("Opens from 12:00; Boat will confirm opening days", "12:00 起营业，营业日由 Boat 为您确认", "เปิดตั้งแต่ 12:00 น. โบ๊ทจะยืนยันวันเปิดให้"),
+    area: L3("Charoen Rat Road, riverside", "Charoen Rat 路，河畔", "ถ.เจริญราษฎร์ ริมแม่น้ำปิง"),
+    d: L3("A long-standing restaurant in a historic wooden building, with a terrace directly on the Ping River.",
+      "位于历史木造建筑中的老牌餐厅，露台紧邻宾河。",
+      "ร้านอาหารเก่าแก่ในอาคารไม้ทรงคุณค่า มีระเบียงติดแม่น้ำปิง") },
+  { id: "eatu", n: L3("EAT & DRINK, U Chiang Mai", "EAT & DRINK（U Chiang Mai 酒店）", "EAT & DRINK โรงแรมยู เชียงใหม่"), tags: ["old"], rt: "", rv: "",
+    cui: L3("Thai bistro, rooftop bar", "泰式小馆，屋顶酒吧", "อาหารไทยแบบบิสโทร บาร์ดาดฟ้า"),
+    hrs: L3("All day; rooftop bar in the evening", "全天营业；屋顶酒吧晚间开放", "เปิดตลอดวัน บาร์ดาดฟ้าเปิดช่วงค่ำ"),
+    area: L3("Ratchadamnoen Road, Old City", "Ratchadamnoen 路，古城", "ถ.ราชดำเนิน ในคูเมือง"),
+    d: L3("The bistro of U Chiang Mai, close to Wat Chedi Luang, where Thai curries are prepared to your taste, with the DRINK rooftop bar upstairs in the evening.",
+      "U Chiang Mai 酒店的小馆，邻近契迪龙寺，泰式咖喱可按您的口味烹制；晚间可前往楼上的 DRINK 屋顶酒吧。",
+      "ห้องอาหารของโรงแรมยู เชียงใหม่ ใกล้วัดเจดีย์หลวง ปรุงแกงไทยตามรสชาติที่ท่านต้องการ และมีบาร์ดาดฟ้า DRINK เปิดช่วงค่ำ") }
+];
 const CARS = [
   { id: "compact", n: L3("Compact car", "经济型轿车", "รถเก๋งขนาดเล็ก"), seats: "4", icon: "i-car" },
   { id: "suv", n: L3("SUV, 7 seats", "SUV（7座）", "รถ SUV 7 ที่นั่ง"), seats: "7", icon: "i-car" },
@@ -1707,7 +1833,9 @@ const UI = {
     "จอยทริปออกเดินทางพร้อมแขกคนอื่นตามเวลาที่กำหนด กรุณารอที่จุดรับตั้งแต่เริ่มช่วงเวลารับ"),
   privWarn: L3("Private trips are for your group only. Boat confirms the pickup time with you.", "包团仅限您的团体，接送时间由 Boat 与您确认。", "ไพรเวทเป็นทริปเฉพาะกลุ่มคุณ โบ๊ทจะยืนยันเวลารับกับคุณ"),
   restSoon: L3("Details coming soon", "详情即将公布", "รายละเอียดเร็วๆ นี้"),
-  restF: [L3("Cuisine", "菜系", "ประเภทอาหาร"), L3("Opening hours", "营业时间", "เวลาเปิด-ปิด"), L3("Distance from villa", "距别墅", "ระยะทางจากวิลล่า"), L3("Location", "位置", "ที่ตั้ง")],
+  restF: [L3("Cuisine", "菜系", "ประเภทอาหาร"), L3("Opening hours", "营业时间", "เวลาเปิด-ปิด"), L3("Location", "位置", "ที่ตั้ง"), L3("Google rating", "Google 评分", "คะแนน Google")],
+  revN: L3("{n} reviews", "{n} 条评价", "{n} รีวิว"),
+  noRate: L3("Hotel restaurant, no separate rating", "酒店餐厅，无单独评分", "ห้องอาหารโรงแรม ไม่มีคะแนนแยก"),
   bookTable: L3("Book a table", "预订餐位", "จองโต๊ะ"),
   carF: [L3("Seats", "座位", "ที่นั่ง"), L3("Gear", "变速箱", "เกียร์"), L3("Price per day", "日租价格", "ราคาต่อวัน")],
   ask: L3("ask Boat", "请咨询 Boat", "สอบถามโบ๊ท"),
@@ -1828,10 +1956,16 @@ function rTours() {
   }).join("");
 }
 function rDining() {
-  $("dineGrid").innerHTML = RESTS.map(r => `<button type="button" class="card" data-req="dining" data-rest="${r.id}">
-    <div class="pic"><span class="glyph">${icon("i-dine")}</span><span class="badge">${esc(t(UI.restSoon))}</span></div>
+  $("dineGrid").innerHTML = RESTS.map(r => `<button type="button" class="card rc" data-req="dining" data-rest="${r.id}">
     <div class="body"><h3>${esc(t(r.n))}</h3>
-      <ul class="ph">${UI.restF.map(f => `<li><span>${esc(t(f))}</span><span>…</span></li>`).join("")}</ul>
+      <div class="tags">${(r.tags || []).map(k => `<span class="tag${RTAG[k].g ? " gold" : ""}">${esc(t(RTAG[k].l))}</span>`).join("")}</div>
+      <p>${esc(t(r.d))}</p>
+      <ul class="ph">
+        <li><span>${esc(t(UI.restF[0]))}</span><span>${esc(t(r.cui))}</span></li>
+        <li><span>${esc(t(UI.restF[1]))}</span><span>${esc(t(r.hrs))}</span></li>
+        <li><span>${esc(t(UI.restF[2]))}</span><span>${esc(t(r.area))}</span></li>
+        <li><span>${esc(t(UI.restF[3]))}</span><span>${r.rt ? `<span class="star">★</span> ${r.rt} · ${esc(t(UI.revN).replace("{n}", r.rv))}` : esc(t(UI.noRate))}</span></li>
+      </ul>
       <div class="price"><b></b><span class="more">${esc(t(UI.bookTable))} ${icon("i-arrow")}</span></div>
     </div></button>`).join("");
 }
