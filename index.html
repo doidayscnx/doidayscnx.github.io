@@ -47,8 +47,14 @@ section.alt{background:var(--panel)}
 svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
 /* text size + theme */
-:root[data-size="2"] body{zoom:1.12}
-:root[data-size="3"] body{zoom:1.25}
+:root[data-size="2"] :is(.hero .wrap,.quick .wrap,body>section,body>footer,.panel .in,#stayBar,#gate .box){zoom:1.12}
+:root[data-size="3"] :is(.hero .wrap,.quick .wrap,body>section,body>footer,.panel .in,#stayBar,#gate .box){zoom:1.25}
+#sizePop{position:fixed;top:70px;right:12px;z-index:45;width:min(280px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 12px 40px #0006}
+#sizePop[hidden]{display:none}
+#sizePop strong{display:block;font-size:14px;margin:2px 4px 8px}
+#sizePop button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;margin:0 0 6px;padding:8px 12px;background:none;color:inherit;border:1px solid var(--line);border-radius:12px;cursor:pointer;text-align:left;font-family:inherit}
+#sizePop button[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+#sizePop button small{font-size:12px;color:var(--soft);flex:none}
 .tbtn{display:inline-flex;align-items:center;justify-content:center;gap:2px;background:none;border:1px solid #ffffff30;color:#e6dccd;border-radius:999px;min-height:40px;min-width:40px;padding:0 10px;font:500 13px/1 var(--sans);cursor:pointer}
 .tbtn svg{width:18px;height:18px}
 .tbtn small{font-size:10px}
@@ -542,13 +548,14 @@ html.locked #gate{display:flex}
         <button type="button" data-lang="zh" aria-pressed="false">中文</button>
         <button type="button" data-lang="th" aria-pressed="false">ไทย</button>
       </div>
-      <button type="button" class="tbtn" id="sizeBtn" aria-label="Text size">A<small>+</small></button>
+      <button type="button" class="tbtn" id="sizeBtn" aria-label="Text size" aria-haspopup="true" aria-expanded="false">Aa</button>
       <button type="button" class="tbtn" id="themeBtn" aria-label="Light or dark"><svg class="i"><use href="#i-moon"/></svg></button>
       <a class="sos" href="#sos">SOS</a>
     </div>
   </div>
 </header>
 
+<div id="sizePop" role="dialog" aria-label="Text size" hidden></div>
 <div id="stayBar" role="status" hidden></div>
 
 <div class="hero" id="top">
@@ -2211,7 +2218,7 @@ function setLang(l) {
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
-  rStatic(); rHost(); rTerms(); rThai(); rEvents(); rChips(); rTours(); rDining(); rCars(); rPlaces(); rTips(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
+  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rCars(); rPlaces(); rTips(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
   if (openTour && !$("tourSheet").hidden) {
     openTourSheet(openTour.id, tsKeep());
     if (!$("cmpSheet").hidden) openCmp();
@@ -2333,9 +2340,19 @@ function applyView() {
   if (th) document.documentElement.dataset.theme = th; else delete document.documentElement.dataset.theme;
   const dark = th ? th === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   $("themeBtn").innerHTML = `<svg class="i"><use href="#${dark ? "i-sun" : "i-moon"}"/></svg>`;
-  $("sizeBtn").innerHTML = "A<small>" + ["", "+", "++", "+++"][+sz] + "</small>";
+  $("sizeBtn").textContent = "Aa";
+  rSizePop();
 }
-$("sizeBtn").addEventListener("click", () => { let sz = +(document.documentElement.dataset.size || 1); sz = sz >= 3 ? 1 : sz + 1; try { localStorage.setItem("doidays-size", sz); } catch (e) {} applyView(); });
+const SZ = { h: L3("Text size", "字体大小", "ขนาดตัวอักษร"), n: [L3("Small", "小", "เล็ก"), L3("Medium", "中", "กลาง"), L3("Large", "大", "ใหญ่")], sample: L3("Sawasdee Jao!", "清迈欢迎您！", "สวัสดีเจ้า") };
+function rSizePop() {
+  const cur = document.documentElement.dataset.size || "1";
+  $("sizePop").innerHTML = `<strong>${esc(t(SZ.h))}</strong>` + SZ.n.map((n, i) => `<button type="button" data-size="${i + 1}" aria-pressed="${cur === String(i + 1)}"><span style="font-size:${[15, 17, 19][i]}px">${esc(t(SZ.sample))}</span><small>${esc(t(n))}</small></button>`).join("");
+  $("sizePop").setAttribute("aria-label", t(SZ.h)); $("sizeBtn").setAttribute("aria-label", t(SZ.h));
+}
+$("sizeBtn").addEventListener("click", e => { e.stopPropagation(); const pop = $("sizePop"); rSizePop(); pop.hidden = !pop.hidden; $("sizeBtn").setAttribute("aria-expanded", String(!pop.hidden)); });
+$("sizePop").addEventListener("click", e => { e.stopPropagation(); const b = e.target.closest("button[data-size]"); if (!b) return; try { localStorage.setItem("doidays-size", b.dataset.size); } catch (err) {} applyView(); $("sizePop").hidden = true; $("sizeBtn").setAttribute("aria-expanded", "false"); });
+document.addEventListener("click", () => { if (!$("sizePop").hidden) { $("sizePop").hidden = true; $("sizeBtn").setAttribute("aria-expanded", "false"); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("sizePop").hidden) { $("sizePop").hidden = true; $("sizeBtn").focus(); } });
 $("themeBtn").addEventListener("click", () => { const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; try { localStorage.setItem("doidays-theme", dark ? "light" : "dark"); } catch (e) {} applyView(); });
 applyView();
 
