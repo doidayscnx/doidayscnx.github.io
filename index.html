@@ -918,6 +918,7 @@ const CATS = [
   { id: "food", n: L3("Food", "美食", "อาหาร") },
   { id: "adventure", n: L3("Adventure", "冒险体验", "ผจญภัย") },
   { id: "spa", n: L3("Massage & spa", "按摩与水疗", "นวดและสปา") },
+  { id: "show", n: L3("Culture & dinner show", "文化与晚餐秀", "วัฒนธรรมและดินเนอร์โชว์") },
   { id: "evening", n: L3("Evening", "夜间行程", "ช่วงค่ำ") },
   { id: "daytrip", n: L3("Day trips", "一日游", "ทริปต่างอำเภอ") }
 ];
@@ -1022,6 +1023,15 @@ const TOURS = [
       "在清迈值得信赖的水疗馆享受传统泰式按摩、精油按摩、足部按摩、磨砂和水疗套餐。",
       "นวดแผนไทย นวดน้ำมัน นวดเท้า ขัดผิว และแพ็กเกจสปา ที่สปาที่ไว้ใจได้ในเชียงใหม่"),
     h: [L3("Tell Boat your preferred time; he books it with the spa", "告诉 Boat 您想要的时间，由他向店家预约", "บอกเวลาที่ต้องการ โบ๊ทจะจองกับสปาให้")],
+    progs: [] },
+  { id: "khantoke", cat: "show", img: "", icon: "i-dine", noType: true,
+    bookNote: L3("Boat books your seats and sends you the confirmation.", "Boat 会为您订座并发送确认信息。", "โบ๊ทจะจองที่นั่งให้ แล้วส่งยืนยันให้คุณ"),
+    want: L3("I'd like to book the khantoke dinner show.", "我想预订康托克晚餐秀。", "ขอจองขันโตกดินเนอร์ครับ/ค่ะ"),
+    n: L3("Khantoke dinner and Lanna show", "康托克晚餐与兰纳表演", "ขันโตกดินเนอร์และการแสดงล้านนา"),
+    d: L3("A northern Thai dinner served on low teak trays, with traditional Lanna music and dance. A classic Chiang Mai evening.",
+      "在柚木矮桌上享用泰北晚餐，同时欣赏传统兰纳音乐与舞蹈，是清迈经典的夜晚体验。",
+      "ทานอาหารเหนือบนขันโตกไม้สัก พร้อมชมดนตรีและการฟ้อนล้านนา ค่ำคืนแบบเชียงใหม่แท้ๆ"),
+    h: [L3("Dinner and show 18:30–20:30", "晚餐与表演 18:30–20:30", "ดินเนอร์และโชว์ 18:30–20:30")],
     progs: [] },
   { id: "guided", cat: "daytrip", img: "", icon: "i-car",
     n: L3("Private day tour with guide and driver", "含导游和司机的私人一日游", "ทัวร์ส่วนตัวพร้อมไกด์และคนขับ"),
@@ -1504,7 +1514,7 @@ function openCmp() {
 function closeCmp() { $("cmpSheet").hidden = true; const b = $("tsCmp"); if (b && !$("tourSheet").hidden) b.focus(); }
 function warn() {
   const ty = document.querySelector('input[name="tst"]:checked');
-  $("tsWarn").textContent = openTour && openTour.noType ? t(UI.spaWarn) : ty && ty.value === "private" ? t(UI.privWarn) + " " + t(UI.privExtra) : t(UI.joinWarn);
+  $("tsWarn").textContent = openTour && openTour.noType ? t(openTour.bookNote || UI.spaWarn) : ty && ty.value === "private" ? t(UI.privWarn) + " " + t(UI.privExtra) : t(UI.joinWarn);
 }
 
 /* ---------- request form ---------- */
@@ -1589,7 +1599,7 @@ const LB = {
   name: L3("Name", "姓名", "ชื่อ"), contact: L3("Contact", "联系方式", "ติดต่อ"), pickup: L3("Pickup", "接送地点", "จุดรับ"), notes: L3("Notes", "备注", "หมายเหตุ")
 };
 function message() {
-  const v = vals(), x = "-", L = [t(LB.hi), t(v.k === "service" ? LB.wSvc : v.k === "car" ? LB.wCar : v.k === "dining" ? LB.wDine : (v.x && v.x.noType) ? LB.wSpa : LB.wTour)];
+  const v = vals(), x = "-", L = [t(LB.hi), t(v.k === "service" ? LB.wSvc : v.k === "car" ? LB.wCar : v.k === "dining" ? LB.wDine : (v.x && v.x.noType) ? (v.x.want || LB.wSpa) : LB.wTour)];
   const sep = lang === "zh" ? "：" : ": ", add = (k, val) => L.push(t(LB[k]) + sep + (val || x));
   if (v.k === "tour") {
     add("tour", v.x && t(v.x.n));
