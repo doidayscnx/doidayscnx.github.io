@@ -573,7 +573,7 @@ html.locked #gate{display:flex}
       <a class="tile" href="#cars"><svg class="i"><use href="#i-car"/></svg><span data-i="tCars">Car rental</span></a>
       <a class="tile" href="#stay"><svg class="i"><use href="#i-home"/></svg><span data-i="tStay">House guide</span></a>
       <a class="tile" href="#stay" data-open-acc="wifi"><svg class="i"><use href="#i-wifi"/></svg><span>Wi-Fi</span></a>
-      <a class="tile" href="#stay" data-req="airport"><svg class="i"><use href="#i-plane"/></svg><span data-i="tAirport">Airport pickup</span></a>
+      <a class="tile" href="#" role="button" data-req="airport"><svg class="i"><use href="#i-plane"/></svg><span data-i="tAirport">Airport pick up / drop off</span></a>
       <a class="tile" href="#tips"><svg class="i"><use href="#i-temple"/></svg><span data-i="tTips">Local tips</span></a>
       <a class="tile" href="#nearby"><svg class="i"><use href="#i-target"/></svg><span data-i="tNear">Near me</span></a>
       <a class="tile red" href="#sos"><svg class="i"><use href="#i-sos"/></svg><span data-i="tSos">Emergency</span></a>
@@ -965,7 +965,7 @@ const S = {
   tDining: L3("Restaurants", "餐厅预订", "จองร้านอาหาร"),
   tCars: L3("Car rental", "租车", "เช่ารถ"),
   tStay: L3("House guide", "房屋指南", "คู่มือบ้าน"),
-  tAirport: L3("Airport pickup", "机场接送", "รับส่งสนามบิน"),
+  tAirport: L3("Airport pick up / drop off", "机场接机 / 送机", "รับ / ส่งสนามบิน"),
   tChat: L3("Chat with Boat", "联系 Boat", "แชตกับโบ๊ท"),
   tSos: L3("Emergency", "紧急求助", "ฉุกเฉิน"),
   toursH: L3("Chiang Mai tours", "清迈旅游行程", "ทัวร์เชียงใหม่"),
@@ -1393,7 +1393,8 @@ const AIR = {
   ],
   from: [ // pickup: airport to villa
     { from: "07:00", to: "21:00", p: [500, 600, 800], ahead: false },
-    { from: "21:01", to: "06:59", p: [550, 650, 850], ahead: true }
+    { from: "21:01", to: "21:59", p: [550, 650, 850], ahead: false },
+    { from: "22:00", to: "06:59", p: [550, 650, 850], ahead: true }
   ]
 };
 const SEATS = [4, 5, 10];
@@ -1537,8 +1538,8 @@ const GUIDE = [
     p: L3("Send Boat your shopping list and someone will buy it for you. A 30% service charge is added to each item's price. You'll hear the cost before anything is bought.",
       "把购物清单发给 Boat，我们会安排专人为您采购。每件商品按售价加收 30% 服务费，购买前会先告知您费用。",
       "ส่งรายการของที่ต้องการให้โบ๊ท จะมีคนไปซื้อให้ คิดค่าบริการ 30% จากราคาของแต่ละชิ้น และจะแจ้งราคาให้ทราบก่อนซื้อทุกครั้ง") },
-  { id: "airport", icon: "i-plane", n: L3("Airport pickup", "机场接送", "รับส่งสนามบิน"),
-    p: L3("Available on request. Send Boat your flight number and arrival time, and ask about the price.", "可按需安排。请把航班号和到达时间发给 Boat，并咨询价格。", "มีบริการเมื่อแจ้งล่วงหน้า ส่งเลขเที่ยวบินและเวลาถึงให้โบ๊ท และสอบถามราคาได้") },
+  { id: "airport", icon: "i-plane", n: L3("Airport pick up / drop off", "机场接机 / 送机", "รับ / ส่งสนามบิน"),
+    p: L3("Kindly book your airport transfer by tapping \"Airport pick up / drop off\" on the home page. Prices are per car and depend on the time of travel. Transfers between 22:00 and 06:59 must be booked at least 24 hours in advance.", "请点击首页的\"机场接机 / 送机\"预订接送。价格按车计算，并视出行时间而定。22:00 至 06:59 之间的接送须至少提前 24 小时预订。", "กรุณาจองรถรับส่งสนามบินได้ที่ปุ่ม \"รับ / ส่งสนามบิน\" บนหน้าแรก ราคาคิดต่อคันและขึ้นอยู่กับช่วงเวลาเดินทาง การรับส่งระหว่างเวลา 22:00–06:59 น. ต้องจองล่วงหน้าอย่างน้อย 24 ชั่วโมง") },
   { id: "parking", icon: "i-plug", n: L3("Parking and EV charging", "停车与电动车充电", "ที่จอดรถและชาร์จรถไฟฟ้า"),
     p: L3("Parking for 2 cars, with an EV fast charger.", "可停 2 辆车，配有电动车快充桩。", "จอดรถได้ 2 คัน มีที่ชาร์จรถไฟฟ้าแบบ Fast Charge") },
   { id: "rules", icon: "i-rule", n: L3("House rules", "入住须知", "กฎของบ้าน"), soon: L3("Smoking, pets, parties and quiet hours", "吸烟、宠物、聚会及安静时间", "การสูบบุหรี่ สัตว์เลี้ยง ปาร์ตี้ และเวลางดเสียง") },
@@ -2190,7 +2191,7 @@ document.addEventListener("click", e => {
   const lb = e.target.closest(".lang button"); if (lb) { setLang(lb.dataset.lang); return; }
   const ch = e.target.closest("[data-cat]"); if (ch) { cat = ch.dataset.cat; rChips(); rTours(); return; }
   const tc = e.target.closest("[data-tour]"); if (tc) { openTourSheet(tc.dataset.tour); return; }
-  const rq = e.target.closest("[data-req]"); if (rq) { openReq(rq.dataset.req, { rest: rq.dataset.rest, car: rq.dataset.car }); return; }
+  const rq = e.target.closest("[data-req]"); if (rq) { e.preventDefault(); openReq(rq.dataset.req, { rest: rq.dataset.rest, car: rq.dataset.car }); return; }
   if (e.target.closest("[data-wcclose]") || e.target.id === "wcSheet") { $("wcSheet").hidden = true; return; }
   const wcb = e.target.closest("[data-wc]"); if (wcb) { openWc(false); return; }
   const tc2 = e.target.closest("[data-thai]"); if (tc2) { thaiCat = tc2.dataset.thai; rThai(); return; }
