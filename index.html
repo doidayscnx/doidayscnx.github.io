@@ -2359,7 +2359,7 @@ $("themeBtn").addEventListener("click", () => { const dark = document.documentEl
 applyView();
 /* keep the floating Request button off the hero buttons */
 function fabSpot() { const h = document.querySelector(".hero"), f = document.querySelector(".fab"); if (!h || !f) return; f.classList.toggle("away", h.getBoundingClientRect().bottom > innerHeight - 140); }
-addEventListener("scroll", fabSpot, { passive: true }); addEventListener("resize", fabSpot); fabSpot();
+addEventListener("scroll", fabSpot, { passive: true }); addEventListener("resize", fabSpot); addEventListener("load", fabSpot); fabSpot(); setTimeout(fabSpot, 400);
 
 /* bottom bar highlight */
 const tabs = [...document.querySelectorAll(".tabbar a")];
@@ -2412,7 +2412,7 @@ function codeState(raw) {
 let isHost = false;
 try { isHost = sessionStorage.getItem("doidays-host") === ADMIN_HASH; } catch (e) {}
 function gateView(v) { ["gGuest", "gAdminLogin", "gAdmin"].forEach(id => $(id).hidden = id !== v); }
-function unlock() { document.documentElement.classList.remove("locked"); }
+function unlock() { document.documentElement.classList.remove("locked"); if (typeof fabSpot === "function") setTimeout(fabSpot, 50); }
 function lock(v) { document.documentElement.classList.add("locked"); gateView(v || "gGuest"); }
 /* guest greeting from link (#hi-ms-li) */
 function nameFromHash() {
