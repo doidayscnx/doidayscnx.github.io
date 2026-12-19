@@ -1824,7 +1824,12 @@ function checkStored() {
 }
 $("gForm").addEventListener("submit", e => {
   e.preventDefault();
-  const c = $("gate-pin").value, st = codeState(c);
+  const c = $("gate-pin").value;
+  if (hashHex(c.replace(/\s/g, "")) === ADMIN_HASH) {
+    isHost = true; try { sessionStorage.setItem("doidays-host", ADMIN_HASH); } catch (err) {}
+    $("gate-pin").value = ""; $("gErr").textContent = ""; gateView("gAdmin"); return;
+  }
+  const st = codeState(c);
   if (st === "ok") { try { localStorage.setItem("doidays-code", c.replace(/\D/g, "")); } catch (err) {} $("gate-pin").value = ""; $("gErr").textContent = ""; unlock(); stayBar(); scrollTo(0, 0); }
   else $("gErr").textContent = t(st === "early" ? S.gEarly : st === "over" ? S.gOver : S.gBad);
 });
