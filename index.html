@@ -204,6 +204,10 @@ nav.top+.tools{margin-inline-start:8px}
 .rc a.more{color:inherit;text-decoration:none}
 .chip .n{opacity:.6;margin-inline-start:6px;font-size:12px}
 .dnote{margin:18px 0 0;font-size:13px;color:var(--soft)}
+.subh{font:500 22px/1.2 var(--serif,inherit);margin:30px 0 14px}
+.rentnote{margin:28px 0 0;padding:18px 20px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;background:var(--card)}
+.rentnote h3{margin:0 0 8px;font-size:17px}.rentnote ul{margin:0;padding-inline-start:20px;color:var(--ink);font-size:14.5px;line-height:1.6}.rentnote li{margin:4px 0}
+.rc .models{margin:6px 0 0;padding:0;list-style:none;font-size:14px;color:var(--soft);line-height:1.55}
 .ph li{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding:7px 0}
 .ph li span:last-child{color:var(--ink);opacity:.45}
 
@@ -442,6 +446,7 @@ html.locked #gate{display:flex}
   <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0ZM12 17v4"/></symbol>
   <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8"/></symbol>
   <symbol id="i-rule" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6Z"/><path d="M9 11h7M9 15h7M9 7h3"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3-6h-4M14.5 6h2.5l1.5 11M9 11h3"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
@@ -559,7 +564,7 @@ html.locked #gate{display:flex}
       <a href="#host" data-i="navHost">Your host</a>
       <a href="#tours" data-i="navTours">Tours</a>
       <a href="#dining" data-i="navDining">Dining</a>
-      <a href="#cars" data-i="navCars">Car rental</a>
+      <a href="#cars" data-i="navCars">Rentals</a>
       <a href="#discover" data-i="navDiscover">Discover</a>
       <a href="#tips" data-i="navTips">Local tips</a>
       <a href="#stay" data-i="navStay">Your stay</a>
@@ -603,7 +608,7 @@ html.locked #gate{display:flex}
     <div class="tiles">
       <a class="tile" href="#tours"><svg class="i"><use href="#i-mtn"/></svg><span data-i="tTours">Tours</span></a>
       <a class="tile" href="#dining"><svg class="i"><use href="#i-dine"/></svg><span data-i="tDining">Restaurants</span></a>
-      <a class="tile" href="#cars"><svg class="i"><use href="#i-car"/></svg><span data-i="tCars">Car rental</span></a>
+      <a class="tile" href="#cars"><svg class="i"><use href="#i-car"/></svg><span data-i="tCars">Motorbike & car rental</span></a>
       <a class="tile" href="#stay"><svg class="i"><use href="#i-home"/></svg><span data-i="tStay">House guide</span></a>
       <a class="tile" href="#stay" data-open-acc="wifi"><svg class="i"><use href="#i-wifi"/></svg><span>Wi-Fi</span></a>
       <a class="tile" href="#" role="button" data-req="airport"><svg class="i"><use href="#i-plane"/></svg><span data-i="tAirport">Airport pick up / drop off</span></a>
@@ -657,12 +662,16 @@ html.locked #gate{display:flex}
   <div class="wrap">
     <div class="head">
       <div>
-        <h2 data-i="carsH">Car rental</h2>
-        <p class="lead" data-i="carsLead">Prefer to explore on your own? Choose a car and your dates, and Boat will arrange the rental and delivery to the villa.</p>
+        <h2 data-i="carsH">Motorbike and car rental</h2>
+        <p class="lead" data-i="carsLead">Please select a vehicle, the start date and the number of days. Boat will arrange the rental with a trusted local rental company and have the vehicle delivered to the villa.</p>
       </div>
-      <button type="button" class="btn dark" data-req="car" data-i="carsBtn">Request a car</button>
+      <button type="button" class="btn dark" data-req="car" data-i="carsBtn">Request a rental</button>
     </div>
+    <h3 class="subh" data-i="bikesH">Motorbikes</h3>
+    <div class="grid" id="bikeGrid"></div>
+    <h3 class="subh" data-i="carsSelfH">Cars (self-drive)</h3>
     <div class="grid" id="carGrid"></div>
+    <div class="rentnote" id="rentNote"></div>
   </div>
 </section>
 
@@ -921,11 +930,13 @@ html.locked #gate{display:flex}
           <p class="note full agto" id="rqLeave" style="margin:-4px 0 0"></p>
         </div>
         <div class="g gc full" data-g="car" style="display:contents">
-          <label class="full"><span data-i="lCar">Car</span><select id="rq-car"></select></label>
+          <label class="full"><span data-i="lCar">Vehicle</span><select id="rq-car"></select></label>
         </div>
         <label class="g" data-g="tour dining car airport"><span id="lDate" data-i="lDate">Date</span><input type="date" id="rq-date"></label>
         <label><span id="lTime" data-i="lTime">Preferred time</span><input type="time" id="rq-time"><select id="rq-slot" hidden></select><small id="rqTimeNote" class="note" style="font-weight:400"></small></label>
-        <label class="g" data-g="car"><span data-i="lDate2">Return date</span><input type="date" id="rq-date2"></label>
+        <label class="g" data-g="none"><span data-i="lDate2">Return date</span><input type="date" id="rq-date2"></label>
+        <label class="g" data-g="car"><span data-i="lDays">Number of days</span><span class="step"><button type="button" data-step="rq-days:-1" aria-label="minus">−</button><input type="number" id="rq-days" min="1" max="90" value="1" inputmode="numeric"><button type="button" data-step="rq-days:1" aria-label="plus">+</button></span></label>
+        <label class="g" data-g="car"><span data-i="lQty">Number of vehicles</span><span class="step"><button type="button" data-step="rq-qty:-1" aria-label="minus">−</button><input type="number" id="rq-qty" min="1" max="10" value="1" inputmode="numeric"><button type="button" data-step="rq-qty:1" aria-label="plus">+</button></span></label>
         <label class="g" data-g="tour dining airport"><span data-i="lAdults">Adults</span><span class="step"><button type="button" data-step="rq-adults:-1" aria-label="minus">−</button><input type="number" id="rq-adults" min="1" max="30" value="2" inputmode="numeric"><button type="button" data-step="rq-adults:1" aria-label="plus">+</button></span></label>
         <label class="g" data-g="tour dining airport"><span data-i="lKids">Children</span><span class="step"><button type="button" data-step="rq-kids:-1" aria-label="minus">−</button><input type="number" id="rq-kids" min="0" max="20" value="0" inputmode="numeric"><button type="button" data-step="rq-kids:1" aria-label="plus">+</button></span></label>
         <label class="full"><span data-i="lName">Full name (as on passport)</span><input type="text" id="rq-name" autocomplete="name"></label>
@@ -933,11 +944,11 @@ html.locked #gate{display:flex}
         <label class="full g" data-g="tour car airport"><span data-i="lPickup" id="rqPickLbl">Pickup point</span><input type="text" id="rq-pickup" value="Tumi Pool Villa"></label>
         <label class="full g" data-g="tour"><span data-i="lPay">How will you pay?</span><select id="rq-pay"></select></label>
         <p class="note full g" data-g="tour" id="rqPayNote" style="margin:-6px 0 0"></p>
-        <p class="est full g" data-g="tour airport" id="rqEst"></p>
+        <p class="est full g" data-g="tour airport car" id="rqEst"></p>
         <div class="terms full g" data-g="tour" id="rqBookNote"></div>
         <div class="terms full g" data-g="airport" id="rqAirNote"></div>
-        <div class="terms full g" data-g="tour airport" id="rqCancel"></div>
-        <label class="agree full g" data-g="tour airport"><input type="checkbox" id="rq-agree"><span id="rqAgreeTxt"></span></label>
+        <div class="terms full g" data-g="tour airport car" id="rqCancel"></div>
+        <label class="agree full g" data-g="tour airport car"><input type="checkbox" id="rq-agree"><span id="rqAgreeTxt"></span></label>
         <label class="full"><span data-i="lNotes">Notes (children's ages, allergies, anything else)</span><textarea id="rq-notes"></textarea></label>
         <p class="err" id="rqErr" role="alert"></p>
       </form>
@@ -988,7 +999,7 @@ const S = {
   lPay: L3("How will you pay?", "付款方式", "จ่ายเงินแบบไหน"),
   navTours: L3("Tours", "旅游行程", "ทัวร์"),
   navDining: L3("Dining", "餐厅", "ร้านอาหาร"),
-  navCars: L3("Car rental", "租车", "เช่ารถ"),
+  navCars: L3("Rentals", "租车", "เช่ารถ"),
   navDiscover: L3("Discover", "探索清迈", "เที่ยวเชียงใหม่"),
   navStay: L3("Your stay", "入住指南", "คู่มือเข้าพัก"),
   navContact: L3("Contact", "联系", "ติดต่อ"),
@@ -1001,7 +1012,7 @@ const S = {
   ctaMsg: L3("Message Boat", "联系 Boat", "ทักโบ๊ท"),
   tTours: L3("Tours", "旅游行程", "ทัวร์"),
   tDining: L3("Restaurants", "餐厅预订", "จองร้านอาหาร"),
-  tCars: L3("Car rental", "租车", "เช่ารถ"),
+  tCars: L3("Motorbike & car rental", "摩托车与汽车租赁", "เช่ามอเตอร์ไซค์และรถยนต์"),
   tStay: L3("House guide", "房屋指南", "คู่มือบ้าน"),
   tAirport: L3("Airport pick up / drop off", "机场接机 / 送机", "รับ / ส่งสนามบิน"),
   tChat: L3("Chat with Boat", "联系 Boat", "แชตกับโบ๊ท"),
@@ -1019,11 +1030,13 @@ const S = {
     "米其林评级来自《2027 泰国米其林指南》。评分来自 Google 地图，查询日期为 2026 年 12 月 19–20 日。营业时间可能有所调整，Boat 将直接与餐厅确认每一笔预订。",
     "ข้อมูลรางวัลมิชลินจาก มิชลิน ไกด์ ประเทศไทย 2027 คะแนนรีวิวจาก Google Maps ตรวจสอบเมื่อ 19–20 ธันวาคม 2569 เวลาเปิด-ปิดอาจมีการเปลี่ยนแปลง โบ๊ทจะยืนยันการจองกับทางร้านโดยตรงทุกครั้ง"),
   diningBtn: L3("Ask Boat to book a table", "请 Boat 订位", "ให้โบ๊ทจองโต๊ะ"),
-  carsH: L3("Car rental", "租车", "เช่ารถ"),
-  carsLead: L3("Prefer to explore on your own? Choose a car and your dates, and Boat will arrange the rental and delivery to the villa.",
-    "想自驾游览？选择车型和日期，Boat 会为您安排租车并送车到别墅。",
-    "อยากขับเที่ยวเอง เลือกรถและวันที่ แล้วโบ๊ทจะจัดการเช่ารถและส่งรถถึงวิลล่าให้"),
-  carsBtn: L3("Request a car", "申请租车", "ขอเช่ารถ"),
+  carsH: L3("Motorbike and car rental", "摩托车与汽车租赁", "เช่ามอเตอร์ไซค์และรถยนต์"),
+  carsLead: L3("Please select a vehicle, the start date and the number of days. Boat will arrange the rental with a trusted local rental company and have the vehicle delivered to the villa.",
+    "请选择车型、起租日期及租用天数。Boat 将通过值得信赖的本地租车公司为您安排，并将车辆送至别墅。",
+    "กรุณาเลือกรุ่นรถ วันเริ่มเช่า และจำนวนวัน โบ๊ทจะดำเนินการเช่ากับร้านเช่ารถในพื้นที่ที่เชื่อถือได้ และจัดส่งรถถึงวิลล่าให้ท่าน"),
+  carsBtn: L3("Request a rental", "申请租车", "ส่งคำขอเช่ารถ"),
+  bikesH: L3("Motorbikes", "摩托车", "มอเตอร์ไซค์"),
+  carsSelfH: L3("Cars (self-drive)", "汽车（自驾）", "รถยนต์ (เช่าขับเอง)"),
   discH: L3("Discover Chiang Mai", "探索清迈", "เที่ยวเชียงใหม่"),
   discLead: L3("The old capital of the Lanna kingdom: golden temples, mountain air, night markets and some of the best food in Thailand.",
     "清迈是兰纳王国的古都：金色寺庙、清新的山间空气、热闹的夜市，还有泰国数一数二的美食。",
@@ -1064,7 +1077,7 @@ const S = {
   top: L3("Back to top", "返回顶部", "กลับด้านบน"),
   bHome: L3("Home", "首页", "หน้าแรก"),
   bDining: L3("Dining", "餐厅", "ร้านอาหาร"),
-  bCars: L3("Cars", "租车", "เช่ารถ"),
+  bCars: L3("Rentals", "租车", "เช่ารถ"),
   bStay: L3("Stay", "入住", "เข้าพัก"),
   bChat: L3("Chat", "联系", "แชต"),
   chooseProg: L3("Choose a program", "选择行程", "เลือกโปรแกรม"),
@@ -1074,10 +1087,12 @@ const S = {
   lProg: L3("Program", "时段", "โปรแกรม"),
   lType: L3("Join or private", "拼团或包团", "จอยหรือไพรเวท"),
   lRest: L3("Restaurant", "餐厅", "ร้านอาหาร"),
-  lCar: L3("Car", "车型", "รถ"),
+  lCar: L3("Vehicle", "车型", "รุ่นรถ"),
   lDate: L3("Date", "日期", "วันที่"),
   lTime: L3("Preferred time", "希望时间", "เวลาที่สะดวก"),
   lDate2: L3("Return date", "还车日期", "วันคืนรถ"),
+  lDays: L3("Number of days", "租用天数", "จำนวนวัน"),
+  lQty: L3("Number of vehicles", "车辆数量", "จำนวนคัน"),
   lAdults: L3("Adults", "成人", "ผู้ใหญ่"),
   lKids: L3("Children", "儿童", "เด็ก"),
   lName: L3("Full name (as on passport)", "姓名（与护照一致）", "ชื่อ-นามสกุล (ตามพาสปอร์ต)"),
@@ -2014,11 +2029,54 @@ const RESTS = [
     hrs: "n", area: L3("Ratvithi Road, Old City", "Ratvithi 路，古城", "ถ.ราชวิถี ในคูเมือง"),
     d: L3("A popular noodle shop known for its bold tom yam broth and fiery noodles.", "人气面店，以浓郁冬阴汤与火辣面条闻名。", "ร้านก๋วยเตี๋ยวยอดนิยม ขึ้นชื่อเรื่องน้ำต้มยำรสจัดจ้าน") }
 ];
-const CARS = [
-  { id: "compact", n: L3("Compact car", "经济型轿车", "รถเก๋งขนาดเล็ก"), seats: "4", icon: "i-car" },
-  { id: "suv", n: L3("SUV, 7 seats", "SUV（7座）", "รถ SUV 7 ที่นั่ง"), seats: "7", icon: "i-car" },
-  { id: "van", n: L3("Van, 10 seats", "商务面包车（10座）", "รถตู้ 10 ที่นั่ง"), seats: "10", icon: "i-car" }
+const RENT = [
+  { id: "b_scoopy", bike: 1, n: L3("Honda Scoopy i", "Honda Scoopy i", "Honda Scoopy i"), cc: "110 cc", p: 250, dep: 3000,
+    note: L3("For city use only. Long trips, uphill routes and rides outside the city are not permitted, owing to the small engine.", "仅限市区使用。因排量较小，不可长途行驶、上山或驶出市区。", "สำหรับขับในเมืองเท่านั้น ไม่อนุญาตให้ขับทางไกล ขึ้นเขา หรือออกนอกเมือง เนื่องจากเครื่องยนต์มีขนาดเล็ก") },
+  { id: "b_click125", bike: 1, n: L3("Honda Click 125", "Honda Click 125", "Honda Click 125"), cc: "125 cc", p: 350, dep: 3000 },
+  { id: "b_filano", bike: 1, n: L3("Yamaha Filano", "Yamaha Filano", "Yamaha Filano"), cc: "125 cc", p: 350, dep: 3000 },
+  { id: "b_giorno", bike: 1, n: L3("Honda Giorno", "Honda Giorno", "Honda Giorno"), cc: "125 cc", p: 350, dep: 3000 },
+  { id: "b_click160", bike: 1, n: L3("Honda Click 160", "Honda Click 160", "Honda Click 160"), cc: "160 cc", p: 500, dep: 3000 },
+  { id: "b_pcx", bike: 1, n: L3("Honda PCX 160", "Honda PCX 160", "Honda PCX 160"), cc: "160 cc", p: 600, dep: 4000 },
+  { id: "b_xmax", bike: 1, n: L3("Yamaha X-Max", "Yamaha X-Max", "Yamaha X-Max"), cc: "300 cc", p: 1200, dep: 10000 },
+  { id: "b_forza", bike: 1, n: L3("Honda Forza", "Honda Forza", "Honda Forza"), cc: "350 cc", p: 1200, dep: 10000 },
+  { id: "c_sedan", n: L3("Sedan or hatchback", "轿车或两厢车", "รถเก๋ง"), seats: "4–5",
+    models: ["Toyota Yaris Ativ 1.2", "Toyota Yaris 1.2", "Nissan Almera 1.5 Turbo", "Honda City 1.5 / City Hybrid", "Toyota Corolla Altis 1.8", "Honda Civic 1.5 Turbo / 2.0 Hybrid", "Toyota Camry 2.0 / 2.5 Hybrid"] },
+  { id: "c_suv5", n: L3("SUV, 5 seats", "SUV（5座）", "รถ SUV 5 ที่นั่ง"), seats: "5",
+    models: ["Toyota Corolla Cross 1.8", "Honda HR-V Hybrid 1.5", "Haval Jolion Hybrid 1.5"] },
+  { id: "c_suv7", n: L3("SUV, 7 seats", "SUV（7座）", "รถ SUV 7 ที่นั่ง"), seats: "7",
+    models: ["Toyota Fortuner 2.4 (2WD / 4WD)", "Isuzu MU-X 1.9", "Honda BR-V"] },
+  { id: "c_pickup", n: L3("Pickup truck", "皮卡", "รถกระบะ"), seats: "4–5",
+    models: ["Toyota Hilux Revo Cab 2.4", "Isuzu D-Max 4-door 2.2 (2WD / 4WD)"] },
+  { id: "c_van", n: L3("Van", "面包车", "รถตู้"), seats: L3("Up to 11 (Staria); other models on request", "最多 11 座（Staria）；其他车型请咨询", "สูงสุด 11 ที่นั่ง (Staria) รุ่นอื่นสอบถามได้"),
+    models: ["Hyundai Staria 2.2 (11 seats)", "Hyundai H1 2.5", "Toyota Commuter"] }
 ];
+const RENTN = {
+  h: L3("Before you rent", "租车须知", "ข้อควรทราบก่อนเช่ารถ"),
+  li: [
+    L3("An International Driving Permit (IDP) is required to rent a car. Please note that without one, you may be fined at police checkpoints (approximately 500 THB), and insurance may not provide coverage.",
+      "租用汽车须持有国际驾驶许可证（IDP）。敬请留意：如未持有，途经警察检查站时可能被罚款（约 500 泰铢），且保险可能不予承保。",
+      "การเช่ารถยนต์ต้องมีใบอนุญาตขับขี่สากล (IDP) โปรดทราบว่าหากไม่มี ท่านอาจถูกปรับเมื่อผ่านด่านตรวจ (ประมาณ 500 บาท) และประกันภัยอาจไม่คุ้มครอง"),
+    L3("For motorbikes, please carry a driving licence that covers motorcycles, together with an International Driving Permit valid for motorcycles.",
+      "租用摩托车时，请随身携带包含摩托车类别的驾驶执照，以及适用于摩托车的国际驾驶许可证。",
+      "สำหรับการเช่ามอเตอร์ไซค์ กรุณาพกใบขับขี่ที่ครอบคลุมรถจักรยานยนต์ พร้อมใบอนุญาตขับขี่สากลที่ใช้กับรถจักรยานยนต์ได้"),
+    L3("Motorbike deposit: 3,000 THB or the original passport; Honda PCX 4,000 THB; Honda Forza and Yamaha X-Max 10,000 THB. We kindly recommend a cash deposit rather than leaving your passport.",
+      "摩托车押金：3,000 泰铢或护照原件；Honda PCX 为 4,000 泰铢；Honda Forza 与 Yamaha X-Max 为 10,000 泰铢。我们建议支付现金押金，而非抵押护照。",
+      "มัดจำมอเตอร์ไซค์: 3,000 บาท หรือหนังสือเดินทางฉบับจริง Honda PCX 4,000 บาท Honda Forza และ Yamaha X-Max 10,000 บาท เราขอแนะนำให้วางเงินมัดจำแทนการวางหนังสือเดินทาง"),
+    L3("Car deposits vary by model, from 5,000 THB. Boat will confirm the exact amount together with the price.",
+      "汽车押金因车型而异，5,000 泰铢起。Boat 将连同价格一并确认具体金额。",
+      "มัดจำรถยนต์ขึ้นอยู่กับรุ่น เริ่มต้น 5,000 บาท โบ๊ทจะแจ้งยอดที่แน่นอนพร้อมราคา"),
+    L3("Vehicles are delivered to the villa. Two helmets are included with each motorbike.",
+      "车辆将送至别墅。每辆摩托车附带两顶头盔。",
+      "จัดส่งรถถึงวิลล่า มอเตอร์ไซค์ทุกคันมีหมวกกันน็อก 2 ใบ"),
+    L3("Please book at least 1 day in advance. Motorbike prices are per vehicle per day; car prices are provided on request.",
+      "请至少提前 1 天预订。摩托车价格为每辆每日；汽车价格请咨询。",
+      "กรุณาจองล่วงหน้าอย่างน้อย 1 วัน ราคามอเตอร์ไซค์คิดต่อคันต่อวัน ราคารถยนต์กรุณาสอบถาม"),
+    L3("Should you prefer a car with a driver, please contact Boat.",
+      "如需带司机的包车服务，请联系 Boat。",
+      "หากท่านต้องการรถพร้อมคนขับ กรุณาติดต่อโบ๊ท")
+  ]
+};
+
 const PLACES = [
   { img: "oldcity", n: L3("Old City", "古城", "เมืองเก่า"), d: L3("The square old town inside its moat and brick walls, with Tha Phae Gate on the east side.", "四周环绕护城河与红砖城墙的方形古城，东侧是塔佩门。", "เมืองเก่าทรงสี่เหลี่ยมล้อมด้วยคูเมืองและกำแพงอิฐ มีประตูท่าแพอยู่ด้านทิศตะวันออก") },
   { img: "phrasingh", n: L3("Wat Phra Singh", "帕辛寺", "วัดพระสิงห์"), d: L3("One of the city's most revered temples and a fine example of Lanna style.", "清迈最受尊崇的寺庙之一，兰纳建筑风格的典范。", "วัดสำคัญที่ชาวเชียงใหม่เคารพ ตัวอย่างสถาปัตยกรรมล้านนาที่งดงาม") },
@@ -2226,7 +2284,19 @@ const UI = {
   askBoat: L3("Walk-in · ask Boat", "无需预订 · 咨询 Boat", "ไม่รับจอง · สอบถามโบ๊ท"),
   carF: [L3("Seats", "座位", "ที่นั่ง"), L3("Gear", "变速箱", "เกียร์"), L3("Price per day", "日租价格", "ราคาต่อวัน")],
   ask: L3("ask Boat", "请咨询 Boat", "สอบถามโบ๊ท"),
-  requestCar: L3("Request this car", "申请此车型", "ขอเช่ารถคันนี้"),
+  requestCar: L3("Request this vehicle", "申请此车型", "ขอเช่ารถรุ่นนี้"),
+  rentF: [L3("Engine", "排量", "ขนาดเครื่องยนต์"), L3("Price per day", "日租价格", "ราคาต่อวัน"), L3("Deposit", "押金", "มัดจำ")],
+  dep3k: L3("{p} or passport", "{p} 或护照", "{p} หรือหนังสือเดินทาง"),
+  depX: L3("{p}", "{p}", "{p}"),
+  onReq: L3("On request", "请咨询", "สอบถามราคา"),
+  withDriver: L3("Car with a driver (please advise)", "带司机的包车（请推荐）", "รถพร้อมคนขับ (ขอคำแนะนำ)"),
+  lQty: L3("Number of vehicles", "车辆数量", "จำนวนคัน"),
+  lDays: L3("Number of days", "租用天数", "จำนวนวัน"),
+  lTimeDeliver: L3("Delivery time", "送车时间", "เวลาส่งรถ"),
+  lDeliver: L3("Delivery location", "送车地点", "สถานที่ส่งรถ"),
+  rentAhead: L3("Rentals must be booked at least 1 day ahead.", "租车需至少提前 1 天预订。", "ต้องจองรถเช่าล่วงหน้าอย่างน้อย 1 วัน"),
+  estRent: L3("{q} × {d} day(s) × {p} THB", "{q} 辆 × {d} 天 × {p} 泰铢", "{q} คัน × {d} วัน × {p} บาท"),
+  estRentAsk: L3("Car prices are on request; Boat will confirm the price and deposit.", "汽车价格请咨询，Boat 将确认价格及押金。", "ราคารถยนต์กรุณาสอบถาม โบ๊ทจะแจ้งราคาและมัดจำให้ทราบ"),
   recommend: L3("Recommend one for me", "请为我推荐", "ให้โบ๊ทแนะนำร้าน"),
   otherRest: L3("Another restaurant (write it in notes)", "其他餐厅（请在备注中填写）", "ร้านอื่น (เขียนชื่อในหมายเหตุ)"),
   anyCar: L3("Not sure yet, please advise", "还不确定，请推荐", "ยังไม่แน่ใจ ขอคำแนะนำ"),
@@ -2234,7 +2304,7 @@ const UI = {
   titleDine: L3("Restaurant booking request", "餐厅预订请求", "ส่งคำขอจองร้านอาหาร"),
   titleCar: L3("Car rental request", "租车请求", "ส่งคำขอเช่ารถ"),
   subReq: L3("This is a request, not a payment. Boat checks availability and confirms with you.", "这只是预订请求，无需付款。Boat 会确认是否有位并回复您。", "นี่เป็นคำขอจอง ยังไม่ต้องจ่ายเงิน โบ๊ทจะเช็กที่ว่างแล้วยืนยันกับคุณ"),
-  lDatePick: L3("Pickup date", "取车日期", "วันรับรถ"),
+  lDatePick: L3("Start date", "起租日期", "วันเริ่มเช่า"),
   lTimePick: L3("Pickup time", "取车时间", "เวลารับรถ"),
   lTimeDine: L3("Time", "时间", "เวลา"),
   lGuests: L3("Guests", "人数", "จำนวนคน"),
@@ -2369,12 +2439,27 @@ function rDining() {
   }).join("");
 }
 function rCars() {
-  $("carGrid").innerHTML = CARS.map(c => `<button type="button" class="card" data-req="car" data-car="${c.id}">
-    <div class="pic"><span class="glyph">${icon(c.icon)}</span><span class="badge">${esc(t(UI.restSoon))}</span></div>
-    <div class="body"><h3>${esc(t(c.n))}</h3>
-      <ul class="ph"><li><span>${esc(t(UI.carF[0]))}</span><span style="opacity:1">${c.seats}</span></li><li><span>${esc(t(UI.carF[1]))}</span><span>…</span></li><li><span>${esc(t(UI.carF[2]))}</span><span style="opacity:1">${esc(t(UI.ask))}</span></li></ul>
+  const pr = n => num(n) + " THB";
+  $("bikeGrid").innerHTML = RENT.filter(r => r.bike).map(r => `<button type="button" class="card rc" data-req="car" data-car="${r.id}">
+    <div class="body"><h3>${esc(t(r.n))}</h3>
+      <ul class="ph">
+        <li><span>${esc(t(UI.rentF[0]))}</span><span>${r.cc}</span></li>
+        <li><span>${esc(t(UI.rentF[1]))}</span><span><b>${pr(r.p)}</b></span></li>
+        <li><span>${esc(t(UI.rentF[2]))}</span><span>${esc(t(r.dep === 3000 ? UI.dep3k : UI.depX).replace("{p}", pr(r.dep)))}</span></li>
+      </ul>
+      ${r.note ? `<p class="rnote">${esc(t(r.note))}</p>` : ""}
       <div class="price"><b></b><span class="more">${esc(t(UI.requestCar))} ${icon("i-arrow")}</span></div>
     </div></button>`).join("");
+  $("carGrid").innerHTML = RENT.filter(r => !r.bike).map(r => `<button type="button" class="card rc" data-req="car" data-car="${r.id}">
+    <div class="body"><h3>${esc(t(r.n))}</h3>
+      <ul class="models">${r.models.map(m => `<li>${esc(m)}</li>`).join("")}</ul>
+      <ul class="ph">
+        <li><span>${esc(t(UI.carF[0]))}</span><span>${esc(typeof r.seats === "string" ? r.seats : t(r.seats))}</span></li>
+        <li><span>${esc(t(UI.rentF[1]))}</span><span>${esc(t(UI.onReq))}</span></li>
+      </ul>
+      <div class="price"><b></b><span class="more">${esc(t(UI.requestCar))} ${icon("i-arrow")}</span></div>
+    </div></button>`).join("");
+  $("rentNote").innerHTML = `<h3>${esc(t(RENTN.h))}</h3><ul>${RENTN.li.map(x => `<li>${esc(t(x))}</li>`).join("")}</ul>`;
 }
 function rPlaces() {
   $("places").innerHTML = PLACES.map(p => `<div class="place"><img src="img/${p.img}.jpg" alt="${esc(p.n.en)}" loading="lazy"${p.img === "nimman" ? ' style="object-position:center 30%"' : ""}><div>${p.day ? `<span class="day">${esc(t(p.day))}</span>` : ""}<h3>${esc(t(p.n))}</h3><p>${esc(t(p.d))}</p></div></div>`).join("");
@@ -2573,7 +2658,7 @@ function fillReqSelects() {
   const sv = $("rq-svc").value;
   $("rq-svc").innerHTML = SVC.map((o, i) => `<option value="${i}">${esc(t(o))}</option>`).join("");
   if (sv) $("rq-svc").value = sv;
-  $("rq-car").innerHTML = [...CARS.map(c => [c.id, t(c.n)]), ["any", t(UI.anyCar)]].map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("");
+  $("rq-car").innerHTML = [...RENT.map(c => [c.id, t(c.n) + (c.bike ? " · " + num(c.p) + " THB" : "")]), ["driver", t(UI.withDriver)], ["any", t(UI.anyCar)]].map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("");
   if (v.tour) $("rq-tour").value = v.tour;
   fillCos(v.co, v.prog);
   if (v.type) $("rq-type").value = v.type;
@@ -2598,8 +2683,8 @@ function fillProgs(keep) {
 function setKind(k) {
   $("rq-kind").value = k;
   const tm = new Date(Date.now() + 86400000), pad2 = x => String(x).padStart(2, "0"), tmw = tm.getFullYear() + "-" + pad2(tm.getMonth() + 1) + "-" + pad2(tm.getDate());
-  $("rq-date").min = k === "tour" ? tmw : today;
-  if (k === "tour" && $("rq-date").value && $("rq-date").value < tmw) $("rq-date").value = "";
+  $("rq-date").min = k === "tour" || k === "car" ? tmw : today;
+  if ((k === "tour" || k === "car") && $("rq-date").value && $("rq-date").value < tmw) $("rq-date").value = "";
   document.querySelectorAll("#rq [data-g]").forEach(g => { g.hidden = !g.dataset.g.split(" ").includes(k); });
   document.querySelectorAll('#rq .gc').forEach(g => { g.style.display = g.hidden ? "none" : "contents"; });
   labels();
@@ -2609,7 +2694,7 @@ function labels() {
   $("rqTitle").textContent = t(k === "service" ? UI.titleSvc : k === "car" ? UI.titleCar : k === "dining" ? UI.titleDine : k === "airport" ? UI.titleAir : UI.titleTour);
   $("rqSub").textContent = t(k === "service" ? UI.subSvc : UI.subReq);
   $("lDate").textContent = t(k === "car" ? UI.lDatePick : S.lDate);
-  $("lTime").textContent = t(k === "car" ? UI.lTimePick : k === "dining" ? UI.lTimeDine : k === "airport" ? ($("rq-dir").value === "from" ? UI.lFlightT : UI.lTimeAir) : S.lTime);
+  $("lTime").textContent = t(k === "car" ? UI.lTimeDeliver : k === "dining" ? UI.lTimeDine : k === "airport" ? ($("rq-dir").value === "from" ? UI.lFlightT : UI.lTimeAir) : S.lTime);
   document.querySelector('[data-i="lAdults"]').textContent = t(k === "dining" ? UI.lGuests : S.lAdults);
 }
 function openReq(k, pre = {}) {
@@ -2631,7 +2716,7 @@ function vals() {
   const slotOn = !$("rq-slot").hidden;
   return { k, x, co, p, pay, tkey: $("rq-type").value, type: TYPES[$("rq-type").value], rest: $("rq-rest").value, car: $("rq-car").value,
     dir: $("rq-dir").value, veh: +$("rq-veh").value || 0, flight: $("rq-flight").value.trim(),
-    date: $("rq-date").value, time: slotOn ? $("rq-slot").value : $("rq-time").value, date2: $("rq-date2").value, a: $("rq-adults").value, c: $("rq-kids").value,
+    date: $("rq-date").value, time: slotOn ? $("rq-slot").value : $("rq-time").value, date2: $("rq-date2").value, days: Math.max(1, +$("rq-days").value || 1), qty: Math.max(1, +$("rq-qty").value || 1), a: $("rq-adults").value, c: $("rq-kids").value,
     name: $("rq-name").value.trim(), contact: $("rq-contact").value.trim(), pickup: $("rq-pickup").value.trim(), notes: $("rq-notes").value.trim() };
 }
 const LB = {
@@ -2641,13 +2726,14 @@ const LB = {
   wSpa: L3("I'd like to book a massage or spa.", "我想预订按摩或水疗。", "ขอจองนวด/สปาครับ/ค่ะ"),
   wTour: L3("I'd like to book a tour.", "我想预订行程。", "ขอจองทัวร์ครับ/ค่ะ"),
   wDine: L3("I'd like to book a restaurant.", "我想预订餐厅。", "ขอจองร้านอาหารครับ/ค่ะ"),
-  wCar: L3("I'd like to rent a car.", "我想租车。", "ขอเช่ารถครับ/ค่ะ"),
+  wCar: L3("I'd like to rent a vehicle.", "我想租车。", "ขอเช่ารถครับ/ค่ะ"),
   price: L3("Price", "价格", "ราคา"),
   wAir: L3("I'd like to book an airport transfer.", "我想预订机场接送。", "ขอจองรถรับส่งสนามบินครับ/ค่ะ"),
   dir: L3("Transfer", "接送", "รับ/ส่ง"), veh: L3("Car", "车型", "รถ"), flight: L3("Flight", "航班", "เที่ยวบิน"), fdep: L3("Flight departure", "航班起飞", "เวลาเครื่องออก"), est: L3("Estimated total", "预计总价", "ราคารวมโดยประมาณ"),
   co: L3("Company", "旅行社", "บริษัท"), pay: L3("Payment", "付款方式", "การจ่ายเงิน"),
   tour: L3("Tour", "行程", "ทัวร์"), prog: L3("Program", "时段", "โปรแกรม"), type: L3("Type", "类型", "ประเภท"),
-  rest: L3("Restaurant", "餐厅", "ร้าน"), car: L3("Car", "车型", "รถ"),
+  rest: L3("Restaurant", "餐厅", "ร้าน"), car: L3("Vehicle", "车型", "รถ"),
+  qty: L3("Vehicles", "数量", "จำนวนคัน"), start: L3("Start date", "起租日期", "วันเริ่มเช่า"), days: L3("Days", "天数", "จำนวนวัน"), dtime: L3("Delivery time", "送车时间", "เวลาส่งรถ"), dloc: L3("Delivery to", "送车地点", "ส่งรถที่"),
   date: L3("Date", "日期", "วันที่"), time: L3("Time", "时间", "เวลา"), ret: L3("Return", "还车", "คืนรถ"),
   ppl: L3("Adults", "成人", "ผู้ใหญ่"), kids: L3("Children", "儿童", "เด็ก"), guests: L3("Guests", "人数", "จำนวนคน"),
   name: L3("Name", "姓名", "ชื่อ"), contact: L3("Contact", "联系方式", "ติดต่อ"), pickup: L3("Pickup", "接送地点", "จุดรับ"), drop: L3("Drop-off at", "送达地点", "จุดส่ง"), notes: L3("Notes", "备注", "หมายเหตุ")
@@ -2685,10 +2771,11 @@ function message() {
     add("svc", o && o.textContent);
     if (v.time) add("time", v.time);
   } else {
-    const o = $("rq-car").selectedOptions[0];
+    const o = $("rq-car").selectedOptions[0], rr = RENT.find(r => r.id === v.car);
     add("car", o && o.textContent);
-    add("date", v.date + (v.time ? " " + v.time : "")); add("ret", v.date2);
-    add("pickup", v.pickup);
+    add("qty", String(v.qty)); add("start", v.date); add("days", String(v.days)); add("dtime", v.time);
+    add("dloc", v.pickup);
+    if (rr && rr.bike) add("est", num(rr.p * v.days * v.qty) + " THB");
   }
   if (v.k === "service") { if (v.name) add("name", v.name); if (v.contact) add("contact", v.contact); }
   else { add("name", v.name); add("contact", v.contact); }
@@ -2707,10 +2794,11 @@ function missing() {
     if (ap && ap.ahead && v.date && v.time && new Date(v.date + "T" + v.time + ":00+07:00").getTime() - Date.now() < 86400000) m.push(t(UI.ahead24));
   }
   if (v.k === "dining" && !v.time) m.push(t(UI.lTimeDine));
-  if (v.k === "car" && !v.date2) m.push(t(S.lDate2));
+  if (v.k === "car" && v.date && v.date < $("rq-date").min) m.push(t(UI.rentAhead));
+  if (v.k === "car" && !v.time) m.push(t(UI.lTimeDeliver));
   if (v.k !== "car" && !(+v.a >= 1)) m.push(t(v.k === "dining" ? UI.lGuests : S.lAdults));
   if (v.k === "tour" && v.x && !v.x.noType && !$("rq-time").hidden && !v.time) m.push(t(S.lTime));
-  if ((v.k === "tour" || v.k === "airport") && !$("rq-agree").checked) m.push(t(TX.needAgree));
+  if ((v.k === "tour" || v.k === "airport" || v.k === "car") && !$("rq-agree").checked) m.push(t(TX.needAgree));
   if (!v.name) m.push(t(S.lName));
   if (!v.contact) m.push(t(S.lContact));
   return m;
@@ -2753,7 +2841,7 @@ function estimate(v) {
 function refresh() {
   setSlots();
   rLeave();
-  $("rqPickLbl").textContent = $("rq-kind").value === "airport" && $("rq-dir").value === "from" ? t(LB.drop) : t(S.lPickup);
+  $("rqPickLbl").textContent = $("rq-kind").value === "car" ? t(UI.lDeliver) : $("rq-kind").value === "airport" && $("rq-dir").value === "from" ? t(LB.drop) : t(S.lPickup);
   const m = message();
   $("rqMsg").textContent = m;
   $("sendWa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
@@ -2770,6 +2858,9 @@ function refresh() {
   if (v2.k === "airport") {
     const ap = airPrice(v2);
     est.innerHTML = ap ? `${esc(t(UI.est))}: <b>${num(ap.price)} THB</b><br><small>${esc(t(UI.estCar))}${ap.ahead ? " · " + esc(t(UI.ahead24)) : ""}</small>` : `<small>${esc(t(UI.estCar))}</small>`;
+  } else if (v2.k === "car") {
+    const rr = RENT.find(r => r.id === v2.car);
+    est.innerHTML = rr && rr.bike ? `${esc(t(UI.est))}: <b>${num(rr.p * v2.days * v2.qty)} THB</b><br><small>${esc(t(UI.estRent).replace("{q}", v2.qty).replace("{d}", v2.days).replace("{p}", num(rr.p)))}</small>` : `<small>${esc(t(UI.estRentAsk))}</small>`;
   } else if (v2.k === "tour") {
     const e = estimate(v2), a = +v2.a || 0, c = +v2.c || 0;
     if (!e) est.innerHTML = `<small>${esc(t(UI.estAsk))}</small>`;
