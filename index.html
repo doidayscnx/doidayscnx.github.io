@@ -97,6 +97,19 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .letter h2{margin-top:0}
 .letter p{margin:0 0 12px;line-height:1.6}
 .letter .sig{font-family:var(--serif);color:var(--gold2);font-size:20px;margin:0}
+.galh{font-size:16px;margin:16px 0 8px}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.gal button{flex:none;width:150px;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;scroll-snap-align:start;font:inherit}
+.gal img{display:block;width:150px;height:190px;object-fit:cover;border-radius:12px;background:var(--line)}
+.gal small{display:block;font-size:12px;color:var(--soft);margin-top:4px;line-height:1.35}
+#lb{position:fixed;inset:0;z-index:80;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 24px}
+#lb[hidden]{display:none}
+#lb img{max-width:100%;max-height:calc(100vh - 160px);border-radius:10px;object-fit:contain}
+#lb p{color:#f3ebe0;font-size:15px;text-align:center;margin:12px 8px 0;max-width:40em}
+#lb .lbx,#lb .lbn{position:absolute;background:#ffffff22;color:#fff;border:0;border-radius:999px;width:48px;height:48px;font-size:26px;line-height:1;cursor:pointer}
+#lb .lbx{top:12px;right:12px}
+#lb .lbn.prev{left:10px;top:50%}
+#lb .lbn.next{right:10px;top:50%}
 .mueang{border:1px dashed var(--gold);border-radius:16px;padding:14px 16px;margin-top:18px}
 .months{display:grid;gap:22px}
 .months h3{font-size:22px;margin:0 0 10px}
@@ -557,6 +570,7 @@ html.locked #gate{display:flex}
   </div>
 </header>
 
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo" hidden><button type="button" class="lbx" aria-label="Close">×</button><button type="button" class="lbn prev" aria-label="Previous">‹</button><img id="lbImg" alt=""><p id="lbCap"></p><button type="button" class="lbn next" aria-label="Next">›</button></div>
 <div id="sizePop" role="dialog" aria-label="Text size" hidden></div>
 <div id="stayBar" role="status" hidden></div>
 
@@ -1833,11 +1847,34 @@ function rPlaces() {
   $("places").innerHTML = PLACES.map(p => `<div class="place"><img src="img/${p.img}.jpg" alt="${esc(p.n.en)}" loading="lazy"${p.img === "nimman" ? ' style="object-position:center 30%"' : ""}><div>${p.day ? `<span class="day">${esc(t(p.day))}</span>` : ""}<h3>${esc(t(p.n))}</h3><p>${esc(t(p.d))}</p></div></div>`).join("");
   $("creditList").innerHTML = CREDITS.map(c => `<li>${esc(c[0])}: ${esc(t(UI.photoBy))} ${esc(c[1])}, ${esc(c[2])}, via Wikimedia Commons</li>`).join("");
 }
+const GALS = [
+  { id: "master", n: L3("Master Bedroom", "主卧室", "ห้องนอนใหญ่"), ph: [
+    ["master-1", L3("Master bedroom with a large bed, TV and round daybed", "主卧室：大床、电视与圆形休闲床", "ห้องนอนใหญ่ พร้อมเตียงใหญ่ ทีวี และเดย์เบดทรงกลม")],
+    ["master-2", L3("Master bedroom: bed and writing desk", "主卧室：大床与书桌", "ห้องนอนใหญ่: เตียงและโต๊ะทำงาน")],
+    ["master-3", L3("Writing desk with drinking water and power outlets", "书桌，备有饮用水和电源插座", "โต๊ะทำงาน พร้อมน้ำดื่มและปลั๊กไฟ")],
+    ["master-4", L3("Amenity box", "客房用品盒", "กล่องของใช้สำหรับผู้เข้าพัก")],
+    ["master-5", L3("In-room safe", "客房保险箱", "ตู้เซฟในห้อง")],
+    ["master-6", L3("Freestanding bathtub", "独立式浴缸", "อ่างอาบน้ำแบบตั้งพื้น")],
+    ["master-7", L3("Walk-in rain shower", "步入式淋浴间（顶喷花洒）", "ห้องอาบน้ำพร้อมฝักบัวเรนชาวเวอร์")],
+    ["master-8", L3("Japanese smart toilet", "日式智能马桶", "ชักโครกอัตโนมัติสไตล์ญี่ปุ่น")],
+    ["master-9", L3("Vanity with basin and fresh towels", "洗手台与干净毛巾", "อ่างล้างหน้าและผ้าขนหนู")]
+  ] },
+  { id: "threebed", n: L3("3-Bed Room (ground floor)", "三床卧室（一楼）", "ห้องนอน 3 เตียง (ชั้นล่าง)"), ph: [
+    ["threebed-bath-1", L3("Bathroom of the 3-bed room: shower, toilet and basin", "三床卧室浴室：淋浴、马桶与洗手盆", "ห้องน้ำของห้องนอน 3 เตียง: ฝักบัว ชักโครก และอ่างล้างหน้า")]
+  ] }
+];
+let lbList = [], lbI = 0;
+function galHTML() {
+  return GALS.map(g => `<h4 class="galh">${esc(t(g.n))}</h4><div class="gal">${g.ph.map((p, i) => `<button type="button" data-gal="${g.id}" data-gi="${i}"><img src="img/villa/t/${p[0]}.jpg" alt="${esc(t(p[1]))}" loading="lazy"><small>${esc(t(p[1]))}</small></button>`).join("")}</div>`).join("");
+}
+function lbShow() { const p = lbList[lbI]; $("lbImg").src = "img/villa/" + p[0] + ".jpg"; $("lbImg").alt = t(p[1]); $("lbCap").textContent = t(p[1]) + "  (" + (lbI + 1) + "/" + lbList.length + ")"; document.querySelectorAll("#lb .lbn").forEach(b => b.hidden = lbList.length < 2); }
+function lbOpen(gid, i) { const g = GALS.find(x => x.id === gid); if (!g) return; lbList = g.ph; lbI = i; lbShow(); $("lb").hidden = false; document.body.style.overflow = "hidden"; $("lb").querySelector(".lbx").focus(); }
+function lbClose() { $("lb").hidden = true; document.body.style.overflow = ""; }
 function rGuide() {
   const open = [...document.querySelectorAll("#acc details[open]")].map(d => d.dataset.id);
   $("acc").innerHTML = GUIDE.map((g, i) => `<details data-id="${g.id}"${open.includes(g.id) || (!open.length && i === 0) ? " open" : ""}><summary>${icon(g.icon)}<span>${esc(t(g.n))}</span></summary><div class="c">${
     g.li ? `<ul>${g.li.map(l => `<li>${esc(t(l))}</li>`).join("")}</ul>` : g.p ? `<p>${esc(t(g.p))}</p>` : `<p>${esc(t(g.soon))}<span class="soon">${esc(t(SOON))}</span></p>`
-  }</div></details>`).join("");
+  }${g.id === "rooms" ? galHTML() : ""}</div></details>`).join("");
 }
 function rNear() {
   $("near").innerHTML = NEAR.map(gr => `<h3>${esc(t(gr.g))}</h3><div class="ngrid">${gr.items.map(n => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n[2] + " near me")}" target="_blank" rel="noopener" title="${esc(t(UI.near))}">${icon(n[0])}<span>${esc(t(n[1]))}</span></a>`).join("")}</div>`).join("");
@@ -2232,6 +2269,7 @@ document.addEventListener("click", e => {
   const lb = e.target.closest(".lang button"); if (lb) { setLang(lb.dataset.lang); return; }
   const ch = e.target.closest("[data-cat]"); if (ch) { cat = ch.dataset.cat; rChips(); rTours(); return; }
   const tc = e.target.closest("[data-tour]"); if (tc) { openTourSheet(tc.dataset.tour); return; }
+  const gb = e.target.closest("[data-gal]"); if (gb) { lbOpen(gb.dataset.gal, +gb.dataset.gi); return; }
   const rq = e.target.closest("[data-req]"); if (rq) { e.preventDefault(); openReq(rq.dataset.req, { rest: rq.dataset.rest, car: rq.dataset.car }); return; }
   if (e.target.closest("[data-wcclose]") || e.target.id === "wcSheet") { $("wcSheet").hidden = true; return; }
   const wcb = e.target.closest("[data-wc]"); if (wcb) { openWc(false); return; }
@@ -2354,6 +2392,9 @@ function rSizePop() {
 $("sizeBtn").addEventListener("click", e => { e.stopPropagation(); const pop = $("sizePop"); rSizePop(); pop.hidden = !pop.hidden; $("sizeBtn").setAttribute("aria-expanded", String(!pop.hidden)); });
 $("sizePop").addEventListener("click", e => { e.stopPropagation(); const b = e.target.closest("button[data-size]"); if (!b) return; try { localStorage.setItem("doidays-size", b.dataset.size); } catch (err) {} applyView(); $("sizePop").hidden = true; $("sizeBtn").setAttribute("aria-expanded", "false"); });
 document.addEventListener("click", () => { if (!$("sizePop").hidden) { $("sizePop").hidden = true; $("sizeBtn").setAttribute("aria-expanded", "false"); } });
+$("lb").addEventListener("click", e => { e.stopPropagation(); if (e.target.closest(".lbx") || e.target === $("lb")) return lbClose(); const n = e.target.closest(".lbn"); if (n) { lbI = (lbI + (n.classList.contains("next") ? 1 : -1) + lbList.length) % lbList.length; lbShow(); } });
+document.addEventListener("keydown", e => { if ($("lb").hidden) return; if (e.key === "Escape") lbClose(); else if (e.key === "ArrowRight" || e.key === "ArrowLeft") { lbI = (lbI + (e.key === "ArrowRight" ? 1 : -1) + lbList.length) % lbList.length; lbShow(); } });
+{ let x0 = null; $("lb").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true }); $("lb").addEventListener("touchend", e => { if (x0 == null || lbList.length < 2) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { lbI = (lbI + (dx < 0 ? 1 : -1) + lbList.length) % lbList.length; lbShow(); } }, { passive: true }); }
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("sizePop").hidden) { $("sizePop").hidden = true; $("sizeBtn").focus(); } });
 $("themeBtn").addEventListener("click", () => { const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; try { localStorage.setItem("doidays-theme", dark ? "light" : "dark"); } catch (e) {} applyView(); });
 applyView();
