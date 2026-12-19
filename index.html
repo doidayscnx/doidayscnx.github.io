@@ -1752,7 +1752,7 @@ addEventListener("claude:export", e => e.detail.setRows("#tourGrid", TOURS.map(x
    A light lock, not real security: anyone who reads the page source can get past it.
    Guest codes are 8 digits that carry the stay dates and a check value, so no stored data is needed. */
 const SALT = "doidays-cnx-2027";
-const ADMIN_HASH = "b8c4a38f"; // host code (temporary), hashed
+const ADMIN_HASH = "9445e1f4"; // host code, hashed
 const fnv = s => { let h = 0x811c9dc5; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h; };
 const hashHex = s => fnv("doidays:" + s).toString(16);
 const PR = 999983, MUL = 48271, ADD = 271828, EPOCH = Date.UTC(2026, 0, 1), DAY = 86400000;
@@ -1833,7 +1833,7 @@ $("hostOpen").addEventListener("click", () => lock(isHost ? "gAdmin" : "gAdminLo
 document.querySelectorAll("[data-gback]").forEach(b => b.addEventListener("click", () => { $("aErr").textContent = ""; checkStored(); gateView("gGuest"); }));
 $("aForm").addEventListener("submit", e => {
   e.preventDefault();
-  if (hashHex($("admin-pin").value.trim()) === ADMIN_HASH) {
+  if (hashHex($("admin-pin").value.replace(/\s/g, "")) === ADMIN_HASH) {
     isHost = true; try { sessionStorage.setItem("doidays-host", ADMIN_HASH); } catch (err) {}
     $("admin-pin").value = ""; $("aErr").textContent = ""; gateView("gAdmin");
   } else $("aErr").textContent = "รหัสแอดมินไม่ถูกต้อง";
