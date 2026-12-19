@@ -207,6 +207,8 @@ nav.top+.tools{margin-inline-start:8px}
 .subh{font:500 22px/1.2 var(--serif,inherit);margin:30px 0 14px}
 .rentnote{margin:28px 0 0;padding:18px 20px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;background:var(--card)}
 .rentnote h3{margin:0 0 8px;font-size:17px}.rentnote ul{margin:0;padding-inline-start:20px;color:var(--ink);font-size:14.5px;line-height:1.6}.rentnote li{margin:4px 0}
+.rc .acts{display:flex;gap:16px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.rc button.more{background:none;border:0;padding:0;font:inherit;font-weight:500;color:var(--ink);cursor:pointer}
 .rc .models{margin:6px 0 0;padding:0;list-style:none;font-size:14px;color:var(--soft);line-height:1.55}
 .ph li{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding:7px 0}
 .ph li span:last-child{color:var(--ink);opacity:.45}
@@ -446,6 +448,8 @@ html.locked #gate{display:flex}
   <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0ZM12 17v4"/></symbol>
   <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8"/></symbol>
   <symbol id="i-rule" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6Z"/><path d="M9 11h7M9 15h7M9 7h3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></symbol>
+  <symbol id="i-glove" viewBox="0 0 24 24"><path d="M7 11V7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v5a5 5 0 0 1-5 5H9l-2 2v-4a3 3 0 0 1 0-4z"/><path d="M7 11h6M11 7v4"/></symbol>
   <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3-6h-4M14.5 6h2.5l1.5 11M9 11h3"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
@@ -565,6 +569,7 @@ html.locked #gate{display:flex}
       <a href="#tours" data-i="navTours">Tours</a>
       <a href="#dining" data-i="navDining">Dining</a>
       <a href="#cars" data-i="navCars">Rentals</a>
+      <a href="#shows" data-i="navShows">Shows & Muay Thai</a>
       <a href="#discover" data-i="navDiscover">Discover</a>
       <a href="#tips" data-i="navTips">Local tips</a>
       <a href="#stay" data-i="navStay">Your stay</a>
@@ -609,6 +614,7 @@ html.locked #gate{display:flex}
       <a class="tile" href="#tours"><svg class="i"><use href="#i-mtn"/></svg><span data-i="tTours">Tours</span></a>
       <a class="tile" href="#dining"><svg class="i"><use href="#i-dine"/></svg><span data-i="tDining">Restaurants</span></a>
       <a class="tile" href="#cars"><svg class="i"><use href="#i-car"/></svg><span data-i="tCars">Motorbike & car rental</span></a>
+      <a class="tile" href="#shows"><svg class="i"><use href="#i-star"/></svg><span data-i="tShows">Cabaret & Muay Thai</span></a>
       <a class="tile" href="#stay"><svg class="i"><use href="#i-home"/></svg><span data-i="tStay">House guide</span></a>
       <a class="tile" href="#stay" data-open-acc="wifi"><svg class="i"><use href="#i-wifi"/></svg><span>Wi-Fi</span></a>
       <a class="tile" href="#" role="button" data-req="airport"><svg class="i"><use href="#i-plane"/></svg><span data-i="tAirport">Airport pick up / drop off</span></a>
@@ -672,6 +678,24 @@ html.locked #gate{display:flex}
     <h3 class="subh" data-i="carsSelfH">Cars (self-drive)</h3>
     <div class="grid" id="carGrid"></div>
     <div class="rentnote" id="rentNote"></div>
+  </div>
+</section>
+
+<section id="shows" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 data-i="showsH">Cabaret shows and Muay Thai</h2>
+        <p class="lead" data-i="showsLead">Evening cabaret shows, Muay Thai fight nights and classes for every level. Please select a show, a fight night or a class and send a request; Boat will arrange the tickets or the booking on your behalf.</p>
+      </div>
+      <button type="button" class="btn dark" data-req="show" data-i="showsBtn">Ask Boat to book</button>
+    </div>
+    <h3 class="subh" data-i="cabH">Cabaret shows</h3>
+    <div class="grid" id="cabGrid"></div>
+    <h3 class="subh" data-i="muayH">Muay Thai</h3>
+    <div class="chips" id="muayChips"></div>
+    <div class="grid" id="muayGrid"></div>
+    <p class="dnote" data-i="showsNote">Review ratings are from Google Maps, checked on 20 December 2026. Prices are those published by each venue; where no price is published, Boat will confirm it when you book. Show times and fight nights may change, so Boat will confirm every booking directly with the venue.</p>
   </div>
 </section>
 
@@ -918,6 +942,9 @@ html.locked #gate{display:flex}
         <div class="g gc full" data-g="dining" style="display:contents">
           <label class="full"><span data-i="lRest">Restaurant</span><select id="rq-rest"></select></label>
         </div>
+        <div class="g gc full" data-g="show" style="display:contents">
+          <label class="full"><span data-i="lShow">Show, fight night or class</span><select id="rq-show"></select></label>
+        </div>
         <div class="g gc full" data-g="service" style="display:contents">
           <label class="full"><span data-i="lSvc">What do you need?</span><select id="rq-svc"></select></label>
         </div>
@@ -932,13 +959,13 @@ html.locked #gate{display:flex}
         <div class="g gc full" data-g="car" style="display:contents">
           <label class="full"><span data-i="lCar">Vehicle</span><select id="rq-car"></select></label>
         </div>
-        <label class="g" data-g="tour dining car airport"><span id="lDate" data-i="lDate">Date</span><input type="date" id="rq-date"></label>
+        <label class="g" data-g="tour dining car airport show"><span id="lDate" data-i="lDate">Date</span><input type="date" id="rq-date"></label>
         <label><span id="lTime" data-i="lTime">Preferred time</span><input type="time" id="rq-time"><select id="rq-slot" hidden></select><small id="rqTimeNote" class="note" style="font-weight:400"></small></label>
         <label class="g" data-g="none"><span data-i="lDate2">Return date</span><input type="date" id="rq-date2"></label>
         <label class="g" data-g="car"><span data-i="lDays">Number of days</span><span class="step"><button type="button" data-step="rq-days:-1" aria-label="minus">−</button><input type="number" id="rq-days" min="1" max="90" value="1" inputmode="numeric"><button type="button" data-step="rq-days:1" aria-label="plus">+</button></span></label>
         <label class="g" data-g="car"><span data-i="lQty">Number of vehicles</span><span class="step"><button type="button" data-step="rq-qty:-1" aria-label="minus">−</button><input type="number" id="rq-qty" min="1" max="10" value="1" inputmode="numeric"><button type="button" data-step="rq-qty:1" aria-label="plus">+</button></span></label>
-        <label class="g" data-g="tour dining airport"><span data-i="lAdults">Adults</span><span class="step"><button type="button" data-step="rq-adults:-1" aria-label="minus">−</button><input type="number" id="rq-adults" min="1" max="30" value="2" inputmode="numeric"><button type="button" data-step="rq-adults:1" aria-label="plus">+</button></span></label>
-        <label class="g" data-g="tour dining airport"><span data-i="lKids">Children</span><span class="step"><button type="button" data-step="rq-kids:-1" aria-label="minus">−</button><input type="number" id="rq-kids" min="0" max="20" value="0" inputmode="numeric"><button type="button" data-step="rq-kids:1" aria-label="plus">+</button></span></label>
+        <label class="g" data-g="tour dining airport show"><span data-i="lAdults">Adults</span><span class="step"><button type="button" data-step="rq-adults:-1" aria-label="minus">−</button><input type="number" id="rq-adults" min="1" max="30" value="2" inputmode="numeric"><button type="button" data-step="rq-adults:1" aria-label="plus">+</button></span></label>
+        <label class="g" data-g="tour dining airport show"><span data-i="lKids">Children</span><span class="step"><button type="button" data-step="rq-kids:-1" aria-label="minus">−</button><input type="number" id="rq-kids" min="0" max="20" value="0" inputmode="numeric"><button type="button" data-step="rq-kids:1" aria-label="plus">+</button></span></label>
         <label class="full"><span data-i="lName">Full name (as on passport)</span><input type="text" id="rq-name" autocomplete="name"></label>
         <label class="full"><span data-i="lContact">Your phone, WhatsApp, LINE or WeChat ID</span><input type="text" id="rq-contact" autocomplete="tel"></label>
         <label class="full g" data-g="tour car airport"><span data-i="lPickup" id="rqPickLbl">Pickup point</span><input type="text" id="rq-pickup" value="Tumi Pool Villa"></label>
@@ -1030,6 +1057,19 @@ const S = {
     "米其林评级来自《2027 泰国米其林指南》。评分来自 Google 地图，查询日期为 2026 年 12 月 19–20 日。营业时间可能有所调整，Boat 将直接与餐厅确认每一笔预订。",
     "ข้อมูลรางวัลมิชลินจาก มิชลิน ไกด์ ประเทศไทย 2027 คะแนนรีวิวจาก Google Maps ตรวจสอบเมื่อ 19–20 ธันวาคม 2569 เวลาเปิด-ปิดอาจมีการเปลี่ยนแปลง โบ๊ทจะยืนยันการจองกับทางร้านโดยตรงทุกครั้ง"),
   diningBtn: L3("Ask Boat to book a table", "请 Boat 订位", "ให้โบ๊ทจองโต๊ะ"),
+  navShows: L3("Shows & Muay Thai", "表演与泰拳", "โชว์และมวยไทย"),
+  tShows: L3("Cabaret & Muay Thai", "人妖秀与泰拳", "คาบาเรต์และมวยไทย"),
+  showsH: L3("Cabaret shows and Muay Thai", "人妖秀与泰拳", "โชว์คาบาเรต์และมวยไทย"),
+  showsLead: L3("Evening cabaret shows, Muay Thai fight nights and classes for every level. Please select a show, a fight night or a class and send a request; Boat will arrange the tickets or the booking on your behalf.",
+    "晚间人妖秀、泰拳比赛之夜，以及适合各种程度的泰拳课程。请选择表演、比赛或课程并发送请求，Boat 将代您安排门票或预订。",
+    "โชว์คาบาเรต์ยามค่ำ ศึกมวยไทย และคลาสเรียนมวยไทยสำหรับทุกระดับ กรุณาเลือกโชว์ รอบชกมวย หรือคลาสเรียน แล้วส่งคำขอ โบ๊ทจะจัดการจองบัตรหรือคลาสให้ท่าน"),
+  showsBtn: L3("Ask Boat to book", "请 Boat 预订", "ให้โบ๊ทช่วยจอง"),
+  cabH: L3("Cabaret shows", "人妖秀", "โชว์คาบาเรต์"),
+  muayH: L3("Muay Thai", "泰拳", "มวยไทย"),
+  showsNote: L3("Review ratings are from Google Maps, checked on 20 December 2026. Prices are those published by each venue; where no price is published, Boat will confirm it when you book. Show times and fight nights may change, so Boat will confirm every booking directly with the venue.",
+    "评分来自 Google 地图，查询日期为 2026 年 12 月 20 日。价格为各场所公布的价格；未公布价格的，Boat 会在预订时向您确认。演出时间及比赛日期可能变动，Boat 会直接与场所确认每一笔预订。",
+    "คะแนนรีวิวจาก Google Maps ตรวจสอบเมื่อ 20 ธันวาคม 2569 ราคาเป็นราคาที่แต่ละสถานที่ประกาศไว้ หากไม่มีการประกาศราคา โบ๊ทจะแจ้งยืนยันเมื่อท่านจอง เวลาแสดงและวันชกมวยอาจเปลี่ยนแปลง โบ๊ทจะยืนยันการจองทุกครั้งกับสถานที่โดยตรง"),
+  lShow: L3("Show, fight night or class", "表演、比赛或课程", "โชว์ รอบชกมวย หรือคลาสเรียน"),
   carsH: L3("Motorbike and car rental", "摩托车与汽车租赁", "เช่ามอเตอร์ไซค์และรถยนต์"),
   carsLead: L3("Please select a vehicle, the start date and the number of days. Boat will arrange the rental with a trusted local rental company and have the vehicle delivered to the villa.",
     "请选择车型、起租日期及租用天数。Boat 将通过值得信赖的本地租车公司为您安排，并将车辆送至别墅。",
@@ -2284,6 +2324,13 @@ const UI = {
   askBoat: L3("Walk-in · ask Boat", "无需预订 · 咨询 Boat", "ไม่รับจอง · สอบถามโบ๊ท"),
   carF: [L3("Seats", "座位", "ที่นั่ง"), L3("Gear", "变速箱", "เกียร์"), L3("Price per day", "日租价格", "ราคาต่อวัน")],
   ask: L3("ask Boat", "请咨询 Boat", "สอบถามโบ๊ท"),
+  showF: [L3("Times", "时间", "เวลา"), L3("Price", "价格", "ราคา")],
+  bookTix: L3("Book tickets", "预订门票", "จองบัตร"),
+  bookClass: L3("Book a class", "预订课程", "จองคลาส"),
+  openMap: L3("Map", "地图", "แผนที่"),
+  titleShow: L3("Show, fight night or class request", "表演、比赛或课程预订请求", "ส่งคำขอจองโชว์ ดูมวย หรือคลาสมวยไทย"),
+  otherShow: L3("Another show or gym", "其他表演或拳馆", "โชว์หรือยิมอื่น"),
+  lTimeShow: L3("Show or class time", "场次或课程时间", "รอบการแสดงหรือเวลาคลาส"),
   requestCar: L3("Request this vehicle", "申请此车型", "ขอเช่ารถรุ่นนี้"),
   rentF: [L3("Engine", "排量", "ขนาดเครื่องยนต์"), L3("Price per day", "日租价格", "ราคาต่อวัน"), L3("Deposit", "押金", "มัดจำ")],
   dep3k: L3("{p} or passport", "{p} 或护照", "{p} หรือหนังสือเดินทาง"),
@@ -2437,6 +2484,119 @@ function rDining() {
     </div>`;
     return r.direct ? `<div class="card rc">${inner}</div>` : `<button type="button" class="card rc" data-req="dining" data-rest="${r.id}">${inner}</button>`;
   }).join("");
+}
+const MCAT = [
+  { id: "all", n: L3("All", "全部", "ทั้งหมด") },
+  { id: "stadium", n: L3("Watch a fight", "观看比赛", "ดูมวยที่สนาม") },
+  { id: "school", n: L3("Learn Muay Thai", "学习泰拳", "เรียนมวยไทย") },
+  { id: "shop", n: L3("Equipment shops", "泰拳用品店", "ร้านอุปกรณ์มวยไทย") }
+];
+const MG = { stadium: L3("Boxing stadium", "拳击场", "สนามมวย"), school: L3("Muay Thai school", "泰拳学校", "โรงเรียนสอนมวยไทย"), shop: L3("Equipment shop", "泰拳用品店", "ร้านอุปกรณ์มวยไทย") };
+const ASKP = L3("Price confirmed by Boat", "价格由 Boat 确认", "โบ๊ทจะแจ้งราคาให้ทราบ");
+const VENUES = [
+  /* cabaret */
+  { id: "starganza", g: "cab", n: L3("Starganza Live Show", "Starganza Live Show", "สตาร์แกนซ่า ไลฟ์โชว์"), tags: [L3("New", "新开", "เปิดใหม่")],
+    d: L3("Chiang Mai's newest premium drag cabaret theatre, presenting a glamorous Lanna-inspired show with elaborate costumes. Three seat categories are available: Star Deluxe, Star Premium and Star VIP.",
+      "清迈最新的高级变装歌舞剧场，以兰纳风格呈现华丽演出，服装精致。座位分为 Star Deluxe、Star Premium 和 Star VIP 三个等级。",
+      "โรงละครแดร็กคาบาเรต์ระดับพรีเมียมแห่งใหม่ล่าสุดของเชียงใหม่ นำเสนอโชว์อลังการกลิ่นอายล้านนาพร้อมเครื่องแต่งกายวิจิตร มีที่นั่ง 3 ระดับ ได้แก่ Star Deluxe, Star Premium และ Star VIP"),
+    hrs: L3("Daily 18:30 and 20:00 · about 60 minutes", "每日 18:30 及 20:00 · 约 60 分钟", "ทุกวัน 18:30 และ 20:00 น. · ประมาณ 60 นาที"),
+    price: ASKP, area: L3("Lannatique, Chiang Mai Night Bazaar", "Lannatique，清迈夜市", "ลานนาทีค ไนท์บาซาร์เชียงใหม่"),
+    note: L3("Please arrive at least 30 minutes before the show. Star VIP seats include one drink per guest.", "请至少于开演前 30 分钟到场。Star VIP 座位每位含一杯饮品。", "กรุณามาถึงก่อนเวลาแสดงอย่างน้อย 30 นาที ที่นั่ง Star VIP รวมเครื่องดื่ม 1 แก้วต่อท่าน") },
+  { id: "miracle", g: "cab", n: L3("Miracle Cabaret Chiang Mai", "Miracle Cabaret Chiang Mai", "มิราเคิลคาบาเร่ต์เชียงใหม่"), rt: "4.2", rv: "134", map: "https://maps.app.goo.gl/dpH74FMQRZZLHpWb9",
+    d: L3("A large cabaret theatre with three stages, presenting a 60-minute show of costumes, dance and comedy. Guests may take photographs with the performers after the show.",
+      "设有三个舞台的大型歌舞剧场，演出约 60 分钟，包含华丽服装、舞蹈与喜剧。演出结束后可与演员合影。",
+      "โรงละครคาบาเรต์ขนาดใหญ่ที่มี 3 เวที นำเสนอโชว์ความยาว 60 นาที ทั้งเครื่องแต่งกาย การเต้น และการแสดงตลก หลังจบโชว์สามารถถ่ายรูปกับนักแสดงได้"),
+    hrs: L3("Please ask Boat to confirm the show times", "演出时间请向 Boat 确认", "กรุณาสอบถามรอบการแสดงกับโบ๊ท"),
+    price: ASKP, area: L3("Chang Phueak Road, near Mercure Chiang Mai", "Chang Phueak 路，近清迈美居酒店", "ถ.ช้างเผือก ใกล้โรงแรมเมอร์เคียวเชียงใหม่") },
+  { id: "cmcabaret", g: "cab", n: L3("Chiang Mai Cabaret Show", "Chiang Mai Cabaret Show", "เชียงใหม่ คาบาเรต์โชว์"), rt: "4.5", rv: "880", map: "https://maps.app.goo.gl/3SCmsG1d8RZVkxGRA",
+    d: L3("A long-running and lively cabaret at the Night Bazaar, known for its sequined costumes, lip-sync performances and comedy with the audience.",
+      "位于夜市、历史悠久且气氛热烈的歌舞表演，以亮片服装、对嘴演唱和与观众互动的喜剧著称。",
+      "โชว์คาบาเรต์ที่เปิดมายาวนานและมีชีวิตชีวาในย่านไนท์บาซาร์ ขึ้นชื่อเรื่องชุดประดับเลื่อม การลิปซิงก์ และมุกตลกที่เล่นกับผู้ชม"),
+    hrs: L3("Nightly from 19:00", "每晚 19:00 起", "ทุกคืน ตั้งแต่ 19:00 น."),
+    price: ASKP, area: L3("Anusarn Market, Night Bazaar", "Anusarn 市场，夜市", "ตลาดอนุสาร ไนท์บาซาร์") },
+  { id: "siamdragon", g: "cab", n: L3("Siam Dragon Cabaret Show", "Siam Dragon Cabaret Show", "สยามดราก้อน คาบาเรต์โชว์"), rt: "4.1", rv: "141", map: "https://maps.app.goo.gl/UWKdN9y8J9TdcMAN7",
+    d: L3("A cabaret theatre near Nimman with a nightly show of approximately 70 minutes, suitable for all ages.",
+      "位于宁曼路附近的歌舞剧场，每晚演出约 70 分钟，适合所有年龄。",
+      "โรงละครคาบาเรต์ใกล้ย่านนิมมาน มีโชว์ทุกคืนความยาวประมาณ 70 นาที เหมาะสำหรับทุกวัย"),
+    hrs: L3("Nightly 20:00 · about 70 minutes", "每晚 20:00 · 约 70 分钟", "ทุกคืน 20:00 น. · ประมาณ 70 นาที"),
+    price: L3("Standard 800 THB · VIP 1,000 THB", "普通座 800 泰铢 · VIP 1,000 泰铢", "ที่นั่งปกติ 800 บาท · VIP 1,000 บาท"),
+    area: L3("Huay Kaew Road, near Nimman", "Huay Kaew 路，近宁曼路", "ถ.ห้วยแก้ว ใกล้นิมมาน"),
+    note: L3("Please arrive 20–30 minutes before the show.", "请于开演前 20–30 分钟到场。", "กรุณามาถึงก่อนเวลาแสดง 20–30 นาที") },
+  /* stadiums */
+  { id: "cmstadium", g: "stadium", n: L3("Chiang Mai Boxing Stadium", "清迈拳击场", "สนามมวยเชียงใหม่"), rt: "4.2", rv: "1,080", map: "https://maps.app.goo.gl/Lvxtm7J9cqQf7k9c7",
+    d: L3("A well-known stadium with professional Muay Thai fights six nights a week.", "知名拳击场，每周六晚举办职业泰拳比赛。", "สนามมวยที่มีชื่อเสียง จัดการชกมวยไทยอาชีพสัปดาห์ละ 6 คืน"),
+    hrs: L3("Monday to Saturday, 21:00–23:30", "周一至周六 21:00–23:30", "วันจันทร์–วันเสาร์ 21:00–23:30 น."),
+    price: L3("From 600 THB", "600 泰铢起", "เริ่มต้น 600 บาท"), area: L3("Chang Phueak Soi 4", "Chang Phueak 4 巷", "ซ.ช้างเผือก 4") },
+  { id: "kalare", g: "stadium", n: L3("Kalare Boxing Stadium", "Kalare 拳击场", "สนามมวยกาแล"), rt: "4.4", rv: "227", map: "https://maps.app.goo.gl/CwX3LwNj8uaKbCgS8",
+    d: L3("A Muay Thai stadium in the heart of the Night Bazaar, convenient to combine with an evening of shopping.", "位于夜市中心的泰拳场，方便与晚间逛街行程结合。", "สนามมวยไทยใจกลางไนท์บาซาร์ สะดวกสำหรับเที่ยวช้อปปิ้งยามค่ำต่อได้"),
+    hrs: L3("Fight nights from 21:15", "比赛之夜 21:15 开始", "รอบชกเริ่ม 21:15 น."),
+    price: ASKP, area: L3("2nd floor, Night Bazaar, Chang Khlan Road", "夜市二楼，Chang Khlan 路", "ชั้น 2 ไนท์บาซาร์ ถ.ช้างคลาน"),
+    note: L3("The stadium can be warm; light clothing is recommended.", "场内可能较热，建议穿着轻便。", "ภายในสนามอาจค่อนข้างร้อน แนะนำให้แต่งกายสบาย ๆ") },
+  { id: "loikroh", g: "stadium", n: L3("Loi Kroh Boxing Stadium", "Loi Kroh 拳击场", "สนามมวยไทยลอยเคราะห์"), rt: "3.9", rv: "291", map: "https://maps.app.goo.gl/6cXtC6ZZY1UkmsmL9",
+    d: L3("A Muay Thai stadium in the Loi Kroh Road nightlife area, with fight nights each week. It also offers private training.",
+      "位于 Loi Kroh 路夜生活区的泰拳场，每周都有比赛，也提供私人训练课。",
+      "สนามมวยไทยในย่านถนนลอยเคราะห์ มีรอบชกทุกสัปดาห์ และมีคลาสเรียนส่วนตัว"),
+    hrs: L3("Fight nights from 21:00", "比赛之夜 21:00 开始", "รอบชกเริ่ม 21:00 น."),
+    price: L3("Fights: price confirmed by Boat · Private training 700 THB (90 minutes)", "比赛：价格由 Boat 确认 · 私人训练 700 泰铢（90 分钟）", "ดูมวย: โบ๊ทจะแจ้งราคา · เรียนส่วนตัว 700 บาท (90 นาที)"),
+    area: L3("Loi Kroh Road Lane 3", "Loi Kroh 路 3 巷", "ซ.ลอยเคราะห์ 3") },
+  /* schools */
+  { id: "dang", g: "school", n: L3("Dang Muay Thai Gym", "Dang Muay Thai Gym", "แดง มวยไทย ยิม"), rt: "4.9", rv: "3,999", map: "https://maps.app.goo.gl/RtqY4J8PPEhbRrzV8",
+    d: L3("A highly rated gym in the Old City. Classes welcome all levels, with beginners grouped separately. A Muay Thai gear shop is on site.",
+      "古城内评价极高的拳馆，课程适合所有程度，初学者另行分组。馆内设有泰拳用品店。",
+      "ยิมมวยไทยในคูเมืองที่ได้รับคะแนนรีวิวสูงมาก คลาสรับทุกระดับ โดยแยกกลุ่มผู้เริ่มต้น และมีร้านขายอุปกรณ์มวยไทยในยิม"),
+    hrs: L3("Daily 07:00–19:00", "每日 07:00–19:00", "ทุกวัน 07:00–19:00 น."),
+    price: L3("Group class 450–500 THB · Private 750 THB", "团体课 450–500 泰铢 · 私人课 750 泰铢", "คลาสกลุ่ม 450–500 บาท · คลาสส่วนตัว 750 บาท"),
+    area: L3("Arak Road, Old City (near Suan Dok Gate)", "Arak 路，古城（近 Suan Dok 门）", "ถ.อารักษ์ ในคูเมือง (ใกล้ประตูสวนดอก)") },
+  { id: "cmmt", g: "school", n: L3("Chiangmai Muay Thai Gym", "Chiangmai Muay Thai Gym", "เชียงใหม่ มวยไทย ยิม"), rt: "4.8", rv: "729", map: "https://maps.app.goo.gl/89V54kzF85FvpHqE7",
+    d: L3("An Old City gym with English-speaking trainers, offering classes from beginner to professional level. Families with children are welcome.",
+      "古城内的拳馆，教练会说英语，课程从初学到职业程度。欢迎带孩子的家庭。",
+      "ยิมมวยไทยในคูเมือง ครูฝึกสื่อสารภาษาอังกฤษได้ มีคลาสตั้งแต่ระดับเริ่มต้นจนถึงระดับอาชีพ และยินดีต้อนรับครอบครัวที่มากับเด็ก"),
+    hrs: L3("Opens from 08:30; Boat will confirm class times", "08:30 起营业，课程时间由 Boat 确认", "เปิดตั้งแต่ 08:30 น. โบ๊ทจะยืนยันเวลาคลาสให้"),
+    price: L3("Group class 390 THB · Private 1,000 THB (1 hour)", "团体课 390 泰铢 · 私人课 1,000 泰铢（1 小时）", "คลาสกลุ่ม 390 บาท · คลาสส่วนตัว 1,000 บาท (1 ชั่วโมง)"),
+    area: L3("Wiang Kaew Road, Old City", "Wiang Kaew 路，古城", "ถ.เวียงแก้ว ในคูเมือง") },
+  { id: "thaphae", g: "school", n: L3("Thaphae Muay Thai Gym", "Thaphae Muay Thai Gym", "ท่าแพ มวยไทย ยิม"), rt: "4.8", rv: "155", map: "https://maps.app.goo.gl/2ZpJq7nPpPDE7gY19",
+    d: L3("A friendly city gym on Tha Phae Road with small group classes and private lessons, suitable for beginners and experienced students alike.",
+      "位于塔佩路的亲切城市拳馆，提供小班团体课及私人课，适合初学者与有经验的学员。",
+      "ยิมมวยไทยบรรยากาศเป็นกันเองบนถนนท่าแพ มีคลาสกลุ่มขนาดเล็กและคลาสส่วนตัว เหมาะทั้งผู้เริ่มต้นและผู้มีประสบการณ์"),
+    hrs: L3("Opens from 08:00; Boat will confirm class times", "08:00 起营业，课程时间由 Boat 确认", "เปิดตั้งแต่ 08:00 น. โบ๊ทจะยืนยันเวลาคลาสให้"),
+    price: ASKP, area: L3("Tha Phae Road, near Tha Phae Gate", "塔佩路，近塔佩门", "ถ.ท่าแพ ใกล้ประตูท่าแพ") },
+  /* shops */
+  { id: "mtshop", g: "shop", n: L3("Muay Thai Shop Chiang Mai", "Muay Thai Shop Chiang Mai", "มวยไทยช็อป เชียงใหม่"), rt: "4.6", rv: "45", map: "https://maps.app.goo.gl/17nPNiKRnNZcwS428",
+    d: L3("The shop of Loi Kroh Boxing Stadium, selling boxing gloves, Muay Thai shorts, protective equipment, sportswear and souvenirs from leading brands.",
+      "Loi Kroh 拳击场旗下商店，出售知名品牌的拳套、泰拳短裤、护具、运动服及纪念品。",
+      "ร้านของสนามมวยลอยเคราะห์ จำหน่ายนวม กางเกงมวยไทย อุปกรณ์ป้องกัน ชุดกีฬา และของที่ระลึกจากแบรนด์ชั้นนำ"),
+    hrs: L3("Opens from 09:30", "09:30 起营业", "เปิดตั้งแต่ 09:30 น."), area: L3("Loi Kroh Road, next to the stadium", "Loi Kroh 路，拳击场旁", "ถ.ลอยเคราะห์ ติดสนามมวย") },
+  { id: "thaikla", g: "shop", n: L3("Chiangmai Muaythai Shop & Thaikla", "Chiangmai Muaythai Shop & Thaikla", "เชียงใหม่ มวยไทยช็อป และ ไทยกล้า"), rt: "4.9", rv: "225", map: "https://maps.app.goo.gl/sQDwX7LK8Ys3ynNZ9",
+    d: L3("A specialist shop carrying Twins, Fairtex, Primo, Infightstyle and other brands, known for made-to-order custom Muay Thai shorts.",
+      "专业泰拳用品店，经营 Twins、Fairtex、Primo、Infightstyle 等品牌，以订制泰拳短裤闻名。",
+      "ร้านอุปกรณ์มวยไทยเฉพาะทาง มีแบรนด์ Twins, Fairtex, Primo, Infightstyle และอื่น ๆ ขึ้นชื่อเรื่องการสั่งตัดกางเกงมวยไทย"),
+    hrs: L3("Monday to Saturday, evenings until midnight · closed Sunday", "周一至周六晚间营业至午夜 · 周日休息", "วันจันทร์–วันเสาร์ ช่วงเย็นถึงเที่ยงคืน · ปิดวันอาทิตย์"),
+    area: L3("Ploen Ruedee Night Market, Chang Khlan Road", "Ploen Ruedee 夜市，Chang Khlan 路", "ตลาดเพลินฤดี ไนท์มาร์เก็ต ถ.ช้างคลาน") }
+];
+let mcat = "all";
+function venueCard(r) {
+  const rate = r.rt ? `<li><span>${esc(t(UI.restF[3]))}</span><span><span class="star">★</span> ${r.rt} · ${esc(t(UI.revN).replace("{n}", r.rv))}</span></li>` : "";
+  const tags = [r.g !== "cab" ? MG[r.g] : null, ...(r.tags || [])].filter(Boolean);
+  const book = r.g !== "shop" ? `<button type="button" class="more" data-req="show" data-show="${r.id}">${esc(t(r.g === "school" ? UI.bookClass : UI.bookTix))} ${icon("i-arrow")}</button>` : "";
+  const map = r.map ? `<a class="more" href="${r.map}" target="_blank" rel="noopener">${esc(t(UI.openMap))} ${icon("i-pin")}</a>` : "";
+  return `<div class="card rc"><div class="body"><h3>${esc(t(r.n))}</h3>
+    ${tags.length ? `<div class="tags">${tags.map(x => `<span class="tag">${esc(t(x))}</span>`).join("")}</div>` : ""}
+    <p>${esc(t(r.d))}</p>
+    <ul class="ph">
+      <li><span>${esc(t(UI.showF[0]))}</span><span>${esc(t(r.hrs))}</span></li>
+      ${r.price ? `<li><span>${esc(t(UI.showF[1]))}</span><span>${esc(t(r.price))}</span></li>` : ""}
+      <li><span>${esc(t(UI.restF[2]))}</span><span>${esc(t(r.area))}</span></li>
+      ${rate}
+    </ul>
+    ${r.note ? `<p class="rnote">${esc(t(r.note))}</p>` : ""}
+    <div class="price acts">${map}${book}</div>
+  </div></div>`;
+}
+function rShows() {
+  $("cabGrid").innerHTML = VENUES.filter(r => r.g === "cab").map(venueCard).join("");
+  const M = VENUES.filter(r => r.g !== "cab"), has = (r, c) => c === "all" || r.g === c;
+  $("muayChips").innerHTML = MCAT.map(c => `<button type="button" class="chip" data-mcat="${c.id}" aria-pressed="${mcat === c.id}">${esc(t(c.n))}<span class="n">${M.filter(r => has(r, c.id)).length}</span></button>`).join("");
+  $("muayGrid").innerHTML = M.filter(r => has(r, mcat)).map(venueCard).join("");
 }
 function rCars() {
   const pr = n => num(n) + " THB";
@@ -2655,6 +2815,9 @@ function fillReqSelects() {
   $("rq-veh").innerHTML = [UI.vehS, UI.vehM, UI.vehL].map((o, i) => `<option value="${i}">${esc(t(o))}</option>`).join(""); $("rq-veh").value = vv;
   if (v.pay) $("rq-pay").value = v.pay;
   $("rq-rest").innerHTML = [...RESTS.filter(r => !r.direct).map(r => [r.id, t(r.n)]), ["rec", t(UI.recommend)], ["other", t(UI.otherRest)]].map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("");
+  const shv = $("rq-show").value;
+  $("rq-show").innerHTML = [...VENUES.filter(r => r.g !== "shop").map(r => [r.id, t(r.n)]), ["other", t(UI.otherShow)]].map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("");
+  if (shv) $("rq-show").value = shv;
   const sv = $("rq-svc").value;
   $("rq-svc").innerHTML = SVC.map((o, i) => `<option value="${i}">${esc(t(o))}</option>`).join("");
   if (sv) $("rq-svc").value = sv;
@@ -2691,10 +2854,10 @@ function setKind(k) {
 }
 function labels() {
   const k = $("rq-kind").value;
-  $("rqTitle").textContent = t(k === "service" ? UI.titleSvc : k === "car" ? UI.titleCar : k === "dining" ? UI.titleDine : k === "airport" ? UI.titleAir : UI.titleTour);
+  $("rqTitle").textContent = t(k === "service" ? UI.titleSvc : k === "show" ? UI.titleShow : k === "car" ? UI.titleCar : k === "dining" ? UI.titleDine : k === "airport" ? UI.titleAir : UI.titleTour);
   $("rqSub").textContent = t(k === "service" ? UI.subSvc : UI.subReq);
   $("lDate").textContent = t(k === "car" ? UI.lDatePick : S.lDate);
-  $("lTime").textContent = t(k === "car" ? UI.lTimeDeliver : k === "dining" ? UI.lTimeDine : k === "airport" ? ($("rq-dir").value === "from" ? UI.lFlightT : UI.lTimeAir) : S.lTime);
+  $("lTime").textContent = t(k === "car" ? UI.lTimeDeliver : k === "dining" ? UI.lTimeDine : k === "show" ? UI.lTimeShow : k === "airport" ? ($("rq-dir").value === "from" ? UI.lFlightT : UI.lTimeAir) : S.lTime);
   document.querySelector('[data-i="lAdults"]').textContent = t(k === "dining" ? UI.lGuests : S.lAdults);
 }
 function openReq(k, pre = {}) {
@@ -2703,6 +2866,7 @@ function openReq(k, pre = {}) {
   if (pre.tour) { $("rq-tour").value = pre.tour; fillCos(pre.co, pre.prog); }
   if (pre.type) $("rq-type").value = pre.type;
   if (pre.rest) $("rq-rest").value = pre.rest;
+  if (pre.show) $("rq-show").value = pre.show;
   if (pre.car) $("rq-car").value = pre.car;
   if (k === "airport") { $("rq-pickup").value = $("rq-pickup").value || "Tumi Pool Villa"; }
   $("rqErr").textContent = ""; $("rqOk").textContent = "";
@@ -2727,6 +2891,8 @@ const LB = {
   wTour: L3("I'd like to book a tour.", "我想预订行程。", "ขอจองทัวร์ครับ/ค่ะ"),
   wDine: L3("I'd like to book a restaurant.", "我想预订餐厅。", "ขอจองร้านอาหารครับ/ค่ะ"),
   wCar: L3("I'd like to rent a vehicle.", "我想租车。", "ขอเช่ารถครับ/ค่ะ"),
+  wShow: L3("I'd like to book a show, a fight night or a Muay Thai class.", "我想预订表演、泰拳比赛或泰拳课程。", "ขอจองโชว์ ดูมวย หรือคลาสมวยไทยครับ/ค่ะ"),
+  show: L3("Booking", "预订项目", "รายการ"),
   price: L3("Price", "价格", "ราคา"),
   wAir: L3("I'd like to book an airport transfer.", "我想预订机场接送。", "ขอจองรถรับส่งสนามบินครับ/ค่ะ"),
   dir: L3("Transfer", "接送", "รับ/ส่ง"), veh: L3("Car", "车型", "รถ"), flight: L3("Flight", "航班", "เที่ยวบิน"), fdep: L3("Flight departure", "航班起飞", "เวลาเครื่องออก"), est: L3("Estimated total", "预计总价", "ราคารวมโดยประมาณ"),
@@ -2739,7 +2905,7 @@ const LB = {
   name: L3("Name", "姓名", "ชื่อ"), contact: L3("Contact", "联系方式", "ติดต่อ"), pickup: L3("Pickup", "接送地点", "จุดรับ"), drop: L3("Drop-off at", "送达地点", "จุดส่ง"), notes: L3("Notes", "备注", "หมายเหตุ")
 };
 function message() {
-  const v = vals(), x = "-", L = [t(LB.hi), t(v.k === "service" ? LB.wSvc : v.k === "car" ? LB.wCar : v.k === "dining" ? LB.wDine : v.k === "airport" ? LB.wAir : (v.x && v.x.noType) ? (v.x.want || LB.wSpa) : LB.wTour)];
+  const v = vals(), x = "-", L = [t(LB.hi), t(v.k === "service" ? LB.wSvc : v.k === "show" ? LB.wShow : v.k === "car" ? LB.wCar : v.k === "dining" ? LB.wDine : v.k === "airport" ? LB.wAir : (v.x && v.x.noType) ? (v.x.want || LB.wSpa) : LB.wTour)];
   const sep = lang === "zh" ? "：" : ": ", add = (k, val) => L.push(t(LB[k]) + sep + (val || x));
   if (v.k === "tour") {
     add("tour", v.x && t(v.x.n));
@@ -2766,6 +2932,11 @@ function message() {
     add("rest", o && o.textContent);
     add("date", v.date); add("time", v.time);
     L.push(t(LB.guests) + sep + (v.a || 0) + (+v.c ? " + " + v.c + " " + t(LB.kids) : ""));
+  } else if (v.k === "show") {
+    const o = $("rq-show").selectedOptions[0];
+    add("show", o && o.textContent);
+    add("date", v.date); if (v.time) add("time", v.time);
+    L.push(t(LB.ppl) + sep + (v.a || 0) + "   " + t(LB.kids) + sep + (v.c || 0));
   } else if (v.k === "service") {
     const o = $("rq-svc").selectedOptions[0];
     add("svc", o && o.textContent);
@@ -2881,7 +3052,7 @@ function setLang(l) {
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
-  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rCars(); rPlaces(); rTips(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
+  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rCars(); rPlaces(); rTips(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
   if (openTour && !$("tourSheet").hidden) {
     openTourSheet(openTour.id, tsKeep());
     if (!$("cmpSheet").hidden) openCmp();
@@ -2894,10 +3065,11 @@ document.addEventListener("click", e => {
   const ch = e.target.closest("[data-cat]"); if (ch) { cat = ch.dataset.cat; rChips(); rTours(); return; }
   const tc = e.target.closest("[data-tour]"); if (tc) { openTourSheet(tc.dataset.tour); return; }
   const gb = e.target.closest("[data-gal]"); if (gb) { lbOpen(gb.dataset.gal, +gb.dataset.gi); return; }
-  const rq = e.target.closest("[data-req]"); if (rq) { e.preventDefault(); openReq(rq.dataset.req, { rest: rq.dataset.rest, car: rq.dataset.car }); return; }
+  const rq = e.target.closest("[data-req]"); if (rq) { e.preventDefault(); openReq(rq.dataset.req, { rest: rq.dataset.rest, car: rq.dataset.car, show: rq.dataset.show }); return; }
   if (e.target.closest("[data-wcclose]") || e.target.id === "wcSheet") { $("wcSheet").hidden = true; return; }
   const wcb = e.target.closest("[data-wc]"); if (wcb) { openWc(false); return; }
   const rc = e.target.closest("[data-rcat]"); if (rc) { rcat = rc.dataset.rcat; rDining(); return; }
+  const mc = e.target.closest("[data-mcat]"); if (mc) { mcat = mc.dataset.mcat; rShows(); return; }
   const tc2 = e.target.closest("[data-thai]"); if (tc2) { thaiCat = tc2.dataset.thai; rThai(); return; }
   if (e.target.closest("#cmpNow")) { openCmp(); return; }
   if (e.target.closest("[data-cmpback]") || e.target.id === "cmpSheet") { closeCmp(); return; }
