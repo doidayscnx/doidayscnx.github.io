@@ -80,6 +80,17 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .thai b{display:block;font-size:16px}
 .thai .th{display:block;font-size:18px;color:var(--gold);margin:2px 0}
 .thai small{color:var(--soft);font-size:13px}
+.terms{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--soft);margin:0}
+.terms b{color:var(--ink,inherit)}
+.terms ul{margin:6px 0 0;padding-left:18px}
+.terms li{margin:2px 0}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:4px}
+.agree input{width:22px;height:22px;flex:none;margin:1px 0 0}
+.hostgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.letter{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.letter h2{margin-top:0}
+.letter p{margin:0 0 12px;line-height:1.6}
+.letter .sig{font-family:var(--serif);color:var(--gold2);font-size:20px;margin:0}
 .mueang{border:1px dashed var(--gold);border-radius:16px;padding:14px 16px;margin-top:18px}
 .months{display:grid;gap:22px}
 .months h3{font-size:22px;margin:0 0 10px}
@@ -493,6 +504,16 @@ html.locked #gate{display:flex}
       <label>เช็กรหัสแขก<input id="a-check" type="text" inputmode="numeric" autocomplete="off" maxlength="9" style="font-size:20px;margin:6px 0 8px"></label>
       <p id="aCheckOut" style="margin:0;font-size:14px"></p>
     </div>
+    <div class="card2" id="aPrivate">
+      <strong style="font-size:16px">Host notes</strong>
+      <p style="margin:4px 0 10px;font-size:13px">เปิดได้เฉพาะตอนล็อกอินบัญชีของโบ๊ท</p>
+      <div style="display:grid;gap:8px">
+        <a class="btn gold small" href="https://claude.ai/artifact/KXi45NGQyjYRvMYLVsqXm8" target="_blank" rel="noopener">Host notes</a>
+        <a class="btn line small" style="color:#efe6d8" href="https://outlook.live.com/mail/0/inbox" target="_blank" rel="noopener">Bookings inbox</a>
+        <a class="btn line small" style="color:#efe6d8" href="https://claude.ai/artifact/BE6WfiJMRqXPkwtvjMzLAi" target="_blank" rel="noopener">Chat templates</a>
+        <a class="btn line small" style="color:#efe6d8" href="https://claude.ai/artifact/J2XsxLegvQfVyYmrNtrDbe" target="_blank" rel="noopener">Site texts & confirmation letter</a>
+      </div>
+    </div>
     <div class="two" style="margin-top:18px">
       <button type="button" class="btn line small" id="aOpen" style="color:#efe6d8">เปิดหน้าเว็บ</button>
       <button type="button" class="btn line small" id="aLogout" style="color:#efe6d8">ออกจากโหมดโฮสต์</button>
@@ -504,6 +525,7 @@ html.locked #gate{display:flex}
   <div class="wrap">
     <a class="logo" href="#top"><span class="mark"><span>D</span></span><b>Doi Days</b></a>
     <nav class="top" aria-label="Sections">
+      <a href="#host" data-i="navHost">Your host</a>
       <a href="#tours" data-i="navTours">Tours</a>
       <a href="#dining" data-i="navDining">Dining</a>
       <a href="#cars" data-i="navCars">Car rental</a>
@@ -558,6 +580,15 @@ html.locked #gate{display:flex}
     </div>
   </div>
 </div>
+
+<section id="host">
+  <div class="wrap">
+    <div class="hostgrid">
+      <article class="letter" id="aboutHost"></article>
+      <article class="letter" id="aboutName"></article>
+    </div>
+  </div>
+</section>
 
 <section id="tours">
   <div class="wrap">
@@ -865,6 +896,10 @@ html.locked #gate{display:flex}
         <label class="full g" data-g="tour"><span data-i="lPay">How will you pay?</span><select id="rq-pay"></select></label>
         <p class="note full g" data-g="tour" id="rqPayNote" style="margin:-6px 0 0"></p>
         <p class="est full g" data-g="tour airport" id="rqEst"></p>
+        <div class="terms full g" data-g="tour" id="rqBookNote"></div>
+        <div class="terms full g" data-g="airport" id="rqAirNote"></div>
+        <div class="terms full g" data-g="tour airport" id="rqCancel"></div>
+        <label class="agree full g" data-g="tour airport"><input type="checkbox" id="rq-agree"><span id="rqAgreeTxt"></span></label>
         <label class="full"><span data-i="lNotes">Notes (children's ages, allergies, anything else)</span><textarea id="rq-notes"></textarea></label>
         <p class="err" id="rqErr" role="alert"></p>
       </form>
@@ -1198,6 +1233,156 @@ const PAY = [
   ["card", L3("Credit card (extra fee)", "信用卡（需加手续费）", "บัตรเครดิต (มีค่าธรรมเนียมเพิ่ม)")],
   ["app", L3("Payment app, e.g. Alipay or WeChat Pay (extra fee)", "支付应用，如支付宝、微信支付（需加手续费）", "แอปจ่ายเงิน เช่น Alipay, WeChat Pay (มีค่าธรรมเนียมเพิ่ม)")]
 ];
+/* approved texts (Dec 19 2026) */
+const TX = {
+  navHost: L3("Your host", "您的房东", "โฮสต์ของท่าน"),
+  bookH: L3("Please note before booking", "预订须知", "ข้อควรทราบก่อนการจอง"),
+  book: L3("Please note that submitting a booking through this website does not constitute a confirmed reservation. Your request will be forwarded to your host, who will liaise with the tour company on your behalf and confirm the booking with you. Kindly be advised that all prices shown are identical to those on the tour company's official website, with no additional charges. Your host acts solely as a coordinator for your convenience.",
+    "敬请留意：通过本网站提交的预订申请并不代表预订已确认。您的申请将转交房东，由房东代您与旅行社联络，并再次向您确认预订。所示价格均与旅行社官方网站一致，不收取任何额外费用。房东仅作为协调人，为您提供便利。",
+    "โปรดทราบว่า การส่งคำขอจองผ่านเว็บไซต์นี้ยังมิใช่การยืนยันการจอง คำขอของท่านจะถูกส่งถึงโฮสต์ ซึ่งจะประสานงานกับบริษัททัวร์แทนท่าน และแจ้งยืนยันการจองกลับไปยังท่านอีกครั้ง ทั้งนี้ ราคาที่แสดงบนเว็บไซต์นี้เป็นราคาเดียวกับเว็บไซต์ทางการของบริษัททัวร์ โดยไม่มีค่าใช้จ่ายเพิ่มเติมใด ๆ โฮสต์ทำหน้าที่เป็นผู้ประสานงานเพื่ออำนวยความสะดวกแก่ท่านเท่านั้น"),
+  resp: L3("Kindly be advised that all tours and activities are operated by the respective tour companies, which bear full responsibility for their services. Your host acts solely as a booking intermediary and coordinator, and accepts no liability for the services provided by the tour companies.",
+    "特此告知：所有行程与活动均由相关旅行社运营，并由其对所提供的服务承担全部责任。房东仅作为预订中介与协调人，不对旅行社提供的服务承担任何责任。",
+    "ขอเรียนให้ทราบว่า ทัวร์และกิจกรรมทั้งหมดดำเนินการโดยบริษัททัวร์แต่ละแห่ง ซึ่งเป็นผู้รับผิดชอบการให้บริการทั้งหมด โฮสต์ทำหน้าที่เป็นเพียงผู้รับจองและประสานงานเท่านั้น และมิได้มีส่วนรับผิดชอบใด ๆ ต่อการให้บริการของบริษัททัวร์"),
+  airH: L3("Why our transfer rates differ from ride-hailing apps", "为何我们的接送价格高于打车软件", "เหตุใดค่ารถรับส่งของเราจึงสูงกว่าแอปเรียกรถ"),
+  air: L3("Please note that we work exclusively with a reputable transport company with whom we have a long-standing relationship. All drivers are trusted professionals, and their details are kept on record. Should you leave any belongings in the vehicle, or should any incident occur during your journey, we are able to trace it promptly. We are committed to ensuring that you travel safely and with complete peace of mind throughout your stay in Chiang Mai.",
+    "敬请留意：我们仅与长期合作、信誉良好的车行合作。所有司机均为值得信赖的专业司机，其资料均有备案。如您将物品遗留在车内，或行程中发生任何情况，我们均可及时追查。我们致力于让您在清迈期间的每一次出行都安全、安心。",
+    "โปรดทราบว่า เราใช้บริการบริษัทรถรับส่งที่เชื่อถือได้ และมีความร่วมมือกันมาอย่างยาวนาน คนขับทุกท่านเป็นมืออาชีพที่ไว้วางใจได้ และเรามีข้อมูลของคนขับทุกท่าน หากท่านลืมสัมภาระไว้ในรถ หรือเกิดเหตุการณ์ใด ๆ ระหว่างการเดินทาง เราสามารถติดตามได้โดยทันที เพื่อให้ท่านเดินทางได้อย่างปลอดภัยและอุ่นใจตลอดการพำนักที่เชียงใหม่"),
+  canH: L3("Cancellation policy", "取消政策", "เงื่อนไขการยกเลิก"),
+  canI: L3("Please note the following cancellation policy:", "敬请留意以下取消政策：", "โปรดทราบเงื่อนไขการยกเลิกดังต่อไปนี้"),
+  can: [
+    L3("Cancellations made 24 hours or more before the start time: free of charge.", "于开始时间前 24 小时或以上取消：免费。", "ยกเลิกล่วงหน้า 24 ชั่วโมงขึ้นไปก่อนเวลาเริ่ม: ไม่มีค่าใช้จ่าย"),
+    L3("Cancellations made less than 24 hours before the start time: a fee of 50% of the price will apply.", "于开始时间前不足 24 小时取消：将收取价格的 50% 作为手续费。", "ยกเลิกน้อยกว่า 24 ชั่วโมงก่อนเวลาเริ่ม: มีค่าธรรมเนียม 50% ของราคา"),
+    L3("No-show: the full price (100%) will be charged.", "未按时到场：将收取全额费用（100%）。", "ไม่มาตามนัดหมาย: เรียกเก็บเต็มจำนวน 100%"),
+    L3("Cancellations are accepted between 07:00 and 21:00 (Thailand time) only. Any cancellation received outside these hours will be deemed to have been made at 07:00 the following morning.", "仅于 07:00–21:00（泰国时间）受理取消。在此时段以外收到的取消，将视为于次日早上 07:00 提出。", "รับแจ้งยกเลิกระหว่างเวลา 07:00–21:00 น. (เวลาประเทศไทย) เท่านั้น การแจ้งยกเลิกนอกเวลาดังกล่าว จะถือว่าแจ้ง ณ เวลา 07:00 น. ของวันถัดไป")
+  ],
+  agree: L3("I have read and accept the cancellation policy.", "我已阅读并接受取消政策。", "ข้าพเจ้าได้อ่านและยอมรับเงื่อนไขการยกเลิกแล้ว"),
+  needAgree: L3("kindly confirm that you have read and accept the cancellation policy", "请勾选确认您已阅读并接受取消政策", "กรุณาติ๊กยืนยันว่าท่านได้อ่านและยอมรับเงื่อนไขการยกเลิกแล้ว"),
+  hostH: L3("About your host", "关于您的房东", "เกี่ยวกับโฮสต์"),
+  dear: L3("Dear {n},", "尊敬的 {n}：", "เรียน คุณ{n}"),
+  dearAny: L3("Dear Guest,", "尊敬的贵宾：", "เรียน ท่านผู้เข้าพัก"),
+  host: [
+    L3("A very warm welcome to TUMI Chiang Mai - Private Pool Villa. My name is Achitpol Uthairoek, and you may call me Boat. It is my pleasure to be your host and to look after you throughout your stay.",
+      "诚挚欢迎您入住 TUMI Chiang Mai - Private Pool Villa。我叫 Achitpol Uthairoek，您可以称呼我 Boat。我很荣幸担任您的房东，并在您入住期间全程为您服务。",
+      "ยินดีต้อนรับสู่ TUMI Chiang Mai - Private Pool Villa ครับ ผมชื่อ อชิตพล อุทัยฤกษ์ (Achitpol Uthairoek) ชื่อเล่น โบ๊ท (Boat) ผมมีความยินดีเป็นอย่างยิ่งที่ได้เป็นโฮสต์ดูแลท่านตลอดการเข้าพักครั้งนี้"),
+    L3("Should you require any assistance, have a special request, or wish to enquire about anything at all, please do not hesitate to contact me directly at any time. I would be delighted to assist you.",
+      "如您需要任何协助、有特别需求或希望咨询任何事宜，敬请随时直接与我联系，我将竭诚为您服务。",
+      "หากท่านต้องการความช่วยเหลือ มีความประสงค์พิเศษ หรือต้องการสอบถามข้อมูลใด ๆ กรุณาติดต่อผมได้โดยตรงทุกเมื่อ ผมยินดีให้บริการท่านเสมอครับ"),
+    L3("I wish you a truly pleasant and relaxing stay with us at TUMI Chiang Mai - Private Pool Villa.",
+      "衷心祝愿您在 TUMI Chiang Mai - Private Pool Villa 度过愉快而放松的时光。",
+      "ขอให้ท่านมีความสุขและได้พักผ่อนอย่างเต็มที่ ณ TUMI Chiang Mai - Private Pool Villa")
+  ],
+  regards: L3("Kind regards,", "此致", "ด้วยความเคารพ"),
+  sign: L3("Boat", "Boat", "โบ๊ท"),
+  nameH: L3("What Doi Days means", "Doi Days 的含义", "ความหมายของ Doi Days"),
+  name: L3("\"Doi\" is the Northern Thai word for \"mountain\". Chiang Mai lies at the foot of Doi Suthep and is surrounded by mountains on every side. \"Days\" refers to the days you spend with us. The name reflects our wish for every day of your stay to be a memorable one, with local recommendations on where to go, what to eat and what to book, all in one place, and your host just a message away.",
+    "\"Doi\" 在泰国北部方言中意为\"山\"。清迈坐落于素贴山（Doi Suthep）脚下，四面群山环抱。\"Days\" 指的是您与我们共度的每一天。这个名字寄托了我们的心愿：愿您在清迈的每一天都难忘美好。去哪里、品尝什么、预订什么，当地推荐尽在于此，房东随时恭候您的消息。",
+    "\"ดอย\" เป็นคำภาษาเหนือที่หมายถึงภูเขา เชียงใหม่ตั้งอยู่เชิงดอยสุเทพและรายล้อมด้วยขุนเขาทุกทิศ ส่วนคำว่า \"Days\" หมายถึงวันเวลาที่ท่านพำนักอยู่กับเรา ชื่อนี้สะท้อนความตั้งใจของเราที่อยากให้ทุกวันของท่านในเชียงใหม่เป็นวันที่น่าประทับใจ พร้อมคำแนะนำจากคนท้องถิ่นว่าควรไปที่ใด รับประทานอะไร และจองอะไร รวมไว้ในที่เดียว โดยมีโฮสต์พร้อมดูแลท่านเพียงส่งข้อความถึง")
+};
+function guestName() { try { return localStorage.getItem("doidays-name") || ""; } catch (e) { return ""; } }
+function rHost() {
+  const nm = guestName();
+  $("aboutHost").innerHTML = `<h2>${esc(t(TX.hostH))}</h2><p>${esc(nm ? t(TX.dear).replace("{n}", nm) : t(TX.dearAny))}</p>${TX.host.map(x => `<p>${esc(t(x))}</p>`).join("")}<p style="margin-bottom:4px">${esc(t(TX.regards))}</p><p class="sig">${esc(t(TX.sign))}</p>`;
+  $("aboutName").innerHTML = `<h2>${esc(t(TX.nameH))}</h2><p>${esc(t(TX.name))}</p>`;
+  const nl = document.querySelector('[data-i="navHost"]'); if (nl) nl.textContent = t(TX.navHost);
+}
+function rTerms() {
+  $("rqBookNote").innerHTML = `<b>${esc(t(TX.bookH))}</b><p style="margin:6px 0 0">${esc(t(TX.book))}</p><p style="margin:6px 0 0">${esc(t(TX.resp))}</p>`;
+  $("rqAirNote").innerHTML = `<b>${esc(t(TX.airH))}</b><p style="margin:6px 0 0">${esc(t(TX.air))}</p>`;
+  $("rqCancel").innerHTML = `<b>${esc(t(TX.canH))}</b><p style="margin:6px 0 0">${esc(t(TX.canI))}</p><ul>${TX.can.map(x => `<li>${esc(t(x))}</li>`).join("")}</ul>`;
+  $("rqAgreeTxt").textContent = t(TX.agree);
+}
+/* ready-to-copy reply + confirmation letter for Boat's email (in the guest's language) */
+const RP = {
+  hi: L3("Dear {n},\n\nThank you very much for your booking request. Please find below the details I have received:", "尊敬的 {n}：\n\n非常感谢您的预订申请。我收到的预订信息如下：", "เรียน คุณ{n}\n\nขอบพระคุณสำหรับคำขอจองครับ รายละเอียดที่ผมได้รับมีดังนี้"),
+  hiMsg: L3("Dear {n},\n\nThank you for your message. Please be assured that I have received your request and will get back to you shortly.", "尊敬的 {n}：\n\n感谢您的留言。我已收到您的需求，将尽快回复您。", "เรียน คุณ{n}\n\nขอบพระคุณสำหรับข้อความครับ ผมได้รับคำขอของท่านแล้ว และจะติดต่อกลับโดยเร็วที่สุดครับ"),
+  check: L3("Kindly confirm that the above details are correct. I will verify availability with the company and confirm with you shortly. Please note that your booking is not confirmed until you receive my confirmation.", "烦请确认以上信息是否正确。我将与旅行社核实后尽快向您确认。敬请留意，在您收到我的确认之前，预订尚未生效。", "รบกวนท่านช่วยตรวจสอบว่ารายละเอียดข้างต้นถูกต้องหรือไม่ครับ ผมจะตรวจสอบกับบริษัทและแจ้งยืนยันกลับโดยเร็ว โปรดทราบว่าการจองจะยังไม่ได้รับการยืนยันจนกว่าท่านจะได้รับใบยืนยันจากผมครับ"),
+  with: L3("with", "，旅行社：", "กับ"),
+  pickAt: L3("pickup {t} at {p}", "{t} 在 {p} 接送", "รับ {t} น. ที่ {p}"),
+  ppl: L3("{a} adults, {c} children", "成人 {a} 位，儿童 {c} 位", "ผู้ใหญ่ {a} เด็ก {c}"),
+  total: L3("about {p} THB in total", "合计约 {p} 泰铢", "รวมประมาณ {p} บาท"),
+  perCar: L3("{p} THB per car", "每车 {p} 泰铢", "{p} บาทต่อคัน"),
+  payBy: L3("payment: {m}", "付款方式：{m}", "จ่ายด้วย{m}"),
+  m: { cash: L3("cash", "现金", "เงินสด"), card: L3("credit card", "信用卡", "บัตรเครดิต"), app: L3("payment app", "支付应用", "แอปจ่ายเงิน") },
+  cTitle: L3("Booking confirmation · Doi Days", "预订确认 · Doi Days", "ใบยืนยันการจอง · Doi Days"),
+  cOk: L3("We are pleased to confirm your booking. Please find the details below:", "我们很高兴地确认您的预订，详情如下：", "ขอเรียนยืนยันการจองของท่าน รายละเอียดมีดังนี้"),
+  no: L3("Booking no.", "预订编号", "เลขที่การจอง"), tour: L3("Tour", "行程", "ทัวร์"), co: L3("Company", "旅行社", "บริษัท"),
+  prog: L3("Program", "项目", "โปรแกรม"), type: L3("Type", "类型", "ประเภท"), date: L3("Date", "日期", "วันที่"),
+  pt: L3("Pickup time", "接送时间", "เวลารับ"), early: L3("(kindly be ready 10 minutes beforehand)", "（敬请提前 10 分钟做好准备）", "(กรุณาเตรียมพร้อมก่อนเวลา 10 นาที)"),
+  pp: L3("Pickup point", "接送地点", "จุดรับ"), guests: L3("Guests", "人数", "จำนวน"), price: L3("Price", "价格", "ราคา"),
+  fee: L3("Card or app fee", "刷卡或 App 手续费", "ค่าธรรมเนียมบัตรหรือแอป"), tot: L3("Total", "总价", "ยอดรวม"),
+  st: L3("Payment status", "付款状态", "สถานะการชำระเงิน"), stV: L3("[Paid / Not paid yet]", "[已付款 / 未付款]", "[ชำระแล้ว / ยังไม่ชำระ]"),
+  meth: L3("Payment method", "付款方式", "ช่องทางชำระ"), payTo: L3("Pay to", "付款对象", "ชำระที่"), payToV: L3("[Tour company on the day / Boat]", "[当天付给旅行社 / Boat]", "[บริษัททัวร์ในวันเดินทาง / โบ๊ท]"),
+  bring: L3("What to bring", "建议携带", "สิ่งที่ควรเตรียม"), bringV: L3("[comfortable clothes, sun cream, a little cash]", "[舒适衣物、防晒霜、少量现金]", "[เสื้อผ้าสบาย ครีมกันแดด เงินสดเล็กน้อย]"),
+  run: L3("Kindly be advised that this booking is operated by {c}, which bears full responsibility for its service. Your host acts solely as a booking intermediary and coordinator.", "特此告知：本次预订由 {c} 运营，并由其对服务承担全部责任。房东仅作为预订中介与协调人。", "ขอเรียนให้ทราบว่า การจองนี้ดำเนินการโดย {c} ซึ่งเป็นผู้รับผิดชอบการให้บริการทั้งหมด โฮสต์ทำหน้าที่เป็นเพียงผู้รับจองและประสานงานเท่านั้น"),
+  late: L3("On the day of your trip, should the driver not arrive within 15 minutes of the scheduled pickup time, please contact me immediately.", "出行当天，如司机在预定接送时间后 15 分钟内仍未到达，请立即与我联系。", "ในวันเดินทาง หากคนขับยังไม่มาถึงภายใน 15 นาทีหลังเวลานัดรับ กรุณาติดต่อผมทันทีครับ"),
+  bye: L3("Wishing you a wonderful day,", "祝您旅途愉快！", "ขอให้ท่านเดินทางอย่างมีความสุขครับ"),
+  tr: L3("Transfer", "接送", "รับส่ง"), car: L3("Car", "车型", "รถ"), dt: L3("Date and time", "日期和时间", "วันและเวลา"), fl: L3("Flight", "航班", "เที่ยวบิน"),
+  from: L3("From", "出发地", "จาก"), to: L3("To", "目的地", "ถึง"), apt: L3("Chiang Mai Airport", "清迈机场", "สนามบินเชียงใหม่"),
+  bags: L3("luggage: [number of bags]", "行李：[件数]", "กระเป๋า: [จำนวน]"), ppc: L3("Price per car", "每车价格", "ราคาต่อคัน"),
+  drv: L3("Driver", "司机", "คนขับ"), drvV: L3("[name, telephone number, licence plate] (to be sent the day before)", "[姓名、电话、车牌]（将于前一天发送）", "[ชื่อ เบอร์โทรศัพท์ ทะเบียนรถ] (จะแจ้งให้ทราบก่อนวันเดินทาง 1 วัน)"),
+  sign_: L3("For airport pickups, the driver will await you at [arrival exit] holding a sign with your name.", "接机时，司机将在 [到达出口] 手持写有您姓名的接机牌等候。", "สำหรับการรับจากสนามบิน คนขับจะรอท่านที่ [ทางออกผู้โดยสารขาเข้า] พร้อมป้ายชื่อของท่าน")
+};
+function fmtD(iso) {
+  if (!iso) return "-"; const [y, m, d] = iso.split("-").map(Number);
+  try { return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(LOC[lang], { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); } catch (e) { return iso; }
+}
+function replyText() {
+  const v = vals(), nm = v.name || "", sep = lang === "zh" ? "：" : ": ", L = [];
+  if (v.k !== "tour" && v.k !== "airport") return t(RP.hiMsg).replace("{n}", nm || "-") + "\n\n" + t(TX.regards) + "\n" + t(TX.sign);
+  L.push(t(RP.hi).replace("{n}", nm || "-"));
+  const ppl = t(RP.ppl).replace("{a}", v.a || 0).replace("{c}", v.c || 0), mth = t(RP.m[v.pay[0]] || RP.m.cash);
+  if (v.k === "tour") {
+    const e = estimate(v);
+    const zh = lang === "zh";
+    L.push("- " + t(v.x.n) + (v.co ? (zh ? "，" : " " + t(RP.with) + " ") + coName(v.co) : "") + (!v.x.noType && v.type ? (zh ? "（" + t(v.type.n) + "）" : " (" + t(v.type.n) + ")") : ""));
+    L.push("- " + fmtD(v.date) + ", " + t(RP.pickAt).replace("{t}", v.time || "-").replace("{p}", v.pickup || "-"));
+    L.push("- " + ppl);
+    const pp = v.p ? priceTxt(v.x.noType ? v.p.join : (v.tkey === "private" ? v.p.priv : v.p.join)) : t(UI.askPrice);
+    L.push("- " + pp + (e && e.total ? ", " + t(RP.total).replace("{p}", num(e.total)) : "") + ", " + t(RP.payBy).replace("{m}", mth));
+  } else {
+    const ap = airPrice(v);
+    L.push("- " + t(v.dir === "from" ? UI.dirFrom : UI.dirTo) + ", " + t([UI.vehS, UI.vehM, UI.vehL][v.veh]));
+    L.push("- " + fmtD(v.date) + " " + (v.time || "") + (v.flight ? ", " + t(RP.fl) + " " + v.flight : ""));
+    L.push("- " + (v.pickup || "-"));
+    L.push("- " + ppl);
+    if (ap) L.push("- " + t(RP.perCar).replace("{p}", num(ap.price)));
+  }
+  L.push("", t(RP.check), "", t(TX.regards), t(TX.sign));
+  return L.join("\n");
+}
+function confirmText() {
+  const v = vals(); if (v.k !== "tour" && v.k !== "airport") return "";
+  const sep = lang === "zh" ? "：" : ": ", f = (k, val) => "- " + t(RP[k]) + sep + val, L = [t(RP.cTitle), "", t(TX.dear).replace("{n}", v.name || "-"), "", t(RP.cOk), ""];
+  const ppl = t(RP.ppl).replace("{a}", v.a || 0).replace("{c}", v.c || 0), mth = t(RP.m[v.pay[0]] || RP.m.cash);
+  L.push(f("no", "[DD-" + (v.date || "").slice(2).replace(/-/g, "") + "-01]"));
+  if (v.k === "tour") {
+    const e = estimate(v), a = +v.a || 0;
+    L.push(f("tour", t(v.x.n)));
+    if (v.co) L.push(f("co", coName(v.co)));
+    if (v.p) L.push(f("prog", t(v.p.n) + (v.p.dur ? ", " + t(v.p.dur) : "")));
+    if (!v.x.noType && v.type) L.push(f("type", t(v.type.n)));
+    L.push(f("date", fmtD(v.date)));
+    L.push(f("pt", (v.time || "-") + " " + t(RP.early)));
+    L.push(f("pp", v.pickup || "-"));
+    L.push(f("guests", ppl));
+    L.push(f("price", e && e.pp ? num(e.pp) + " THB × " + a + " = " + num(e.total) + " THB" + (e.kidsAsk ? " + [children]" : "") : "[price]"));
+    if (v.pay[0] !== "cash") L.push(f("fee", feeTxt(v.co)));
+    L.push(f("tot", e && e.total ? "[" + num(e.total) + " THB]" : "[total]"));
+    L.push(f("st", t(RP.stV)), f("meth", mth), f("payTo", t(RP.payToV)), f("bring", t(RP.bringV)));
+  } else {
+    const ap = airPrice(v), fromA = v.dir === "from";
+    L.push(f("tr", t(fromA ? UI.dirFrom : UI.dirTo)), f("car", t([UI.vehS, UI.vehM, UI.vehL][v.veh])), f("dt", fmtD(v.date) + ", " + (v.time || "-")));
+    if (v.flight) L.push(f("fl", v.flight));
+    L.push(f("from", fromA ? t(RP.apt) : (v.pickup || "-")), f("to", fromA ? (v.pickup || "-") : t(RP.apt)));
+    L.push(f("guests", ppl + ", " + t(RP.bags)));
+    L.push(f("ppc", ap ? num(ap.price) + " THB" : "[price]"), f("st", t(RP.stV)), f("meth", mth), f("drv", t(RP.drvV)));
+    if (fromA) L.push("", t(RP.sign_));
+  }
+  L.push("", t(TX.canI), ...TX.can.map(x => "- " + t(x)), "");
+  L.push(t(RP.run).replace("{c}", v.k === "tour" && v.co ? coName(v.co) : "[company]"), "", t(RP.late), "", t(RP.bye), t(TX.sign), "WhatsApp +66 64 404 9874 · LINE / WeChat boat_acp");
+  return L.join("\n");
+}
+
 /* airport transfer prices per car in THB (Boat's prices, Dec 2026) */
 const AIR = {
   to: [ // drop-off: villa to airport
@@ -1913,6 +2098,8 @@ function missing() {
   if (v.k === "dining" && !v.time) m.push(t(UI.lTimeDine));
   if (v.k === "car" && !v.date2) m.push(t(S.lDate2));
   if (v.k !== "car" && !(+v.a >= 1)) m.push(t(v.k === "dining" ? UI.lGuests : S.lAdults));
+  if (v.k === "tour" && v.x && !v.x.noType && !$("rq-time").hidden && !v.time) m.push(t(S.lTime));
+  if ((v.k === "tour" || v.k === "airport") && !$("rq-agree").checked) m.push(t(TX.needAgree));
   if (!v.name) m.push(t(S.lName));
   if (!v.contact) m.push(t(S.lContact));
   return m;
@@ -1991,7 +2178,7 @@ function setLang(l) {
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
-  rStatic(); rThai(); rEvents(); rChips(); rTours(); rDining(); rCars(); rPlaces(); rTips(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
+  rStatic(); rHost(); rTerms(); rThai(); rEvents(); rChips(); rTours(); rDining(); rCars(); rPlaces(); rTips(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
   if (openTour && !$("tourSheet").hidden) {
     openTourSheet(openTour.id, tsKeep());
     if (!$("cmpSheet").hidden) openCmp();
@@ -2044,14 +2231,17 @@ function toast(title, txt) {
   const el = $("toast"); el.innerHTML = `<div><b>${esc(title)}</b><br>${esc(txt)}</div>`; el.hidden = false;
   clearTimeout(toast.tm); toast.tm = setTimeout(() => { el.hidden = true; }, 6000);
 }
-function emailBoat() {
+function emailBoat(ch) {
   if (!W3F_KEY) return Promise.resolve(false);
-  const own = message(), keep = lang; lang = "th"; const th = message(); const v = vals(); lang = keep;
+  const own = message(), rp = replyText(), cf = confirmText(), keep = lang; lang = "th"; const th = message(), rpTh = replyText(); const v = vals(); lang = keep;
   if (own === lastSent) return Promise.resolve(true);
   if (inflight && inflightMsg === own) return inflight;
   const kind = { tour: "ทัวร์", dining: "ร้านอาหาร", car: "เช่ารถ", service: "คำขอ", airport: "รถสนามบิน" }[v.k] || v.k;
-  const body = { access_key: W3F_KEY, subject: "Doi Days: " + kind + (v.x && v.k === "tour" ? " " + v.x.n.th : "") + " - " + (v.name || "แขก"), from_name: "Doi Days website",
-    message: th + (keep !== "th" ? "\n\n--- ข้อความที่แขกเห็น (" + keep + ") ---\n" + own : ""), guest_name: v.name, guest_contact: v.contact, botcheck: "" };
+  const body = { access_key: W3F_KEY, subject: "Doi Days: " + kind + (v.x && v.k === "tour" ? " " + v.x.n.th : "") + " - " + (v.name || "แขก") + " (ส่งทาง " + (ch || "Email") + ")", from_name: "Doi Days website",
+    message: th + (keep !== "th" ? "\n\n--- ข้อความที่แขกเห็น (" + keep + ") ---\n" + own : "")
+      + "\n\n--- ข้อความตอบกลับแขก (" + keep + ") กดค้างเพื่อคัดลอก ---\n" + rp
+      + (keep !== "th" ? "\n\n--- คำแปลสำหรับโบ๊ท ---\n" + rpTh : "")
+      + (cf ? "\n\n--- ใบยืนยันการจอง (" + keep + ") แก้ช่อง [ ] ก่อนส่งให้แขก ---\n" + cf : ""), guest_name: v.name, guest_contact: v.contact, botcheck: "" };
   inflightMsg = own;
   inflight = fetch("https://api.web3forms.com/submit", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) })
     .then(r => r.json()).then(j => { if (j && j.success) { lastSent = own; return true; } return false; }).catch(() => false)
@@ -2064,7 +2254,7 @@ $("sendMail").addEventListener("click", e => {
   if (!check()) return;
   if (message() === lastSent) { toast(t(UI.sentT), t(UI.sentAgain)); return; }
   $("rqOk").textContent = t(UI.mailSending); $("sendMail").setAttribute("aria-disabled", "true");
-  emailBoat().then(ok => {
+  emailBoat("Email").then(ok => {
     $("sendMail").removeAttribute("aria-disabled");
     if (ok) { $("rqOk").textContent = t(UI.mailSent); toast(t(UI.sentT), t(UI.sentMail)); return; }
     $("rqOk").textContent = t(UI.mailFail);
@@ -2077,14 +2267,14 @@ $("rq").addEventListener("submit", e => e.preventDefault());
 $("sendWa").addEventListener("click", e => {
   refresh();
   if (!check()) { e.preventDefault(); return; }
-  emailBoat();
+  emailBoat("WhatsApp");
   $("rqOk").textContent = t(UI.waOpen); toast(t(UI.sentT), t(UI.sentWa));
 });
 ["sendLine", "sendWc"].forEach(id => $(id).addEventListener("click", e => {
   refresh();
   if (id === "sendWc") e.preventDefault();
   if (!check()) { e.preventDefault(); return; }
-  emailBoat();
+  emailBoat(id === "sendWc" ? "WeChat" : "LINE");
   const done = ok => { $("rqOk").textContent = t(ok ? UI.copied : UI.copyFail); if (ok) toast(t(UI.sentT), t(UI.sentCopy)); };
   try { navigator.clipboard.writeText(message()).then(() => done(true), () => done(false)); } catch (err) { done(false); }
   if (id === "sendWc") openWc(true);
@@ -2182,6 +2372,7 @@ function nameFromHash() {
 }
 function greet() {
   let nm = ""; try { nm = localStorage.getItem("doidays-name") || ""; } catch (e) {}
+  if ($("aboutHost")) rHost();
   ["gHi", "heroHi"].forEach(id => { $(id).hidden = !nm; $(id).textContent = nm ? t(UI.hiName).replace("{n}", nm) : ""; });
 }
 const LOC = { en: "en-GB", zh: "zh-CN", th: "th-TH" };
