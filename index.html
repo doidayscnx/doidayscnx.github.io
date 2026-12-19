@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="en" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doi Days</title>
+<meta name="claude:search" content="Doi Days: a private guest website in English, Chinese and Thai for guests of a Chiang Mai host. Guests browse Chiang Mai tours with pickup times and join or private options, request restaurant bookings and car rental, read the house guide, find emergency numbers to tap and call, and send requests to the host on WhatsApp, LINE or WeChat. Elegant dark teak and gold look with photos of temples, lanterns and mountains, like a luxury hotel concierge page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#faf7f2,#13100e);
+--panel:light-dark(#f2ece3,#1d1814);
+--card:light-dark(#ffffff,#1a1512);
+--ink:light-dark(#1f1a16,#efe8de);
+--soft:light-dark(#6b6157,#b5aa9c);
+--line:light-dark(#e4dacb,#342b24);
+--teak:#231a15;
+--teak2:#2f241d;
+--gold:light-dark(#a7834a,#d2b27a);
+--gold2:#d2b27a;
+--red:#a3322a;
+--serif:"Marcellus","Noto Serif Thai","Noto Serif SC","Songti SC",serif;
+--sans:"Jost","Noto Sans Thai","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+--chain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14'%3E%3Cg fill='none' stroke='%23c9a86e' stroke-width='1'%3E%3Cpath d='M0 7 10 1l10 6-10 6Z'/%3E%3Cpath d='M20 7 30 1l10 6-10 6Z'/%3E%3C/g%3E%3Ccircle cx='10' cy='7' r='1.6' fill='%23c9a86e'/%3E%3Ccircle cx='30' cy='7' r='1.6' fill='%23c9a86e'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;padding-bottom:76px}
+@media(min-width:900px){body{padding-bottom:0}}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0 0 .45em}
+h2{font-size:clamp(30px,4.6vw,46px)}
+h3{font-size:21px}
+p{margin:0 0 .8em}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.chain{height:14px;background:var(--chain) center/40px 14px repeat-x;opacity:.75}
+.lead{color:var(--soft);font-size:17px;max-width:44em}
+.note{color:var(--soft);font-size:13px}
+section{padding:72px 0}
+section.alt{background:var(--panel)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:26px}
+.head .lead{margin:0}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--teak) 92%,transparent);backdrop-filter:blur(10px);color:#f3ebe0;border-bottom:1px solid #ffffff14}
+header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo b{font:400 22px/1 var(--serif);letter-spacing:.02em}
+.mark{width:34px;height:34px;border:1px solid var(--gold2);display:grid;place-items:center;transform:rotate(45deg)}
+.mark span{transform:rotate(-45deg);font:400 13px/1 var(--serif);color:var(--gold2)}
+nav.top{display:none;gap:2px;margin-inline-start:auto}
+nav.top a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;color:#e6dccd}
+nav.top a:hover{color:#fff;background:#ffffff12}
+@media(min-width:1000px){nav.top{display:flex}}
+.tools{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+nav.top+.tools{margin-inline-start:8px}
+.lang{display:flex;border:1px solid #ffffff30;border-radius:999px;padding:2px}
+.lang button{background:none;border:0;color:#e6dccd;font:500 13px/1 var(--sans);min-height:40px;min-width:40px;padding:0 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold2);color:#241a12}
+.sos{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #e0675d;color:#ffb3ac;border-radius:999px;padding:0 14px;min-height:40px;font:600 13px/1 var(--sans);text-decoration:none;letter-spacing:.04em}
+@media(max-width:420px){.logo b{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff;background:#120d0a}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d090766 0%,#0d090700 30%,#0d0907aa 70%,#0d0907f0 100%)}
+.hero .wrap{position:relative;z-index:1;padding-block:120px 48px;width:100%}
+.hello{font:400 clamp(54px,11vw,112px)/.95 var(--serif);margin:0 0 18px;color:#fbf3e6}
+.hero .sub{font-size:clamp(17px,2.2vw,20px);max-width:34em;color:#eadfce;margin-bottom:26px}
+.by{display:flex;align-items:center;gap:12px;color:var(--gold2);font:400 17px/1.2 var(--serif);margin-bottom:14px}
+.by::before{content:"";width:40px;height:1px;background:var(--gold2)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 24px;border-radius:999px;font:500 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:var(--gold2);color:#211810}
+.btn.gold:hover{background:#e0c393}
+.btn.line{border-color:currentColor;background:transparent;color:inherit}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.small{min-height:44px;padding:0 18px;font-size:14px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* quick tiles (Okaeshi-style) */
+.quick{position:relative;z-index:2;margin-top:-34px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px #0000001f}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:96px;padding:14px 6px;background:var(--card);text-decoration:none;font-size:14px;text-align:center;color:var(--ink)}
+.tile svg{color:var(--gold);width:26px;height:26px}
+.tile:hover{background:var(--panel)}
+.tile.red svg,.tile.red{color:var(--red)}
+@media(min-width:800px){.tiles{grid-template-columns:repeat(9,minmax(0,1fr))}}
+
+/* chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px/1 var(--sans);border-radius:999px;padding:0 16px;min-height:42px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:start;font:inherit;color:inherit;padding:0}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #00000018}
+.pic{position:relative;aspect-ratio:4/3;background:var(--teak) var(--chain) center/40px 14px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic .glyph{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold2)}
+.pic .glyph svg{width:64px;height:64px;stroke-width:1}
+.pic .glyph::before{content:"";position:absolute;inset:18px;border:1px solid #d2b27a55}
+.badge{position:absolute;top:12px;left:12px;background:#120d0acc;color:#f3e7d4;font-size:12px;border-radius:999px;padding:4px 10px}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .body p{color:var(--soft);font-size:15px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta svg{width:15px;height:15px;color:var(--gold)}
+.price{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:14px}
+.price b{font-weight:500;color:var(--gold)}
+.more{color:var(--ink);font-weight:500;display:inline-flex;align-items:center;gap:4px}
+.ph{color:var(--soft);font-size:14px;margin:0;padding:0;list-style:none}
+.ph li{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding:7px 0}
+.ph li span:last-child{color:var(--ink);opacity:.45}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:60;background:#0d0907b3;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.panel{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;position:relative}
+@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:22px}}
+.panel .pic{aspect-ratio:16/9}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#120d0acc;color:#fff;font-size:22px;cursor:pointer}
+.panel .in{padding:22px 22px 26px}
+.opts{display:grid;gap:8px;margin:10px 0 16px}
+.opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;cursor:pointer;background:var(--card)}
+.opt input{width:20px;height:20px;accent-color:var(--gold);margin:0}
+.opt small{display:block;color:var(--soft)}
+.opt:has(input:checked){border-color:var(--gold)}
+.warn{background:var(--panel);border-inline-start:3px solid var(--gold);padding:12px 14px;border-radius:8px;font-size:14px;color:var(--soft);margin:0 0 16px}
+.list{margin:0 0 14px;padding-inline-start:18px;color:var(--soft)}
+.cos{display:grid;gap:10px;margin:10px 0 12px}
+.co{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px}
+.co:has(input[name=tsc]:checked){border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.co .top{display:flex;align-items:center;gap:12px;cursor:pointer}
+.co .top input{width:20px;height:20px;accent-color:var(--gold);margin:0;flex:none}
+.co .top b{font:400 19px/1.2 var(--serif);flex:1}
+.co .tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--gold);color:var(--gold);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.co dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:12px 0 0;font-size:14px}
+.co dt{color:var(--soft)}
+.co dd{margin:0}
+.co .pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.co .pr div{background:var(--panel);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--soft)}
+.co .pr b{display:block;color:var(--ink);font:500 16px/1.3 var(--sans)}
+.co .cmpck{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--soft);font-weight:400;flex-direction:row;cursor:pointer;min-height:36px}
+.co .cmpck input{width:18px;height:18px;min-height:0;accent-color:var(--gold);margin:0}
+.yes{color:#3f8a4f}.no{color:var(--red)}.tbc{color:var(--soft)}
+.panel.wide{max-width:900px}
+.tblwrap{overflow-x:auto;margin:12px -4px 0;padding:0 4px}
+table.cmp{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:start;vertical-align:top}
+table.cmp thead th{font:400 17px/1.2 var(--serif);background:var(--panel)}
+table.cmp tbody th{color:var(--soft);font-weight:500;width:28%}
+table.cmp .btn{margin-top:4px}
+
+/* form */
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--soft)}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:48px;width:100%}
+textarea{min-height:80px;resize:vertical}
+.err{grid-column:1/-1;color:var(--red);font-weight:500;min-height:1.2em;margin:0;font-size:14px}
+.out{background:var(--teak);color:#efe6d8;border-radius:16px;padding:16px;margin-top:6px}
+.out pre{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0 0 14px;color:#e9dfcf}
+.send{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:560px){.send{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.send .btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.send .btn{padding:0 10px;font-size:14px}
+.send .btn.line{color:#efe6d8}
+.ok{color:var(--gold2);font-size:13px;min-height:1.3em;margin:10px 0 0}
+@media(max-width:460px){form{grid-template-columns:minmax(0,1fr)}.send{grid-template-columns:minmax(0,1fr)}}
+.g[hidden]{display:none}
+
+/* discover */
+.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.place{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;color:#fff;background:#111}
+.place img{width:100%;height:100%;object-fit:cover}
+.place::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 35%,#0d0907e6)}
+.place div{position:absolute;inset:auto 0 0 0;z-index:1;padding:18px}
+.place h3{margin:0 0 4px;font-size:22px}
+.place p{margin:0;font-size:14px;color:#e8dccb;line-height:1.5}
+.place .day{display:inline-block;font-size:12px;border:1px solid #ffffff66;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+@media(max-width:980px){.places{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.places{grid-template-columns:minmax(0,1fr)}.place{aspect-ratio:4/3}}
+details.credits{margin-top:20px;font-size:13px;color:var(--soft)}
+details.credits summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+details.credits ul{margin:0;padding-inline-start:18px}
+
+/* stay */
+.stay{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+.stay figure{margin:0;position:sticky;top:90px}
+.stay figure img{border-radius:18px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.stay figcaption{font-size:13px;color:var(--soft);margin-top:10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
+.facts div{background:var(--card);padding:12px 8px;text-align:center}
+.facts b{display:block;font:400 24px/1.1 var(--serif);color:var(--gold)}
+.facts span{font-size:12px;color:var(--soft)}
+@media(max-width:860px){.stay{grid-template-columns:minmax(0,1fr)}.stay figure{position:static}.stay figure img{aspect-ratio:4/3}}
+.acc{border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:60px;font-size:17px;padding:8px 0}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary svg{color:var(--gold)}
+.acc summary::after{content:"+";margin-inline-start:auto;font:300 24px/1 var(--sans);color:var(--gold)}
+.acc details[open] summary::after{content:"–"}
+.acc .c{padding:0 0 18px 36px;color:var(--soft)}
+.acc ul{margin:0;padding-inline-start:18px}
+.acc li{margin-bottom:4px}
+.soon{display:inline-block;font-size:12px;border:1px dashed var(--gold);color:var(--gold);border-radius:999px;padding:1px 10px;margin-inline-start:6px}
+
+/* sos */
+.sosgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.call{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:118px;border-radius:18px;background:var(--red);color:#fff;text-decoration:none;text-align:center;padding:12px}
+.call b{font:400 40px/1 var(--serif)}
+.call span{font-size:14px;opacity:.92}
+.call small{font-size:12px;opacity:.8;margin-top:4px}
+.call.host{background:var(--teak);color:#f3e7d4}
+.call.host b{font-size:24px;color:var(--gold2)}
+@media(max-width:760px){.sosgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.near h3{font-size:19px;margin:26px 0 10px}
+.near h3:first-child{margin-top:0}
+.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:700px){.ngrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ngrid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 8px;min-height:92px;text-decoration:none;font-size:14px;line-height:1.3}
+.ngrid a:hover{border-color:var(--gold)}
+.ngrid svg{width:26px;height:26px;color:var(--gold)}
+
+/* contact */
+.contact{background:var(--teak);color:#efe6d8}
+.contact .lead{color:#c9bcaa}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cc{border:1px solid #ffffff1f;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;background:#ffffff08}
+.cc h3{margin:0;font-size:22px;color:#fbf3e6}
+.cc .id{color:#c9bcaa;font-size:14px;margin-top:-8px;overflow-wrap:anywhere}
+.qr{width:150px;height:150px;border-radius:12px;background:#fff;padding:6px;align-self:center;object-fit:contain}
+.cc .btn{margin-top:auto}
+.cc .btn.line{color:#efe6d8}
+@media(max-width:980px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.mapl{margin-top:26px}
+footer{background:#18110d;color:#b9ac9a;font-size:14px}
+footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer b{font:400 20px var(--serif);color:#efe6d8}
+
+/* stay bar, guest hello, tips, request button */
+#stayBar{background:var(--gold2);color:#211810;font-size:14px;text-align:center;padding:9px 16px;font-weight:500}
+#stayBar[hidden]{display:none}
+.guesthi{font:400 clamp(20px,3vw,26px)/1.2 var(--serif);color:var(--gold2);margin:0 0 10px}
+.guesthi[hidden]{display:none}
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:820px){.tips{grid-template-columns:minmax(0,1fr)}}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.tip h3{display:flex;align-items:center;gap:10px;font-size:22px}
+.tip h3 svg{color:var(--gold)}
+.tip ul{margin:0;padding-inline-start:18px;color:var(--soft)}
+.tip li{margin-bottom:6px}
+.tip.wide{grid-column:1/-1}
+.phr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:620px){.phr{grid-template-columns:minmax(0,1fr)}}
+.phr div{border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.phr b{display:block;font:400 19px/1.3 var(--serif)}
+.phr .th{font-family:"Noto Sans Thai",sans-serif;color:var(--gold);font-size:15px}
+.phr small{display:block;color:var(--soft);font-size:14px}
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+@media(max-width:620px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seasons div{border-radius:12px;padding:12px;background:var(--panel)}
+.seasons b{display:block;font:400 18px/1.2 var(--serif)}
+.seasons span{font-size:13px;color:var(--soft)}
+.seasons .haze{border:1px solid var(--red)}
+.fab{position:fixed;right:16px;bottom:88px;z-index:35;display:inline-flex;align-items:center;gap:8px;background:var(--gold2);color:#211810;border:0;border-radius:999px;min-height:52px;padding:0 20px;font:600 15px/1 var(--sans);box-shadow:0 10px 24px #0000004d;cursor:pointer}
+@media(min-width:900px){.fab{bottom:24px}}
+
+/* guest code gate */
+#gate{display:none}
+html.locked body>*:not(#gate):not(svg):not(script){display:none!important}
+html.locked #gate{display:flex}
+#gate{position:fixed;inset:0;z-index:100;background:var(--teak) var(--chain) center bottom 24px/40px 14px repeat-x;color:#efe6d8;overflow:auto;flex-direction:column;align-items:center;padding:28px 20px 60px}
+#gate .box{width:100%;max-width:420px;margin:auto;text-align:center}
+#gate .mark{margin:0 auto 22px;width:46px;height:46px}
+#gate h1{font:400 clamp(40px,10vw,56px)/1 var(--serif);color:#fbf3e6;margin:0 0 8px}
+#gate p{color:#c9bcaa}
+#gate input{text-align:center;font:500 26px/1 var(--sans);letter-spacing:.2em;background:#ffffff0d;border-color:#ffffff33;color:#fbf3e6;margin:18px 0 12px}
+#gate input[type=date]{font-size:16px;letter-spacing:0;text-align:start;margin:4px 0 0}
+#gate .btn{width:100%}
+#gate .gerr{color:#ff9d94;min-height:1.4em;font-size:14px;margin:8px 0 0}
+#gate .lang{justify-content:center;width:max-content;margin:0 auto 26px}
+#gate .em{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+#gate .em a{border:1px solid #e0675d88;color:#ffb3ac;border-radius:999px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font-size:13px}
+#gate .hostonly{display:inline-block;border:1px solid #d2b27a66;color:var(--gold2);border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:.08em;margin:0 0 16px}
+#gate .guestback{margin-top:26px;padding-top:20px;border-top:1px solid #ffffff1f}
+#gate .guestback .btn{color:#fbf3e6;border-color:#d2b27a}
+#gate .hostlink{background:none;border:0;color:#8f8272;font:13px var(--sans);margin-top:22px;min-height:44px;cursor:pointer;text-decoration:underline}
+#gate label{color:#c9bcaa;text-align:start}
+#gate .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0}
+#gate .codeout{font:400 40px/1.1 var(--serif);color:var(--gold2);letter-spacing:.08em;margin:6px 0}
+#gate .card2{border:1px solid #ffffff22;border-radius:16px;padding:16px;margin-top:16px;text-align:start}
+#gate .card2 pre{white-space:pre-wrap;font:14px/1.5 var(--sans);color:#e9dfcf;margin:0 0 12px}
+#gate [hidden]{display:none!important}
+
+/* bottom tab bar (Okaeshi-style) */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;text-decoration:none;font-size:11px;color:var(--soft)}
+.tabbar a svg{width:22px;height:22px}
+.tabbar a.on{color:var(--gold)}
+@media(min-width:900px){.tabbar{display:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mtn" viewBox="0 0 24 24"><path d="M2 20 9 8l4 6 3-4 6 10Z"/><path d="M9 8l1.6 2.6M16 10l1.2 1.6"/></symbol>
+  <symbol id="i-dine" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1.5-3 4-3 7 0 2 1 3 3 3"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4M4 16h16v3h-3v-3M4 16v3h3v-3"/><circle cx="7.5" cy="13" r=".6"/><circle cx="16.5" cy="13" r=".6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r=".8"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2 13l8-1 4-8h2l-1.5 8H20l2-2h1l-1 4 1 4h-1l-2-2h-5.5L16 20h-2l-4-8-8-1Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/></symbol>
+  <symbol id="i-temple" viewBox="0 0 24 24"><path d="M12 2v3M8 9l4-4 4 4M5 13l7-6 7 6M4 13h16M6 13v8h12v-8M10 21v-4h4v4"/></symbol>
+  <symbol id="i-ele" viewBox="0 0 24 24"><path d="M5 18v-5a6 6 0 0 1 6-6h4a5 5 0 0 1 5 5v6h-3v-3h-6v3H8v-3H6c-1 0-2 .5-2 2v2"/><path d="M5 13c-2 0-3 1.5-3 3.5S3 20 4.5 20"/><circle cx="9" cy="11" r=".6"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16ZM4 20l9-9"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></symbol>
+  <symbol id="i-road" viewBox="0 0 24 24"><path d="M8 3 4 21M16 3l4 18M12 4v3M12 10v3M12 16v3"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></symbol>
+  <symbol id="i-sos" viewBox="0 0 24 24"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17v.5"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></symbol>
+  <symbol id="i-atm" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 9h16l-1-5H5ZM5 9v11h14V9M10 20v-5h4v5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3M7 10.5a1.5 1.5 0 1 0 0 .1"/></symbol>
+  <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4ZM2 10h2M20 10h2M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2"/></symbol>
+  <symbol id="i-pool" viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 14V5a2 2 0 0 1 4 0M16 14V5a2 2 0 0 0-4 0M8 9h8"/></symbol>
+  <symbol id="i-wash" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M7 6.5h2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6ZM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-glass" viewBox="0 0 24 24"><path d="M5 4h14l-7 8ZM12 12v8M8 20h8"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M7 7h6v4H7ZM15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0ZM12 17v4"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8"/></symbol>
+  <symbol id="i-rule" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6Z"/><path d="M9 11h7M9 15h7M9 7h3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="box" id="gGuest">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      <button type="button" data-lang="th" aria-pressed="false">ไทย</button>
+    </div>
+    <span class="mark"><span>D</span></span>
+    <h1 id="gTitle" data-i="hello">Sawasdee Jao!</h1>
+    <p class="guesthi" id="gHi" hidden></p>
+    <p data-i="gLead">Welcome to Doi Days. Please enter the guest code Boat gave you at check-in.</p>
+    <form id="gForm" novalidate>
+      <input id="gate-pin" type="text" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="Guest code" placeholder="0000 0000">
+      <button type="submit" class="btn gold" data-i="gEnter">Enter</button>
+      <p class="gerr" id="gErr" role="alert"></p>
+    </form>
+    <p class="note" style="color:#a99c8a" data-i="gHelp">No code yet? Message Boat on WhatsApp, LINE or WeChat.</p>
+    <div class="em">
+      <a href="https://wa.me/66644049874" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://line.me/ti/p/raNsQ1Kf2P" target="_blank" rel="noopener">LINE</a>
+      <a href="https://u.wechat.com/kGqg2apHEiljg07Ikc4ltXA?s=2" target="_blank" rel="noopener">WeChat</a>
+    </div>
+    <div class="em" style="margin-top:12px">
+      <a href="tel:1669">1669 <span data-i="sAmb" style="margin-inline-start:6px">Ambulance</span></a>
+      <a href="tel:191">191 <span data-i="sPol" style="margin-inline-start:6px">Police</span></a>
+      <a href="tel:1155">1155 <span data-i="sTour" style="margin-inline-start:6px">Tourist police</span></a>
+    </div>
+    <button type="button" class="hostlink" id="gHostBtn">For Host Only · 仅限房东 · สำหรับโฮสต์เท่านั้น</button>
+  </div>
+
+  <div class="box" id="gAdminLogin" hidden>
+    <span class="mark"><span>D</span></span>
+    <span class="hostonly">For Host Only · 仅限房东 · สำหรับโฮสต์เท่านั้น</span>
+    <h1 style="font-size:36px">สำหรับโฮสต์</h1>
+    <p>ใส่รหัสแอดมินของโบ๊ท</p>
+    <form id="aForm" novalidate>
+      <input id="admin-pin" type="password" inputmode="numeric" autocomplete="off" aria-label="รหัสแอดมิน">
+      <button type="submit" class="btn gold">เข้าสู่ระบบ</button>
+      <p class="gerr" id="aErr" role="alert"></p>
+    </form>
+    <div class="guestback">
+      <p>Are you a guest? 您是客人吗？ ถ้าเป็นแขก กดปุ่มนี้</p>
+      <button type="button" class="btn line" data-gback>Guest? Tap here · 我是客人 · แขกกดตรงนี้</button>
+    </div>
+  </div>
+
+  <div class="box" id="gAdmin" hidden>
+    <h1 style="font-size:36px">สร้างรหัสแขก</h1>
+    <p>เลือกวันเช็กอินและวันเช็กเอาต์ รหัสใช้ได้ตั้งแต่วันเช็กอิน จนถึง 12:00 น. ของวันเช็กเอาต์ (เวลาไทย) หลังจากนั้นเข้าเว็บไม่ได้อัตโนมัติ</p>
+    <div class="two">
+      <label>วันเช็กอิน<input type="date" id="a-in"></label>
+      <label>วันเช็กเอาต์<input type="date" id="a-out"></label>
+    </div>
+    <label style="margin-bottom:10px">ชื่อแขก (ภาษาอังกฤษ ไม่ใส่ก็ได้) ใส่แค่ชื่อสั้นๆ เช่น Ms Li ไม่ต้องใส่ชื่อเต็มหรือรายละเอียดการจอง<input type="text" id="a-name" autocomplete="off" style="font-size:16px;letter-spacing:0;text-align:start;margin:4px 0 0"></label>
+    <label style="margin-bottom:14px">ลิงก์เว็บที่ใส่ในข้อความถึงแขก (ใส่ให้แล้ว ไม่ต้องแก้)<input type="url" id="a-link" autocomplete="off" placeholder="https://doidayscnx.github.io/" style="font-size:14px;letter-spacing:0;text-align:start;margin:4px 0 0"></label>
+    <button type="button" class="btn gold" id="aMake">สร้างรหัส</button>
+    <p class="gerr" id="aMakeErr" role="alert"></p>
+    <div class="card2" id="aResult" hidden>
+      <div style="font-size:13px;color:#c9bcaa">รหัสแขก</div>
+      <div class="codeout" id="aCode"></div>
+      <div style="font-size:13px;color:#c9bcaa;margin-bottom:12px" id="aValid"></div>
+      <pre id="aMsg"></pre>
+      <div class="two" style="margin:0">
+        <button type="button" class="btn line small" id="aCopyCode" style="color:#efe6d8">คัดลอกรหัส</button>
+        <button type="button" class="btn line small" id="aCopyMsg" style="color:#efe6d8">คัดลอกข้อความถึงแขก</button>
+      </div>
+      <p class="gerr" id="aCopied" style="color:var(--gold2)"></p>
+    </div>
+    <div class="card2">
+      <div style="font-size:15px;color:#efe6d8;margin-bottom:8px">ขยายเวลาเข้าพัก</div>
+      <label>รหัสแขกเดิม<input id="x-code" type="text" inputmode="numeric" autocomplete="off" maxlength="9" style="font-size:20px;margin:6px 0 8px"></label>
+      <label>วันเช็กเอาต์ใหม่<input type="date" id="x-out"></label>
+      <button type="button" class="btn gold small" id="xMake" style="margin-top:12px">สร้างรหัสใหม่</button>
+      <p class="gerr" id="xErr" role="alert"></p>
+      <div id="xResult" hidden>
+        <div class="codeout" id="xCode"></div>
+        <div style="font-size:13px;color:#c9bcaa;margin-bottom:12px" id="xValid"></div>
+        <pre id="xMsg"></pre>
+        <div class="two" style="margin:0">
+          <button type="button" class="btn line small" id="xCopyCode" style="color:#efe6d8">คัดลอกรหัส</button>
+          <button type="button" class="btn line small" id="xCopyMsg" style="color:#efe6d8">คัดลอกข้อความถึงแขก</button>
+        </div>
+        <p class="gerr" id="xCopied" style="color:var(--gold2)"></p>
+      </div>
+    </div>
+    <div class="card2">
+      <label>เช็กรหัสแขก<input id="a-check" type="text" inputmode="numeric" autocomplete="off" maxlength="9" style="font-size:20px;margin:6px 0 8px"></label>
+      <p id="aCheckOut" style="margin:0;font-size:14px"></p>
+    </div>
+    <div class="two" style="margin-top:18px">
+      <button type="button" class="btn line small" id="aOpen" style="color:#efe6d8">เปิดหน้าเว็บ</button>
+      <button type="button" class="btn line small" id="aLogout" style="color:#efe6d8">ออกจากโหมดโฮสต์</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark"><span>D</span></span><b>Doi Days</b></a>
+    <nav class="top" aria-label="Sections">
+      <a href="#tours" data-i="navTours">Tours</a>
+      <a href="#dining" data-i="navDining">Dining</a>
+      <a href="#cars" data-i="navCars">Car rental</a>
+      <a href="#discover" data-i="navDiscover">Discover</a>
+      <a href="#tips" data-i="navTips">Local tips</a>
+      <a href="#stay" data-i="navStay">Your stay</a>
+      <a href="#nearby" data-i="navNear">Near me</a>
+      <a href="#contact" data-i="navContact">Contact</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" data-lang="th" aria-pressed="false">ไทย</button>
+      </div>
+      <a class="sos" href="#sos">SOS</a>
+    </div>
+  </div>
+</header>
+
+<div id="stayBar" role="status" hidden></div>
+
+<div class="hero" id="top">
+  <img src="img/hero.jpg" alt="Sky lanterns at the Yi Peng festival in Chiang Mai" width="1295" height="678">
+  <div class="wrap">
+    <p class="by" data-i="heroBy">Doi Days · Chiang Mai</p>
+    <h1 class="hello" data-i="hello">Sawasdee Jao!</h1>
+    <p class="guesthi" id="heroHi" hidden></p>
+    <p class="sub" data-i="heroSub">Welcome to Chiang Mai. I'm Boat, your private host. Tours, restaurant bookings, a car and everything about your stay, arranged in one message.</p>
+    <div class="row">
+      <a class="btn gold" href="#tours"><span data-i="ctaTours">Explore tours</span><svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="btn line" href="#contact" data-i="ctaMsg">Message Boat</a>
+    </div>
+  </div>
+</div>
+
+<div class="quick">
+  <div class="wrap">
+    <div class="tiles">
+      <a class="tile" href="#tours"><svg class="i"><use href="#i-mtn"/></svg><span data-i="tTours">Tours</span></a>
+      <a class="tile" href="#dining"><svg class="i"><use href="#i-dine"/></svg><span data-i="tDining">Restaurants</span></a>
+      <a class="tile" href="#cars"><svg class="i"><use href="#i-car"/></svg><span data-i="tCars">Car rental</span></a>
+      <a class="tile" href="#stay"><svg class="i"><use href="#i-home"/></svg><span data-i="tStay">House guide</span></a>
+      <a class="tile" href="#stay" data-open-acc="wifi"><svg class="i"><use href="#i-wifi"/></svg><span>Wi-Fi</span></a>
+      <a class="tile" href="#stay" data-open-acc="airport"><svg class="i"><use href="#i-plane"/></svg><span data-i="tAirport">Airport pickup</span></a>
+      <a class="tile" href="#tips"><svg class="i"><use href="#i-temple"/></svg><span data-i="tTips">Local tips</span></a>
+      <a class="tile" href="#nearby"><svg class="i"><use href="#i-target"/></svg><span data-i="tNear">Near me</span></a>
+      <a class="tile red" href="#sos"><svg class="i"><use href="#i-sos"/></svg><span data-i="tSos">Emergency</span></a>
+    </div>
+  </div>
+</div>
+
+<section id="tours">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 data-i="toursH">Chiang Mai tours</h2>
+        <p class="lead" data-i="toursLead">The trips guests love most, from elephant sanctuaries to mountain temples. Choose a program and send a request. Boat books it with a trusted tour company and sends your confirmation.</p>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="tourGrid"></div>
+    <p class="note" style="margin-top:18px" data-i="toursNote">Prices and some pickup times are confirmed by Boat when you book.</p>
+  </div>
+</section>
+
+<div class="chain"></div>
+<section id="dining" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 data-i="diningH">Restaurant bookings</h2>
+        <p class="lead" data-i="diningLead">Boat's favourite places to eat around Chiang Mai. Pick one, or ask Boat to book any restaurant you have in mind.</p>
+      </div>
+      <button type="button" class="btn dark" data-req="dining" data-i="diningBtn">Ask Boat to book a table</button>
+    </div>
+    <div class="grid" id="dineGrid"></div>
+  </div>
+</section>
+
+<section id="cars">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 data-i="carsH">Car rental</h2>
+        <p class="lead" data-i="carsLead">Prefer to explore on your own? Choose a car and your dates, and Boat will arrange the rental and delivery to the villa.</p>
+      </div>
+      <button type="button" class="btn dark" data-req="car" data-i="carsBtn">Request a car</button>
+    </div>
+    <div class="grid" id="carGrid"></div>
+  </div>
+</section>
+
+<div class="chain"></div>
+<section id="discover" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 data-i="discH">Discover Chiang Mai</h2>
+        <p class="lead" data-i="discLead">The old capital of the Lanna kingdom: golden temples, mountain air, night markets and some of the best food in Thailand.</p>
+      </div>
+    </div>
+    <div class="places" id="places"></div>
+    <details class="credits">
+      <summary data-i="credits">Photo credits</summary>
+      <ul id="creditList"></ul>
+    </details>
+  </div>
+</section>
+
+<section id="tips">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 data-i="tipsH">Local tips</h2>
+        <p class="lead" data-i="tipsLead">A few things that make a trip to Chiang Mai easier: temple manners, a little Thai, getting around and the seasons.</p>
+      </div>
+    </div>
+    <div class="tips" id="tipsGrid"></div>
+  </div>
+</section>
+
+<section id="stay">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 data-i="stayH">Your stay</h2>
+        <p class="lead" data-i="stayLead">Your villa for this trip is Tumi Pool Villa. Everything about the house is here. If anything is unclear, message Boat any time.</p>
+      </div>
+    </div>
+    <div class="stay">
+      <figure>
+        <img src="img/villa.jpg" alt="Master bedroom with a high ceiling, round daybed and balcony" width="900" height="701" loading="lazy">
+        <figcaption data-i="villaCap">The master bedroom</figcaption>
+        <div class="facts">
+          <div><b>15:00</b><span data-i="fIn">Check-in</span></div>
+          <div><b>12:00</b><span data-i="fOut">Check-out</span></div>
+          <div><b>29–31°C</b><span data-i="fPool">Heated pool</span></div>
+        </div>
+      </figure>
+      <div class="acc" id="acc"></div>
+    </div>
+  </div>
+</section>
+
+<div class="chain"></div>
+<section id="nearby" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 data-i="nearH">Near me</h2>
+        <p class="lead" data-i="nearLead">Tap a place to open Google Maps and see what's closest to you right now. Allow location if your phone asks.</p>
+      </div>
+    </div>
+    <div class="near" id="near"></div>
+  </div>
+</section>
+
+<div class="chain"></div>
+<section id="sos">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 data-i="sosH">Emergency</h2>
+        <p class="lead" data-i="sosLead">Tap a number to call. For anything at the house, call Boat first.</p>
+      </div>
+    </div>
+    <div class="sosgrid">
+      <a class="call" href="tel:1669"><b>1669</b><span data-i="sAmb">Ambulance</span></a>
+      <a class="call" href="tel:191"><b>191</b><span data-i="sPol">Police</span></a>
+      <a class="call" href="tel:1155"><b>1155</b><span data-i="sTour">Tourist police</span><small data-i="sTourEn">English spoken</small></a>
+      <a class="call" href="tel:199"><b>199</b><span data-i="sFire">Fire</span></a>
+      <a class="call host" href="tel:+66644049874"><b>064 404 9874</b><span data-i="sBoat">Call Boat, your host</span></a>
+    </div>
+    <p class="note" style="margin-top:12px" data-i="sosNote">Villa manager hotline: coming soon.</p>
+    <p style="margin-top:22px"><a class="btn line small" href="#nearby"><svg class="i"><use href="#i-target"/></svg><span data-i="nearSos">Hospitals, pharmacies and more near you</span></a></p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 data-i="contactH">Message Boat any time</h2>
+        <p class="lead" data-i="contactLead">Scan a QR code or tap a button to open the app. Day or night, I'm here to help.</p>
+      </div>
+    </div>
+    <div class="cgrid">
+      <div class="cc">
+        <h3>WhatsApp</h3><div class="id">+66 64 404 9874</div>
+        <img class="qr" src="img/qr-whatsapp.png" alt="WhatsApp QR code" width="420" height="420" loading="lazy">
+        <a class="btn gold small" href="https://wa.me/66644049874" target="_blank" rel="noopener" data-i="openWa">Open WhatsApp</a>
+      </div>
+      <div class="cc">
+        <h3>LINE</h3><div class="id">ID: boat_acp</div>
+        <img class="qr" src="img/qr-line.png" alt="LINE QR code" width="420" height="420" loading="lazy">
+        <a class="btn gold small" href="https://line.me/ti/p/raNsQ1Kf2P" target="_blank" rel="noopener" data-i="openLine">Add on LINE</a>
+      </div>
+      <div class="cc">
+        <h3>WeChat</h3><div class="id">ID: boat_acp</div>
+        <img class="qr" src="img/qr-wechat.png" alt="WeChat QR code" width="420" height="420" loading="lazy">
+        <a class="btn gold small" href="https://u.wechat.com/kGqg2apHEiljg07Ikc4ltXA?s=2" target="_blank" rel="noopener" data-i="openWc">Add on WeChat</a>
+      </div>
+      <div class="cc">
+        <h3 data-i="phoneH">Phone</h3><div class="id">064 404 9874</div>
+        <p style="color:#c9bcaa;font-size:14px;margin:0" data-i="phoneTxt">From outside Thailand, dial +66 64 404 9874.</p>
+        <a class="btn line small" href="tel:+66644049874" data-i="callBoat">Call Boat</a>
+      </div>
+    </div>
+    <div class="mapl"><a class="btn line" href="https://maps.app.goo.gl/3rohR9A6nWX7HTSXA" target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg><span data-i="mapBtn">Villa location on Google Maps</span></a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>Doi Days</b> · <span data-i="footHost">Your host: Boat (Achitpol Uthairoek)</span></span>
+    <span><a href="#top" style="color:var(--gold2)" data-i="top">Back to top</a> · <button type="button" id="hostOpen" style="background:none;border:0;color:#8f8272;font:inherit;cursor:pointer;min-height:44px;text-decoration:underline">For Host Only · 仅限房东 · สำหรับโฮสต์เท่านั้น</button></span>
+  </div>
+</footer>
+
+<button type="button" class="fab" data-req="service"><svg class="i"><use href="#i-chat"/></svg><span data-i="fab">Request</span></button>
+
+<nav class="tabbar" aria-label="Menu">
+  <a href="#top" class="on"><svg class="i"><use href="#i-home"/></svg><span data-i="bHome">Home</span></a>
+  <a href="#tours"><svg class="i"><use href="#i-mtn"/></svg><span data-i="navTours">Tours</span></a>
+  <a href="#dining"><svg class="i"><use href="#i-dine"/></svg><span data-i="bDining">Dining</span></a>
+  <a href="#cars"><svg class="i"><use href="#i-car"/></svg><span data-i="bCars">Cars</span></a>
+  <a href="#stay"><svg class="i"><use href="#i-key"/></svg><span data-i="bStay">Stay</span></a>
+  <a href="#contact"><svg class="i"><use href="#i-chat"/></svg><span data-i="bChat">Chat</span></a>
+</nav>
+
+<!-- tour detail -->
+<div class="sheet" id="tourSheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="tsTitle">
+    <button type="button" class="x" data-close aria-label="Close">×</button>
+    <div class="pic" id="tsPic"></div>
+    <div class="in">
+      <h3 id="tsTitle" style="font-size:28px"></h3>
+      <p id="tsDesc" style="color:var(--soft)"></p>
+      <ul class="list" id="tsHigh"></ul>
+      <div id="tsCoBlock">
+        <strong data-i="chooseCo">Choose a tour company</strong>
+        <p class="note" style="margin:4px 0 0" data-i="coHelp">Each company runs this tour a little differently. Tick up to 3 to compare them side by side.</p>
+        <div class="cos" id="tsCos"></div>
+        <button type="button" class="btn line small" id="tsCmp" style="width:100%;margin-bottom:8px" data-i="compare">Compare companies</button>
+        <p class="note" id="tsAsof" style="margin:0 0 18px"></p>
+      </div>
+      <strong data-i="chooseProg">Choose a program</strong>
+      <div class="opts" id="tsProgs"></div>
+      <strong data-i="chooseType" id="tsTypeH">Join or private</strong>
+      <div class="opts" id="tsTypes"></div>
+      <p class="warn" id="tsWarn"></p>
+      <button type="button" class="btn gold" id="tsBook" style="width:100%" data-i="bookTour">Book this tour</button>
+    </div>
+  </div>
+</div>
+
+<!-- compare companies -->
+<div class="sheet" id="cmpSheet" hidden>
+  <div class="panel wide" role="dialog" aria-modal="true" aria-labelledby="cmpTitle">
+    <button type="button" class="x" data-cmpback aria-label="Back" style="background:var(--panel);color:var(--ink)">×</button>
+    <div class="in">
+      <h3 id="cmpTitle" style="font-size:26px;padding-inline-end:48px"></h3>
+      <p class="note" id="cmpSub" style="font-size:14px"></p>
+      <div class="tblwrap"><table class="cmp" id="cmpTbl"></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- request form -->
+<div class="sheet" id="reqSheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="rqTitle">
+    <button type="button" class="x" data-close aria-label="Close" style="background:var(--panel);color:var(--ink)">×</button>
+    <div class="in">
+      <h3 id="rqTitle" style="font-size:28px;padding-inline-end:48px"></h3>
+      <p class="note" id="rqSub" style="font-size:14px;margin-bottom:16px"></p>
+      <form id="rq" novalidate>
+        <input type="hidden" id="rq-kind" value="tour">
+        <div class="g gc full" data-g="tour" style="display:contents">
+          <label class="full"><span data-i="lTour">Tour</span><select id="rq-tour"></select></label>
+          <label class="full"><span data-i="lCo">Tour company</span><select id="rq-co"></select></label>
+          <label><span data-i="lProg">Program</span><select id="rq-prog"></select></label>
+          <label><span data-i="lType">Join or private</span><select id="rq-type"></select></label>
+        </div>
+        <div class="g gc full" data-g="dining" style="display:contents">
+          <label class="full"><span data-i="lRest">Restaurant</span><select id="rq-rest"></select></label>
+        </div>
+        <div class="g gc full" data-g="service" style="display:contents">
+          <label class="full"><span data-i="lSvc">What do you need?</span><select id="rq-svc"></select></label>
+        </div>
+        <div class="g gc full" data-g="car" style="display:contents">
+          <label class="full"><span data-i="lCar">Car</span><select id="rq-car"></select></label>
+        </div>
+        <label class="g" data-g="tour dining car"><span id="lDate" data-i="lDate">Date</span><input type="date" id="rq-date"></label>
+        <label><span id="lTime" data-i="lTime">Preferred time</span><input type="time" id="rq-time"></label>
+        <label class="g" data-g="car"><span data-i="lDate2">Return date</span><input type="date" id="rq-date2"></label>
+        <label class="g" data-g="tour dining"><span data-i="lAdults">Adults</span><input type="number" id="rq-adults" min="1" max="30" value="2" inputmode="numeric"></label>
+        <label class="g" data-g="tour dining"><span data-i="lKids">Children</span><input type="number" id="rq-kids" min="0" max="20" value="0" inputmode="numeric"></label>
+        <label class="full"><span data-i="lName">Full name (as on passport)</span><input type="text" id="rq-name" autocomplete="name"></label>
+        <label class="full"><span data-i="lContact">Your phone, WhatsApp, LINE or WeChat ID</span><input type="text" id="rq-contact" autocomplete="tel"></label>
+        <label class="full g" data-g="tour car"><span data-i="lPickup">Pickup point</span><input type="text" id="rq-pickup" value="Tumi Pool Villa"></label>
+        <label class="full g" data-g="tour"><span data-i="lPay">How will you pay?</span><select id="rq-pay"></select></label>
+        <p class="note full g" data-g="tour" id="rqPayNote" style="margin:-6px 0 0"></p>
+        <label class="full"><span data-i="lNotes">Notes (children's ages, allergies, anything else)</span><textarea id="rq-notes"></textarea></label>
+        <p class="err" id="rqErr" role="alert"></p>
+      </form>
+      <div class="out">
+        <pre id="rqMsg"></pre>
+        <div class="send">
+          <a class="btn gold" id="sendWa" href="https://wa.me/66644049874" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn line" id="sendLine" href="https://line.me/ti/p/raNsQ1Kf2P" target="_blank" rel="noopener">LINE</a>
+          <a class="btn line" id="sendWc" href="https://u.wechat.com/kGqg2apHEiljg07Ikc4ltXA?s=2" target="_blank" rel="noopener">WeChat</a>
+          <a class="btn line" id="sendMail" href="#">Email</a>
+        </div>
+        <p class="ok" id="rqOk" aria-live="polite"></p>
+        <p class="note" style="color:#b9ac9a;margin:6px 0 0" data-i="sendHelp">WhatsApp opens with your request ready to send. For LINE and WeChat, the request is copied first: open the chat with Boat and paste it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data/companies.js"></script>
+<script>
+{
+const WA = "66644049874";
+const SITE_URL = "https://doidayscnx.github.io/";
+// Web3Forms sends booking requests to Boat's email (this key is meant to be public)
+const W3F_KEY = "3c68a30b-ed14-4ad3-9e05-56c525a644c0";
+// Boat's booking email. Put the address between the quotes, e.g. "name@gmail.com".
+// While it is empty, the Email button shows "coming soon" and sends nothing.
+const EMAIL = "boat.doidays@hotmail.com";
+const L3 = (en, zh, th) => ({ en, zh, th });
+
+/* ---------- static text ---------- */
+const S = {
+  chooseCo: L3("Choose a tour company", "选择旅行社", "เลือกบริษัททัวร์"),
+  coHelp: L3("Each company runs this tour a little differently. Tick up to 3 to compare them side by side.", "每家旅行社的行程略有不同。最多勾选 3 家，即可并排比较。", "แต่ละบริษัทจัดทัวร์ไม่เหมือนกัน ติ๊กได้สูงสุด 3 บริษัทเพื่อเปรียบเทียบกัน"),
+  compare: L3("Compare companies", "比较旅行社", "เปรียบเทียบบริษัท"),
+  lCo: L3("Tour company", "旅行社", "บริษัททัวร์"),
+  lPay: L3("How will you pay?", "付款方式", "จ่ายเงินแบบไหน"),
+  navTours: L3("Tours", "旅游行程", "ทัวร์"),
+  navDining: L3("Dining", "餐厅", "ร้านอาหาร"),
+  navCars: L3("Car rental", "租车", "เช่ารถ"),
+  navDiscover: L3("Discover", "探索清迈", "เที่ยวเชียงใหม่"),
+  navStay: L3("Your stay", "入住指南", "คู่มือเข้าพัก"),
+  navContact: L3("Contact", "联系", "ติดต่อ"),
+  heroBy: L3("Doi Days · Chiang Mai", "Doi Days · 清迈", "Doi Days · เชียงใหม่"),
+  hello: L3("Sawasdee Jao!", "Sawasdee Jao!", "สวัสดีเจ้า!"),
+  heroSub: L3("Welcome to Chiang Mai. I'm Boat, your private host. Tours, restaurant bookings, a car and everything about your stay, arranged in one message.",
+    "欢迎来到清迈！我是您的专属管家 Boat。旅游行程、餐厅预订、租车以及入住期间的一切事务，只需发一条消息，我来为您安排。",
+    "ยินดีต้อนรับสู่เชียงใหม่ ผมโบ๊ท โฮสต์ส่วนตัวของคุณ ทัวร์ จองร้านอาหาร เช่ารถ และทุกเรื่องระหว่างเข้าพัก ส่งข้อความเดียว ผมจัดการให้"),
+  ctaTours: L3("Explore tours", "查看行程", "ดูทัวร์"),
+  ctaMsg: L3("Message Boat", "联系 Boat", "ทักโบ๊ท"),
+  tTours: L3("Tours", "旅游行程", "ทัวร์"),
+  tDining: L3("Restaurants", "餐厅预订", "จองร้านอาหาร"),
+  tCars: L3("Car rental", "租车", "เช่ารถ"),
+  tStay: L3("House guide", "房屋指南", "คู่มือบ้าน"),
+  tAirport: L3("Airport pickup", "机场接送", "รับส่งสนามบิน"),
+  tChat: L3("Chat with Boat", "联系 Boat", "แชตกับโบ๊ท"),
+  tSos: L3("Emergency", "紧急求助", "ฉุกเฉิน"),
+  toursH: L3("Chiang Mai tours", "清迈旅游行程", "ทัวร์เชียงใหม่"),
+  toursLead: L3("The trips guests love most, from elephant sanctuaries to mountain temples. Choose a program and send a request. Boat books it with a trusted tour company and sends your confirmation.",
+    "精选最受欢迎的清迈行程，从大象保护营到山顶寺庙。选择行程并发送预订请求，Boat 会通过可靠的旅行社为您预订，并发送确认单给您。",
+    "ทริปที่แขกชอบที่สุด ตั้งแต่ปางช้างถึงวัดบนดอย เลือกโปรแกรมแล้วส่งคำขอจอง โบ๊ทจะจองกับบริษัททัวร์ที่ไว้ใจได้ และส่งใบยืนยันให้คุณ"),
+  toursNote: L3("Prices and some pickup times are confirmed by Boat when you book.", "价格及部分接送时间将在预订时由 Boat 确认。", "ราคาและเวลารับของบางทัวร์ โบ๊ทจะยืนยันให้ตอนจอง"),
+  diningH: L3("Restaurant bookings", "餐厅预订", "จองร้านอาหาร"),
+  diningLead: L3("Boat's favourite places to eat around Chiang Mai. Pick one, or ask Boat to book any restaurant you have in mind.",
+    "Boat 推荐的清迈美食餐厅。您可以从中选择，也可以请 Boat 为您预订任何想去的餐厅。",
+    "ร้านอาหารที่โบ๊ทแนะนำในเชียงใหม่ เลือกร้านที่ชอบ หรือให้โบ๊ทจองร้านที่คุณอยากไปก็ได้"),
+  diningBtn: L3("Ask Boat to book a table", "请 Boat 订位", "ให้โบ๊ทจองโต๊ะ"),
+  carsH: L3("Car rental", "租车", "เช่ารถ"),
+  carsLead: L3("Prefer to explore on your own? Choose a car and your dates, and Boat will arrange the rental and delivery to the villa.",
+    "想自驾游览？选择车型和日期，Boat 会为您安排租车并送车到别墅。",
+    "อยากขับเที่ยวเอง เลือกรถและวันที่ แล้วโบ๊ทจะจัดการเช่ารถและส่งรถถึงวิลล่าให้"),
+  carsBtn: L3("Request a car", "申请租车", "ขอเช่ารถ"),
+  discH: L3("Discover Chiang Mai", "探索清迈", "เที่ยวเชียงใหม่"),
+  discLead: L3("The old capital of the Lanna kingdom: golden temples, mountain air, night markets and some of the best food in Thailand.",
+    "清迈是兰纳王国的古都：金色寺庙、清新的山间空气、热闹的夜市，还有泰国数一数二的美食。",
+    "เมืองหลวงเก่าของอาณาจักรล้านนา มีวัดสีทอง อากาศบนดอย ตลาดกลางคืน และอาหารอร่อยที่สุดแห่งหนึ่งของไทย"),
+  credits: L3("Photo credits", "图片来源", "ที่มาของภาพ"),
+  stayH: L3("Your stay", "入住指南", "คู่มือการเข้าพัก"),
+  stayLead: L3("Your villa for this trip is Tumi Pool Villa. Everything about the house is here. If anything is unclear, message Boat any time.",
+    "您本次入住的别墅是 Tumi Pool Villa。房屋的所有信息都在这里，如有任何疑问，请随时联系 Boat。",
+    "วิลล่าที่คุณพักครั้งนี้คือ Tumi Pool Villa ข้อมูลการใช้บ้านทั้งหมดอยู่ที่นี่ ถ้ามีอะไรไม่เข้าใจ ทักโบ๊ทได้ตลอดเวลา"),
+  villaCap: L3("The master bedroom", "主卧室", "ห้องนอนใหญ่"),
+  fIn: L3("Check-in", "入住", "เช็กอิน"),
+  fOut: L3("Check-out", "退房", "เช็กเอาต์"),
+  fPool: L3("Heated pool", "恒温泳池", "สระน้ำอุ่น"),
+  sosH: L3("Emergency", "紧急求助", "เบอร์ฉุกเฉิน"),
+  sosLead: L3("Tap a number to call. For anything at the house, call Boat first.", "点击号码即可拨打。房屋相关问题请先联系 Boat。", "แตะที่เบอร์เพื่อโทรได้ทันที เรื่องในบ้าน โทรหาโบ๊ทก่อน"),
+  sAmb: L3("Ambulance", "急救车", "รถพยาบาล"),
+  sPol: L3("Police", "报警", "ตำรวจ"),
+  sTour: L3("Tourist police", "旅游警察", "ตำรวจท่องเที่ยว"),
+  sTourEn: L3("English spoken", "可讲英语", "พูดภาษาอังกฤษได้"),
+  sFire: L3("Fire", "火警", "ดับเพลิง"),
+  sBoat: L3("Call Boat, your host", "致电管家 Boat", "โทรหาโบ๊ท โฮสต์ของคุณ"),
+  sosNote: L3("Villa manager hotline: coming soon.", "别墅经理热线：即将公布。", "สายด่วนผู้จัดการวิลล่า: เร็วๆ นี้"),
+  nearH: L3("Near me", "我附近", "ใกล้ฉัน"),
+  navNear: L3("Near me", "附近", "ใกล้ฉัน"),
+  tNear: L3("Near me", "附近", "ใกล้ฉัน"),
+  nearLead: L3("Tap a place to open Google Maps and see what's closest to you right now. Allow location if your phone asks.", "点击即可在 Google 地图中查看离您最近的地点。如手机询问，请允许使用位置信息。", "กดเพื่อเปิด Google Maps ดูว่าที่ไหนใกล้คุณที่สุดตอนนี้ ถ้ามือถือถาม ให้กดอนุญาตตำแหน่ง"),
+  nearSos: L3("Hospitals, pharmacies and more near you", "附近的医院、药店等", "โรงพยาบาล ร้านขายยา และที่อื่นๆ ใกล้คุณ"),
+  contactH: L3("Message Boat any time", "随时联系 Boat", "ทักโบ๊ทได้ตลอดเวลา"),
+  contactLead: L3("Scan a QR code or tap a button to open the app. Day or night, I'm here to help.", "扫描二维码或点击按钮即可打开应用。无论白天黑夜，我都在。", "สแกน QR หรือกดปุ่มเพื่อเปิดแอป ไม่ว่ากลางวันหรือกลางคืน ผมพร้อมช่วยเสมอ"),
+  openWa: L3("Open WhatsApp", "打开 WhatsApp", "เปิด WhatsApp"),
+  openLine: L3("Add on LINE", "添加 LINE 好友", "แอดเพื่อนใน LINE"),
+  openWc: L3("Add on WeChat", "添加微信好友", "แอดเพื่อนใน WeChat"),
+  phoneH: L3("Phone", "电话", "โทรศัพท์"),
+  phoneTxt: L3("From outside Thailand, dial +66 64 404 9874.", "从泰国境外拨打：+66 64 404 9874。", "โทรจากต่างประเทศ กด +66 64 404 9874"),
+  callBoat: L3("Call Boat", "致电 Boat", "โทรหาโบ๊ท"),
+  mapBtn: L3("Villa location on Google Maps", "在 Google 地图查看别墅位置", "ดูตำแหน่งวิลล่าใน Google Maps"),
+  footHost: L3("Your host: Boat (Achitpol Uthairoek)", "您的管家：Boat（Achitpol Uthairoek）", "โฮสต์ของคุณ: โบ๊ท (อชิตพล อุทัยฤกษ์)"),
+  top: L3("Back to top", "返回顶部", "กลับด้านบน"),
+  bHome: L3("Home", "首页", "หน้าแรก"),
+  bDining: L3("Dining", "餐厅", "ร้านอาหาร"),
+  bCars: L3("Cars", "租车", "เช่ารถ"),
+  bStay: L3("Stay", "入住", "เข้าพัก"),
+  bChat: L3("Chat", "联系", "แชต"),
+  chooseProg: L3("Choose a program", "选择行程", "เลือกโปรแกรม"),
+  chooseType: L3("Join or private", "拼团或包团", "จอยทริปหรือไพรเวท"),
+  bookTour: L3("Book this tour", "预订此行程", "จองทัวร์นี้"),
+  lTour: L3("Tour", "行程", "ทัวร์"),
+  lProg: L3("Program", "时段", "โปรแกรม"),
+  lType: L3("Join or private", "拼团或包团", "จอยหรือไพรเวท"),
+  lRest: L3("Restaurant", "餐厅", "ร้านอาหาร"),
+  lCar: L3("Car", "车型", "รถ"),
+  lDate: L3("Date", "日期", "วันที่"),
+  lTime: L3("Preferred time", "希望时间", "เวลาที่สะดวก"),
+  lDate2: L3("Return date", "还车日期", "วันคืนรถ"),
+  lAdults: L3("Adults", "成人", "ผู้ใหญ่"),
+  lKids: L3("Children", "儿童", "เด็ก"),
+  lName: L3("Full name (as on passport)", "姓名（与护照一致）", "ชื่อ-นามสกุล (ตามพาสปอร์ต)"),
+  lContact: L3("Your phone, WhatsApp, LINE or WeChat ID", "您的电话、WhatsApp、LINE 或微信号", "เบอร์โทร หรือไอดี WhatsApp, LINE, WeChat ของคุณ"),
+  lPickup: L3("Pickup point", "接送地点", "จุดรับ"),
+  lNotes: L3("Notes (children's ages, allergies, anything else)", "备注（儿童年龄、过敏或其他需求）", "หมายเหตุ (อายุเด็ก อาหารที่แพ้ หรืออื่นๆ)"),
+  tTips: L3("Local tips", "旅行贴士", "เคล็ดลับเที่ยว"),
+  navTips: L3("Local tips", "旅行贴士", "เคล็ดลับเที่ยว"),
+  tipsH: L3("Local tips", "旅行贴士", "เคล็ดลับเที่ยวเชียงใหม่"),
+  tipsLead: L3("A few things that make a trip to Chiang Mai easier: temple manners, a little Thai, getting around and the seasons.", "让清迈之旅更顺利的小贴士：寺庙礼仪、简单泰语、出行方式和季节气候。", "เรื่องที่ช่วยให้เที่ยวเชียงใหม่ง่ายขึ้น มารยาทในวัด ภาษาไทยง่ายๆ การเดินทาง และฤดูกาล"),
+  fab: L3("Request", "提出需求", "ขอบริการ"),
+  lSvc: L3("What do you need?", "您需要什么？", "ต้องการอะไร"),
+  gLead: L3("Welcome to Doi Days. Please enter the guest code Boat gave you at check-in.", "欢迎来到 Doi Days。请输入 Boat 在入住时提供给您的访客密码。", "ยินดีต้อนรับสู่ Doi Days กรุณาใส่รหัสแขกที่โบ๊ทให้ไว้ตอนเช็กอิน"),
+  gEnter: L3("Enter", "进入", "เข้าสู่เว็บไซต์"),
+  gHelp: L3("No code yet? Message Boat on WhatsApp, LINE or WeChat.", "还没有密码？请通过 WhatsApp、LINE 或微信联系 Boat。", "ยังไม่มีรหัส ทักโบ๊ททาง WhatsApp, LINE หรือ WeChat ได้เลย"),
+  gBad: L3("That code doesn't work. Please check it, or message Boat.", "密码无效，请检查后重试，或联系 Boat。", "รหัสนี้ใช้ไม่ได้ กรุณาตรวจสอบอีกครั้ง หรือทักโบ๊ท"),
+  gEarly: L3("This code starts working on your check-in day.", "此密码将于您的入住当天开始生效。", "รหัสนี้จะใช้ได้ตั้งแต่วันเช็กอินของคุณ"),
+  gOver: L3("This code has ended because your stay is over. Thank you for staying with us!", "您的入住已结束，此密码已失效。感谢您的光临！", "รหัสนี้หมดอายุแล้ว เพราะการเข้าพักสิ้นสุดแล้ว ขอบคุณที่มาพักกับเรา"),
+  sendHelp: L3("WhatsApp opens with your request ready to send. For LINE and WeChat, the request is copied first: open the chat with Boat and paste it.",
+    "点击 WhatsApp 会自动填好请求内容，直接发送即可。选择 LINE 或微信时，请求内容会先被复制，请打开与 Boat 的对话并粘贴发送。",
+    "กด WhatsApp ข้อความคำขอจะพิมพ์ไว้ให้ กดส่งได้เลย ส่วน LINE และ WeChat ระบบจะคัดลอกข้อความไว้ก่อน เปิดแชตกับโบ๊ทแล้ววางข้อความได้เลย")
+};
+
+/* ---------- data ---------- */
+const CATS = [
+  { id: "", n: L3("All", "全部", "ทั้งหมด") },
+  { id: "nature", n: L3("Elephants & nature", "大象与自然", "ช้างและธรรมชาติ") },
+  { id: "culture", n: L3("Temples & culture", "寺庙与文化", "วัดและวัฒนธรรม") },
+  { id: "mountain", n: L3("Mountains & waterfalls", "高山与瀑布", "ดอยและน้ำตก") },
+  { id: "food", n: L3("Food", "美食", "อาหาร") },
+  { id: "adventure", n: L3("Adventure", "冒险体验", "ผจญภัย") },
+  { id: "spa", n: L3("Massage & spa", "按摩与水疗", "นวดและสปา") },
+  { id: "evening", n: L3("Evening", "夜间行程", "ช่วงค่ำ") },
+  { id: "daytrip", n: L3("Day trips", "一日游", "ทริปต่างอำเภอ") }
+];
+const P = {
+  am: L3("Half day, morning", "半日游（上午）", "ครึ่งวันเช้า"),
+  pm: L3("Half day, afternoon", "半日游（下午）", "ครึ่งวันบ่าย"),
+  full: L3("Full day", "一日游", "เต็มวัน"),
+  eve: L3("Evening", "晚间", "ช่วงค่ำ"),
+  morning: L3("Morning class", "上午课程", "คลาสเช้า"),
+  evening: L3("Evening class", "晚间课程", "คลาสเย็น")
+};
+const ASK = L3("Confirmed by Boat when booking", "预订时由 Boat 确认", "โบ๊ทยืนยันเวลาตอนจอง");
+// pick: pickup window per program id ("" = confirmed by Boat)
+const TOURS = [
+  { id: "elephant", cat: "nature", img: "elephant", icon: "i-ele",
+    n: L3("Elephant sanctuaries", "大象保护营", "ปางช้าง"),
+    d: L3("Spend time with elephants in the forest: prepare their food, feed them, walk and bathe with them. Each sanctuary has its own rules, so compare them below.",
+      "在森林中与大象相处：准备食物、喂食、散步和一起洗澡。各保护营规定不同，可在下方比较。",
+      "ใช้เวลากับช้างในป่า เตรียมอาหาร ป้อนอาหาร เดินเล่น และอาบน้ำกับช้าง แต่ละที่มีกฎต่างกัน เปรียบเทียบได้ด้านล่าง"),
+    h: [L3("Riding, bathing and feeding differ by sanctuary", "骑象、洗澡、喂食规定因营地而异", "ขี่ช้าง อาบน้ำ ป้อนอาหาร แต่ละที่ไม่เหมือนกัน")],
+    progs: [["am", "07:00–07:30"], ["pm", ""], ["full", "07:00–07:30"]] },
+  { id: "cooking", cat: "food", img: "", icon: "i-pot",
+    n: L3("Thai cooking class", "泰式烹饪课", "คลาสทำอาหารไทย"),
+    d: L3("Shop for ingredients at a local market with your chef, then cook and eat classic Thai and northern dishes.",
+      "跟随厨师到当地市场采购食材，然后亲手烹制并品尝经典泰式及泰北菜肴。",
+      "เดินตลาดเลือกวัตถุดิบกับเชฟ แล้วลงมือทำอาหารไทยและอาหารเหนือ ทำเสร็จกินเองเลย"),
+    h: [L3("Local market visit", "参观当地市场", "เดินตลาดท้องถิ่น")],
+    progs: [["morning", "08:00–08:30"], ["evening", ""]] },
+  { id: "temples", cat: "culture", img: "phrasingh", icon: "i-temple",
+    n: L3("Old City temples", "古城寺庙之旅", "วัดในเมืองเก่า"),
+    d: L3("The great temples inside the old city walls, including Wat Phra Singh and Wat Chedi Luang, with a local guide.",
+      "在当地导游带领下参观古城墙内的重要寺庙，包括帕辛寺和契迪龙寺。",
+      "เที่ยววัดสำคัญในเขตกำแพงเมืองเก่า เช่น วัดพระสิงห์ และวัดเจดีย์หลวง พร้อมไกด์ท้องถิ่น"),
+    h: [L3("Lanna temple architecture", "兰纳风格寺庙建筑", "สถาปัตยกรรมวัดล้านนา")],
+    progs: [["am", ""], ["pm", ""]] },
+  { id: "suthep", cat: "culture", img: "doisuthep", icon: "i-temple",
+    n: L3("Doi Suthep and Doi Pui Hmong village", "素贴山双龙寺与蒲屏苗族村", "ดอยสุเทพและหมู่บ้านม้งดอยปุย"),
+    d: L3("Climb to the golden chedi of Wat Phra That Doi Suthep for views over the city, then visit the Hmong village of Doi Pui.",
+      "登上素贴山双龙寺的金色佛塔俯瞰清迈全城，随后游览蒲屏山的苗族村落。",
+      "ขึ้นไหว้พระธาตุดอยสุเทพ ชมวิวเมืองเชียงใหม่ แล้วแวะหมู่บ้านม้งดอยปุย"),
+    h: [L3("City views from the temple terrace", "寺庙平台俯瞰城市", "ชมวิวเมืองจากลานวัด")],
+    progs: [["am", ""], ["pm", ""]] },
+  { id: "inthanon", cat: "mountain", img: "inthanon", icon: "i-mtn",
+    n: L3("Doi Inthanon National Park", "茵他侬山国家公园", "อุทยานแห่งชาติดอยอินทนนท์"),
+    d: L3("Thailand's highest mountain: the royal twin pagodas, Wachirathan waterfall and cool cloud-forest trails.",
+      "泰国最高峰：双皇塔、瓦契拉坦瀑布，以及凉爽的云雾森林步道。",
+      "ยอดเขาสูงที่สุดในไทย พระมหาธาตุคู่ น้ำตกวชิรธาร และเส้นทางเดินป่าอากาศเย็น"),
+    h: [L3("Bring a light jacket: it is cool at the top", "山顶气温较低，请带薄外套", "พกเสื้อกันหนาวบางๆ ไปด้วย ข้างบนอากาศเย็น")],
+    progs: [["full", ""]] },
+  { id: "sticky", cat: "mountain", img: "", icon: "i-water",
+    n: L3("Bua Tong Sticky Waterfall", "Bua Tong 粘粘瀑布", "น้ำตกบัวตอง (น้ำตกเดินได้)"),
+    d: L3("A limestone waterfall you can climb up on foot, with the clear blue spring of Chet Si nearby.",
+      "可以徒步向上攀爬的石灰岩瀑布，附近还有清澈湛蓝的七彩泉。",
+      "น้ำตกหินปูนที่เดินขึ้นได้ ใกล้ๆ มีน้ำพุเจ็ดสีน้ำใสสีฟ้า"),
+    h: [L3("Wear clothes that can get wet", "请穿着可以弄湿的衣服", "ใส่ชุดที่เปียกน้ำได้")],
+    progs: [["am", ""], ["pm", ""]] },
+  { id: "maekampong", cat: "mountain", img: "", icon: "i-cup",
+    n: L3("Mae Kampong mountain village", "湄康蓬山村", "หมู่บ้านแม่กำปอง"),
+    d: L3("A quiet village in the hills, known for its coffee, waterfall and wooden houses in the forest.",
+      "一座宁静的山间村落，以咖啡、瀑布和林间木屋闻名。",
+      "หมู่บ้านเงียบสงบบนดอย ขึ้นชื่อเรื่องกาแฟ น้ำตก และบ้านไม้กลางป่า"),
+    h: [L3("Coffee from local farms", "品尝当地农场咖啡", "กาแฟจากไร่ในหมู่บ้าน")],
+    progs: [["am", ""], ["full", ""]] },
+  { id: "chiangrai", cat: "daytrip", img: "whitetemple", icon: "i-temple",
+    n: L3("Chiang Rai day trip", "清莱一日游", "ทริปเชียงรายวันเดียว"),
+    d: L3("The White Temple (Wat Rong Khun), the Blue Temple and the Golden Triangle where Thailand, Laos and Myanmar meet.",
+      "白庙（龙坤寺）、蓝庙，以及泰国、老挝、缅甸三国交界的金三角。",
+      "วัดร่องขุ่น วัดร่องเสือเต้น และสามเหลี่ยมทองคำ จุดที่ไทย ลาว และเมียนมาบรรจบกัน"),
+    h: [L3("A long day with an early start", "全天行程，需早起出发", "ทริปยาวทั้งวัน ออกเดินทางเช้า")],
+    progs: [["full", ""]] },
+  { id: "chiangdao", cat: "daytrip", img: "", icon: "i-mtn",
+    n: L3("Chiang Dao cave and mountain", "清道洞穴与清道山", "ถ้ำเชียงดาวและดอยหลวงเชียงดาว"),
+    d: L3("A lantern-lit walk through the Chiang Dao cave temple below one of Thailand's highest limestone peaks.",
+      "提着灯笼探访清道洞穴寺庙，洞穴位于泰国最高的石灰岩山峰之一脚下。",
+      "เดินชมถ้ำเชียงดาวด้วยตะเกียง ใต้ดอยหลวงเชียงดาว ภูเขาหินปูนที่สูงที่สุดแห่งหนึ่งของไทย"),
+    h: [],
+    progs: [["full", ""]] },
+  { id: "adventure", cat: "adventure", img: "", icon: "i-leaf",
+    n: L3("Adventure parks: zipline, luge, bungy, ATV", "冒险乐园：飞索、滑道、蹦极、全地形车", "สวนผจญภัย: ซิปไลน์ ลูจ บันจี้จัมป์ ATV"),
+    d: L3("Ziplines through the jungle, a forest luge, rope courses, bungy jumping and off-road ATV rides around Chiang Mai.",
+      "丛林飞索、森林滑道、绳索挑战、蹦极以及全地形车越野，尽在清迈周边。",
+      "โหนซิปไลน์ในป่า ลูจในป่า เชือกผจญภัย บันจี้จัมป์ และขับ ATV ออฟโรดรอบเชียงใหม่"),
+    h: [L3("Each park lists its own age, height and weight limits", "各乐园有各自的年龄、身高和体重限制", "แต่ละที่มีข้อกำหนดอายุ ส่วนสูง น้ำหนักของตัวเอง")],
+    progs: [] },
+  { id: "rafting", cat: "adventure", img: "", icon: "i-water",
+    n: L3("River rafting", "漂流", "ล่องแก่ง"),
+    d: L3("White-water rafting on the Mae Taeng river, or a calm bamboo raft for families.",
+      "在湄登河体验激流漂流，或乘坐适合家庭的平缓竹筏。",
+      "ล่องแก่งน้ำเชี่ยวที่แม่น้ำแตง หรือล่องแพไม้ไผ่แบบสบายๆ สำหรับครอบครัว"),
+    h: [L3("Water levels change with the season", "水位随季节变化", "ระดับน้ำเปลี่ยนตามฤดูกาล")],
+    progs: [["am", ""], ["pm", ""]] },
+  { id: "safari", cat: "evening", img: "", icon: "i-moon",
+    n: L3("Chiang Mai Night Safari", "清迈夜间动物园", "เชียงใหม่ไนท์ซาฟารี"),
+    d: L3("An evening tram ride among animals at night, plus shows and walking trails.",
+      "乘坐夜间游览车近距离观赏动物，还有表演和步行区。",
+      "นั่งรถรางชมสัตว์ยามค่ำคืน พร้อมการแสดงและเส้นทางเดินชม"),
+    h: [],
+    progs: [["eve", ""]] },
+  { id: "spa", cat: "spa", img: "", icon: "i-leaf", noType: true,
+    n: L3("Thai massage and spa", "泰式按摩与水疗", "นวดไทยและสปา"),
+    d: L3("Traditional Thai massage, oil and foot massage, scrubs and spa packages at trusted spas in Chiang Mai.",
+      "在清迈值得信赖的水疗馆享受传统泰式按摩、精油按摩、足部按摩、磨砂和水疗套餐。",
+      "นวดแผนไทย นวดน้ำมัน นวดเท้า ขัดผิว และแพ็กเกจสปา ที่สปาที่ไว้ใจได้ในเชียงใหม่"),
+    h: [L3("Tell Boat your preferred time; he books it with the spa", "告诉 Boat 您想要的时间，由他向店家预约", "บอกเวลาที่ต้องการ โบ๊ทจะจองกับสปาให้")],
+    progs: [] },
+  { id: "guided", cat: "daytrip", img: "", icon: "i-car",
+    n: L3("Private day tour with guide and driver", "含导游和司机的私人一日游", "ทัวร์ส่วนตัวพร้อมไกด์และคนขับ"),
+    d: L3("Your own car, driver and guide for temples, mountains, waterfalls or a trip to Chiang Rai, at your pace.",
+      "专车、司机和导游陪您游览寺庙、高山、瀑布或清莱，行程节奏由您决定。",
+      "รถ คนขับ และไกด์ส่วนตัว เที่ยววัด ดอย น้ำตก หรือไปเชียงราย ตามจังหวะของคุณ"),
+    h: [L3("Price per person drops as your group grows", "人数越多，人均价格越低", "ยิ่งไปหลายคน ราคาต่อคนยิ่งถูกลง")],
+    progs: [] },
+  { id: "streetfood", cat: "food", img: "thapae", icon: "i-dine",
+    n: L3("Night markets and street food", "夜市与街头美食", "ตลาดกลางคืนและสตรีทฟู้ด"),
+    d: L3("An evening walk through Chiang Mai's markets with a local guide, tasting northern dishes such as khao soi.",
+      "在当地导游带领下漫步清迈夜市，品尝泰北咖喱面等北部美食。",
+      "เดินตลาดยามเย็นกับไกด์ท้องถิ่น ชิมอาหารเหนือ เช่น ข้าวซอย"),
+    h: [],
+    progs: [["eve", ""]] }
+];
+/* ---------- tour companies ----------
+   Put each tour's companies in COS, keyed by the tour id (elephant, cooking, temples ...).
+   Until Boat sends the real list, every tour shows two SAMPLE companies with no real details.
+   Fields of a company:
+     id: short unique id, n: name, e.g. L3("Patara", "Patara", "Patara")
+     sample: true only for placeholders (shows a "Sample" tag)
+     acts: [L3(...), ...]            activities
+     rules: { ride: true, bathe: false, feed: true }   yes/no answers for the tour's RULES (leave out = to be confirmed)
+     dur: L3(...), group: L3(...)     duration, group size
+     progs: [["am", "07:00–07:30"], ["full", "07:00–07:30"]]   programs + pickup windows (leave out = the tour's own)
+     join, priv: price per person in THB, e.g. 1500 (null = ask Boat)
+     fee: card / payment-app surcharge in %, e.g. 3 (null = 3–5%, depends on company)
+     inc: [L3(...), ...]              what's included
+     reviews: [{ src: "Google", score: 4.8, of: 5, count: 1234, asof: "2026-12-19" }, { src: "Tripadvisor", ... }]
+              ratings change, so asof is the day Boat checked them (leave out = to be confirmed)
+*/
+const RULES = {
+  elephant: [
+    ["ride", L3("Elephant riding", "骑大象", "ขี่ช้าง")],
+    ["bathe", L3("Bathing with elephants", "与大象一起洗澡", "อาบน้ำกับช้าง")],
+    ["feed", L3("Feeding elephants", "喂大象", "ป้อนอาหารช้าง")]
+  ]
+};
+const COS = window.DOI_COS || {};
+const ASOF = window.DOI_ASOF || "";
+const cosOf = x => (x && COS[x.id]) || [];
+const progsOf = (x, c) => (c && c.progs && c.progs.length) ? c.progs : ((x && x.progs) || []).map(p => ({ id: p[0], n: P[p[0]], pick: p[1] || null }));
+const minOf = a => a.filter(v => v != null).sort((m, n) => m - n)[0];
+const coLow = (c, k) => minOf((c.progs || []).map(p => p[k]));
+const PAY = [
+  ["cash", L3("Cash (listed price)", "现金（按标价）", "เงินสด (ราคาตามที่แสดง)")],
+  ["card", L3("Credit card (extra fee)", "信用卡（需加手续费）", "บัตรเครดิต (มีค่าธรรมเนียมเพิ่ม)")],
+  ["app", L3("Payment app, e.g. Alipay or WeChat Pay (extra fee)", "支付应用，如支付宝、微信支付（需加手续费）", "แอปจ่ายเงิน เช่น Alipay, WeChat Pay (มีค่าธรรมเนียมเพิ่ม)")]
+];
+const RESTS = [1, 2, 3].map(i => ({ id: "r" + i,
+  n: L3("Restaurant " + i, "餐厅 " + i, "ร้านอาหาร " + i) }));
+const CARS = [
+  { id: "compact", n: L3("Compact car", "经济型轿车", "รถเก๋งขนาดเล็ก"), seats: "4", icon: "i-car" },
+  { id: "suv", n: L3("SUV, 7 seats", "SUV（7座）", "รถ SUV 7 ที่นั่ง"), seats: "7", icon: "i-car" },
+  { id: "van", n: L3("Van, 10 seats", "商务面包车（10座）", "รถตู้ 10 ที่นั่ง"), seats: "10", icon: "i-car" }
+];
+const PLACES = [
+  { img: "oldcity", n: L3("Old City", "古城", "เมืองเก่า"), d: L3("The square old town inside its moat and brick walls, with Tha Phae Gate on the east side.", "四周环绕护城河与红砖城墙的方形古城，东侧是塔佩门。", "เมืองเก่าทรงสี่เหลี่ยมล้อมด้วยคูเมืองและกำแพงอิฐ มีประตูท่าแพอยู่ด้านทิศตะวันออก") },
+  { img: "phrasingh", n: L3("Wat Phra Singh", "帕辛寺", "วัดพระสิงห์"), d: L3("One of the city's most revered temples and a fine example of Lanna style.", "清迈最受尊崇的寺庙之一，兰纳建筑风格的典范。", "วัดสำคัญที่ชาวเชียงใหม่เคารพ ตัวอย่างสถาปัตยกรรมล้านนาที่งดงาม") },
+  { img: "doisuthep", n: L3("Doi Suthep", "素贴山", "ดอยสุเทพ"), d: L3("The mountain above the city, crowned by the golden chedi of Wat Phra That Doi Suthep.", "俯瞰清迈的山峰，山顶有双龙寺的金色佛塔。", "ดอยคู่เมืองเชียงใหม่ บนยอดมีพระธาตุดอยสุเทพสีทอง") },
+  { img: "nimman", n: L3("Nimman", "宁曼路", "นิมมาน"), d: L3("Leafy lanes of coffee shops, restaurants and design stores.", "绿树成荫的街巷，汇集咖啡馆、餐厅和设计小店。", "ถนนร่มรื่นที่เต็มไปด้วยร้านกาแฟ ร้านอาหาร และร้านดีไซน์") },
+  { img: "bazaar", n: L3("Night Bazaar", "夜市（Night Bazaar）", "ไนท์บาซาร์"), d: L3("A large market open every evening for crafts, clothes and souvenirs.", "每晚开放的大型市场，有手工艺品、服装和纪念品。", "ตลาดกลางคืนขนาดใหญ่ เปิดทุกเย็น มีของทำมือ เสื้อผ้า และของฝาก") },
+  { img: "wualai", day: L3("Saturday", "周六", "วันเสาร์"), n: L3("Wualai Walking Street", "瓦莱步行街", "ถนนคนเดินวัวลาย"), d: L3("Every Saturday evening, Wualai Road becomes a long market of silverwork, crafts and street food.", "每逢周六傍晚，瓦莱路变成热闹的长街市集，有银器、手工艺品和街头小吃。", "ทุกเย็นวันเสาร์ ถนนวัวลายกลายเป็นตลาดยาว มีเครื่องเงิน งานฝีมือ และอาหาร") },
+  { img: "thapae", day: L3("Sunday", "周日", "วันอาทิตย์"), n: L3("Thapae Walking Street", "塔佩步行街", "ถนนคนเดินท่าแพ"), d: L3("Every Sunday evening, the market runs from Tha Phae Gate through the heart of the old city.", "每逢周日傍晚，市集从塔佩门一路延伸至古城中心。", "ทุกเย็นวันอาทิตย์ ตลาดเริ่มจากประตูท่าแพยาวเข้าไปกลางเมืองเก่า") },
+  { img: "inthanon", n: L3("Doi Inthanon", "茵他侬山", "ดอยอินทนนท์"), d: L3("Thailand's highest peak, cool all year, with waterfalls on the way up.", "泰国最高峰，全年凉爽，上山途中有多处瀑布。", "ยอดดอยสูงที่สุดในไทย อากาศเย็นตลอดปี มีน้ำตกหลายแห่งระหว่างทาง") }
+];
+const CREDITS = [
+  ["Sky lanterns, Yi Peng (top)", "Nik Cyclist", "CC BY 2.0"],
+  ["Tha Phae Gate", "shankar s.", "CC BY 2.0"],
+  ["Wat Phra Singh", "Chalerm-a", "CC BY-SA 4.0"],
+  ["Wat Phra That Doi Suthep", "JJ Harrison", "CC BY-SA 3.0"],
+  ["Nimmanhaemin Road (cropped)", "Setawut", "CC BY 4.0"],
+  ["Night Bazaar", "Christophe95", "CC BY-SA 4.0"],
+  ["Wualai Walking Street", "chootrong", "CC BY 3.0"],
+  ["Thapae Walking Street", "Takeaway", "CC BY-SA 4.0"],
+  ["Doi Inthanon twin pagodas", "ElliotJW", "CC BY-SA 4.0"],
+  ["Elephant, Mae Wang", "gracemontse", "CC BY-SA 4.0"],
+  ["White Temple, Chiang Rai", "Jakub Hałun", "CC BY-SA 4.0"]
+];
+const NEAR = [
+  { g: L3("Health & safety", "医疗与安全", "สุขภาพและความปลอดภัย"), items: [
+    ["i-cross", L3("Hospital", "医院", "โรงพยาบาล"), "hospital"],
+    ["i-cross", L3("Clinic", "诊所", "คลินิก"), "clinic"],
+    ["i-pill", L3("Pharmacy", "药店", "ร้านขายยา"), "pharmacy"],
+    ["i-shield", L3("Police station", "警察局", "สถานีตำรวจ"), "police station"] ] },
+  { g: L3("Shopping", "购物", "ช้อปปิ้ง"), items: [
+    ["i-shop", L3("7-Eleven / convenience store", "7-Eleven / 便利店", "เซเว่นฯ / ร้านสะดวกซื้อ"), "convenience store"],
+    ["i-cart", L3("Supermarket", "超市", "ซูเปอร์มาร์เก็ต"), "supermarket"],
+    ["i-bag", L3("Shopping mall", "购物中心", "ห้างสรรพสินค้า"), "shopping mall"],
+    ["i-leaf", L3("Local market", "当地市场", "ตลาดสด"), "local market"] ] },
+  { g: L3("Food & drink", "餐饮", "อาหารและเครื่องดื่ม"), items: [
+    ["i-dine", L3("Restaurants", "餐厅", "ร้านอาหาร"), "restaurants"],
+    ["i-cup", L3("Cafés", "咖啡馆", "คาเฟ่"), "cafe"],
+    ["i-glass", L3("Bars & pubs", "酒吧", "บาร์และผับ"), "bar"],
+    ["i-moon", L3("Night market", "夜市", "ตลาดกลางคืน"), "night market"] ] },
+  { g: L3("Car & money", "用车与钱款", "รถและการเงิน"), items: [
+    ["i-fuel", L3("Gas station", "加油站", "ปั๊มน้ำมัน"), "gas station"],
+    ["i-plug", L3("EV charging", "电动车充电站", "ที่ชาร์จรถไฟฟ้า"), "EV charging station"],
+    ["i-atm", L3("ATM", "取款机", "ตู้ ATM"), "ATM"],
+    ["i-swap", L3("Currency exchange", "货币兑换", "ร้านแลกเงิน"), "currency exchange"] ] },
+  { g: L3("Relax", "休闲放松", "ผ่อนคลาย"), items: [
+    ["i-leaf", L3("Massage & spa", "按摩与水疗", "นวดและสปา"), "massage spa"],
+    ["i-temple", L3("Temples", "寺庙", "วัด"), "temple"] ] }
+];
+const SOON = L3("coming soon", "即将公布", "เร็วๆ นี้");
+const GUIDE = [
+  { id: "checkin", icon: "i-key", n: L3("Check-in and check-out", "入住与退房", "เช็กอินและเช็กเอาต์"),
+    li: [L3("Check-in from 15:00. Check-out by 12:00.", "入住时间：15:00 起；退房时间：12:00 前。", "เช็กอินตั้งแต่ 15:00 เช็กเอาต์ก่อน 12:00"),
+      L3("Boat meets you at the villa on arrival day and shows you around.", "入住当天 Boat 会在别墅迎接您，并带您熟悉房屋。", "วันแรกโบ๊ทจะรอรับที่วิลล่าและพาดูบ้าน"),
+      L3("The door code is sent to you privately by chat, never on this page.", "门锁密码只会通过私聊发送给您，不会出现在本页面。", "รหัสประตูจะส่งให้ทางแชตส่วนตัวเท่านั้น ไม่ใส่ไว้ในหน้านี้")] },
+  { id: "wifi", icon: "i-wifi", n: L3("Wi-Fi", "Wi-Fi", "Wi-Fi"), soon: L3("Network name and password", "网络名称与密码", "ชื่อเครือข่ายและรหัสผ่าน") },
+  { id: "guests", icon: "i-users", n: L3("Guests", "入住人数", "จำนวนผู้เข้าพัก"),
+    li: [L3("Up to 7 guests.", "最多可入住 7 人。", "เข้าพักได้ 7 ท่าน"),
+      L3("1 extra guest is possible for 1,000 THB, without an extra bed. 8 guests is the maximum.", "可加 1 人，费用 1,000 泰铢，不提供加床；最多 8 人。", "เพิ่มได้อีก 1 ท่าน ค่าบริการ 1,000 บาท ไม่มีเตียงเสริม สูงสุด 8 ท่าน")] },
+  { id: "rooms", icon: "i-bed", n: L3("Bedrooms and bathrooms", "卧室与浴室", "ห้องนอนและห้องน้ำ"),
+    li: [L3("Ground floor: 1 bedroom with 3 single beds.", "一楼：1 间卧室，3 张单人床。", "ชั้นล่าง: ห้องนอน 1 ห้อง เตียงเดี่ยว 3 เตียง"),
+      L3("Upstairs: 1 bedroom with 2 beds, and the master bedroom with 1 large bed and a bathtub.", "二楼：1 间卧室（2 张床），以及主卧室（1 张大床，带浴缸）。", "ชั้นบน: ห้องนอน 2 เตียง และห้องนอนใหญ่ เตียงใหญ่ 1 เตียง มีอ่างอาบน้ำ"),
+      L3("Every bedroom has its own bathroom, and there is a guest bathroom by the living room.", "每间卧室都有独立浴室，客厅旁另有一间公共卫生间。", "ทุกห้องนอนมีห้องน้ำในตัว และมีห้องน้ำข้างห้องรับแขก"),
+      L3("All toilets are Japanese-style smart toilets.", "所有马桶均为日式智能马桶。", "ชักโครกทุกห้องเป็นแบบอัตโนมัติสไตล์ญี่ปุ่น"),
+      L3("Air conditioning in every bedroom and the living room.", "所有卧室及客厅均配有空调。", "มีแอร์ทุกห้องนอนและห้องนั่งเล่น")] },
+  { id: "toilet", icon: "i-rule", n: L3("How to use the smart toilet", "智能马桶使用方法", "วิธีใช้ชักโครกอัตโนมัติ"), soon: L3("Step-by-step guide with pictures", "图文步骤说明", "วิธีใช้แบบมีรูปประกอบ") },
+  { id: "kitchen", icon: "i-pot", n: L3("Kitchen", "厨房", "ห้องครัว"),
+    li: [L3("Western kitchen with an electric stove, cooker hood and full cookware.", "西式厨房，配有电炉、抽油烟机和全套厨具。", "ครัวแบบตะวันตก เตาไฟฟ้า เครื่องดูดควัน และอุปกรณ์ทำครัวครบ"),
+      L3("2 large fridges.", "2 台大冰箱。", "ตู้เย็นขนาดใหญ่ 2 ตู้"),
+      L3("Capsule coffee machine. Coffee is refilled every day.", "胶囊咖啡机，咖啡每日补充。", "เครื่องชงกาแฟแคปซูล เติมกาแฟให้ทุกวัน"),
+      L3("Minibar snacks are provided once per stay.", "迷你吧零食每次入住提供一次。", "ขนมในมินิบาร์ให้ 1 ครั้งต่อการเข้าพัก"),
+      L3("Bottled drinking water in every bedroom.", "每间卧室都备有瓶装饮用水。", "มีน้ำดื่มในทุกห้องนอน")] },
+  { id: "appliances", icon: "i-tv", n: L3("How to use the stove, TV and A/C", "电炉、电视和空调使用方法", "วิธีใช้เตา ทีวี และแอร์"), soon: L3("Simple guides for each appliance", "各电器简易使用说明", "วิธีใช้เครื่องใช้แต่ละอย่าง") },
+  { id: "pool", icon: "i-pool", n: L3("Pool and living room", "泳池与客厅", "สระว่ายน้ำและห้องนั่งเล่น"),
+    li: [L3("Heated pool, kept between 29 and 31°C.", "恒温泳池，水温保持在 29–31°C。", "สระน้ำอุ่น ควบคุมอุณหภูมิ 29–31°C"),
+      L3("2 sunbeds and a 4-seat table by the pool.", "泳池边有 2 张躺椅和 1 张四人桌。", "ซันเบด 2 ตัว และโต๊ะ 4 ที่นั่งริมสระ"),
+      L3("Large dining table and a big TV in the living room.", "客厅有大餐桌和大屏电视。", "โต๊ะทานข้าวขนาดใหญ่และทีวีจอใหญ่ที่ห้องนั่งเล่น")] },
+  { id: "laundry", icon: "i-wash", n: L3("Laundry", "洗衣服务", "ซักผ้า"),
+    p: L3("Free. Our housekeeper washes and dries your clothes. Just tell Boat.", "免费。管家会为您清洗并烘干衣物，告诉 Boat 即可。", "ฟรี แม่บ้านซักและอบผ้าให้ แจ้งโบ๊ทได้เลย") },
+  /* 30% charge: Boat to confirm with คุณแอม before sharing with guests */
+  { id: "grocery", icon: "i-bag", n: L3("Grocery shopping service", "代购日用品服务", "บริการซื้อของ"),
+    p: L3("Send Boat your shopping list and someone will buy it for you. A 30% service charge is added to each item's price. You'll hear the cost before anything is bought.",
+      "把购物清单发给 Boat，我们会安排专人为您采购。每件商品按售价加收 30% 服务费，购买前会先告知您费用。",
+      "ส่งรายการของที่ต้องการให้โบ๊ท จะมีคนไปซื้อให้ คิดค่าบริการ 30% จากราคาของแต่ละชิ้น และจะแจ้งราคาให้ทราบก่อนซื้อทุกครั้ง") },
+  { id: "airport", icon: "i-plane", n: L3("Airport pickup", "机场接送", "รับส่งสนามบิน"),
+    p: L3("Available on request. Send Boat your flight number and arrival time, and ask about the price.", "可按需安排。请把航班号和到达时间发给 Boat，并咨询价格。", "มีบริการเมื่อแจ้งล่วงหน้า ส่งเลขเที่ยวบินและเวลาถึงให้โบ๊ท และสอบถามราคาได้") },
+  { id: "parking", icon: "i-plug", n: L3("Parking and EV charging", "停车与电动车充电", "ที่จอดรถและชาร์จรถไฟฟ้า"),
+    p: L3("Parking for 2 cars, with an EV fast charger.", "可停 2 辆车，配有电动车快充桩。", "จอดรถได้ 2 คัน มีที่ชาร์จรถไฟฟ้าแบบ Fast Charge") },
+  { id: "rules", icon: "i-rule", n: L3("House rules", "入住须知", "กฎของบ้าน"), soon: L3("Smoking, pets, parties and quiet hours", "吸烟、宠物、聚会及安静时间", "การสูบบุหรี่ สัตว์เลี้ยง ปาร์ตี้ และเวลางดเสียง") },
+  { id: "safety", icon: "i-shield", n: L3("Safety and privacy", "安全与隐私", "ความปลอดภัยและความเป็นส่วนตัว"),
+    li: [L3("Security cameras cover the outside of the house only. There are no cameras inside.", "监控摄像头仅覆盖房屋外部，室内没有摄像头。", "กล้องวงจรปิดติดเฉพาะด้านนอกตัวบ้าน ไม่มีกล้องในบ้าน"),
+      L3("The indoor alarm sensors are switched off while you stay.", "入住期间室内防盗感应器会关闭。", "เซ็นเซอร์กันขโมยในบ้านจะปิดระหว่างที่คุณเข้าพัก")] }
+];
+const TYPES = {
+  join: { n: L3("Join trip", "拼团", "จอยทริป"), d: L3("Small group, set pickup time", "小团出行，接送时间固定", "ไปกับกลุ่มเล็ก เวลารับตายตัว") },
+  private: { n: L3("Private", "包团", "ไพรเวท"), d: L3("Only your group, more flexible", "仅限您的团体，时间更灵活", "เฉพาะกลุ่มคุณ ยืดหยุ่นกว่า") }
+};
+const UI = {
+  sampleTag: L3("Sample", "示例", "ตัวอย่าง"),
+  noFee: L3("No extra fee", "无额外手续费", "ไม่มีค่าธรรมเนียมเพิ่ม"),
+  fChal: L3("Challenge level", "挑战难度", "ระดับความท้าทาย"),
+  chal: { Easy: L3("Easy", "轻松", "ง่าย"), Moderate: L3("Moderate", "中等", "ปานกลาง"), Challenging: L3("Challenging", "有挑战", "ท้าทาย") },
+  fDep: L3("Deposit", "订金", "มัดจำ"),
+  noDep: L3("None stated", "未说明", "ไม่ได้ระบุ"),
+  depFlag: L3("Deposit needed when booking", "预订时需付订金", "ต้องวางมัดจำตอนจอง"),
+  fBranch: L3("Branches", "分店", "สาขา"),
+  fProgs: L3("Programs", "项目", "โปรแกรม"),
+  fFrom: L3("From", "起价", "เริ่มต้น"),
+  fMore: L3("More details", "更多详情", "รายละเอียดเพิ่มเติม"),
+  menuLink: L3("Full menu on the spa's website", "在店家网站查看完整菜单", "ดูเมนูเต็มบนเว็บสปา"),
+  child: L3("child", "儿童", "เด็ก"),
+  privOnly: L3("Private tours only", "仅限私人团", "ทัวร์ส่วนตัวเท่านั้น"),
+  asof: L3("Prices come from each company's own website, checked {d}. Prices can change: Boat confirms the final price when he books.", "价格来自各公司官网，查询日期 {d}。价格可能变动，Boat 预订时会确认最终价格。", "ราคาจากเว็บไซต์ของแต่ละบริษัท เช็กเมื่อ {d} ราคาอาจเปลี่ยนได้ โบ๊ทจะยืนยันราคาสุดท้ายตอนจอง"),
+  spaWarn: L3("Boat books your time with the spa and sends you the confirmation.", "Boat 会为您向店家预约，并发送确认信息。", "โบ๊ทจะจองเวลากับสปาให้ แล้วส่งยืนยันให้คุณ"),
+  pickProg: L3("Choose a program", "选择项目", "เลือกโปรแกรม"),
+  mailSent: L3("Sent to Boat's email. He will reply to you soon.", "已发送至 Boat 的邮箱，他会尽快回复您。", "ส่งเข้าอีเมลโบ๊ทแล้ว โบ๊ทจะตอบกลับเร็วๆ นี้"),
+  mailSending: L3("Sending…", "发送中…", "กำลังส่ง…"),
+  mailFail: L3("Couldn't send just now. Your email app is opening instead.", "暂时无法发送，正在打开您的邮件应用。", "ส่งไม่ได้ตอนนี้ กำลังเปิดแอปอีเมลแทน"),
+  sampleNote: L3("Sample listing. Boat will add the real company and its details soon.", "示例内容，Boat 会尽快补充真实的旅行社及详情。", "ข้อมูลตัวอย่าง โบ๊ทจะใส่บริษัทจริงและรายละเอียดเร็วๆ นี้"),
+  fAct: L3("Activities", "活动内容", "กิจกรรม"),
+  fDur: L3("Duration", "时长", "ระยะเวลา"),
+  fPick: L3("Pickup", "接送时间", "เวลารับ"),
+  fGroup: L3("Group size", "团队人数", "จำนวนคนต่อกลุ่ม"),
+  fInc: L3("Included", "费用包含", "รวมในราคา"),
+  fRev: L3("Reviews", "评价", "รีวิว"),
+  revCount: L3("{n} reviews", "{n} 条评价", "{n} รีวิว"),
+  revAsOf: L3("as of {d}", "截至 {d}", "ข้อมูล ณ {d}"),
+  fFee: L3("Card / app fee", "刷卡 / 应用支付手续费", "ค่าธรรมเนียมบัตร / แอป"),
+  tbc: L3("To be confirmed", "待确认", "รอยืนยัน"),
+  yes: L3("Yes", "可以", "ได้"),
+  no: L3("No", "不可以", "ไม่ได้"),
+  perPerson: L3("{p} THB / person", "每人 {p} 泰铢", "{p} บาท / คน"),
+  askPrice: L3("Ask Boat", "请咨询 Boat", "สอบถามโบ๊ท"),
+  feeDefault: L3("3–5%, depends on company", "3–5%，视旅行社而定", "3–5% แล้วแต่บริษัท"),
+  privExtra: L3("Private trips cost more than join trips. The extra charge depends on the company and your group size.", "包团费用高于拼团，具体加价视旅行社和人数而定。", "ไพรเวทราคาสูงกว่าจอยทริป ค่าใช้จ่ายเพิ่มแล้วแต่บริษัทและจำนวนคน"),
+  tickCmp: L3("Add to compare", "加入比较", "เพิ่มเพื่อเปรียบเทียบ"),
+  cmpTitle: L3("Compare: {t}", "比较：{t}", "เปรียบเทียบ: {t}"),
+  cmpSub: L3("Prices are per person, paid in cash. Paying by card or payment app adds a fee.", "价格为每人现金价，刷卡或使用支付应用需加收手续费。", "ราคาต่อคน จ่ายเงินสด ถ้าจ่ายด้วยบัตรหรือแอปจะมีค่าธรรมเนียมเพิ่ม"),
+  choose: L3("Choose", "选择", "เลือก"),
+  from: L3("From {p} THB", "{p} 泰铢起", "เริ่มต้น {p} บาท"),
+  coCount: L3("{n} companies", "{n} 家旅行社", "{n} บริษัท"),
+  listed: L3("Listed price (cash)", "标价（现金）", "ราคาที่แสดง (เงินสด)"),
+  payCash: L3("Cash: you pay the listed price.", "现金：按标价付款。", "เงินสด: จ่ายตามราคาที่แสดง"),
+  payFee: L3("Paying by card or payment app adds a fee: {f} ({c}).", "刷卡或使用支付应用需加收手续费：{f}（{c}）。", "จ่ายด้วยบัตรหรือแอปมีค่าธรรมเนียมเพิ่ม: {f} ({c})"),
+  mailSoonLbl: L3("Email (soon)", "邮件（即将开通）", "อีเมล (เร็วๆ นี้)"),
+  mailSoon: L3("Email booking is coming soon. Please send by WhatsApp, LINE or WeChat for now.", "邮件预订即将开通，目前请通过 WhatsApp、LINE 或微信发送。", "การจองทางอีเมลจะเปิดเร็วๆ นี้ ตอนนี้ส่งทาง WhatsApp, LINE หรือ WeChat ก่อนนะ"),
+  mailOpen: L3("Your email app is opening with the request. Press send.", "正在打开邮件应用，请点击发送。", "กำลังเปิดแอปอีเมล กดส่งได้เลย"),
+  mailSubj: L3("Doi Days booking request", "Doi Days 预订请求", "คำขอจอง Doi Days"),
+  titleSvc: L3("Send Boat a request", "向 Boat 提出需求", "ส่งคำขอถึงโบ๊ท"),
+  subSvc: L3("Extra towels, a cleaning time, something not working: tell Boat here.", "需要加毛巾、预约打扫时间，或有东西坏了？在这里告诉 Boat。", "ขอผ้าเช็ดตัวเพิ่ม นัดเวลาทำความสะอาด หรือของในบ้านเสีย บอกโบ๊ทได้ที่นี่"),
+  hiName: L3("Welcome, {n}", "{n}，欢迎您", "ยินดีต้อนรับ {n}"),
+  stayNight: L3("Night {k} of {n} · Check-out {d} at 12:00", "第 {k} 晚，共 {n} 晚 · 退房时间 {d} 12:00", "คืนที่ {k} จาก {n} คืน · เช็กเอาต์ {d} เวลา 12:00"),
+  stayTomorrow: L3("Check-out is tomorrow at 12:00. Ask Boat if you need a taxi or a late check-out.", "明天 12:00 退房。如需叫车或延迟退房，请联系 Boat。", "พรุ่งนี้เช็กเอาต์เวลา 12:00 ต้องการรถหรือขอเช็กเอาต์ช้า บอกโบ๊ทได้เลย"),
+  stayToday: L3("Check-out is today at 12:00. Thank you for staying with us!", "今天 12:00 退房，感谢您的入住！", "วันนี้เช็กเอาต์เวลา 12:00 ขอบคุณที่มาพักกับเรา"),
+  stayBefore: L3("Your stay starts on {d}. Check-in from 15:00.", "您的入住从 {d} 开始，15:00 起可入住。", "การเข้าพักเริ่ม {d} เช็กอินได้ตั้งแต่ 15:00"),
+  pickup: L3("Pickup", "接送", "เวลารับ"),
+  price: L3("Price on request", "价格请咨询", "ราคา: สอบถามโบ๊ท"),
+  view: L3("View & book", "查看并预订", "ดูและจอง"),
+  joinWarn: L3("Join trips leave at a set time with other guests. Please be ready at the pickup point at the start of your pickup window.",
+    "拼团行程与其他游客一同出发，时间固定，请在接送时段开始时于接送地点准备好。",
+    "จอยทริปออกเดินทางพร้อมแขกคนอื่นตามเวลาที่กำหนด กรุณารอที่จุดรับตั้งแต่เริ่มช่วงเวลารับ"),
+  privWarn: L3("Private trips are for your group only. Boat confirms the pickup time with you.", "包团仅限您的团体，接送时间由 Boat 与您确认。", "ไพรเวทเป็นทริปเฉพาะกลุ่มคุณ โบ๊ทจะยืนยันเวลารับกับคุณ"),
+  restSoon: L3("Details coming soon", "详情即将公布", "รายละเอียดเร็วๆ นี้"),
+  restF: [L3("Cuisine", "菜系", "ประเภทอาหาร"), L3("Opening hours", "营业时间", "เวลาเปิด-ปิด"), L3("Distance from villa", "距别墅", "ระยะทางจากวิลล่า"), L3("Location", "位置", "ที่ตั้ง")],
+  bookTable: L3("Book a table", "预订餐位", "จองโต๊ะ"),
+  carF: [L3("Seats", "座位", "ที่นั่ง"), L3("Gear", "变速箱", "เกียร์"), L3("Price per day", "日租价格", "ราคาต่อวัน")],
+  ask: L3("ask Boat", "请咨询 Boat", "สอบถามโบ๊ท"),
+  requestCar: L3("Request this car", "申请此车型", "ขอเช่ารถคันนี้"),
+  recommend: L3("Recommend one for me", "请为我推荐", "ให้โบ๊ทแนะนำร้าน"),
+  otherRest: L3("Another restaurant (write it in notes)", "其他餐厅（请在备注中填写）", "ร้านอื่น (เขียนชื่อในหมายเหตุ)"),
+  anyCar: L3("Not sure yet, please advise", "还不确定，请推荐", "ยังไม่แน่ใจ ขอคำแนะนำ"),
+  titleTour: L3("Tour booking request", "行程预订请求", "ส่งคำขอจองทัวร์"),
+  titleDine: L3("Restaurant booking request", "餐厅预订请求", "ส่งคำขอจองร้านอาหาร"),
+  titleCar: L3("Car rental request", "租车请求", "ส่งคำขอเช่ารถ"),
+  subReq: L3("This is a request, not a payment. Boat checks availability and confirms with you.", "这只是预订请求，无需付款。Boat 会确认是否有位并回复您。", "นี่เป็นคำขอจอง ยังไม่ต้องจ่ายเงิน โบ๊ทจะเช็กที่ว่างแล้วยืนยันกับคุณ"),
+  lDatePick: L3("Pickup date", "取车日期", "วันรับรถ"),
+  lTimePick: L3("Pickup time", "取车时间", "เวลารับรถ"),
+  lTimeDine: L3("Time", "时间", "เวลา"),
+  lGuests: L3("Guests", "人数", "จำนวนคน"),
+  need: L3("Please add: ", "请填写：", "กรุณากรอก: "),
+  copied: L3("Request copied. Paste it into your chat with Boat.", "请求内容已复制，请粘贴到与 Boat 的对话中发送。", "คัดลอกคำขอแล้ว วางในแชตกับโบ๊ทได้เลย"),
+  copyFail: L3("Couldn't copy automatically. Press and hold the text above to copy it.", "无法自动复制，请长按上方文字进行复制。", "คัดลอกอัตโนมัติไม่ได้ กดค้างที่ข้อความด้านบนเพื่อคัดลอก"),
+  waOpen: L3("WhatsApp is opening. Press send in the chat.", "正在打开 WhatsApp，请在对话中点击发送。", "กำลังเปิด WhatsApp กดส่งในแชตได้เลย"),
+  near: L3("Opens Google Maps", "在 Google 地图中打开", "เปิดใน Google Maps"),
+  photoBy: L3("Photo", "摄影", "ภาพ")
+};
+
+const SVC = [
+  L3("Extra towels", "加毛巾", "ผ้าเช็ดตัวเพิ่ม"),
+  L3("Cleaning or housekeeping time", "预约打扫时间", "นัดเวลาทำความสะอาด"),
+  L3("Drinking water", "饮用水", "น้ำดื่ม"),
+  L3("Coffee refill", "补充咖啡", "เติมกาแฟ"),
+  L3("Laundry", "洗衣", "ซักผ้า"),
+  L3("Grocery shopping", "代购日用品", "ซื้อของ"),
+  L3("Airport or taxi transfer", "机场或出租车接送", "รถไปสนามบินหรือแท็กซี่"),
+  L3("Something isn't working", "有东西坏了", "ของในบ้านเสีย"),
+  L3("Something else", "其他", "เรื่องอื่น")
+];
+const PHRASES = [
+  ["สวัสดีค่ะ / ครับ", "Sawasdee ka / khrap", L3("Hello", "你好", "สวัสดี")],
+  ["สวัสดีเจ้า", "Sawasdee jao", L3("Hello (northern Thai)", "你好（泰北方言）", "สวัสดี (คำเมือง)")],
+  ["ขอบคุณค่ะ / ครับ", "Khop khun ka / khrap", L3("Thank you", "谢谢", "ขอบคุณ")],
+  ["ขอบใจเจ้า", "Khop jai jao", L3("Thank you (northern Thai)", "谢谢（泰北方言）", "ขอบคุณ (คำเมือง)")],
+  ["เท่าไหร่", "Tao rai?", L3("How much?", "多少钱？", "ราคาเท่าไหร่")],
+  ["ไม่เผ็ด", "Mai phet", L3("Not spicy", "不辣", "ไม่เผ็ด")],
+  ["เผ็ดนิดหน่อย", "Phet nit noi", L3("A little spicy", "微辣", "เผ็ดนิดหน่อย")],
+  ["อร่อย", "Aroi", L3("Delicious", "好吃", "อร่อย")],
+  ["ห้องน้ำอยู่ที่ไหน", "Hong nam yu tee nai?", L3("Where is the toilet?", "洗手间在哪里？", "ห้องน้ำอยู่ที่ไหน")],
+  ["ไม่เป็นไร", "Mai pen rai", L3("No problem / never mind", "没关系", "ไม่เป็นไร")]
+];
+const TIPS = [
+  { icon: "i-temple", n: L3("Temple etiquette", "寺庙礼仪", "มารยาทในวัด"), li: [
+    L3("Cover your shoulders and knees. A light scarf or long skirt is useful.", "请遮住肩膀和膝盖，可带一条薄围巾或长裙。", "แต่งกายมิดชิด ปิดไหล่และเข่า พกผ้าคลุมไหล่หรือกระโปรงยาวไว้จะสะดวก"),
+    L3("Take off your shoes before entering a temple hall.", "进入佛殿前请脱鞋。", "ถอดรองเท้าก่อนเข้าโบสถ์หรือวิหาร"),
+    L3("Don't point your feet at a Buddha image or at monks. Sit with your feet tucked to the side.", "不要用脚对着佛像或僧侣，坐下时请把脚收向一侧。", "อย่าชี้เท้าไปทางพระพุทธรูปหรือพระสงฆ์ นั่งพับเพียบเก็บเท้าไว้ด้านข้าง"),
+    L3("Women should not touch monks or hand things to them directly.", "女性请勿触碰僧侣，也不要直接递东西给僧侣。", "ผู้หญิงไม่ควรสัมผัสพระ หรือยื่นของให้พระโดยตรง"),
+    L3("Speak quietly, and ask before taking photos of people.", "请轻声交谈，拍摄他人前请先征得同意。", "พูดเบาๆ และขออนุญาตก่อนถ่ายรูปคน")] },
+  { icon: "i-car", n: L3("Getting around", "出行方式", "การเดินทาง"), li: [
+    L3("Grab and Bolt work well for cars and motorbike taxis. The app shows the fare before you book.", "Grab 和 Bolt 可以叫车或摩托车出租，下单前会显示价格。", "เรียกรถหรือวินมอเตอร์ไซค์ด้วยแอป Grab และ Bolt ได้สะดวก แอปจะแสดงราคาก่อนเรียก"),
+    L3("Red songthaew trucks (rot daeng) are shared taxis. Tell the driver where you're going and agree the fare before you get in.", "红色双条车（Rot Daeng）是共享出租车，上车前请告诉司机目的地并谈好价格。", "รถแดงเป็นรถรับจ้างแบบรวม บอกจุดหมายและตกลงราคากับคนขับก่อนขึ้นรถ"),
+    L3("For tuk-tuks, agree the price before the ride.", "乘坐嘟嘟车前请先谈好价格。", "นั่งตุ๊กตุ๊ก ตกลงราคาก่อนขึ้น"),
+    L3("Renting a scooter? You need a licence that covers motorbikes, and a helmet is required by law. Travel insurance may not cover you without one.", "租摩托车？您需要持有包含摩托车类别的驾照，并依法佩戴头盔。没有相应驾照时，旅游保险可能不予赔付。", "เช่ามอเตอร์ไซค์ ต้องมีใบขับขี่ที่ครอบคลุมรถจักรยานยนต์ และต้องสวมหมวกกันน็อกตามกฎหมาย ถ้าไม่มีใบขับขี่ ประกันการเดินทางอาจไม่คุ้มครอง"),
+    L3("Traffic drives on the left.", "泰国车辆靠左行驶。", "ประเทศไทยขับรถชิดซ้าย")] },
+  { icon: "i-chat", n: L3("Useful Thai phrases", "实用泰语", "ประโยคภาษาไทยใช้บ่อย"), wide: true, phrases: true,
+    note: L3("Women end polite sentences with \"ka\", men with \"khrap\".", "女性在句尾加 \"ka\"，男性加 \"khrap\"，以示礼貌。", "ผู้หญิงลงท้ายด้วย \"ค่ะ\" ผู้ชายลงท้ายด้วย \"ครับ\"") },
+  { icon: "i-leaf", n: L3("Seasons and air quality", "季节与空气质量", "ฤดูกาลและคุณภาพอากาศ"), wide: true, seasons: true, li: [
+    L3("Smoke from crop burning and forest fires can make the air hazy, usually from about February to April. On those days, keep the windows closed, run the air conditioning, and check the air quality before outdoor trips.", "大约每年 2 月至 4 月，焚烧农作物和森林火灾产生的烟雾可能导致空气雾霾。这段时间请关好窗户、开空调，外出前先查看空气质量。", "ช่วงประมาณกุมภาพันธ์ถึงเมษายน ควันจากการเผาและไฟป่าอาจทำให้อากาศมีหมอกควัน วันที่ค่าฝุ่นสูง ปิดหน้าต่าง เปิดแอร์ และเช็กคุณภาพอากาศก่อนออกไปเที่ยวกลางแจ้ง"),
+    L3("Mountains like Doi Inthanon are much colder than the city, especially in the cool season. Bring a jacket.", "茵他侬山等高山比市区冷得多，凉季尤其如此，请带外套。", "บนดอยอย่างดอยอินทนนท์อากาศหนาวกว่าในเมืองมาก โดยเฉพาะหน้าหนาว พกเสื้อกันหนาวไปด้วย")] },
+  { icon: "i-phone", n: L3("Keep this guide on your phone", "把本指南添加到手机主屏幕", "เพิ่มเว็บนี้ไว้บนหน้าจอมือถือ"), wide: true, li: [
+    L3("iPhone (Safari): tap the Share button, then \"Add to Home Screen\".", "iPhone（Safari）：点击\"分享\"按钮，然后选择\"添加到主屏幕\"。", "iPhone (Safari): กดปุ่มแชร์ แล้วเลือก \"เพิ่มไปยังหน้าจอโฮม\""),
+    L3("Android (Chrome): tap the ⋮ menu, then \"Add to Home screen\".", "安卓（Chrome）：点击右上角 ⋮ 菜单，然后选择\"添加到主屏幕\"。", "Android (Chrome): กดเมนู ⋮ แล้วเลือก \"เพิ่มลงในหน้าจอหลัก\""),
+    L3("Your guest code is remembered on this phone until check-out.", "您的访客密码会保存在此手机上，直到退房。", "รหัสแขกจะถูกจำไว้ในมือถือเครื่องนี้จนถึงวันเช็กเอาต์")] }
+];
+const SEASONS = [
+  [L3("Cool season", "凉季", "หน้าหนาว"), L3("Nov to Feb · cool mornings, sunny days", "11 月至 2 月 · 早晚凉爽，白天晴朗", "พ.ย. ถึง ก.พ. · เช้าเย็นอากาศเย็น กลางวันแดดดี")],
+  [L3("Smoke season", "烟霾季", "ช่วงหมอกควัน"), L3("About Feb to Apr · hazy air on some days", "约 2 月至 4 月 · 部分日子有雾霾", "ประมาณ ก.พ. ถึง เม.ย. · บางวันมีหมอกควัน"), true],
+  [L3("Hot season", "热季", "หน้าร้อน"), L3("Mar to May · the hottest months", "3 月至 5 月 · 一年中最热的月份", "มี.ค. ถึง พ.ค. · ร้อนที่สุดของปี")],
+  [L3("Rainy season", "雨季", "หน้าฝน"), L3("Jun to Oct · green hills, afternoon showers", "6 月至 10 月 · 山林翠绿，午后常有阵雨", "มิ.ย. ถึง ต.ค. · ภูเขาเขียว ฝนตกช่วงบ่าย")]
+];
+const AQ = L3("Check today's air quality", "查看今日空气质量", "เช็กคุณภาพอากาศวันนี้");
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+let lang = "en", cat = "", openTour = null;
+const t = o => (o && (o[lang] || o.en)) || "";
+const icon = id => `<svg class="i"><use href="#${id}"/></svg>`;
+const pickText = w => w || t(ASK);
+const num = n => Number(n).toLocaleString("en-US");
+const priceTxt = n => n == null ? t(UI.askPrice) : t(UI.perPerson).replace("{p}", num(n));
+const feeTxt = c => c && c.fee != null ? (+c.fee === 0 ? t(UI.noFee) : "+" + c.fee + "%") : t(UI.feeDefault);
+const listTxt = a => a && a.length ? a.map(t).join(", ") : t(UI.tbc);
+const pickOf = (x, c) => { const ps = progsOf(x, c).filter(p => p.pick); return ps.length ? [...new Set(ps.map(p => p.pick))].slice(0, 4).join(" · ") : t(UI.tbc); };
+const yn = v => v === true ? `<span class="yes">✓ ${esc(t(UI.yes))}</span>` : v === false ? `<span class="no">✗ ${esc(t(UI.no))}</span>` : `<span class="tbc">${esc(t(UI.tbc))}</span>`;
+const coName = c => typeof c.n === "string" ? c.n : t(c.n);
+const progPrice = (c, p, priv) => priceTxt(priv ? p.priv : p.join);
+const progLine = (x, c, p) => [p.dur && t(p.dur), (p.join != null || p.priv != null) ? (p.join != null ? priceTxt(p.join) : priceTxt(p.priv) + " (" + t(TYPES.private.n) + ")") : t(UI.askPrice), p.kid != null ? t(UI.child) + " " + num(p.kid) + " THB" : "", p.pick ? t(UI.pickup) + " " + p.pick : ""].filter(Boolean).join(" · ");
+const fromTxt = c => { const j = coLow(c, "join"), v = coLow(c, "priv"); return j != null ? t(UI.from).replace("{p}", num(j)) : v != null ? t(UI.from).replace("{p}", num(v)) + " (" + t(TYPES.private.n) + ")" : t(UI.askPrice); };
+const chalTxt = c => c.challenge ? t(UI.chal[c.challenge.level] || L3(c.challenge.level, c.challenge.level, c.challenge.level)) + (c.challenge.basis ? ": " + t(c.challenge.basis) : "") : t(UI.tbc);
+const revDate = d => new Date(d + "T00:00:00Z").toLocaleDateString({ en: "en-GB", zh: "zh-CN", th: "th-TH" }[lang], { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const revHTML = c => !(c.reviews && c.reviews.length) ? `<span class="tbc">${esc(t(UI.tbc))}</span>` : c.reviews.map(r =>
+  `<span style="display:block">${esc(r.src)}: <b>★ ${esc(r.score)}</b>${r.of ? "/" + esc(r.of) : ""}${r.count ? " · " + esc(t(UI.revCount).replace("{n}", num(r.count))) : ""}${r.asof ? ` <small class="tbc">(${esc(t(UI.revAsOf).replace("{d}", revDate(r.asof)))})</small>` : ""}</span>`).join("");
+
+/* ---------- render ---------- */
+function rChips() {
+  $("chips").innerHTML = CATS.map(c => `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${cat === c.id}">${esc(t(c.n))}</button>`).join("");
+}
+function picHTML(img, ic, extra = "") {
+  return img ? `<img src="img/${img}.jpg" alt="" loading="lazy">${extra}` : `<span class="glyph">${icon(ic)}</span>${extra}`;
+}
+function rTours() {
+  const list = TOURS.filter(x => !cat || x.cat === cat);
+  $("tourGrid").innerHTML = list.map(x => {
+    const cos = cosOf(x), tp = cos.length ? [] : (x.progs || []);
+    const progs = tp.map(p => t(P[p[0]])).join(" · ");
+    const pk = tp.find(p => p[1]);
+    const low = minOf(cos.map(c => coLow(c, "join") ?? coLow(c, "priv")));
+    return `<button type="button" class="card" data-tour="${x.id}">
+      <div class="pic">${picHTML(x.img, x.icon, `<span class="badge">${esc(t(CATS.find(c => c.id === x.cat).n))}</span>`)}</div>
+      <div class="body"><h3>${esc(t(x.n))}</h3><p>${esc(t(x.d))}</p>
+        <div class="meta">${progs ? `<span>${icon("i-clock")}${esc(progs)}</span>` : ""}${pk ? `<span>${icon("i-car")}${esc(t(UI.pickup))} ${pk[1]}</span>` : ""}${x.noType ? "" : `<span>${icon("i-users")}${esc(t(TYPES.join.n))} / ${esc(t(TYPES.private.n))}</span>`}${cos.length ? `<span>${icon("i-rule")}${esc(t(UI.coCount).replace("{n}", cos.length))}</span>` : ""}</div>
+        <div class="price"><b>${esc(low != null ? t(UI.from).replace("{p}", num(low)) : t(UI.price))}</b><span class="more">${esc(t(UI.view))} ${icon("i-arrow")}</span></div>
+      </div></button>`;
+  }).join("");
+}
+function rDining() {
+  $("dineGrid").innerHTML = RESTS.map(r => `<button type="button" class="card" data-req="dining" data-rest="${r.id}">
+    <div class="pic"><span class="glyph">${icon("i-dine")}</span><span class="badge">${esc(t(UI.restSoon))}</span></div>
+    <div class="body"><h3>${esc(t(r.n))}</h3>
+      <ul class="ph">${UI.restF.map(f => `<li><span>${esc(t(f))}</span><span>…</span></li>`).join("")}</ul>
+      <div class="price"><b></b><span class="more">${esc(t(UI.bookTable))} ${icon("i-arrow")}</span></div>
+    </div></button>`).join("");
+}
+function rCars() {
+  $("carGrid").innerHTML = CARS.map(c => `<button type="button" class="card" data-req="car" data-car="${c.id}">
+    <div class="pic"><span class="glyph">${icon(c.icon)}</span><span class="badge">${esc(t(UI.restSoon))}</span></div>
+    <div class="body"><h3>${esc(t(c.n))}</h3>
+      <ul class="ph"><li><span>${esc(t(UI.carF[0]))}</span><span style="opacity:1">${c.seats}</span></li><li><span>${esc(t(UI.carF[1]))}</span><span>…</span></li><li><span>${esc(t(UI.carF[2]))}</span><span style="opacity:1">${esc(t(UI.ask))}</span></li></ul>
+      <div class="price"><b></b><span class="more">${esc(t(UI.requestCar))} ${icon("i-arrow")}</span></div>
+    </div></button>`).join("");
+}
+function rPlaces() {
+  $("places").innerHTML = PLACES.map(p => `<div class="place"><img src="img/${p.img}.jpg" alt="${esc(p.n.en)}" loading="lazy"${p.img === "nimman" ? ' style="object-position:center 30%"' : ""}><div>${p.day ? `<span class="day">${esc(t(p.day))}</span>` : ""}<h3>${esc(t(p.n))}</h3><p>${esc(t(p.d))}</p></div></div>`).join("");
+  $("creditList").innerHTML = CREDITS.map(c => `<li>${esc(c[0])}: ${esc(t(UI.photoBy))} ${esc(c[1])}, ${esc(c[2])}, via Wikimedia Commons</li>`).join("");
+}
+function rGuide() {
+  const open = [...document.querySelectorAll("#acc details[open]")].map(d => d.dataset.id);
+  $("acc").innerHTML = GUIDE.map((g, i) => `<details data-id="${g.id}"${open.includes(g.id) || (!open.length && i === 0) ? " open" : ""}><summary>${icon(g.icon)}<span>${esc(t(g.n))}</span></summary><div class="c">${
+    g.li ? `<ul>${g.li.map(l => `<li>${esc(t(l))}</li>`).join("")}</ul>` : g.p ? `<p>${esc(t(g.p))}</p>` : `<p>${esc(t(g.soon))}<span class="soon">${esc(t(SOON))}</span></p>`
+  }</div></details>`).join("");
+}
+function rNear() {
+  $("near").innerHTML = NEAR.map(gr => `<h3>${esc(t(gr.g))}</h3><div class="ngrid">${gr.items.map(n => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n[2] + " near me")}" target="_blank" rel="noopener" title="${esc(t(UI.near))}">${icon(n[0])}<span>${esc(t(n[1]))}</span></a>`).join("")}</div>`).join("");
+}
+function rTips() {
+  $("tipsGrid").innerHTML = TIPS.map(g => `<div class="tip${g.wide ? " wide" : ""}"><h3>${icon(g.icon)}${esc(t(g.n))}</h3>${
+    g.phrases ? `<div class="phr">${PHRASES.map(p => `<div><b>${esc(p[1])}</b><span class="th">${esc(p[0])}</span><small>${esc(t(p[2]))}</small></div>`).join("")}</div><p class="note" style="margin-top:12px">${esc(t(g.note))}</p>` : ""}${
+    g.seasons ? `<div class="seasons">${SEASONS.map(z => `<div${z[2] ? ' class="haze"' : ""}><b>${esc(t(z[0]))}</b><span>${esc(t(z[1]))}</span></div>`).join("")}</div>` : ""}${
+    g.li ? `<ul>${g.li.map(l => `<li>${esc(t(l))}</li>`).join("")}</ul>` : ""}${
+    g.seasons ? `<p style="margin:12px 0 0"><a class="btn line small" href="https://aqicn.org/city/chiang-mai/" target="_blank" rel="noopener">${esc(t(AQ))}</a></p>` : ""}</div>`).join("");
+}
+function rStatic() {
+  document.querySelectorAll("[data-i]").forEach(el => { const o = S[el.dataset.i]; if (o) el.textContent = t(o); });
+}
+
+/* ---------- tour sheet ---------- */
+function showSheet(id) { const s = $(id); s.hidden = false; s.querySelector(".x").focus(); document.body.style.overflow = "hidden"; }
+function hideSheets() { document.querySelectorAll(".sheet").forEach(s => s.hidden = true); document.body.style.overflow = ""; openTour = null; }
+function openTourSheet(id, keep) {
+  const x = TOURS.find(y => y.id === id); if (!x) return;
+  openTour = x;
+  const prev = keep || {};
+  $("tsPic").innerHTML = picHTML(x.img, x.icon);
+  $("tsTitle").textContent = t(x.n);
+  $("tsDesc").textContent = t(x.d);
+  $("tsHigh").innerHTML = x.h.map(h => `<li>${esc(t(h))}</li>`).join("");
+  const cos = cosOf(x), cSel = prev.c && cos.some(c => c.id === prev.c) ? prev.c : (cos[0] && cos[0].id), cmp = prev.cmp || [];
+  $("tsCoBlock").hidden = !cos.length;
+  $("tsCos").innerHTML = cos.map(c => coHTML(x, c, c.id === cSel, cmp.includes(c.id))).join("");
+  $("tsAsof").textContent = cos.length && ASOF ? t(UI.asof).replace("{d}", revDate(ASOF)) : "";
+  tsOptions(x, cos.find(c => c.id === cSel), prev);
+  if ($("tourSheet").hidden) showSheet("tourSheet");
+}
+function coHTML(x, c, checked, cmp) {
+  const rules = (RULES[x.id] || []).map(([k, lbl]) => `<dt>${esc(t(lbl))}</dt><dd>${yn(c.rules ? c.rules[k] : null)}</dd>`).join("");
+  const dd = (lbl, v) => v ? `<dt>${esc(t(lbl))}</dt><dd>${v}</dd>` : "";
+  const pick = [c.pickup && esc(t(c.pickup)), c.carNote && `<b>${esc(t(c.carNote))}</b>`].filter(Boolean).join("<br>");
+  const br = (c.branches || []).map(b => `<span style="display:block">${b.map ? `<a href="${esc(b.map)}" target="_blank" rel="noopener">${esc(b.name || "")}</a>` : esc(b.name || "")}${b.address ? ` <small class="tbc">${esc(b.address)}</small>` : ""}</span>`).join("");
+  return `<div class="co"><label class="top"><input type="radio" name="tsc" value="${esc(c.id)}"${checked ? " checked" : ""}><b>${esc(coName(c))}</b>${c.deposit ? `<span class="tag">${esc(t(UI.depFlag))}</span>` : ""}</label>
+    ${c.d ? `<p style="margin:8px 0 0;font-size:14px">${esc(t(c.d))}</p>` : ""}
+    ${c.warn ? `<p class="note" style="margin:6px 0 0;color:var(--gold)">${esc(t(c.warn))}</p>` : ""}
+    <div class="pr"><div>${esc(t(UI.listed))}<b>${esc(fromTxt(c))}</b></div><div>${esc(t(UI.fProgs))}<b>${(c.progs || []).length}</b></div></div>
+    <dl>${dd(UI.fRev, revHTML(c))}${rules}
+      ${x.id === "adventure" || c.challenge ? dd(UI.fChal, esc(chalTxt(c))) : ""}
+      ${dd(UI.fAct, esc(listTxt(c.acts)))}
+      ${dd(UI.fPick, pick || esc(t(UI.tbc)))}
+      ${c.deposit ? dd(UI.fDep, esc(t(c.deposit))) : ""}</dl>
+    <details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;color:var(--gold)">${esc(t(UI.fMore))}</summary>
+      <dl>${dd(UI.fInc, esc(listTxt(c.inc)))}${dd(UI.fGroup, esc(c.group ? t(c.group) : t(UI.tbc)))}${dd(UI.fFee, esc(feeTxt(c)))}${br ? dd(UI.fBranch, br) : ""}</dl>
+      ${c.menu ? `<p style="margin:8px 0 0"><a href="${esc(c.menu)}" target="_blank" rel="noopener">${esc(t(UI.menuLink))}</a></p>` : ""}
+    </details>
+    <label class="cmpck"><input type="checkbox" name="cmp" value="${esc(c.id)}"${cmp ? " checked" : ""}>${esc(t(UI.tickCmp))}</label></div>`;
+}
+function tsCo() {
+  const id = (document.querySelector('input[name="tsc"]:checked') || {}).value;
+  return cosOf(openTour).find(c => c.id === id) || cosOf(openTour)[0] || null;
+}
+function tsProgId() {
+  const sel = $("tsProgSel"); if (sel) return sel.value;
+  return (document.querySelector('input[name="tsp"]:checked') || {}).value;
+}
+function tsProg() { const pr = progsOf(openTour, tsCo()); return pr.find(p => p.id === tsProgId()) || pr[0]; }
+function tsOptions(x, c, prev = {}) {
+  const pr = progsOf(x, c), pk = prev.p && pr.some(p => p.id === prev.p) ? prev.p : (pr[0] && pr[0].id);
+  $("tsProgs").innerHTML = pr.length > 6
+    ? `<label class="full"><select id="tsProgSel">${pr.map(p => `<option value="${esc(p.id)}"${p.id === pk ? " selected" : ""}>${esc(t(p.n))} · ${esc(progLine(x, c, p))}</option>`).join("")}</select></label><p class="note" id="tsProgNote" style="margin:6px 0 0"></p>`
+    : pr.map(p => `<label class="opt"><input type="radio" name="tsp" value="${esc(p.id)}"${p.id === pk ? " checked" : ""}><span>${esc(t(p.n))}<small>${esc(progLine(x, c, p))}${p.note ? " · " + esc(t(p.note)) : ""}</small></span></label>`).join("");
+  tsTypes(x, c, prev.t);
+}
+function tsTypes(x, c, keepT) {
+  const p = tsProg(), sel = $("tsProgSel");
+  if (sel && $("tsProgNote")) $("tsProgNote").textContent = p && p.note ? t(p.note) : "";
+  const show = !x.noType;
+  $("tsTypeH").hidden = !show; $("tsTypes").hidden = !show;
+  if (!show) { warn(); return; }
+  const ks = c && c.privOnly ? ["private"] : ["join", "private"];
+  const cur = keepT && ks.includes(keepT) ? keepT : (document.querySelector('input[name="tst"]:checked') || {}).value;
+  const k0 = ks.includes(cur) ? cur : ks[0];
+  $("tsTypes").innerHTML = ks.map(k => `<label class="opt"><input type="radio" name="tst" value="${k}"${k === k0 ? " checked" : ""}><span>${esc(t(TYPES[k].n))} · ${esc(p ? (k === "join" ? (p.join != null ? priceTxt(p.join) : t(UI.askPrice)) : (p.priv != null ? priceTxt(p.priv) : t(UI.askPrice))) : t(UI.askPrice))}<small>${esc(t(TYPES[k].d))}</small></span></label>`).join("");
+  warn();
+}
+function tsKeep() {
+  const g = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
+  return { p: tsProgId(), t: g("tst"), c: g("tsc"), cmp: [...document.querySelectorAll('input[name="cmp"]:checked')].map(i => i.value) };
+}
+/* ---------- compare ---------- */
+function openCmp() {
+  const x = openTour; if (!x) return;
+  const cos = cosOf(x), tk = tsKeep().cmp;
+  if (!cos.length) return;
+  const list = (tk.length >= 2 ? cos.filter(c => tk.includes(c.id)) : cos).slice(0, 3);
+  const row = (lbl, f) => `<tr><th scope="row">${esc(t(lbl))}</th>${list.map(c => `<td>${f(c)}</td>`).join("")}</tr>`;
+  const rows = [
+    row(UI.listed, c => `<b>${esc(fromTxt(c))}</b>`),
+    x.noType ? "" : row(TYPES.private.n, c => esc(coLow(c, "priv") != null ? t(UI.from).replace("{p}", num(coLow(c, "priv"))) : t(UI.askPrice))),
+    row(UI.fRev, revHTML),
+    ...(RULES[x.id] || []).map(([k, lbl]) => row(lbl, c => yn(c.rules ? c.rules[k] : null))),
+    x.id === "adventure" ? row(UI.fChal, c => esc(chalTxt(c))) : "",
+    row(UI.fProgs, c => esc(String((c.progs || []).length))),
+    row(UI.fAct, c => esc(listTxt(c.acts))),
+    row(UI.fPick, c => esc(pickOf(x, c)) + (c.pickup ? `<br><small class="tbc">${esc(t(c.pickup))}</small>` : "") + (c.carNote ? `<br><small>${esc(t(c.carNote))}</small>` : "")),
+    row(UI.fDep, c => esc(c.deposit ? t(c.deposit) : t(UI.noDep))),
+    row(UI.fGroup, c => esc(c.group ? t(c.group) : t(UI.tbc))),
+    row(UI.fInc, c => esc(listTxt(c.inc))),
+    row(UI.fFee, c => esc(feeTxt(c)))
+  ].join("");
+  $("cmpTitle").textContent = t(UI.cmpTitle).replace("{t}", t(x.n));
+  $("cmpSub").textContent = t(UI.cmpSub) + (x.noType ? "" : " " + t(UI.privExtra)) + (ASOF ? " " + t(UI.asof).replace("{d}", revDate(ASOF)) : "");
+  $("cmpTbl").innerHTML = `<thead><tr><th></th>${list.map(c => `<th scope="col">${esc(coName(c))}</th>`).join("")}</tr></thead>
+    <tbody>${rows}<tr><th></th>${list.map(c => `<td><button type="button" class="btn gold small" data-pickco="${esc(c.id)}">${esc(t(UI.choose))}</button></td>`).join("")}</tr></tbody>`;
+  $("cmpSheet").hidden = false;
+  $("cmpSheet").querySelector(".x").focus();
+}
+function closeCmp() { $("cmpSheet").hidden = true; const b = $("tsCmp"); if (b && !$("tourSheet").hidden) b.focus(); }
+function warn() {
+  const ty = document.querySelector('input[name="tst"]:checked');
+  $("tsWarn").textContent = openTour && openTour.noType ? t(UI.spaWarn) : ty && ty.value === "private" ? t(UI.privWarn) + " " + t(UI.privExtra) : t(UI.joinWarn);
+}
+
+/* ---------- request form ---------- */
+function fillReqSelects() {
+  const v = { tour: $("rq-tour").value, co: $("rq-co").value, prog: $("rq-prog").value, type: $("rq-type").value, pay: $("rq-pay").value, rest: $("rq-rest").value, car: $("rq-car").value };
+  $("rq-tour").innerHTML = TOURS.map(x => `<option value="${x.id}">${esc(t(x.n))}</option>`).join("");
+  $("rq-type").innerHTML = Object.entries(TYPES).map(([k, o]) => `<option value="${k}">${esc(t(o.n))}</option>`).join("");
+  $("rq-pay").innerHTML = PAY.map(o => `<option value="${o[0]}">${esc(t(o[1]))}</option>`).join("");
+  if (v.pay) $("rq-pay").value = v.pay;
+  $("rq-rest").innerHTML = [...RESTS.map(r => [r.id, t(r.n)]), ["rec", t(UI.recommend)], ["other", t(UI.otherRest)]].map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("");
+  const sv = $("rq-svc").value;
+  $("rq-svc").innerHTML = SVC.map((o, i) => `<option value="${i}">${esc(t(o))}</option>`).join("");
+  if (sv) $("rq-svc").value = sv;
+  $("rq-car").innerHTML = [...CARS.map(c => [c.id, t(c.n)]), ["any", t(UI.anyCar)]].map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("");
+  if (v.tour) $("rq-tour").value = v.tour;
+  fillCos(v.co, v.prog);
+  if (v.type) $("rq-type").value = v.type;
+  if (v.rest) $("rq-rest").value = v.rest;
+  if (v.car) $("rq-car").value = v.car;
+}
+function rqTour() { return TOURS.find(y => y.id === $("rq-tour").value) || TOURS[0]; }
+function rqCo() { const cos = cosOf(rqTour()); return cos.find(c => c.id === $("rq-co").value) || cos[0] || null; }
+function fillCos(keepCo, keepProg) {
+  const cos = cosOf(rqTour());
+  $("rq-co").innerHTML = cos.length ? cos.map(c => `<option value="${esc(c.id)}">${esc(coName(c))}</option>`).join("") : `<option value="">${esc(t(UI.recommend))}</option>`;
+  if (keepCo && cos.some(c => c.id === keepCo)) $("rq-co").value = keepCo;
+  const nt = !!rqTour().noType, tl = $("rq-type").closest("label"); if (tl) tl.style.display = nt ? "none" : "";
+  fillProgs(keepProg);
+}
+function fillProgs(keep) {
+  const x = rqTour();
+  const pr = progsOf(x, rqCo());
+  $("rq-prog").innerHTML = pr.length ? pr.map(p => `<option value="${esc(p.id)}">${esc(t(p.n))}${p.dur ? " · " + esc(t(p.dur)) : ""}${p.pick ? " · " + esc(p.pick) : ""}</option>`).join("") : `<option value="">${esc(t(UI.ask))}</option>`;
+  if (keep && pr.some(p => p.id === keep)) $("rq-prog").value = keep;
+}
+function setKind(k) {
+  $("rq-kind").value = k;
+  document.querySelectorAll("#rq [data-g]").forEach(g => { g.hidden = !g.dataset.g.split(" ").includes(k); });
+  document.querySelectorAll('#rq .gc').forEach(g => { g.style.display = g.hidden ? "none" : "contents"; });
+  labels();
+}
+function labels() {
+  const k = $("rq-kind").value;
+  $("rqTitle").textContent = t(k === "service" ? UI.titleSvc : k === "car" ? UI.titleCar : k === "dining" ? UI.titleDine : UI.titleTour);
+  $("rqSub").textContent = t(k === "service" ? UI.subSvc : UI.subReq);
+  $("lDate").textContent = t(k === "car" ? UI.lDatePick : S.lDate);
+  $("lTime").textContent = t(k === "car" ? UI.lTimePick : k === "dining" ? UI.lTimeDine : S.lTime);
+  document.querySelector('[data-i="lAdults"]').textContent = t(k === "dining" ? UI.lGuests : S.lAdults);
+}
+function openReq(k, pre = {}) {
+  hideSheets();
+  setKind(k);
+  if (pre.tour) { $("rq-tour").value = pre.tour; fillCos(pre.co, pre.prog); }
+  if (pre.type) $("rq-type").value = pre.type;
+  if (pre.rest) $("rq-rest").value = pre.rest;
+  if (pre.car) $("rq-car").value = pre.car;
+  $("rqErr").textContent = ""; $("rqOk").textContent = "";
+  refresh();
+  showSheet("reqSheet");
+}
+function vals() {
+  const k = $("rq-kind").value, x = TOURS.find(y => y.id === $("rq-tour").value), co = x && rqCo();
+  const p = x && progsOf(x, co).find(q => q.id === $("rq-prog").value);
+  const pay = PAY.find(o => o[0] === $("rq-pay").value) || PAY[0];
+  return { k, x, co, p, pay, tkey: $("rq-type").value, type: TYPES[$("rq-type").value], rest: $("rq-rest").value, car: $("rq-car").value,
+    date: $("rq-date").value, time: $("rq-time").value, date2: $("rq-date2").value, a: $("rq-adults").value, c: $("rq-kids").value,
+    name: $("rq-name").value.trim(), contact: $("rq-contact").value.trim(), pickup: $("rq-pickup").value.trim(), notes: $("rq-notes").value.trim() };
+}
+const LB = {
+  wSvc: L3("I have a request.", "我有一个需求。", "มีเรื่องขอให้ช่วยครับ/ค่ะ"),
+  svc: L3("Request", "需求", "เรื่อง"),
+  hi: L3("Hi Boat,", "Boat 您好，", "สวัสดีครับ/ค่ะ คุณโบ๊ท"),
+  wSpa: L3("I'd like to book a massage or spa.", "我想预订按摩或水疗。", "ขอจองนวด/สปาครับ/ค่ะ"),
+  wTour: L3("I'd like to book a tour.", "我想预订行程。", "ขอจองทัวร์ครับ/ค่ะ"),
+  wDine: L3("I'd like to book a restaurant.", "我想预订餐厅。", "ขอจองร้านอาหารครับ/ค่ะ"),
+  wCar: L3("I'd like to rent a car.", "我想租车。", "ขอเช่ารถครับ/ค่ะ"),
+  price: L3("Price", "价格", "ราคา"), co: L3("Company", "旅行社", "บริษัท"), pay: L3("Payment", "付款方式", "การจ่ายเงิน"),
+  tour: L3("Tour", "行程", "ทัวร์"), prog: L3("Program", "时段", "โปรแกรม"), type: L3("Type", "类型", "ประเภท"),
+  rest: L3("Restaurant", "餐厅", "ร้าน"), car: L3("Car", "车型", "รถ"),
+  date: L3("Date", "日期", "วันที่"), time: L3("Time", "时间", "เวลา"), ret: L3("Return", "还车", "คืนรถ"),
+  ppl: L3("Adults", "成人", "ผู้ใหญ่"), kids: L3("Children", "儿童", "เด็ก"), guests: L3("Guests", "人数", "จำนวนคน"),
+  name: L3("Name", "姓名", "ชื่อ"), contact: L3("Contact", "联系方式", "ติดต่อ"), pickup: L3("Pickup", "接送地点", "จุดรับ"), notes: L3("Notes", "备注", "หมายเหตุ")
+};
+function message() {
+  const v = vals(), x = "-", L = [t(LB.hi), t(v.k === "service" ? LB.wSvc : v.k === "car" ? LB.wCar : v.k === "dining" ? LB.wDine : (v.x && v.x.noType) ? LB.wSpa : LB.wTour)];
+  const sep = lang === "zh" ? "：" : ": ", add = (k, val) => L.push(t(LB[k]) + sep + (val || x));
+  if (v.k === "tour") {
+    add("tour", v.x && t(v.x.n));
+    if (v.co) add("co", coName(v.co));
+    add("prog", v.p && (t(v.p.n) + (v.p.dur ? ", " + t(v.p.dur) : "") + (v.x.noType ? "" : " (" + t(UI.pickup) + " " + pickText(v.p.pick) + ")")));
+    if (!v.x.noType) add("type", v.type && (t(v.type.n) + (v.p ? " (" + priceTxt(v.tkey === "private" ? v.p.priv : v.p.join) + ")" : "")));
+    else if (v.p) add("price", priceTxt(v.p.join));
+    add("date", v.date); if (v.time) add("time", v.time);
+    L.push(t(LB.ppl) + sep + (v.a || 0) + "   " + t(LB.kids) + sep + (v.c || 0));
+    add("pickup", v.pickup);
+    add("pay", t(v.pay[1]) + (v.pay[0] !== "cash" ? ", " + feeTxt(v.co) : ""));
+  } else if (v.k === "dining") {
+    const o = $("rq-rest").selectedOptions[0];
+    add("rest", o && o.textContent);
+    add("date", v.date); add("time", v.time);
+    L.push(t(LB.guests) + sep + (v.a || 0) + (+v.c ? " + " + v.c + " " + t(LB.kids) : ""));
+  } else if (v.k === "service") {
+    const o = $("rq-svc").selectedOptions[0];
+    add("svc", o && o.textContent);
+    if (v.time) add("time", v.time);
+  } else {
+    const o = $("rq-car").selectedOptions[0];
+    add("car", o && o.textContent);
+    add("date", v.date + (v.time ? " " + v.time : "")); add("ret", v.date2);
+    add("pickup", v.pickup);
+  }
+  if (v.k === "service") { if (v.name) add("name", v.name); if (v.contact) add("contact", v.contact); }
+  else { add("name", v.name); add("contact", v.contact); }
+  if (v.notes) add("notes", v.notes);
+  return L.join("\n");
+}
+function missing() {
+  const v = vals(), m = [];
+  if (v.k === "service") return v.notes || $("rq-svc").value !== String(SVC.length - 1) ? [] : [t(S.lNotes)];
+  if (!v.date) m.push(t(v.k === "car" ? UI.lDatePick : S.lDate));
+  if (v.k === "dining" && !v.time) m.push(t(UI.lTimeDine));
+  if (v.k === "car" && !v.date2) m.push(t(S.lDate2));
+  if (v.k !== "car" && !(+v.a >= 1)) m.push(t(v.k === "dining" ? UI.lGuests : S.lAdults));
+  if (!v.name) m.push(t(S.lName));
+  if (!v.contact) m.push(t(S.lContact));
+  return m;
+}
+function refresh() {
+  const m = message();
+  $("rqMsg").textContent = m;
+  $("sendWa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
+  const ml = $("sendMail");
+  if (EMAIL || W3F_KEY) { ml.href = EMAIL ? "mailto:" + EMAIL + "?subject=" + encodeURIComponent(t(UI.mailSubj)) + "&body=" + encodeURIComponent(m) : "#"; ml.removeAttribute("aria-disabled"); ml.textContent = "Email"; }
+  else { ml.href = "#"; ml.setAttribute("aria-disabled", "true"); ml.textContent = t(UI.mailSoonLbl); }
+  const v = vals();
+  if (v.k === "tour" && v.co) {
+    $("rqPayNote").textContent = "";
+    const sp = lang === "zh" ? "：" : ": ", pp = v.p ? (v.x.noType ? priceTxt(v.p.join) : (v.tkey === "private" ? priceTxt(v.p.priv) : priceTxt(v.p.join))) : t(UI.askPrice), pn = t(UI.listed) + sp + pp + (lang === "zh" ? "。" : ". ");
+    $("rqPayNote").textContent = pn + (v.pay[0] === "cash" ? t(UI.payCash) : t(UI.payFee).replace("{f}", feeTxt(v.co)).replace("{c}", coName(v.co))) + (v.co.deposit ? " " + t(UI.depFlag) + ": " + t(v.co.deposit) : "");
+  } else if (v.k === "tour") $("rqPayNote").textContent = v.pay[0] === "cash" ? t(UI.payCash) : t(UI.payFee).replace("{f}", t(UI.feeDefault)).replace(" ({c})", "").replace("（{c}）", "").replace(" ({c})", "");
+  $("rqErr").textContent = "";
+}
+function check() {
+  const m = missing();
+  if (!m.length) return true;
+  $("rqErr").textContent = t(UI.need) + m.join(", ");
+  return false;
+}
+
+/* ---------- language ---------- */
+function setLang(l) {
+  lang = ["en", "zh", "th"].includes(l) ? l : "en";
+  document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
+  rStatic(); rChips(); rTours(); rDining(); rCars(); rPlaces(); rTips(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
+  if (openTour && !$("tourSheet").hidden) {
+    openTourSheet(openTour.id, tsKeep());
+    if (!$("cmpSheet").hidden) openCmp();
+  }
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const lb = e.target.closest(".lang button"); if (lb) { setLang(lb.dataset.lang); return; }
+  const ch = e.target.closest("[data-cat]"); if (ch) { cat = ch.dataset.cat; rChips(); rTours(); return; }
+  const tc = e.target.closest("[data-tour]"); if (tc) { openTourSheet(tc.dataset.tour); return; }
+  const rq = e.target.closest("[data-req]"); if (rq) { openReq(rq.dataset.req, { rest: rq.dataset.rest, car: rq.dataset.car }); return; }
+  if (e.target.closest("[data-cmpback]") || e.target.id === "cmpSheet") { closeCmp(); return; }
+  const pc = e.target.closest("[data-pickco]");
+  if (pc) { const r = document.querySelector(`input[name="tsc"][value="${pc.dataset.pickco}"]`); if (r) { r.checked = true; tsOptions(openTour, tsCo(), tsKeep()); } closeCmp(); return; }
+  if (e.target.closest("#tsCmp")) { openCmp(); return; }
+  if (e.target.closest("[data-close]") || e.target.classList.contains("sheet")) { $("cmpSheet").hidden = true; hideSheets(); return; }
+  const oa = e.target.closest("[data-open-acc]");
+  if (oa) { const d = document.querySelector(`#acc details[data-id="${oa.dataset.openAcc}"]`); if (d) d.open = true; }
+});
+document.addEventListener("change", e => {
+  if (e.target.name === "tst") warn();
+  if (e.target.name === "tsc") tsOptions(openTour, tsCo(), tsKeep());
+  if (e.target.name === "tsp" || e.target.id === "tsProgSel") tsTypes(openTour, tsCo());
+  if (e.target.name === "cmp" && e.target.checked && document.querySelectorAll('input[name="cmp"]:checked').length > 3) e.target.checked = false;
+});
+addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("cmpSheet").hidden) closeCmp(); else hideSheets(); } });
+$("tsBook").addEventListener("click", () => {
+  const x = openTour, ty = document.querySelector('input[name="tst"]:checked');
+  const c = tsCo();
+  openReq("tour", { tour: x.id, co: c && c.id, prog: tsProgId(), type: ty && ty.value });
+});
+$("rq-tour").addEventListener("change", () => fillCos());
+$("rq-co").addEventListener("change", () => fillProgs());
+/* booking email to Boat via Web3Forms (in Thai + the guest's own language) */
+let lastSent = "";
+function emailBoat() {
+  if (!W3F_KEY) return Promise.resolve(false);
+  const own = message(), keep = lang; lang = "th"; const th = message(); const v = vals(); lang = keep;
+  if (own === lastSent) return Promise.resolve(true);
+  const kind = { tour: "ทัวร์", dining: "ร้านอาหาร", car: "เช่ารถ", service: "คำขอ" }[v.k] || v.k;
+  const body = { access_key: W3F_KEY, subject: "Doi Days: " + kind + (v.x && v.k === "tour" ? " " + v.x.n.th : "") + " - " + (v.name || "แขก"), from_name: "Doi Days website",
+    message: th + (keep !== "th" ? "\n\n--- ข้อความที่แขกเห็น (" + keep + ") ---\n" + own : ""), guest_name: v.name, guest_contact: v.contact, botcheck: "" };
+  return fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) })
+    .then(r => r.json()).then(j => { if (j && j.success) { lastSent = own; return true; } return false; }).catch(() => false);
+}
+$("sendMail").addEventListener("click", e => {
+  refresh();
+  e.preventDefault();
+  if (!check()) return;
+  $("rqOk").textContent = t(UI.mailSending);
+  emailBoat().then(ok => {
+    if (ok) { $("rqOk").textContent = t(UI.mailSent); return; }
+    $("rqOk").textContent = t(UI.mailFail);
+    if (EMAIL) location.href = $("sendMail").href;
+  });
+});
+$("rq").addEventListener("input", refresh);
+$("rq").addEventListener("change", refresh);
+$("rq").addEventListener("submit", e => e.preventDefault());
+$("sendWa").addEventListener("click", e => {
+  refresh();
+  if (!check()) { e.preventDefault(); return; }
+  emailBoat();
+  $("rqOk").textContent = t(UI.waOpen);
+});
+["sendLine", "sendWc"].forEach(id => $(id).addEventListener("click", e => {
+  refresh();
+  if (!check()) { e.preventDefault(); return; }
+  emailBoat();
+  const done = ok => { $("rqOk").textContent = t(ok ? UI.copied : UI.copyFail); };
+  try { navigator.clipboard.writeText(message()).then(() => done(true), () => done(false)); } catch (err) { done(false); }
+}));
+
+/* bottom bar highlight */
+const tabs = [...document.querySelectorAll(".tabbar a")];
+const secs = ["top", "tours", "dining", "cars", "stay", "contact"].map(id => $(id));
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) tabs.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+secs.forEach(s => s && io.observe(s));
+
+const n = new Date(), pad = x => String(x).padStart(2, "0"), today = n.getFullYear() + "-" + pad(n.getMonth() + 1) + "-" + pad(n.getDate());
+$("rq-date").min = today; $("rq-date2").min = today;
+
+addEventListener("claude:export", e => e.detail.setRows("#tourGrid", TOURS.map(x => ({ Tour: x.n.en, Programs: (x.progs || []).map(p => P[p[0]].en + (p[1] ? " (pickup " + p[1] + ")" : "")).join(", "), Details: x.d.en }))));
+
+/* ---------- guest code gate ----------
+   A light lock, not real security: anyone who reads the page source can get past it.
+   Guest codes are 8 digits that carry the stay dates and a check value, so no stored data is needed. */
+const SALT = "doidays-cnx-2027";
+const ADMIN_HASH = "b8c4a38f"; // host code (temporary), hashed
+const fnv = s => { let h = 0x811c9dc5; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h; };
+const hashHex = s => fnv("doidays:" + s).toString(16);
+const PR = 999983, MUL = 48271, ADD = 271828, EPOCH = Date.UTC(2026, 0, 1), DAY = 86400000;
+function modinv(a, m) { let [o, r] = [a, m], [s0, s1] = [1, 0]; while (r) { const q = Math.floor(o / r); [o, r] = [r, o - q * r]; [s0, s1] = [s1, s0 - q * s1]; } return ((s0 % m) + m) % m; }
+const INV = modinv(MUL, PR);
+const dayIdx = iso => { const [y, m, d] = iso.split("-").map(Number); return Math.round((Date.UTC(y, m - 1, d) - EPOCH) / DAY); };
+const isoOf = i => new Date(EPOCH + i * DAY).toISOString().slice(0, 10);
+function makeCode(inIso, outIso) {
+  const d = dayIdx(inIso), n = dayIdx(outIso) - d;
+  const v = d * 64 + n, s6 = String((v * MUL + ADD) % PR).padStart(6, "0");
+  return s6 + String(fnv(SALT + s6) % 100).padStart(2, "0");
+}
+function readCode(raw) {
+  const c = String(raw).replace(/\D/g, "");
+  if (c.length !== 8) return null;
+  const s6 = c.slice(0, 6);
+  if (String(fnv(SALT + s6) % 100).padStart(2, "0") !== c.slice(6)) return null;
+  const v = ((Number(s6) - ADD) % PR + PR) % PR * INV % PR;
+  const d = Math.floor(v / 64), n = v % 64;
+  if (n < 1) return null;
+  // valid from 00:00 on check-in day to 12:00 on check-out day, Thailand time (UTC+7)
+  const from = EPOCH + d * DAY - 7 * 3600000, to = EPOCH + (d + n) * DAY + 5 * 3600000;
+  return { d, n, inIso: isoOf(d), outIso: isoOf(d + n), from, to };
+}
+const fmt = c => c.slice(0, 4) + " " + c.slice(4);
+function codeState(raw) {
+  const r = readCode(raw); if (!r) return "bad";
+  const now = Date.now();
+  return now < r.from ? "early" : now > r.to ? "over" : "ok";
+}
+let isHost = false;
+try { isHost = sessionStorage.getItem("doidays-host") === ADMIN_HASH; } catch (e) {}
+function gateView(v) { ["gGuest", "gAdminLogin", "gAdmin"].forEach(id => $(id).hidden = id !== v); }
+function unlock() { document.documentElement.classList.remove("locked"); }
+function lock(v) { document.documentElement.classList.add("locked"); gateView(v || "gGuest"); }
+/* guest greeting from link (#hi-ms-li) */
+function nameFromHash() {
+  const h = decodeURIComponent(location.hash || "");
+  if (!/^#hi-[a-z0-9-]{1,40}$/i.test(h)) return;
+  const nm = h.slice(4).split("-").filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(" ");
+  try { localStorage.setItem("doidays-name", nm); } catch (e) {}
+}
+function greet() {
+  let nm = ""; try { nm = localStorage.getItem("doidays-name") || ""; } catch (e) {}
+  ["gHi", "heroHi"].forEach(id => { $(id).hidden = !nm; $(id).textContent = nm ? t(UI.hiName).replace("{n}", nm) : ""; });
+}
+const LOC = { en: "en-GB", zh: "zh-CN", th: "th-TH" };
+const dayLabel = i => new Date(EPOCH + i * DAY).toLocaleDateString(LOC[lang], { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+function stayBar() {
+  const bar = $("stayBar"); let c = "";
+  try { c = localStorage.getItem("doidays-code") || ""; } catch (e) {}
+  const r = c && readCode(c);
+  if (!r || isHost && !c) { bar.hidden = true; return; }
+  const today = Math.floor((Date.now() + 7 * 3600000 - EPOCH) / DAY), out = r.d + r.n;
+  let txt;
+  if (today < r.d) txt = t(UI.stayBefore).replace("{d}", dayLabel(r.d));
+  else if (today >= out) txt = t(UI.stayToday);
+  else if (out - today === 1) txt = t(UI.stayTomorrow);
+  else txt = t(UI.stayNight).replace("{k}", today - r.d + 1).replace("{n}", r.n).replace("{d}", dayLabel(out));
+  bar.textContent = txt; bar.hidden = false;
+}
+function checkStored() {
+  if (isHost) return unlock();
+  let c = ""; try { c = localStorage.getItem("doidays-code") || ""; } catch (e) {}
+  const st = c ? codeState(c) : "none";
+  if (st === "ok") return unlock();
+  lock("gGuest");
+  if (st === "over") $("gErr").textContent = t(S.gOver);
+}
+$("gForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const c = $("gate-pin").value, st = codeState(c);
+  if (st === "ok") { try { localStorage.setItem("doidays-code", c.replace(/\D/g, "")); } catch (err) {} $("gate-pin").value = ""; $("gErr").textContent = ""; unlock(); stayBar(); scrollTo(0, 0); }
+  else $("gErr").textContent = t(st === "early" ? S.gEarly : st === "over" ? S.gOver : S.gBad);
+});
+$("gHostBtn").addEventListener("click", () => { gateView(isHost ? "gAdmin" : "gAdminLogin"); });
+$("hostOpen").addEventListener("click", () => lock(isHost ? "gAdmin" : "gAdminLogin"));
+document.querySelectorAll("[data-gback]").forEach(b => b.addEventListener("click", () => { $("aErr").textContent = ""; checkStored(); gateView("gGuest"); }));
+$("aForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (hashHex($("admin-pin").value.trim()) === ADMIN_HASH) {
+    isHost = true; try { sessionStorage.setItem("doidays-host", ADMIN_HASH); } catch (err) {}
+    $("admin-pin").value = ""; $("aErr").textContent = ""; gateView("gAdmin");
+  } else $("aErr").textContent = "รหัสแอดมินไม่ถูกต้อง";
+});
+const thDate = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
+const enDate = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
+$("aMake").addEventListener("click", () => {
+  const a = $("a-in").value, b = $("a-out").value;
+  $("aMakeErr").textContent = ""; $("aCopied").textContent = "";
+  if (!a || !b) { $("aMakeErr").textContent = "กรุณาเลือกวันเช็กอินและวันเช็กเอาต์"; return; }
+  const n = dayIdx(b) - dayIdx(a);
+  if (n < 1 || n > 63) { $("aMakeErr").textContent = "วันเช็กเอาต์ต้องอยู่หลังวันเช็กอิน และพักได้ไม่เกิน 63 คืน"; return; }
+  if (dayIdx(a) < 0) { $("aMakeErr").textContent = "วันเช็กอินต้องเป็นปี 2026 ขึ้นไป"; return; }
+  const c = makeCode(a, b);
+  const nm = $("a-name").value.trim(), slug = nm.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+  let link = $("a-link").value.trim().split("#")[0] || SITE_URL;
+  try { localStorage.setItem("doidays-hostlink", link); } catch (e) {}
+  const full = link ? link + (slug ? "#hi-" + slug : "") : "";
+  $("aCode").textContent = fmt(c);
+  $("aValid").textContent = "ใช้ได้ " + thDate(a) + " ถึง " + thDate(b) + " 12:00 น. (" + n + " คืน)";
+  const hiEn = nm ? "Hi " + nm + ", welcome" : "Welcome", hiZh = nm ? nm + "，欢迎" : "欢迎";
+  $("aMsg").textContent = hiEn + " to Doi Days! " + (full ? "Your guest guide: " + full + "\n" : "") + "Your guest code is " + fmt(c) + ". It works until " + enDate(b) + " at 12:00. Message me any time. Boat\n\n" + hiZh + "来到 Doi Days！" + (full ? "您的入住指南：" + full + "\n" : "") + "您的访客密码是 " + fmt(c) + "，有效期至 " + b.replace(/-/g, "/") + " 12:00。如有需要请随时联系我。Boat" + (!link && slug ? "\n\n(เติม #hi-" + slug + " ท้ายลิงก์ เพื่อให้เว็บทักชื่อแขก)" : "");
+  $("aResult").hidden = false;
+});
+const copyTo = (txt, msg) => { try { navigator.clipboard.writeText(txt).then(() => $("aCopied").textContent = msg, () => $("aCopied").textContent = "คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก"); } catch (e) { $("aCopied").textContent = "คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก"; } };
+$("aCopyCode").addEventListener("click", () => copyTo($("aCode").textContent, "คัดลอกรหัสแล้ว"));
+$("aCopyMsg").addEventListener("click", () => copyTo($("aMsg").textContent, "คัดลอกข้อความแล้ว"));
+$("a-check").addEventListener("input", () => {
+  const raw = $("a-check").value, r = readCode(raw);
+  if (raw.replace(/\D/g, "").length < 8) { $("aCheckOut").textContent = ""; return; }
+  if (!r) { $("aCheckOut").textContent = "รหัสนี้ไม่ถูกต้อง"; return; }
+  const st = codeState(raw);
+  $("aCheckOut").textContent = thDate(r.inIso) + " ถึง " + thDate(r.outIso) + " 12:00 น. · " + (st === "ok" ? "ใช้งานได้ตอนนี้" : st === "early" ? "ยังไม่ถึงวันเช็กอิน" : "หมดอายุแล้ว");
+});
+$("aOpen").addEventListener("click", () => { unlock(); scrollTo(0, 0); });
+$("aLogout").addEventListener("click", () => { isHost = false; try { sessionStorage.removeItem("doidays-host"); } catch (e) {} checkStored(); });
+$("a-in").min = today;
+try { const hl = localStorage.getItem("doidays-hostlink") || ""; $("a-link").value = hl && !/claude\.ai/.test(hl) ? hl : SITE_URL; } catch (e) { $("a-link").value = SITE_URL; }
+$("xMake").addEventListener("click", () => {
+  $("xErr").textContent = ""; $("xCopied").textContent = "";
+  const r = readCode($("x-code").value), b = $("x-out").value;
+  if (!r) { $("xErr").textContent = "รหัสเดิมไม่ถูกต้อง"; return; }
+  if (!b) { $("xErr").textContent = "กรุณาเลือกวันเช็กเอาต์ใหม่"; return; }
+  const n = dayIdx(b) - r.d;
+  if (n < 1 || n > 63) { $("xErr").textContent = "วันเช็กเอาต์ใหม่ต้องอยู่หลังวันเช็กอิน (" + thDate(r.inIso) + ") และไม่เกิน 63 คืน"; return; }
+  const c = makeCode(r.inIso, b);
+  $("xCode").textContent = fmt(c);
+  $("xValid").textContent = "เดิมหมดอายุ " + thDate(r.outIso) + " · ใหม่ใช้ได้ถึง " + thDate(b) + " 12:00 น. (" + n + " คืน)";
+  $("xMsg").textContent = "Your stay is extended! Your new guest code is " + fmt(c) + ". It works until " + enDate(b) + " at 12:00. Boat\n\n您的入住已延长！新的访客密码是 " + fmt(c) + "，有效期至 " + b.replace(/-/g, "/") + " 12:00。Boat";
+  $("xResult").hidden = false;
+});
+const copyX = (txt, msg) => { try { navigator.clipboard.writeText(txt).then(() => $("xCopied").textContent = msg, () => $("xCopied").textContent = "คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก"); } catch (e) { $("xCopied").textContent = "คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก"; } };
+$("xCopyCode").addEventListener("click", () => copyX($("xCode").textContent, "คัดลอกรหัสแล้ว"));
+$("xCopyMsg").addEventListener("click", () => copyX($("xMsg").textContent, "คัดลอกข้อความแล้ว"));
+
+nameFromHash();
+let start = "en";
+try { start = localStorage.getItem("doidays-lang") || "en"; } catch (e) {}
+setLang(start);
+checkStored();
+}
+</script>
+</body>
+</html>
