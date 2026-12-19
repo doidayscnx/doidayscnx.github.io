@@ -881,6 +881,9 @@ html.locked #gate{display:flex}
           <label><span data-i="lDir">Transfer</span><select id="rq-dir"></select></label>
           <label><span data-i="lVeh">Car</span><select id="rq-veh"></select></label>
           <label class="full"><span data-i="lFlight">Flight number (optional)</span><input type="text" id="rq-flight" autocomplete="off"></label>
+          <label class="agto"><span id="lFtype">Flight type</span><select id="rq-ftype"><option value="dom">Domestic flight</option><option value="intl">International flight</option></select></label>
+          <label class="agto"><span id="lFdep">Flight departure time</span><input type="time" id="rq-fdep"></label>
+          <p class="note full agto" id="rqLeave" style="margin:-4px 0 0"></p>
         </div>
         <div class="g gc full" data-g="car" style="display:contents">
           <label class="full"><span data-i="lCar">Car</span><select id="rq-car"></select></label>
@@ -1285,7 +1288,32 @@ function rHost() {
   $("aboutName").innerHTML = `<h2>${esc(t(TX.nameH))}</h2><p>${esc(t(TX.name))}</p>`;
   const nl = document.querySelector('[data-i="navHost"]'); if (nl) nl.textContent = t(TX.navHost);
 }
+const FL = {
+  lFtype: L3("Flight type", "航班类型", "ประเภทเที่ยวบิน"),
+  dom: L3("Domestic flight", "国内航班", "เที่ยวบินภายในประเทศ"),
+  intl: L3("International flight", "国际航班", "เที่ยวบินระหว่างประเทศ"),
+  lFdep: L3("Flight departure time", "航班起飞时间", "เวลาเครื่องออก"),
+  tip: L3("Kindly note that we recommend leaving the villa at least 1.5 hours before a domestic flight and at least 2 hours before an international flight.", "温馨提示：建议国内航班至少提前 1.5 小时、国际航班至少提前 2 小时从别墅出发。", "ขอแนะนำให้ออกจากวิลล่าล่วงหน้าอย่างน้อย 1 ชั่วโมงครึ่งสำหรับเที่ยวบินภายในประเทศ และอย่างน้อย 2 ชั่วโมงสำหรับเที่ยวบินระหว่างประเทศ"),
+  sug: L3("Recommended time to leave the villa: {t}. We have set this as your pickup time; you may change it if you wish.", "建议从别墅出发的时间：{t}。我们已将其设为您的接送时间，如有需要可自行修改。", "เวลาที่แนะนำให้ออกจากวิลล่า: {t} น. ระบบได้ตั้งเป็นเวลารับให้แล้ว ท่านสามารถเปลี่ยนได้ตามต้องการ"),
+  prev: L3("Please note that this falls on the day before your flight; kindly check the date.", "请注意，该时间为航班前一天，请核对日期。", "โปรดทราบว่าเวลานี้ตรงกับวันก่อนวันที่เครื่องออก กรุณาตรวจสอบวันที่"),
+  late: L3("Please note that your pickup time is later than recommended for this flight.", "请注意，您选择的接送时间晚于此航班的建议出发时间。", "โปรดทราบว่าเวลารับที่เลือกช้ากว่าเวลาที่แนะนำสำหรับเที่ยวบินนี้")
+};
+function leaveTime() {
+  const f = $("rq-fdep").value; if (!f) return null;
+  const [h, m] = f.split(":").map(Number), mins = h * 60 + m - ($("rq-ftype").value === "intl" ? 120 : 90);
+  const w = ((mins % 1440) + 1440) % 1440;
+  return { t: String(Math.floor(w / 60)).padStart(2, "0") + ":" + String(w % 60).padStart(2, "0"), prev: mins < 0 };
+}
+function rLeave() {
+  const on = $("rq-kind").value === "airport" && $("rq-dir").value === "to";
+  document.querySelectorAll(".agto").forEach(el => el.hidden = !on);
+  if (!on) return;
+  const lt = leaveTime(), cur = $("rq-time").value;
+  $("rqLeave").textContent = lt ? t(FL.sug).replace("{t}", lt.t) + (lt.prev ? " " + t(FL.prev) : "") + (cur && !lt.prev && cur > lt.t ? " " + t(FL.late) : "") : t(FL.tip);
+}
 function rTerms() {
+  $("lFtype").textContent = t(FL.lFtype); $("lFdep").textContent = t(FL.lFdep);
+  { const o = $("rq-ftype").options; o[0].textContent = t(FL.dom); o[1].textContent = t(FL.intl); }
   $("rqBookNote").innerHTML = `<b>${esc(t(TX.bookH))}</b><p style="margin:6px 0 0">${esc(t(TX.book))}</p><p style="margin:6px 0 0">${esc(t(TX.resp))}</p>`;
   $("rqAirNote").innerHTML = `<b>${esc(t(TX.airH))}</b><p style="margin:6px 0 0">${esc(t(TX.air))}</p>`;
   $("rqCancel").innerHTML = `<b>${esc(t(TX.canH))}</b><p style="margin:6px 0 0">${esc(t(TX.canI))}</p><ul>${TX.can.map(x => `<li>${esc(t(x))}</li>`).join("")}</ul>`;
@@ -1317,7 +1345,7 @@ const RP = {
   late: L3("On the day of your trip, should the driver not arrive within 15 minutes of the scheduled pickup time, please contact me immediately.", "出行当天，如司机在预定接送时间后 15 分钟内仍未到达，请立即与我联系。", "ในวันเดินทาง หากคนขับยังไม่มาถึงภายใน 15 นาทีหลังเวลานัดรับ กรุณาติดต่อผมทันทีครับ"),
   bye: L3("Wishing you a wonderful day,", "祝您旅途愉快！", "ขอให้ท่านเดินทางอย่างมีความสุขครับ"),
   tr: L3("Transfer", "接送", "รับส่ง"), car: L3("Car", "车型", "รถ"), dt: L3("Date and time", "日期和时间", "วันและเวลา"), fl: L3("Flight", "航班", "เที่ยวบิน"),
-  from: L3("From", "出发地", "จาก"), to: L3("To", "目的地", "ถึง"), apt: L3("Chiang Mai Airport", "清迈机场", "สนามบินเชียงใหม่"),
+  fdepL: L3("Flight departure", "航班起飞", "เวลาเครื่องออก"), from: L3("From", "出发地", "จาก"), to: L3("To", "目的地", "ถึง"), apt: L3("Chiang Mai Airport", "清迈机场", "สนามบินเชียงใหม่"),
   bags: L3("luggage: [number of bags]", "行李：[件数]", "กระเป๋า: [จำนวน]"), ppc: L3("Price per car", "每车价格", "ราคาต่อคัน"),
   drv: L3("Driver", "司机", "คนขับ"), drvV: L3("[name, telephone number, licence plate] (to be sent the day before)", "[姓名、电话、车牌]（将于前一天发送）", "[ชื่อ เบอร์โทรศัพท์ ทะเบียนรถ] (จะแจ้งให้ทราบก่อนวันเดินทาง 1 วัน)"),
   sign_: L3("For airport pickups, the driver will await you at [arrival exit] holding a sign with your name.", "接机时，司机将在 [到达出口] 手持写有您姓名的接机牌等候。", "สำหรับการรับจากสนามบิน คนขับจะรอท่านที่ [ทางออกผู้โดยสารขาเข้า] พร้อมป้ายชื่อของท่าน")
@@ -1373,6 +1401,7 @@ function confirmText() {
     const ap = airPrice(v), fromA = v.dir === "from";
     L.push(f("tr", t(fromA ? UI.dirFrom : UI.dirTo)), f("car", t([UI.vehS, UI.vehM, UI.vehL][v.veh])), f("dt", fmtD(v.date) + ", " + (v.time || "-")));
     if (v.flight) L.push(f("fl", v.flight));
+    if (!fromA && $("rq-fdep").value) L.push(f("fdepL", t($("rq-ftype").value === "intl" ? FL.intl : FL.dom) + ", " + $("rq-fdep").value));
     L.push(f("from", fromA ? t(RP.apt) : (v.pickup || "-")), f("to", fromA ? (v.pickup || "-") : t(RP.apt)));
     L.push(f("guests", ppl + ", " + t(RP.bags)));
     L.push(f("ppc", ap ? num(ap.price) + " THB" : "[price]"), f("st", t(RP.stV)), f("meth", mth), f("drv", t(RP.drvV)));
@@ -2035,7 +2064,7 @@ const LB = {
   wCar: L3("I'd like to rent a car.", "我想租车。", "ขอเช่ารถครับ/ค่ะ"),
   price: L3("Price", "价格", "ราคา"),
   wAir: L3("I'd like to book an airport transfer.", "我想预订机场接送。", "ขอจองรถรับส่งสนามบินครับ/ค่ะ"),
-  dir: L3("Transfer", "接送", "รับ/ส่ง"), veh: L3("Car", "车型", "รถ"), flight: L3("Flight", "航班", "เที่ยวบิน"), est: L3("Estimated total", "预计总价", "ราคารวมโดยประมาณ"),
+  dir: L3("Transfer", "接送", "รับ/ส่ง"), veh: L3("Car", "车型", "รถ"), flight: L3("Flight", "航班", "เที่ยวบิน"), fdep: L3("Flight departure", "航班起飞", "เวลาเครื่องออก"), est: L3("Estimated total", "预计总价", "ราคารวมโดยประมาณ"),
   co: L3("Company", "旅行社", "บริษัท"), pay: L3("Payment", "付款方式", "การจ่ายเงิน"),
   tour: L3("Tour", "行程", "ทัวร์"), prog: L3("Program", "时段", "โปรแกรม"), type: L3("Type", "类型", "ประเภท"),
   rest: L3("Restaurant", "餐厅", "ร้าน"), car: L3("Car", "车型", "รถ"),
@@ -2062,6 +2091,7 @@ function message() {
     add("veh", t([UI.vehS, UI.vehM, UI.vehL][v.veh]));
     add("date", v.date); add("time", v.time);
     if (v.flight) add("flight", v.flight);
+    if (v.dir === "to" && $("rq-fdep").value) add("fdep", t($("rq-ftype").value === "intl" ? FL.intl : FL.dom) + ", " + $("rq-fdep").value);
     L.push(t(LB.ppl) + sep + (v.a || 0) + "   " + t(LB.kids) + sep + (v.c || 0));
     add(v.dir === "from" ? "drop" : "pickup", v.pickup);
     const ap = airPrice(v); if (ap) add("est", num(ap.price) + " THB");
@@ -2142,6 +2172,7 @@ function estimate(v) {
 }
 function refresh() {
   setSlots();
+  rLeave();
   $("rqPickLbl").textContent = $("rq-kind").value === "airport" && $("rq-dir").value === "from" ? t(LB.drop) : t(S.lPickup);
   const m = message();
   $("rqMsg").textContent = m;
@@ -2262,6 +2293,8 @@ $("sendMail").addEventListener("click", e => {
     if (EMAIL) location.href = $("sendMail").href;
   });
 });
+["rq-fdep", "rq-ftype"].forEach(id => $(id).addEventListener("change", () => { const lt = leaveTime(); if (lt) $("rq-time").value = lt.t; refresh(); }));
+$("rq-fdep").addEventListener("input", () => { const lt = leaveTime(); if (lt) $("rq-time").value = lt.t; });
 $("rq").addEventListener("input", refresh);
 $("rq").addEventListener("change", refresh);
 $("rq").addEventListener("submit", e => e.preventDefault());
