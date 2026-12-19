@@ -339,6 +339,8 @@ footer b{font:400 20px var(--serif);color:#efe6d8}
 .seasons .haze{border:1px solid var(--red)}
 .fab{position:fixed;right:16px;bottom:88px;z-index:35;display:inline-flex;align-items:center;gap:8px;background:var(--gold2);color:#211810;border:0;border-radius:999px;min-height:52px;padding:0 20px;font:600 15px/1 var(--sans);box-shadow:0 10px 24px #0000004d;cursor:pointer}
 @media(min-width:900px){.fab{bottom:24px}}
+.fab{transition:opacity .2s,transform .2s}
+.fab.away{opacity:0;transform:translateY(12px);pointer-events:none}
 
 /* guest code gate */
 #gate{display:none}
@@ -2355,6 +2357,9 @@ document.addEventListener("click", () => { if (!$("sizePop").hidden) { $("sizePo
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("sizePop").hidden) { $("sizePop").hidden = true; $("sizeBtn").focus(); } });
 $("themeBtn").addEventListener("click", () => { const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; try { localStorage.setItem("doidays-theme", dark ? "light" : "dark"); } catch (e) {} applyView(); });
 applyView();
+/* keep the floating Request button off the hero buttons */
+function fabSpot() { const h = document.querySelector(".hero"), f = document.querySelector(".fab"); if (!h || !f) return; f.classList.toggle("away", h.getBoundingClientRect().bottom > innerHeight - 140); }
+addEventListener("scroll", fabSpot, { passive: true }); addEventListener("resize", fabSpot); fabSpot();
 
 /* bottom bar highlight */
 const tabs = [...document.querySelectorAll(".tabbar a")];
