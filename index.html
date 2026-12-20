@@ -181,6 +181,7 @@ nav.top+.tools{margin-inline-start:8px}
 .card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #00000018}
 .pic{position:relative;aspect-ratio:4/3;background:var(--teak) var(--chain) center/40px 14px;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:cover}
+.bikepic{background:#fff}.bikepic img{object-fit:contain}.bikepic .eg{position:absolute;left:0;right:0;bottom:0;padding:5px 10px;background:#120d0ab3;color:#fff;font-size:12px;line-height:1.4;text-align:center}
 .pic .glyph{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold2)}
 .pic .glyph svg{width:64px;height:64px;stroke-width:1}
 .pic .glyph::before{content:"";position:absolute;inset:18px;border:1px solid #d2b27a55}
@@ -2340,6 +2341,7 @@ const UI = {
   otherShow: L3("Another show or gym", "其他表演或拳馆", "โชว์หรือยิมอื่น"),
   lTimeShow: L3("Show or class time", "场次或课程时间", "รอบการแสดงหรือเวลาคลาส"),
   requestCar: L3("Request this vehicle", "申请此车型", "ขอเช่ารถรุ่นนี้"),
+  bikeEg: L3("Example photo only. The actual bike may differ in details and colour.", "图片仅供参考，实际车辆的细节和颜色可能不同。", "รูปตัวอย่างเท่านั้น รถจริงอาจมีรายละเอียดและสีแตกต่างจากในรูป"),
   rentF: [L3("Engine", "排量", "ขนาดเครื่องยนต์"), L3("Price per day", "日租价格", "ราคาต่อวัน"), L3("Deposit", "押金", "มัดจำ")],
   dep3k: L3("{p} or passport", "{p} 或护照", "{p} หรือหนังสือเดินทาง"),
   depX: L3("{p}", "{p}", "{p}"),
@@ -2680,6 +2682,7 @@ function rTram() {
 function rCars() {
   const pr = n => num(n) + " THB";
   $("bikeGrid").innerHTML = RENT.filter(r => r.bike).map(r => `<button type="button" class="card rc" data-req="car" data-car="${r.id}">
+    <div class="pic bikepic"><img src="img/bikes/${r.id}.jpg" alt="${esc(t(r.n))}" loading="lazy" width="800" height="600"><span class="eg">${esc(t(UI.bikeEg))}</span></div>
     <div class="body"><h3>${esc(t(r.n))}</h3>
       <ul class="ph">
         <li><span>${esc(t(UI.rentF[0]))}</span><span>${r.cc}</span></li>
