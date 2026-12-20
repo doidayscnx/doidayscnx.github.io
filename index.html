@@ -709,6 +709,8 @@ html.locked #gate{display:flex}
     </div>
     <h3 class="subh" data-i="cabH">Cabaret shows</h3>
     <div class="grid" id="cabGrid"></div>
+    <h3 class="subh" data-i="ktH">Khantoke dinner show</h3>
+    <div class="grid" id="ktGrid"></div>
     <h3 class="subh" data-i="muayH">Muay Thai</h3>
     <div class="chips" id="muayChips"></div>
     <div class="grid" id="muayGrid"></div>
@@ -976,7 +978,7 @@ html.locked #gate{display:flex}
           <label class="full"><span data-i="lRest">Restaurant</span><select id="rq-rest"></select></label>
         </div>
         <div class="g gc full" data-g="show" style="display:contents">
-          <label class="full"><span data-i="lShow">Show, fight night or class</span><select id="rq-show"></select></label>
+          <label class="full"><span data-i="lShow">What would you like to book?</span><select id="rq-show"></select></label>
         </div>
         <div class="g gc full" data-g="service" style="display:contents">
           <label class="full"><span data-i="lSvc">What do you need?</span><select id="rq-svc"></select></label>
@@ -1091,18 +1093,19 @@ const S = {
     "ข้อมูลรางวัลมิชลินจาก มิชลิน ไกด์ ประเทศไทย 2027 คะแนนรีวิวจาก Google Maps ตรวจสอบเมื่อ 19–20 ธันวาคม 2569 เวลาเปิด-ปิดอาจมีการเปลี่ยนแปลง โบ๊ทจะยืนยันการจองกับทางร้านโดยตรงทุกครั้ง"),
   diningBtn: L3("Ask Boat to book a table", "请 Boat 订位", "ให้โบ๊ทจองโต๊ะ"),
   navShows: L3("Shows & Muay Thai", "表演与泰拳", "โชว์และมวยไทย"),
-  tShows: L3("Cabaret & Muay Thai", "人妖秀与泰拳", "คาบาเรต์และมวยไทย"),
-  showsH: L3("Cabaret shows and Muay Thai", "人妖秀与泰拳", "โชว์คาบาเรต์และมวยไทย"),
-  showsLead: L3("Evening cabaret shows, Muay Thai fight nights and classes for every level. Please select a show, a fight night or a class and send a request; Boat will arrange the tickets or the booking on your behalf.",
-    "晚间人妖秀、泰拳比赛之夜，以及适合各种程度的泰拳课程。请选择表演、比赛或课程并发送请求，Boat 将代您安排门票或预订。",
-    "โชว์คาบาเรต์ยามค่ำ ศึกมวยไทย และคลาสเรียนมวยไทยสำหรับทุกระดับ กรุณาเลือกโชว์ รอบชกมวย หรือคลาสเรียน แล้วส่งคำขอ โบ๊ทจะจัดการจองบัตรหรือคลาสให้ท่าน"),
+  tShows: L3("Shows & Muay Thai", "表演与泰拳", "โชว์และมวยไทย"),
+  showsH: L3("Shows and Muay Thai", "表演与泰拳", "โชว์และมวยไทย"),
+  ktH: L3("Khantoke dinner show", "康托克晚餐秀", "ขันโตกดินเนอร์"),
+  showsLead: L3("Evening cabaret shows, a khantoke dinner with Lanna music and dance, Muay Thai fight nights and classes for every level. Please select what you would like and send a request; Boat will arrange the tickets or the booking on your behalf.",
+    "晚间人妖秀、伴有兰纳音乐舞蹈的康托克晚餐、泰拳比赛之夜，以及适合各种程度的泰拳课程。请选择您想要的项目并发送请求，Boat 将代您安排门票或预订。",
+    "โชว์คาบาเรต์ยามค่ำ ขันโตกดินเนอร์พร้อมดนตรีและการฟ้อนล้านนา ศึกมวยไทย และคลาสเรียนมวยไทยสำหรับทุกระดับ กรุณาเลือกรายการที่ต้องการแล้วส่งคำขอ โบ๊ทจะจัดการจองบัตรหรือคลาสให้ท่าน"),
   showsBtn: L3("Ask Boat to book", "请 Boat 预订", "ให้โบ๊ทช่วยจอง"),
   cabH: L3("Cabaret shows", "人妖秀", "โชว์คาบาเรต์"),
   muayH: L3("Muay Thai", "泰拳", "มวยไทย"),
   showsNote: L3("Review ratings are from Google Maps, checked on 20 December 2026. Prices are those published by each venue; where no price is published, Boat will confirm it when you book. Show times and fight nights may change, so Boat will confirm every booking directly with the venue.",
     "评分来自 Google 地图，查询日期为 2026 年 12 月 20 日。价格为各场所公布的价格；未公布价格的，Boat 会在预订时向您确认。演出时间及比赛日期可能变动，Boat 会直接与场所确认每一笔预订。",
     "คะแนนรีวิวจาก Google Maps ตรวจสอบเมื่อ 20 ธันวาคม 2569 ราคาเป็นราคาที่แต่ละสถานที่ประกาศไว้ หากไม่มีการประกาศราคา โบ๊ทจะแจ้งยืนยันเมื่อท่านจอง เวลาแสดงและวันชกมวยอาจเปลี่ยนแปลง โบ๊ทจะยืนยันการจองทุกครั้งกับสถานที่โดยตรง"),
-  lShow: L3("Show, fight night or class", "表演、比赛或课程", "โชว์ รอบชกมวย หรือคลาสเรียน"),
+  lShow: L3("What would you like to book?", "预订项目", "รายการที่ต้องการจอง"),
   carsH: L3("Motorbike and car rental", "摩托车与汽车租赁", "เช่ามอเตอร์ไซค์และรถยนต์"),
   carsLead: L3("Please select a vehicle, the start date and the number of days. Boat will arrange the rental with a trusted local rental company and have the vehicle delivered to the villa.",
     "请选择车型、起租日期及租用天数。Boat 将通过值得信赖的本地租车公司为您安排，并将车辆送至别墅。",
@@ -1308,7 +1311,7 @@ const TOURS = [
       "นวดแผนไทย นวดน้ำมัน นวดเท้า ขัดผิว และแพ็กเกจสปา ที่สปาที่ไว้ใจได้ในเชียงใหม่"),
     h: [L3("Tell Boat your preferred time; he books it with the spa", "告诉 Boat 您想要的时间，由他向店家预约", "บอกเวลาที่ต้องการ โบ๊ทจะจองกับสปาให้")],
     progs: [] },
-  { id: "khantoke", cat: "show", img: "", icon: "i-dine", noType: true,
+  { id: "khantoke", cat: "show", cat2: ["food"], img: "", icon: "i-dine", noType: true,
     bookNote: L3("Boat books your seats and sends you the confirmation.", "Boat 会为您订座并发送确认信息。", "โบ๊ทจะจองที่นั่งให้ แล้วส่งยืนยันให้คุณ"),
     want: L3("I'd like to book the khantoke dinner show.", "我想预订康托克晚餐秀。", "ขอจองขันโตกดินเนอร์ครับ/ค่ะ"),
     n: L3("Khantoke dinner and Lanna show", "康托克晚餐与兰纳表演", "ขันโตกดินเนอร์และการแสดงล้านนา"),
@@ -2370,7 +2373,7 @@ const UI = {
   bookTix: L3("Book tickets", "预订门票", "จองบัตร"),
   bookClass: L3("Book a class", "预订课程", "จองคลาส"),
   openMap: L3("Map", "地图", "แผนที่"),
-  titleShow: L3("Show, fight night or class request", "表演、比赛或课程预订请求", "ส่งคำขอจองโชว์ ดูมวย หรือคลาสมวยไทย"),
+  titleShow: L3("Booking request", "预订请求", "ส่งคำขอจอง"),
   otherShow: L3("Another show or gym", "其他表演或拳馆", "โชว์หรือยิมอื่น"),
   lTimeShow: L3("Show or class time", "场次或课程时间", "รอบการแสดงหรือเวลาคลาส"),
   requestCar: L3("Request this vehicle", "申请此车型", "ขอเช่ารถรุ่นนี้"),
@@ -2508,7 +2511,7 @@ function picHTML(img, ic, extra = "") {
   return img ? `<img src="img/${img}.jpg" alt="" loading="lazy">${extra}` : `<span class="glyph">${icon(ic)}</span>${extra}`;
 }
 function rTours() {
-  const list = TOURS.filter(x => !cat || x.cat === cat);
+  const list = TOURS.filter(x => !cat || x.cat === cat || (x.cat2 || []).includes(cat));
   $("tourGrid").innerHTML = list.map(x => {
     const cos = cosOf(x), tp = cos.length ? [] : (x.progs || []);
     const progs = tp.map(p => t(P[p[0]])).join(" · ");
@@ -2555,6 +2558,13 @@ const MCAT = [
   { id: "shop", n: L3("Equipment shops", "泰拳用品店", "ร้านอุปกรณ์มวยไทย") }
 ];
 const MG = { stadium: L3("Boxing stadium", "拳击场", "สนามมวย"), school: L3("Muay Thai school", "泰拳学校", "โรงเรียนสอนมวยไทย"), shop: L3("Equipment shop", "泰拳用品店", "ร้านอุปกรณ์มวยไทย") };
+const SHOWK = {
+  cab: { w: L3("I'd like to book a cabaret show.", "我想预订人妖秀。", "ขอจองโชว์คาบาเรต์ครับ/ค่ะ"), lbl: L3("Show", "表演", "โชว์"), title: L3("Cabaret show booking request", "人妖秀预订请求", "ส่งคำขอจองโชว์คาบาเรต์"), grp: L3("Cabaret shows", "人妖秀", "โชว์คาบาเรต์") },
+  stadium: { w: L3("I'd like to book Muay Thai fight night tickets.", "我想预订泰拳比赛门票。", "ขอจองตั๋วดูมวยไทยครับ/ค่ะ"), lbl: L3("Stadium", "拳击场", "สนามมวย"), title: L3("Muay Thai fight night booking request", "泰拳比赛预订请求", "ส่งคำขอจองตั๋วดูมวยไทย"), grp: L3("Muay Thai fight nights", "泰拳比赛", "ดูมวยไทย") },
+  school: { w: L3("I'd like to book a Muay Thai class.", "我想预订泰拳课程。", "ขอจองคลาสมวยไทยครับ/ค่ะ"), lbl: L3("Gym", "拳馆", "ยิม"), title: L3("Muay Thai class booking request", "泰拳课程预订请求", "ส่งคำขอจองคลาสมวยไทย"), grp: L3("Muay Thai classes", "泰拳课程", "คลาสมวยไทย") },
+  other: { w: L3("I'd like to make a booking.", "我想预订。", "ขอจองครับ/ค่ะ") }
+};
+const showGroup = () => { const v = $("rq-show") && $("rq-show").value, r = VENUES.find(x => x.id === v); return r ? r.g : "other"; };
 const ASKP = L3("Price confirmed by Boat", "价格由 Boat 确认", "โบ๊ทจะแจ้งราคาให้ทราบ");
 const VENUES = [
   /* cabaret */
@@ -2658,6 +2668,14 @@ function venueCard(r) {
   </div></div>`;
 }
 function rShows() {
+  const kx = TOURS.find(x => x.id === "khantoke");
+  if (kx && $("ktGrid")) {
+    const kl = minOf(cosOf(kx).map(c => coLow(c, "join") ?? coLow(c, "priv")));
+    $("ktGrid").innerHTML = `<div class="card rc"><div class="body"><h3>${esc(t(kx.n))}</h3><p>${esc(t(kx.d))}</p>
+      <ul class="ph"><li><span>${esc(t(UI.showF[0]))}</span><span>${esc((kx.h || []).map(t).join(" · "))}</span></li>
+      <li><span>${esc(t(UI.showF[1]))}</span><span>${esc(kl != null ? t(UI.from).replace("{p}", num(kl)) : t(UI.askPrice))}</span></li></ul>
+      <div class="price acts"><button type="button" class="more" data-tour="khantoke">${esc(t(UI.bookTix))} ${icon("i-arrow")}</button></div></div></div>`;
+  }
   $("cabGrid").innerHTML = VENUES.filter(r => r.g === "cab").map(venueCard).join("");
   const M = VENUES.filter(r => r.g !== "cab"), has = (r, c) => c === "all" || r.g === c;
   $("muayChips").innerHTML = MCAT.map(c => `<button type="button" class="chip" data-mcat="${c.id}" aria-pressed="${mcat === c.id}">${esc(t(c.n))}<span class="n">${M.filter(r => has(r, c.id)).length}</span></button>`).join("");
@@ -3037,7 +3055,7 @@ function fillReqSelects() {
   if (v.pay) $("rq-pay").value = v.pay;
   $("rq-rest").innerHTML = [...RESTS.filter(r => !r.direct).map(r => [r.id, t(r.n)]), ["rec", t(UI.recommend)], ["other", t(UI.otherRest)]].map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("");
   const shv = $("rq-show").value;
-  $("rq-show").innerHTML = [...VENUES.filter(r => r.g !== "shop").map(r => [r.id, t(r.n)]), ["other", t(UI.otherShow)]].map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("");
+  $("rq-show").innerHTML = ["cab", "stadium", "school"].map(g => `<optgroup label="${esc(t(SHOWK[g].grp))}">${VENUES.filter(r => r.g === g).map(r => `<option value="${r.id}">${esc(t(r.n))}</option>`).join("")}</optgroup>`).join("") + `<option value="other">${esc(t(UI.otherShow))}</option>`;
   if (shv) $("rq-show").value = shv;
   const sv = $("rq-svc").value;
   $("rq-svc").innerHTML = SVC.map((o, i) => `<option value="${i}">${esc(t(o))}</option>`).join("");
@@ -3112,7 +3130,6 @@ const LB = {
   wTour: L3("I'd like to book a tour.", "我想预订行程。", "ขอจองทัวร์ครับ/ค่ะ"),
   wDine: L3("I'd like to book a restaurant.", "我想预订餐厅。", "ขอจองร้านอาหารครับ/ค่ะ"),
   wCar: L3("I'd like to rent a vehicle.", "我想租车。", "ขอเช่ารถครับ/ค่ะ"),
-  wShow: L3("I'd like to book a show, a fight night or a Muay Thai class.", "我想预订表演、泰拳比赛或泰拳课程。", "ขอจองโชว์ ดูมวย หรือคลาสมวยไทยครับ/ค่ะ"),
   show: L3("Booking", "预订项目", "รายการ"),
   price: L3("Price", "价格", "ราคา"),
   wAir: L3("I'd like to book an airport transfer.", "我想预订机场接送。", "ขอจองรถรับส่งสนามบินครับ/ค่ะ"),
@@ -3126,7 +3143,7 @@ const LB = {
   name: L3("Name", "姓名", "ชื่อ"), contact: L3("Contact", "联系方式", "ติดต่อ"), pickup: L3("Pickup", "接送地点", "จุดรับ"), drop: L3("Drop-off at", "送达地点", "จุดส่ง"), notes: L3("Notes", "备注", "หมายเหตุ")
 };
 function message() {
-  const v = vals(), x = "-", L = [t(LB.hi), t(v.k === "service" ? LB.wSvc : v.k === "show" ? LB.wShow : v.k === "car" ? LB.wCar : v.k === "dining" ? LB.wDine : v.k === "airport" ? LB.wAir : (v.x && v.x.noType) ? (v.x.want || LB.wSpa) : LB.wTour)];
+  const v = vals(), x = "-", L = [t(LB.hi), t(v.k === "service" ? LB.wSvc : v.k === "show" ? SHOWK[showGroup()].w : v.k === "car" ? LB.wCar : v.k === "dining" ? LB.wDine : v.k === "airport" ? LB.wAir : (v.x && v.x.noType) ? (v.x.want || LB.wSpa) : LB.wTour)];
   const sep = lang === "zh" ? "：" : ": ", add = (k, val) => L.push(t(LB[k]) + sep + (val || x));
   if (v.k === "tour") {
     add("tour", v.x && t(v.x.n));
@@ -3155,7 +3172,7 @@ function message() {
     L.push(t(LB.guests) + sep + (v.a || 0) + (+v.c ? " + " + v.c + " " + t(LB.kids) : ""));
   } else if (v.k === "show") {
     const o = $("rq-show").selectedOptions[0];
-    add("show", o && o.textContent);
+    L.push(t(SHOWK[showGroup()].lbl || LB.show) + sep + ((o && o.textContent) || x));
     add("date", v.date); if (v.time) add("time", v.time);
     L.push(t(LB.ppl) + sep + (v.a || 0) + "   " + t(LB.kids) + sep + (v.c || 0));
   } else if (v.k === "service") {
@@ -3231,6 +3248,7 @@ function estimate(v) {
   return { pp, total: pp * a + (kp != null ? kp * c : 0), kp, kidsAsk: c > 0 && kp == null };
 }
 function refresh() {
+  if ($("rq-kind").value === "show") $("rqTitle").textContent = t(SHOWK[showGroup()].title || UI.titleShow);
   setSlots();
   rLeave();
   $("rqPickLbl").textContent = $("rq-kind").value === "car" ? t(UI.lDeliver) : $("rq-kind").value === "airport" && $("rq-dir").value === "from" ? t(LB.drop) : t(S.lPickup);
