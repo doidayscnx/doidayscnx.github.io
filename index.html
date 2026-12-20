@@ -3269,7 +3269,9 @@ const TL = {
   old: L3("The latest rate could not load, so this is the rate from {d}.", "暂时无法获取最新汇率，以下为 {d} 的汇率。", "โหลดอัตราล่าสุดไม่ได้ จึงใช้อัตราวันที่ {d}"),
   fxNote: L3("A guide only. Exchange shops, banks and ATMs in Chiang Mai use their own rates and fees.", "仅供参考。清迈的换汇店、银行和 ATM 会使用各自的汇率和手续费。", "ใช้เป็นแนวทางเท่านั้น ร้านแลกเงิน ธนาคาร และตู้ ATM ในเชียงใหม่ใช้อัตราและค่าธรรมเนียมของตนเอง"),
   fitH: L3("Clothing size finder", "服装尺码查询", "หาไซซ์เสื้อผ้า"),
-  men: L3("Men", "男士", "ผู้ชาย"), women: L3("Women", "女士", "ผู้หญิง"),
+  men: L3("Men", "男士", "ผู้ชาย"), women: L3("Women", "女士", "ผู้หญิง"), kids: L3("Kids", "儿童", "เด็ก"),
+  kidNote: L3("Kids' clothes in Thai shops are usually labelled by height in cm, such as 110 or 120. If your child is between two sizes, choose the larger one.", "泰国商店的童装通常按身高（厘米）标码，例如 110、120。如果孩子介于两个尺码之间，请选大一码。", "เสื้อผ้าเด็กในร้านไทยมักบอกไซซ์เป็นส่วนสูงเป็นซม. เช่น 110 หรือ 120 ถ้าลูกอยู่ระหว่างสองไซซ์ ให้เลือกไซซ์ที่ใหญ่กว่า"),
+  kidShoe: L3("Kids' sizes: C is for babies and toddlers, Y is for older kids. The CM column is the length of the foot.", "童鞋尺码：C 为婴幼儿码，Y 为大童码。CM 一栏为脚长。", "ไซซ์เด็ก: C คือไซซ์เด็กเล็ก Y คือไซซ์เด็กโต ช่อง CM คือความยาวเท้า"),
   height: L3("Height (cm)", "身高（厘米）", "ส่วนสูง (ซม.)"), chest: L3("Chest (cm), optional", "胸围（厘米），可不填", "รอบอก (ซม.) ไม่ใส่ก็ได้"),
   inTh: L3("Asian size (most shops in Thailand)", "亚洲尺码（泰国多数商店）", "ไซซ์เอเชีย (ร้านส่วนใหญ่ในไทย)"),
   atHome: L3("Western size (US / UK / EU)", "欧美尺码（美/英/欧）", "ไซซ์ตะวันตก (US / UK / EU)"),
@@ -3279,24 +3281,28 @@ const TL = {
   shoeH: L3("Shoe size chart", "鞋码对照表", "ตารางเทียบไซซ์รองเท้า"),
   cmBox: L3("CM (box size)", "CM（鞋盒尺码）", "CM (ไซซ์บนกล่อง)"),
   shoeNote: L3("Shops in Thailand usually use EU sizes. Sizes differ between brands, so try shoes on before you buy.", "泰国商店通常使用欧码。不同品牌尺码有差异，购买前请试穿。", "ร้านในไทยส่วนใหญ่ใช้ไซซ์ EU ไซซ์แต่ละแบรนด์ต่างกัน ควรลองก่อนซื้อ"),
-  src: L3("Size charts are a guide based on the published charts of ASICS (clothing) and Nike (shoes), checked on 20 December 2026.", "尺码表仅供参考，依据 ASICS（服装）和 Nike（鞋）公布的尺码表，于2026年12月20日核对。", "ตารางไซซ์ใช้เป็นแนวทาง อ้างอิงจากตารางไซซ์ของ ASICS (เสื้อผ้า) และ Nike (รองเท้า) ตรวจสอบเมื่อ 20 ธันวาคม 2569")
+  src: L3("Size charts are a guide based on the published charts of ASICS (adult clothing), UNIQLO (Asian kids' sizes) and Nike (kids' clothing and all shoes), checked on 20 December 2026.", "尺码表仅供参考，依据 ASICS（成人服装）、UNIQLO（亚洲童装尺码）和 Nike（童装及所有鞋款）公布的尺码表，于2026年12月20日核对。", "ตารางไซซ์ใช้เป็นแนวทาง อ้างอิงจากตารางไซซ์ของ ASICS (เสื้อผ้าผู้ใหญ่) UNIQLO (ไซซ์เด็กแบบเอเชีย) และ Nike (เสื้อผ้าเด็กและรองเท้าทั้งหมด) ตรวจสอบเมื่อ 20 ธันวาคม 2569")
 };
 /* ASICS clothing guide (cm): [size, height min, max, chest min, max] */
 const FIT = {
   m: { a: [["XS", 157, 163, 83, 89], ["S", 162, 168, 87, 93], ["M", 167, 173, 91, 97], ["L", 172, 178, 95, 101], ["XL", 177, 183, 99, 105], ["XXL", 182, 188, 103, 109]],
        w: [["XS", 166, 170, 79, 85], ["S", 170, 174, 85, 91], ["M", 174, 178, 91, 97], ["L", 178, 182, 97, 103], ["XL", 182, 186, 103, 110], ["XXL", 186, 190, 110, 117]] },
   f: { a: [["XS", 150, 156, 73, 79], ["S", 155, 161, 77, 83], ["M", 160, 166, 81, 87], ["L", 165, 171, 85, 91], ["XL", 170, 176, 89, 95], ["XXL", 175, 181, 92, 100]],
-       w: [["XS", 155, 159, 72, 78], ["S", 159, 163, 78, 84], ["M", 163, 167, 84, 90], ["L", 167, 171, 90, 96], ["XL", 171, 175, 96, 103], ["XXL", 175, 180, 103, 110]] }
+       w: [["XS", 155, 159, 72, 78], ["S", 159, 163, 78, 84], ["M", 163, 167, 84, 90], ["L", 167, 171, 90, 96], ["XL", 171, 175, 96, 103], ["XXL", 175, 180, 103, 110]] },
+  /* kids: Asian = UNIQLO height labels; Western = Nike kids charts (inches converted to cm) */
+  k: { a: [["110", 105, 115, null, null], ["120", 115, 125, null, null], ["130", 125, 135, null, null], ["140", 135, 145, null, null], ["150", 145, 155, null, null], ["160", 155, 165, null, null]],
+       w: [["4", 98, 104, 56, 58], ["5", 104, 109, 58, 61], ["6", 109, 117, 61, 63], ["6X/7", 117, 122, 63, 66], ["XS (6–7)", 122, 127, 61, 65], ["S (8–9)", 127, 137, 65, 70], ["M (10–12)", 137, 147, 70, 76], ["L (14–16)", 147, 157, 76, 84], ["XL (18–20)", 157, 170, 84, 91]] }
 };
 /* Nike footwear charts: [US, UK, EU, CM box] */
 const SHOE = {
   m: [[6, 5.5, 38.5, 24], [6.5, 6, 39, 24.5], [7, 6, 40, 25], [7.5, 6.5, 40.5, 25.5], [8, 7, 41, 26], [8.5, 7.5, 42, 26.5], [9, 8, 42.5, 27], [9.5, 8.5, 43, 27.5], [10, 9, 44, 28], [10.5, 9.5, 44.5, 28.5], [11, 10, 45, 29], [11.5, 10.5, 45.5, 29.5], [12, 11, 46, 30], [13, 12, 47.5, 31]],
-  f: [[5, 2.5, 35.5, 22], [5.5, 3, 36, 22.5], [6, 3.5, 36.5, 23], [6.5, 4, 37.5, 23.5], [7, 4.5, 38, 24], [7.5, 5, 38.5, 24.5], [8, 5.5, 39, 25], [8.5, 6, 40, 25.5], [9, 6.5, 40.5, 26], [9.5, 7, 41, 26.5], [10, 7.5, 42, 27], [10.5, 8, 42.5, 27.5], [11, 8.5, 43, 28]]
+  f: [[5, 2.5, 35.5, 22], [5.5, 3, 36, 22.5], [6, 3.5, 36.5, 23], [6.5, 4, 37.5, 23.5], [7, 4.5, 38, 24], [7.5, 5, 38.5, 24.5], [8, 5.5, 39, 25], [8.5, 6, 40, 25.5], [9, 6.5, 40.5, 26], [9.5, 7, 41, 26.5], [10, 7.5, 42, 27], [10.5, 8, 42.5, 27.5], [11, 8.5, 43, 28]],
+  k: [["1C", 0.5, 16, 7], ["2C", 1.5, 17, 8], ["3C", 2.5, 18.5, 9], ["4C", 3.5, 19.5, 10], ["5C", 4.5, 21, 11], ["6C", 5.5, 22, 12], ["7C", 6.5, 23.5, 13], ["8C", 7.5, 25, 14], ["9C", 8.5, 26, 15], ["10C", 9.5, 27, 16], ["10.5C", 10, 27.5, 16.5], ["11C", 10.5, 28, 17], ["11.5C", 11, 28.5, 17.5], ["12C", 11.5, 29.5, 18], ["12.5C", 12, 30, 18.5], ["13C", 12.5, 31, 19], ["13.5C", 13, 31.5, 19.5], ["1Y", 13.5, 32, 20], ["1.5Y", 1, 33, 20.5], ["2Y", 1.5, 33.5, 21], ["2.5Y", 2, 34, 21.5], ["3Y", 2.5, 35, 22], ["3.5Y", 3, 35.5, 22.5], ["4Y", 3.5, 36, 23], ["4.5Y", 4, 36.5, 23.5], ["5Y", 4.5, 37.5, 23.5], ["5.5Y", 5, 38, 24], ["6Y", 5.5, 38.5, 24], ["6.5Y", 6, 39, 24.5], ["7Y", 6, 40, 25]]
 };
 let fitG = "m", shoeG = "m", fxDir = "to", fxFail = false;
 function pickFit(rows, h, c) {
   const near = (v, i) => rows.reduce((b, r) => Math.abs(v - (r[i] + r[i + 1]) / 2) < Math.abs(v - (b[i] + b[i + 1]) / 2) ? r : b);
-  const byH = near(h, 1); if (!c) return byH[0];
+  const byH = near(h, 1); if (!c || rows[0][3] == null) return byH[0];
   const byC = near(c, 3); return rows.indexOf(byC) > rows.indexOf(byH) ? byC[0] : byH[0];
 }
 function fxCalc() {
@@ -3308,34 +3314,34 @@ function fxCalc() {
 }
 function fitCalc() {
   const h = parseFloat($("fitH").value), c = parseFloat($("fitC").value), o = $("fitOut");
-  if (!(h > 100 && h < 230)) { o.textContent = t(TL.enter); return; }
+  if (!(h >= (fitG === "k" ? 95 : 100) && h < 230)) { o.textContent = t(TL.enter); return; }
   const g = FIT[fitG], cc = c > 50 && c < 160 ? c : 0;
   o.innerHTML = `<div class="fitres"><div><small>${esc(t(TL.inTh))}</small><b>${pickFit(g.a, h, cc)}</b></div><div><small>${esc(t(TL.atHome))}</small><b>${pickFit(g.w, h, cc)}</b></div></div>`;
 }
 function rTools() {
   if (!$("fxBox")) return;
   const amt = $("fxAmt") ? $("fxAmt").value : "100", cur = $("fxCur") ? $("fxCur").value : "USD";
-  const gbtn = (k, v, cur0) => `<button type="button" class="chip" data-${k}="${v}" aria-pressed="${v === cur0}">${esc(t(v === "m" ? TL.men : TL.women))}</button>`;
+  const gbtn = (k, v, cur0) => `<button type="button" class="chip" data-${k}="${v}" aria-pressed="${v === cur0}">${esc(t(v === "m" ? TL.men : v === "k" ? TL.kids : TL.women))}</button>`;
   $("fxBox").innerHTML = `<h3>${icon("i-swap")}${esc(t(TL.fxH))}</h3>
     <div class="chips tg"><button type="button" class="chip" data-fxdir="to" aria-pressed="${fxDir === "to"}">${esc(t(TL.toThb))}</button><button type="button" class="chip" data-fxdir="from" aria-pressed="${fxDir === "from"}">${esc(t(TL.fromThb))}</button></div>
     <div class="trow"><label>${esc(fxDir === "to" ? t(TL.amt) : t(TL.amt) + " (THB)")}<input id="fxAmt" type="number" inputmode="decimal" min="0" step="any" value="${esc(amt)}"></label>
     <label>${esc(t(TL.cur))}<select id="fxCur">${FXCUR.map(([c, n]) => `<option value="${c}"${c === cur ? " selected" : ""}>${c} · ${esc(t(n))}</option>`).join("")}</select></label></div>
     <div id="fxOut" class="tout"></div>
     <p class="note">${esc(t(fxFail ? TL.old : TL.asof).replace("{d}", FX.date))} ${esc(t(TL.fxNote))}</p>`;
-  const tbl = rows => `<div class="tblwrap"><table class="cmp sz"><thead><tr><th>${esc(t(TL.tblSize))}</th><th>${esc(t(TL.tblH))}</th><th>${esc(t(TL.tblC))}</th></tr></thead><tbody>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}–${r[2]}</td><td>${r[3]}–${r[4]}</td></tr>`).join("")}</tbody></table></div>`;
+  const tbl = rows => `<div class="tblwrap"><table class="cmp sz"><thead><tr><th>${esc(t(TL.tblSize))}</th><th>${esc(t(TL.tblH))}</th><th>${esc(t(TL.tblC))}</th></tr></thead><tbody>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}–${r[2]}</td><td>${r[3] == null ? "–" : r[3] + "–" + r[4]}</td></tr>`).join("")}</tbody></table></div>`;
   const hv = $("fitH") ? $("fitH").value : "", cv = $("fitC") ? $("fitC").value : "";
   $("fitBox").innerHTML = `<h3>${icon("i-users")}${esc(t(TL.fitH))}</h3>
-    <div class="chips tg">${gbtn("fitg", "m", fitG)}${gbtn("fitg", "f", fitG)}</div>
-    <div class="trow"><label>${esc(t(TL.height))}<input id="fitH" type="number" inputmode="numeric" min="100" max="230" value="${esc(hv)}"></label>
+    <div class="chips tg">${gbtn("fitg", "m", fitG)}${gbtn("fitg", "f", fitG)}${gbtn("fitg", "k", fitG)}</div>
+    <div class="trow"><label>${esc(t(TL.height))}<input id="fitH" type="number" inputmode="numeric" min="${fitG === "k" ? 95 : 100}" max="230" value="${esc(hv)}"></label>
     <label>${esc(t(TL.chest))}<input id="fitC" type="number" inputmode="numeric" min="50" max="160" value="${esc(cv)}"></label></div>
     <div id="fitOut" class="tout"></div>
     <details class="sztbl"><summary>${esc(t(TL.inTh))}</summary>${tbl(FIT[fitG].a)}</details>
     <details class="sztbl"><summary>${esc(t(TL.atHome))}</summary>${tbl(FIT[fitG].w)}</details>
-    <p class="note">${esc(t(TL.fitNote))}</p>`;
+    <p class="note">${esc(t(fitG === "k" ? TL.kidNote : TL.fitNote))}</p>`;
   $("shoeBox").innerHTML = `<h3>${icon("i-bag")}${esc(t(TL.shoeH))}</h3>
-    <div class="chips tg">${gbtn("shoeg", "m", shoeG)}${gbtn("shoeg", "f", shoeG)}</div>
+    <div class="chips tg">${gbtn("shoeg", "m", shoeG)}${gbtn("shoeg", "f", shoeG)}${gbtn("shoeg", "k", shoeG)}</div>
     <div class="tblwrap"><table class="cmp sz"><thead><tr><th>EU</th><th>US</th><th>UK</th><th>${esc(t(TL.cmBox))}</th></tr></thead><tbody>${SHOE[shoeG].map(r => `<tr><td><b>${r[2]}</b></td><td>${r[0]}</td><td>${r[1]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div>
-    <p class="note">${esc(t(TL.shoeNote))} ${esc(t(TL.src))}</p>`;
+    <p class="note">${shoeG === "k" ? esc(t(TL.kidShoe)) + " " : ""}${esc(t(TL.shoeNote))} ${esc(t(TL.src))}</p>`;
   fxCalc(); fitCalc();
 }
 document.addEventListener("input", e => { if (e.target.id === "fxAmt" || e.target.id === "fxCur") fxCalc(); if (e.target.id === "fitH" || e.target.id === "fitC") fitCalc(); });
