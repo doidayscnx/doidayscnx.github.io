@@ -222,6 +222,7 @@ nav.top+.tools{margin-inline-start:8px}
 .panel{background:var(--bg);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:22px 22px 0 0;position:relative}
 @media(min-width:700px){.sheet{align-items:center}.panel{border-radius:22px}}
 .panel .pic{aspect-ratio:16/9}
+.showpic img{width:100%;height:100%;object-fit:cover;display:block}.showpic .cr{position:absolute;right:0;bottom:0;padding:3px 8px;background:#120d0ab3;color:#fff;font-size:11px;border-top-left-radius:8px}
 .x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#120d0acc;color:#fff;font-size:22px;cursor:pointer}
 .panel .in{padding:22px 22px 26px}
 .opts{display:grid;gap:8px;margin:10px 0 16px}
@@ -2830,12 +2831,18 @@ const VENUES = [
     area: L3("Ploen Ruedee Night Market, Chang Khlan Road", "Ploen Ruedee 夜市，Chang Khlan 路", "ตลาดเพลินฤดี ไนท์มาร์เก็ต ถ.ช้างคลาน") }
 ];
 let mcat = "all";
+const SHOWPIC = {
+  dang: ["https://images.setmore.com/files/img/fUrt8qLxprwe/30b35860-612a-42bc-8921-8a97d1f1aef7.jpeg", "Dang Muay Thai"],
+  khantoke: ["https://new.oldchiangmai.com/webp/khantoke%20Dinner%20webp/image1.webp", "Old Chiangmai Cultural Center"]
+};
+const PHOTO_BY = L3("Photo: ", "图片：", "ภาพ: ");
+function showPic(id) { const p = SHOWPIC[id]; return p ? `<div class="pic showpic"><img src="${p[0]}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="cr">${esc(t(PHOTO_BY) + p[1])}</span></div>` : ""; }
 function venueCard(r) {
   const rate = r.rt ? `<li><span>${esc(t(UI.restF[3]))}</span><span><span class="star">★</span> ${r.rt} · ${esc(t(UI.revN).replace("{n}", r.rv))}</span></li>` : "";
   const tags = [r.g !== "cab" ? MG[r.g] : null, ...(r.tags || [])].filter(Boolean);
   const book = r.g !== "shop" ? `<button type="button" class="more" data-req="show" data-show="${r.id}">${esc(t(r.g === "school" ? UI.bookClass : UI.bookTix))} ${icon("i-arrow")}</button>` : "";
   const map = r.map ? `<a class="more" href="${r.map}" target="_blank" rel="noopener">${esc(t(UI.openMap))} ${icon("i-pin")}</a>` : "";
-  return `<div class="card rc"><div class="body"><h3>${esc(t(r.n))}</h3>
+  return `<div class="card rc">${showPic(r.id)}<div class="body"><h3>${esc(t(r.n))}</h3>
     ${tags.length ? `<div class="tags">${tags.map(x => `<span class="tag">${esc(t(x))}</span>`).join("")}</div>` : ""}
     <p>${esc(t(r.d))}</p>
     <ul class="ph">
@@ -2852,7 +2859,7 @@ function rShows() {
   const kx = TOURS.find(x => x.id === "khantoke");
   if (kx && $("ktGrid")) {
     const kl = minOf(cosOf(kx).map(c => coLow(c, "join") ?? coLow(c, "priv")));
-    $("ktGrid").innerHTML = `<div class="card rc"><div class="body"><h3>${esc(t(kx.n))}</h3><p>${esc(t(kx.d))}</p>
+    $("ktGrid").innerHTML = `<div class="card rc">${showPic("khantoke")}<div class="body"><h3>${esc(t(kx.n))}</h3><p>${esc(t(kx.d))}</p>
       <ul class="ph"><li><span>${esc(t(UI.showF[0]))}</span><span>${esc((kx.h || []).map(t).join(" · "))}</span></li>
       <li><span>${esc(t(UI.showF[1]))}</span><span>${esc(kl != null ? t(UI.from).replace("{p}", num(kl)) : t(UI.askPrice))}</span></li></ul>
       <div class="price acts"><button type="button" class="more" data-tour="khantoke">${esc(t(UI.bookTix))} ${icon("i-arrow")}</button></div></div></div>`;
