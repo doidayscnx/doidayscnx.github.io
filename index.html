@@ -209,6 +209,7 @@ nav.top+.tools{margin-inline-start:8px}
 .rentnote h3{margin:0 0 8px;font-size:17px}.rentnote ul{margin:0;padding-inline-start:20px;color:var(--ink);font-size:14.5px;line-height:1.6}.rentnote li{margin:4px 0}
 .rc .acts{display:flex;gap:16px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .rc button.more{background:none;border:0;padding:0;font:inherit;font-weight:500;color:var(--ink);cursor:pointer}
+#tramGrid{grid-template-columns:1fr}.tram .stops{columns:2;column-gap:24px}.tram .stops li{break-inside:avoid}.tramh{margin:14px 0 0;font-size:15px}@media(max-width:640px){.tram .stops{columns:1}}
 .rc .models{margin:6px 0 0;padding:0;list-style:none;font-size:14px;color:var(--soft);line-height:1.55}
 .ph li{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding:7px 0}
 .ph li span:last-child{color:var(--ink);opacity:.45}
@@ -678,6 +679,8 @@ html.locked #gate{display:flex}
     <h3 class="subh" data-i="carsSelfH">Cars (self-drive)</h3>
     <div class="grid" id="carGrid"></div>
     <div class="rentnote" id="rentNote"></div>
+    <h3 class="subh" data-i="tramH">Getting around the Old City: Chiang Mai Tram</h3>
+    <div class="grid" id="tramGrid"></div>
   </div>
 </section>
 
@@ -1077,6 +1080,7 @@ const S = {
   carsBtn: L3("Request a rental", "申请租车", "ส่งคำขอเช่ารถ"),
   bikesH: L3("Motorbikes", "摩托车", "มอเตอร์ไซค์"),
   carsSelfH: L3("Cars (self-drive)", "汽车（自驾）", "รถยนต์ (เช่าขับเอง)"),
+  tramH: L3("Getting around the Old City: Chiang Mai Tram", "游览古城：清迈电车", "เที่ยวรอบคูเมือง: รถแทรมเชียงใหม่"),
   discH: L3("Discover Chiang Mai", "探索清迈", "เที่ยวเชียงใหม่"),
   discLead: L3("The old capital of the Lanna kingdom: golden temples, mountain air, night markets and some of the best food in Thailand.",
     "清迈是兰纳王国的古都：金色寺庙、清新的山间空气、热闹的夜市，还有泰国数一数二的美食。",
@@ -2398,6 +2402,7 @@ const TIPS = [
     L3("Red songthaew trucks (rot daeng) are shared taxis. Tell the driver where you're going and agree the fare before you get in.", "红色双条车（Rot Daeng）是共享出租车，上车前请告诉司机目的地并谈好价格。", "รถแดงเป็นรถรับจ้างแบบรวม บอกจุดหมายและตกลงราคากับคนขับก่อนขึ้นรถ"),
     L3("For tuk-tuks, agree the price before the ride.", "乘坐嘟嘟车前请先谈好价格。", "นั่งตุ๊กตุ๊ก ตกลงราคาก่อนขึ้น"),
     L3("Renting a scooter? You need a licence that covers motorbikes, and a helmet is required by law. Travel insurance may not cover you without one.", "租摩托车？您需要持有包含摩托车类别的驾照，并依法佩戴头盔。没有相应驾照时，旅游保险可能不予赔付。", "เช่ามอเตอร์ไซค์ ต้องมีใบขับขี่ที่ครอบคลุมรถจักรยานยนต์ และต้องสวมหมวกกันน็อกตามกฎหมาย ถ้าไม่มีใบขับขี่ ประกันการเดินทางอาจไม่คุ้มครอง"),
+    L3("The Chiang Mai Tram loops around the Old City, the main temples and Warorot Market daily 10:00–21:00. A one-day pass is 99 THB; see Rentals for the stops.", "清迈电车每天10:00–21:00环绕古城、主要寺庙和瓦洛洛市场运行，一日通票99泰铢；站点见租车一栏。", "รถแทรมเชียงใหม่วิ่งรอบคูเมือง วัดสำคัญ และตลาดวโรรส ทุกวัน 10:00–21:00 น. บัตรรายวัน 99 บาท ดูสถานีได้ที่หัวข้อเช่ารถ"),
     L3("Traffic drives on the left.", "泰国车辆靠左行驶。", "ประเทศไทยขับรถชิดซ้าย")] },
   { icon: "i-leaf", n: L3("Seasons and air quality", "季节与空气质量", "ฤดูกาลและคุณภาพอากาศ"), wide: true, seasons: true, li: [
     L3("Smoke from crop burning and forest fires can make the air hazy, usually from about February to April. On those days, keep the windows closed, run the air conditioning, and check the air quality before outdoor trips.", "大约每年 2 月至 4 月，焚烧农作物和森林火灾产生的烟雾可能导致空气雾霾。这段时间请关好窗户、开空调，外出前先查看空气质量。", "ช่วงประมาณกุมภาพันธ์ถึงเมษายน ควันจากการเผาและไฟป่าอาจทำให้อากาศมีหมอกควัน วันที่ค่าฝุ่นสูง ปิดหน้าต่าง เปิดแอร์ และเช็กคุณภาพอากาศก่อนออกไปเที่ยวกลางแจ้ง"),
@@ -2599,6 +2604,55 @@ function rShows() {
   const M = VENUES.filter(r => r.g !== "cab"), has = (r, c) => c === "all" || r.g === c;
   $("muayChips").innerHTML = MCAT.map(c => `<button type="button" class="chip" data-mcat="${c.id}" aria-pressed="${mcat === c.id}">${esc(t(c.n))}<span class="n">${M.filter(r => has(r, c.id)).length}</span></button>`).join("");
   $("muayGrid").innerHTML = M.filter(r => has(r, mcat)).map(venueCard).join("");
+}
+const TRAM = {
+  n: L3("Chiang Mai Tram by Lannatique", "清迈 Lannatique 电车", "รถแทรมเชียงใหม่ บาย ลานนาทีค"),
+  tags: [L3("100% electric", "100% 电动", "ไฟฟ้า 100%"), L3("Hop on, hop off", "随上随下", "ขึ้น-ลงได้ตามใจ")],
+  d: L3("An electric tram with Lanna-style decoration that links the Old City, the main temples, Warorot Market, Tha Phae Gate and the riverside on one loop of 15 stops. It has air filtering inside and is an easy way to see the sights without a car.",
+    "一辆兰纳风格装饰的电动电车，以一条15站的环线连接古城、主要寺庙、瓦洛洛市场、塔佩门和河畔。车内配有空气过滤，无需开车也能轻松游览景点。",
+    "รถแทรมไฟฟ้าตกแต่งสไตล์ล้านนา วิ่งเป็นวง 15 สถานี เชื่อมคูเมือง วัดสำคัญ ตลาดวโรรส ประตูท่าแพ และริมน้ำปิง มีระบบกรองอากาศในรถ เที่ยวชมเมืองได้สะดวกโดยไม่ต้องขับรถ"),
+  rows: [
+    [L3("Hours", "运营时间", "เวลาให้บริการ"), L3("Daily 10:00–21:00 · every 15 minutes", "每天 10:00–21:00 · 每15分钟一班", "ทุกวัน 10:00–21:00 น. · ทุก 15 นาที")],
+    [L3("Fares", "票价", "ค่าโดยสาร"), L3("Single ride 20 THB · One-day pass 99 THB (unlimited rides)", "单程票 20 泰铢 · 一日通票 99 泰铢（不限次数）", "เที่ยวเดียว 20 บาท · บัตรรายวัน 99 บาท (นั่งได้ไม่จำกัด)")],
+    [L3("Ride free", "免费乘车", "นั่งฟรี"), L3("Children up to 90 cm tall and seniors aged 60 and over", "身高90厘米及以下儿童及60岁及以上长者", "เด็กสูงไม่เกิน 90 ซม. และผู้สูงอายุ 60 ปีขึ้นไป")],
+    [L3("Tickets", "车票", "การซื้อตั๋ว"), L3("Buy a QR code ticket on the official site; it is emailed to you straight away. Scan it at the door each time you board.", "在官网购买二维码车票，二维码会立即发送到您的邮箱。每次上车时在车门处扫码。", "ซื้อตั๋ว QR Code ที่เว็บไซต์ทางการ ระบบส่ง QR Code ทางอีเมลทันที สแกนที่ประตูทุกครั้งที่ขึ้นรถ")]
+  ],
+  stopsH: L3("Stops", "站点", "สถานี"),
+  stops: [
+    L3("A1 Zheng He Heritage House", "A1 郑和文化馆", "A1 บ้านโบราณเจิ้งเหอ"),
+    L3("A2 Lannatique (main entrance)", "A2 LANNATIQUE 街区", "A2 โครงการลานนาทีค"),
+    L3("A3 Wat Sri Don Chai", "A3 斯里东猜寺", "A3 วัดศรีดอนไชย"),
+    L3("A4 Suriwong Book Center", "A4 素里翁图书中心", "A4 สุริวงศ์บุ๊คส์เซ็นเตอร์"),
+    L3("A5 Wat Chedi Luang", "A5 契迪龙寺", "A5 วัดเจดีย์หลวง"),
+    L3("A6 Wat Phra Singh", "A6 帕辛寺", "A6 วัดพระสิงห์"),
+    L3("A7 Wat Lok Moli", "A7 洛莫里寺", "A7 วัดโลกโมฬี"),
+    L3("A8 Chang Moi Creative District", "A8 昌莫伊区", "A8 ย่านช้างม่อย"),
+    L3("A9 Warorot Market (Kad Luang)", "A9 瓦洛洛市场（卡德銮）", "A9 กาดหลวง (ตลาดวโรรส)"),
+    L3("A10 Tantaphan", "A10 丹特拉潘", "A10 ตันตราภัณฑ์"),
+    L3("A11 Wat Mahawan", "A11 玛哈湾寺", "A11 วัดมหาวัน"),
+    L3("A12 Tha Phae Gate", "A12 塔佩门", "A12 ประตูท่าแพ"),
+    L3("A13 InterContinental Chiang Mai The Mae Ping", "A13 清迈美平洲际酒店", "A13 โรงแรมอินเตอร์คอนติเนนตัล เชียงใหม่ แม่ปิง"),
+    L3("A14 Ancient House Chiang Mai", "A14 清迈古宅", "A14 บ้านโบราณเชียงใหม่"),
+    L3("A15 Meliá Chiang Mai", "A15 清迈美利亚酒店", "A15 โรงแรมเมเลีย เชียงใหม่")
+  ],
+  note: L3("On Sundays the tram does not stop at A5 Wat Chedi Luang and A6 Wat Phra Singh. Tickets are valid only on the date you choose (until 21:00) and cannot be cancelled, changed or refunded.",
+    "周日电车不停靠 A5 契迪龙寺和 A6 帕辛寺。车票仅在您选择的日期有效（至21:00），不可取消、更改或退款。",
+    "วันอาทิตย์รถไม่จอดที่ A5 วัดเจดีย์หลวง และ A6 วัดพระสิงห์ ตั๋วใช้ได้เฉพาะวันที่เลือกตอนซื้อ (ถึง 21:00 น.) ยกเลิก เปลี่ยน หรือขอคืนเงินไม่ได้"),
+  buy: L3("Buy tickets on the official site", "在官网购票", "ซื้อตั๋วที่เว็บไซต์ทางการ"),
+  url: L3("https://www.thetrambylannatique.com/en", "https://www.thetrambylannatique.com/zh", "https://www.thetrambylannatique.com/th"),
+  src: L3("Details from the tram's official website, checked on 20 December 2026.", "信息来自电车官网，于2026年12月20日核对。", "ข้อมูลจากเว็บไซต์ทางการของรถแทรม ตรวจสอบเมื่อ 20 ธันวาคม 2569")
+};
+function rTram() {
+  $("tramGrid").innerHTML = `<div class="card rc tram"><div class="body"><h3>${esc(t(TRAM.n))}</h3>
+    <div class="tags">${TRAM.tags.map(x => `<span class="tag">${esc(t(x))}</span>`).join("")}</div>
+    <p>${esc(t(TRAM.d))}</p>
+    <ul class="ph">${TRAM.rows.map(r => `<li><span>${esc(t(r[0]))}</span><span>${esc(t(r[1]))}</span></li>`).join("")}</ul>
+    <h4 class="tramh">${esc(t(TRAM.stopsH))}</h4>
+    <ul class="models stops">${TRAM.stops.map(x => `<li>${esc(t(x))}</li>`).join("")}</ul>
+    <p class="rnote">${esc(t(TRAM.note))}</p>
+    <p class="rnote">${esc(t(TRAM.src))}</p>
+    <div class="price acts"><a class="more" href="${t(TRAM.url)}" target="_blank" rel="noopener">${esc(t(TRAM.buy))} ${icon("i-arrow")}</a></div>
+  </div></div>`;
 }
 function rCars() {
   const pr = n => num(n) + " THB";
@@ -3054,7 +3108,7 @@ function setLang(l) {
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
-  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rCars(); rPlaces(); rTips(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
+  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rCars(); rTram(); rPlaces(); rTips(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
   if (openTour && !$("tourSheet").hidden) {
     openTourSheet(openTour.id, tsKeep());
     if (!$("cmpSheet").hidden) openCmp();
