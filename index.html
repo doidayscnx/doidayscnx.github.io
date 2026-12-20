@@ -210,7 +210,7 @@ nav.top+.tools{margin-inline-start:8px}
 .rentnote h3{margin:0 0 8px;font-size:17px}.rentnote ul{margin:0;padding-inline-start:20px;color:var(--ink);font-size:14.5px;line-height:1.6}.rentnote li{margin:4px 0}
 .rc .acts{display:flex;gap:16px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .rc button.more{background:none;border:0;padding:0;font:inherit;font-weight:500;color:var(--ink);cursor:pointer}
-#tramGrid{grid-template-columns:1fr}.tram .stops{columns:2;column-gap:24px}.tram .stops li{break-inside:avoid}.tramh{margin:14px 0 0;font-size:15px}@media(max-width:640px){.tram .stops{columns:1}}
+#tramGrid{grid-template-columns:1fr}.trampics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line)}.trampics img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}.tram .stops{columns:2;column-gap:24px}.tram .stops li{break-inside:avoid}.tramh{margin:14px 0 0;font-size:15px}@media(max-width:640px){.tram .stops{columns:1}}
 .rc .models{margin:6px 0 0;padding:0;list-style:none;font-size:14px;color:var(--soft);line-height:1.55}
 .ph li{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding:7px 0}
 .ph li span:last-child{color:var(--ink);opacity:.45}
@@ -360,6 +360,13 @@ footer b{font:400 20px var(--serif);color:#efe6d8}
 .tip ul{margin:0;padding-inline-start:18px;color:var(--soft)}
 .tip li{margin-bottom:6px}
 .tip.wide{grid-column:1/-1}
+.tip .chips.tg{margin:4px 0 12px}
+.trow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tout{margin:14px 0 6px;min-height:28px}.tout small{display:block;color:var(--soft);font-size:13px}
+.fxres{font:400 30px/1.2 var(--serif);color:var(--gold)}
+.fitres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fitres div{background:var(--panel);border-radius:12px;padding:10px 12px}.fitres b{display:block;font:400 28px/1.2 var(--serif);color:var(--gold)}
+.sztbl{margin:8px 0;font-size:14px}.sztbl summary{cursor:pointer;color:var(--soft)}
+table.cmp.sz{min-width:0}table.cmp.sz td,table.cmp.sz th{padding:7px 8px}
 .phr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:620px){.phr{grid-template-columns:minmax(0,1fr)}}
 .phr div{border:1px solid var(--line);border-radius:12px;padding:10px 14px}
@@ -625,6 +632,7 @@ html.locked #gate{display:flex}
       <a class="tile" href="#stay" data-open-acc="wifi"><svg class="i"><use href="#i-wifi"/></svg><span>Wi-Fi</span></a>
       <a class="tile" href="#" role="button" data-req="airport"><svg class="i"><use href="#i-plane"/></svg><span data-i="tAirport">Airport pick up / drop off</span></a>
       <a class="tile" href="#tips"><svg class="i"><use href="#i-temple"/></svg><span data-i="tTips">Local tips</span></a>
+      <a class="tile" href="#tools"><svg class="i"><use href="#i-swap"/></svg><span data-i="tTools">Sizes & currency</span></a>
       <a class="tile" href="#nearby"><svg class="i"><use href="#i-target"/></svg><span data-i="tNear">Near me</span></a>
       <a class="tile red" href="#sos"><svg class="i"><use href="#i-sos"/></svg><span data-i="tSos">Emergency</span></a>
     </div>
@@ -748,6 +756,22 @@ html.locked #gate{display:flex}
     <div class="chips" id="thaiChips"></div>
     <div class="thai" id="thaiGrid"></div>
     <div class="mueang" id="mueang"></div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 data-i="toolsH">Sizes and currency</h2>
+        <p class="lead" data-i="toolsLead">Handy when shopping in Chiang Mai: change money into Thai baht and find your size in Thai shops.</p>
+      </div>
+    </div>
+    <div class="tips">
+      <div class="tip" id="fxBox"></div>
+      <div class="tip" id="fitBox"></div>
+      <div class="tip wide" id="shoeBox"></div>
+    </div>
   </div>
 </section>
 
@@ -1149,6 +1173,9 @@ const S = {
   lContact: L3("Your phone, WhatsApp, LINE or WeChat ID", "您的电话、WhatsApp、LINE 或微信号", "เบอร์โทร หรือไอดี WhatsApp, LINE, WeChat ของคุณ"),
   lPickup: L3("Pickup point", "接送地点", "จุดรับ"),
   lNotes: L3("Notes (children's ages, allergies, anything else)", "备注（儿童年龄、过敏或其他需求）", "หมายเหตุ (อายุเด็ก อาหารที่แพ้ หรืออื่นๆ)"),
+  tTools: L3("Sizes & currency", "尺码与汇率", "ไซซ์และค่าเงิน"),
+  toolsH: L3("Sizes and currency", "尺码与汇率", "เทียบไซซ์และแปลงค่าเงิน"),
+  toolsLead: L3("Handy when shopping in Chiang Mai: change money into Thai baht and find your size in Thai shops.", "在清迈购物时很实用：把外币换算成泰铢，并查找您在泰国商店的尺码。", "ใช้ตอนช้อปปิ้งในเชียงใหม่ แปลงเงินเป็นบาท และหาไซซ์ของท่านในร้านค้าไทย"),
   tTips: L3("Local tips", "旅行贴士", "เคล็ดลับเที่ยว"),
   navTips: L3("Local tips", "旅行贴士", "เคล็ดลับเที่ยว"),
   tipsH: L3("Local tips", "旅行贴士", "เคล็ดลับเที่ยวเชียงใหม่"),
@@ -2674,7 +2701,7 @@ const TRAM = {
   src: L3("Details from the tram's official website, checked on 20 December 2026.", "信息来自电车官网，于2026年12月20日核对。", "ข้อมูลจากเว็บไซต์ทางการของรถแทรม ตรวจสอบเมื่อ 20 ธันวาคม 2569")
 };
 function rTram() {
-  $("tramGrid").innerHTML = `<div class="card rc tram"><div class="body"><h3>${esc(t(TRAM.n))}</h3>
+  $("tramGrid").innerHTML = `<div class="card rc tram"><div class="trampics">${[1, 2, 3].map(i => `<img src="img/tram/tram-${i}.jpg" alt="${esc(t(TRAM.n))}" loading="lazy">`).join("")}</div><div class="body"><h3>${esc(t(TRAM.n))}</h3>
     <div class="tags">${TRAM.tags.map(x => `<span class="tag">${esc(t(x))}</span>`).join("")}</div>
     <p>${esc(t(TRAM.d))}</p>
     <ul class="ph">${TRAM.rows.map(r => `<li><span>${esc(t(r[0]))}</span><span>${esc(t(r[1]))}</span></li>`).join("")}</ul>
@@ -2748,6 +2775,106 @@ function rGuide() {
 }
 function rNear() {
   $("near").innerHTML = NEAR.map(gr => `<h3>${esc(t(gr.g))}</h3><div class="ngrid">${gr.items.map(n => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n[2] + " near me")}" target="_blank" rel="noopener" title="${esc(t(UI.near))}">${icon(n[0])}<span>${esc(t(n[1]))}</span></a>`).join("")}</div>`).join("");
+}
+/* sizes and currency */
+const FXCUR = [["USD", L3("US dollar", "美元", "ดอลลาร์สหรัฐ")], ["CNY", L3("Chinese yuan", "人民币", "หยวนจีน")], ["EUR", L3("Euro", "欧元", "ยูโร")], ["GBP", L3("British pound", "英镑", "ปอนด์อังกฤษ")], ["JPY", L3("Japanese yen", "日元", "เยนญี่ปุ่น")], ["KRW", L3("Korean won", "韩元", "วอนเกาหลี")], ["HKD", L3("Hong Kong dollar", "港币", "ดอลลาร์ฮ่องกง")], ["SGD", L3("Singapore dollar", "新加坡元", "ดอลลาร์สิงคโปร์")], ["MYR", L3("Malaysian ringgit", "马来西亚林吉特", "ริงกิตมาเลเซีย")], ["AUD", L3("Australian dollar", "澳元", "ดอลลาร์ออสเตรเลีย")], ["NZD", L3("New Zealand dollar", "新西兰元", "ดอลลาร์นิวซีแลนด์")], ["CAD", L3("Canadian dollar", "加元", "ดอลลาร์แคนาดา")], ["CHF", L3("Swiss franc", "瑞士法郎", "ฟรังก์สวิส")], ["INR", L3("Indian rupee", "印度卢比", "รูปีอินเดีย")], ["IDR", L3("Indonesian rupiah", "印尼盾", "รูเปียห์อินโดนีเซีย")], ["PHP", L3("Philippine peso", "菲律宾比索", "เปโซฟิลิปปินส์")]];
+/* ECB reference rates (1 THB = x), fallback if the live rate cannot load */
+let FX = { date: "2026-12-18", live: false, r: { AUD: 0.045203, CAD: 0.042212, CHF: 0.025385, CNY: 0.19601, EUR: 0.027316, GBP: 0.02285, HKD: 0.2291, IDR: 538.6, INR: 2.6991, JPY: 4.7222, KRW: 39.329, MYR: 0.1224, NZD: 0.054603, PHP: 1.8755, SGD: 0.03806, USD: 0.02924 } };
+const TL = {
+  fxH: L3("Currency converter", "汇率换算", "แปลงค่าเงิน"),
+  amt: L3("Amount", "金额", "จำนวนเงิน"), cur: L3("Currency", "货币", "สกุลเงิน"),
+  toThb: L3("Into Thai baht", "换成泰铢", "แปลงเป็นบาท"), fromThb: L3("From Thai baht", "从泰铢换算", "แปลงจากบาท"),
+  rate: L3("1 {c} = {r} THB", "1 {c} = {r} 泰铢", "1 {c} = {r} บาท"),
+  asof: L3("European Central Bank reference rate, {d}.", "欧洲央行参考汇率，{d}。", "อัตราอ้างอิงธนาคารกลางยุโรป วันที่ {d}"),
+  old: L3("The latest rate could not load, so this is the rate from {d}.", "暂时无法获取最新汇率，以下为 {d} 的汇率。", "โหลดอัตราล่าสุดไม่ได้ จึงใช้อัตราวันที่ {d}"),
+  fxNote: L3("A guide only. Exchange shops, banks and ATMs in Chiang Mai use their own rates and fees.", "仅供参考。清迈的换汇店、银行和 ATM 会使用各自的汇率和手续费。", "ใช้เป็นแนวทางเท่านั้น ร้านแลกเงิน ธนาคาร และตู้ ATM ในเชียงใหม่ใช้อัตราและค่าธรรมเนียมของตนเอง"),
+  fitH: L3("Clothing size finder", "服装尺码查询", "หาไซซ์เสื้อผ้า"),
+  men: L3("Men", "男士", "ผู้ชาย"), women: L3("Women", "女士", "ผู้หญิง"),
+  height: L3("Height (cm)", "身高（厘米）", "ส่วนสูง (ซม.)"), chest: L3("Chest (cm), optional", "胸围（厘米），可不填", "รอบอก (ซม.) ไม่ใส่ก็ได้"),
+  inTh: L3("Asian size (most shops in Thailand)", "亚洲尺码（泰国多数商店）", "ไซซ์เอเชีย (ร้านส่วนใหญ่ในไทย)"),
+  atHome: L3("Western size (US / UK / EU)", "欧美尺码（美/英/欧）", "ไซซ์ตะวันตก (US / UK / EU)"),
+  enter: L3("Enter your height to see your size.", "输入身高即可查看尺码。", "ใส่ส่วนสูงเพื่อดูไซซ์"),
+  fitNote: L3("Asian sizes usually run about one size smaller than Western sizes. Brands publish sizes by height and chest, not by weight, so try clothes on when you can.", "亚洲尺码通常比欧美尺码小约一码。各品牌按身高和胸围标注尺码，而非体重，建议尽量试穿。", "ไซซ์เอเชียมักเล็กกว่าไซซ์ตะวันตกประมาณหนึ่งไซซ์ แบรนด์ต่างๆ กำหนดไซซ์ตามส่วนสูงและรอบอก ไม่ได้ใช้น้ำหนัก จึงควรลองสวมก่อนซื้อถ้าทำได้"),
+  tblSize: L3("Size", "尺码", "ไซซ์"), tblH: L3("Height", "身高", "ส่วนสูง"), tblC: L3("Chest", "胸围", "รอบอก"),
+  shoeH: L3("Shoe size chart", "鞋码对照表", "ตารางเทียบไซซ์รองเท้า"),
+  cmBox: L3("CM (box size)", "CM（鞋盒尺码）", "CM (ไซซ์บนกล่อง)"),
+  shoeNote: L3("Shops in Thailand usually use EU sizes. Sizes differ between brands, so try shoes on before you buy.", "泰国商店通常使用欧码。不同品牌尺码有差异，购买前请试穿。", "ร้านในไทยส่วนใหญ่ใช้ไซซ์ EU ไซซ์แต่ละแบรนด์ต่างกัน ควรลองก่อนซื้อ"),
+  src: L3("Size charts are a guide based on the published charts of ASICS (clothing) and Nike (shoes), checked on 20 December 2026.", "尺码表仅供参考，依据 ASICS（服装）和 Nike（鞋）公布的尺码表，于2026年12月20日核对。", "ตารางไซซ์ใช้เป็นแนวทาง อ้างอิงจากตารางไซซ์ของ ASICS (เสื้อผ้า) และ Nike (รองเท้า) ตรวจสอบเมื่อ 20 ธันวาคม 2569")
+};
+/* ASICS clothing guide (cm): [size, height min, max, chest min, max] */
+const FIT = {
+  m: { a: [["XS", 157, 163, 83, 89], ["S", 162, 168, 87, 93], ["M", 167, 173, 91, 97], ["L", 172, 178, 95, 101], ["XL", 177, 183, 99, 105], ["XXL", 182, 188, 103, 109]],
+       w: [["XS", 166, 170, 79, 85], ["S", 170, 174, 85, 91], ["M", 174, 178, 91, 97], ["L", 178, 182, 97, 103], ["XL", 182, 186, 103, 110], ["XXL", 186, 190, 110, 117]] },
+  f: { a: [["XS", 150, 156, 73, 79], ["S", 155, 161, 77, 83], ["M", 160, 166, 81, 87], ["L", 165, 171, 85, 91], ["XL", 170, 176, 89, 95], ["XXL", 175, 181, 92, 100]],
+       w: [["XS", 155, 159, 72, 78], ["S", 159, 163, 78, 84], ["M", 163, 167, 84, 90], ["L", 167, 171, 90, 96], ["XL", 171, 175, 96, 103], ["XXL", 175, 180, 103, 110]] }
+};
+/* Nike footwear charts: [US, UK, EU, CM box] */
+const SHOE = {
+  m: [[6, 5.5, 38.5, 24], [6.5, 6, 39, 24.5], [7, 6, 40, 25], [7.5, 6.5, 40.5, 25.5], [8, 7, 41, 26], [8.5, 7.5, 42, 26.5], [9, 8, 42.5, 27], [9.5, 8.5, 43, 27.5], [10, 9, 44, 28], [10.5, 9.5, 44.5, 28.5], [11, 10, 45, 29], [11.5, 10.5, 45.5, 29.5], [12, 11, 46, 30], [13, 12, 47.5, 31]],
+  f: [[5, 2.5, 35.5, 22], [5.5, 3, 36, 22.5], [6, 3.5, 36.5, 23], [6.5, 4, 37.5, 23.5], [7, 4.5, 38, 24], [7.5, 5, 38.5, 24.5], [8, 5.5, 39, 25], [8.5, 6, 40, 25.5], [9, 6.5, 40.5, 26], [9.5, 7, 41, 26.5], [10, 7.5, 42, 27], [10.5, 8, 42.5, 27.5], [11, 8.5, 43, 28]]
+};
+let fitG = "m", shoeG = "m", fxDir = "to";
+function pickFit(rows, h, c) {
+  const near = (v, i) => rows.reduce((b, r) => Math.abs(v - (r[i] + r[i + 1]) / 2) < Math.abs(v - (b[i] + b[i + 1]) / 2) ? r : b);
+  const byH = near(h, 1); if (!c) return byH[0];
+  const byC = near(c, 3); return rows.indexOf(byC) > rows.indexOf(byH) ? byC[0] : byH[0];
+}
+function fxCalc() {
+  const a = parseFloat($("fxAmt").value), c = $("fxCur").value, r = FX.r[c], out = $("fxOut");
+  if (!r) { out.textContent = ""; return; }
+  const per = 1 / r, f = n => n.toLocaleString("en-US", { maximumFractionDigits: n >= 100 ? 0 : 2 });
+  const res = isNaN(a) ? "" : fxDir === "to" ? f(a * per) + " THB" : f(a * r) + " " + c;
+  out.innerHTML = `<b class="fxres">${esc(res)}</b><small>${esc(t(TL.rate).replace("{c}", c).replace("{r}", per.toLocaleString("en-US", { maximumFractionDigits: per >= 1 ? 2 : 4 })))}</small>`;
+}
+function fitCalc() {
+  const h = parseFloat($("fitH").value), c = parseFloat($("fitC").value), o = $("fitOut");
+  if (!(h > 100 && h < 230)) { o.textContent = t(TL.enter); return; }
+  const g = FIT[fitG], cc = c > 50 && c < 160 ? c : 0;
+  o.innerHTML = `<div class="fitres"><div><small>${esc(t(TL.inTh))}</small><b>${pickFit(g.a, h, cc)}</b></div><div><small>${esc(t(TL.atHome))}</small><b>${pickFit(g.w, h, cc)}</b></div></div>`;
+}
+function rTools() {
+  if (!$("fxBox")) return;
+  const amt = $("fxAmt") ? $("fxAmt").value : "100", cur = $("fxCur") ? $("fxCur").value : "USD";
+  const gbtn = (k, v, cur0) => `<button type="button" class="chip" data-${k}="${v}" aria-pressed="${v === cur0}">${esc(t(v === "m" ? TL.men : TL.women))}</button>`;
+  $("fxBox").innerHTML = `<h3>${icon("i-swap")}${esc(t(TL.fxH))}</h3>
+    <div class="chips tg"><button type="button" class="chip" data-fxdir="to" aria-pressed="${fxDir === "to"}">${esc(t(TL.toThb))}</button><button type="button" class="chip" data-fxdir="from" aria-pressed="${fxDir === "from"}">${esc(t(TL.fromThb))}</button></div>
+    <div class="trow"><label>${esc(fxDir === "to" ? t(TL.amt) : t(TL.amt) + " (THB)")}<input id="fxAmt" type="number" inputmode="decimal" min="0" step="any" value="${esc(amt)}"></label>
+    <label>${esc(t(TL.cur))}<select id="fxCur">${FXCUR.map(([c, n]) => `<option value="${c}"${c === cur ? " selected" : ""}>${c} · ${esc(t(n))}</option>`).join("")}</select></label></div>
+    <div id="fxOut" class="tout"></div>
+    <p class="note">${esc(t(FX.live ? TL.asof : TL.old).replace("{d}", FX.date))} ${esc(t(TL.fxNote))}</p>`;
+  const tbl = rows => `<div class="tblwrap"><table class="cmp sz"><thead><tr><th>${esc(t(TL.tblSize))}</th><th>${esc(t(TL.tblH))}</th><th>${esc(t(TL.tblC))}</th></tr></thead><tbody>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}–${r[2]}</td><td>${r[3]}–${r[4]}</td></tr>`).join("")}</tbody></table></div>`;
+  const hv = $("fitH") ? $("fitH").value : "", cv = $("fitC") ? $("fitC").value : "";
+  $("fitBox").innerHTML = `<h3>${icon("i-users")}${esc(t(TL.fitH))}</h3>
+    <div class="chips tg">${gbtn("fitg", "m", fitG)}${gbtn("fitg", "f", fitG)}</div>
+    <div class="trow"><label>${esc(t(TL.height))}<input id="fitH" type="number" inputmode="numeric" min="100" max="230" value="${esc(hv)}"></label>
+    <label>${esc(t(TL.chest))}<input id="fitC" type="number" inputmode="numeric" min="50" max="160" value="${esc(cv)}"></label></div>
+    <div id="fitOut" class="tout"></div>
+    <details class="sztbl"><summary>${esc(t(TL.inTh))}</summary>${tbl(FIT[fitG].a)}</details>
+    <details class="sztbl"><summary>${esc(t(TL.atHome))}</summary>${tbl(FIT[fitG].w)}</details>
+    <p class="note">${esc(t(TL.fitNote))}</p>`;
+  $("shoeBox").innerHTML = `<h3>${icon("i-bag")}${esc(t(TL.shoeH))}</h3>
+    <div class="chips tg">${gbtn("shoeg", "m", shoeG)}${gbtn("shoeg", "f", shoeG)}</div>
+    <div class="tblwrap"><table class="cmp sz"><thead><tr><th>EU</th><th>US</th><th>UK</th><th>${esc(t(TL.cmBox))}</th></tr></thead><tbody>${SHOE[shoeG].map(r => `<tr><td><b>${r[2]}</b></td><td>${r[0]}</td><td>${r[1]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div>
+    <p class="note">${esc(t(TL.shoeNote))} ${esc(t(TL.src))}</p>`;
+  fxCalc(); fitCalc();
+}
+document.addEventListener("input", e => { if (e.target.id === "fxAmt" || e.target.id === "fxCur") fxCalc(); if (e.target.id === "fitH" || e.target.id === "fitC") fitCalc(); });
+document.addEventListener("change", e => { if (e.target.id === "fxCur") fxCalc(); });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-fxdir],[data-fitg],[data-shoeg]"); if (!b) return;
+  if (b.dataset.fxdir) fxDir = b.dataset.fxdir; if (b.dataset.fitg) fitG = b.dataset.fitg; if (b.dataset.shoeg) shoeG = b.dataset.shoeg;
+  rTools();
+});
+function loadFx() {
+  try { const c = JSON.parse(localStorage.getItem("doidays-fx") || "null"); if (c && c.r && c.date >= FX.date) { FX = c; } } catch (e) {}
+  if (typeof fetch !== "function") return;
+  fetch("https://api.frankfurter.dev/v1/latest?from=THB").then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || !j.rates || !j.date) return;
+    const r = {}; FXCUR.forEach(([c]) => { if (j.rates[c]) r[c] = j.rates[c]; });
+    FX = { date: j.date, live: true, r: Object.assign({}, FX.r, r) };
+    try { localStorage.setItem("doidays-fx", JSON.stringify(Object.assign({}, FX, { live: false }))); } catch (e) {}
+    rTools();
+  }).catch(() => {});
 }
 function rTips() {
   $("tipsGrid").innerHTML = TIPS.map(g => `<div class="tip${g.wide ? " wide" : ""}"><h3>${icon(g.icon)}${esc(t(g.n))}</h3>${
@@ -3144,7 +3271,7 @@ function setLang(l) {
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
-  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rCars(); rTram(); rPlaces(); rTips(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
+  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rCars(); rTram(); rPlaces(); rTips(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
   if (openTour && !$("tourSheet").hidden) {
     openTourSheet(openTour.id, tsKeep());
     if (!$("cmpSheet").hidden) openCmp();
