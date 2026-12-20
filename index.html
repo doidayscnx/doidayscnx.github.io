@@ -2272,7 +2272,7 @@ const UI = {
   estAsk: L3("Boat confirms the price with the company.", "价格由 Boat 向公司确认。", "โบ๊ทจะยืนยันราคากับบริษัทให้"),
   estCar: L3("Price per car (not per person)", "每车价格（非每人）", "ราคาต่อคัน (ไม่ใช่ต่อคน)"),
   slotJoin: L3("Join trips leave at the company's set time.", "拼团按公司固定时间出发。", "จอยทริปออกตามเวลาที่บริษัทกำหนด"),
-  slotPriv: L3("Private: start from {t}. Boat confirms the latest start time with the company.", "私人团：最早 {t} 出发，最晚出发时间由 Boat 向公司确认。", "ไพรเวท: เริ่มได้ตั้งแต่ {t} เวลาเริ่มช้าสุดโบ๊ทจะเช็กกับบริษัทให้"),
+  slotPriv: L3("Private trips start at the company's set times. Boat confirms with the company.", "私人团按公司固定时间出发，由 Boat 向公司确认。", "ไพรเวทเริ่มตามเวลาที่บริษัทกำหนด โบ๊ทจะยืนยันกับบริษัทให้"),
   slotAsk: L3("Boat confirms the time when he books", "预订时由 Boat 确认时间", "โบ๊ทยืนยันเวลาตอนจอง"),
   dateAhead: L3("Tours must be booked at least 1 day ahead.", "行程需至少提前 1 天预订。", "ต้องจองทัวร์ล่วงหน้าอย่างน้อย 1 วัน"),
   ahead24: L3("Transfers at this time must be booked at least 24 hours ahead.", "此时段的接送需至少提前 24 小时预订。", "รถช่วงเวลานี้ต้องจองล่วงหน้าอย่างน้อย 24 ชั่วโมง"),
@@ -3238,16 +3238,10 @@ function setSlots() {
   const pick = p && p.pick, wins = pickWins(pick), wl = p ? pickLines(p) : [];
   const priv = !x.noType && $("rq-type").value === "private";
   if (x.noType) { if (x.id === "khantoke") { const keep = sl.value; sl.innerHTML = `<option value="18:30">18:30–20:30</option>`; sl.hidden = false; ti.hidden = true; } return; }
-  if (!priv) {
-    const keep = sl.value;
-    sl.innerHTML = wl.length ? wl.map(w => `<option value="${esc(w)}">${esc(w)}</option>`).join("") : `<option value="">${esc(t(UI.slotAsk))}</option>`;
-    if (keep && [...sl.options].some(o => o.value === keep)) sl.value = keep;
-    sl.hidden = false; ti.hidden = true; nt.textContent = t(UI.slotJoin);
-  } else {
-    const first = wins.map(hm).filter(Boolean).sort()[0];
-    if (first) { ti.min = first; if (ti.value && ti.value < first) ti.value = first; nt.textContent = t(UI.slotPriv).replace("{t}", first); }
-    else nt.textContent = t(UI.slotAsk);
-  }
+  const keep = sl.value;
+  sl.innerHTML = wl.length ? wl.map(w => `<option value="${esc(w)}">${esc(w)}</option>`).join("") : `<option value="${esc(t(UI.slotAsk))}">${esc(t(UI.slotAsk))}</option>`;
+  if (keep && [...sl.options].some(o => o.value === keep)) sl.value = keep;
+  sl.hidden = false; ti.hidden = true; nt.textContent = wl.length ? t(priv ? UI.slotPriv : UI.slotJoin) : "";
 }
 function airSlot(dir, time) {
   const rows = AIR[dir] || []; if (!time) return null;
