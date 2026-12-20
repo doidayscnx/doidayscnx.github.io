@@ -725,6 +725,7 @@ html.locked #gate{display:flex}
       <a class="tile" href="#dining"><svg class="i"><use href="#i-dine"/></svg><span data-i="tDining">Restaurants</span></a>
       <a class="tile" href="#cars"><svg class="i"><use href="#i-car"/></svg><span data-i="tCars">Motorbike & car rental</span></a>
       <a class="tile" href="#shows"><svg class="i"><use href="#i-star"/></svg><span data-i="tShows">Cabaret & Muay Thai</span></a>
+      <a class="tile" href="#shopping"><svg class="i"><use href="#i-bag"/></svg><span id="tShop">Shopping</span></a>
       <a class="tile" href="#groom"><svg class="i"><use href="#i-scis"/></svg><span id="tGroom">Haircut & tattoo</span></a>
       <a class="tile" href="#stay"><svg class="i"><use href="#i-home"/></svg><span data-i="tStay">House guide</span></a>
       <a class="tile" href="#stay" data-open-acc="wifi"><svg class="i"><use href="#i-wifi"/></svg><span>Wi-Fi</span></a>
@@ -826,6 +827,19 @@ html.locked #gate{display:flex}
     </div>
     <div class="grid" id="groomGrid"></div>
     <p class="dnote" id="groomNote"></p>
+  </div>
+</section>
+
+<section id="shopping" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="shopH">Shopping: jewellery and Thai silk</h2>
+        <p class="lead" id="shopLead"></p>
+      </div>
+    </div>
+    <div class="grid" id="shopGrid"></div>
+    <p class="dnote" id="shopNote"></p>
   </div>
 </section>
 
@@ -1101,6 +1115,9 @@ html.locked #gate{display:flex}
         <div class="g gc full" data-g="show" style="display:contents">
           <label class="full"><span data-i="lShow">What would you like to book?</span><select id="rq-show"></select></label>
         </div>
+        <div class="g gc full" data-g="shop" style="display:contents">
+          <label class="full"><span id="lShop">Shop</span><select id="rq-shop"></select></label>
+        </div>
         <div class="g gc full" data-g="groom" style="display:contents">
           <label class="full"><span id="lGsvc">Service</span><select id="rq-gsvc"></select></label>
           <label class="gcut"><span id="lGpax">Number of people</span><span class="step"><button type="button" data-step="rq-gpax:-1" aria-label="minus">−</button><input type="number" id="rq-gpax" min="1" max="10" value="1" inputmode="numeric"><button type="button" data-step="rq-gpax:1" aria-label="plus">+</button></span></label>
@@ -1139,16 +1156,16 @@ html.locked #gate{display:flex}
         <div class="g gc full" data-g="car" style="display:contents">
           <label class="full"><span data-i="lCar">Vehicle</span><select id="rq-car"></select></label>
         </div>
-        <label class="g" data-g="tour dining car airport show groom"><span id="lDate" data-i="lDate">Date</span><input type="date" id="rq-date"></label>
+        <label class="g" data-g="tour dining car airport show groom shop"><span id="lDate" data-i="lDate">Date</span><input type="date" id="rq-date"></label>
         <label><span id="lTime" data-i="lTime">Preferred time</span><input type="time" id="rq-time"><select id="rq-slot" hidden></select><small id="rqTimeNote" class="note" style="font-weight:400"></small></label>
         <label class="g" data-g="none"><span data-i="lDate2">Return date</span><input type="date" id="rq-date2"></label>
         <label class="g" data-g="car"><span data-i="lDays">Number of days</span><span class="step"><button type="button" data-step="rq-days:-1" aria-label="minus">−</button><input type="number" id="rq-days" min="1" max="90" value="1" inputmode="numeric"><button type="button" data-step="rq-days:1" aria-label="plus">+</button></span></label>
         <label class="g" data-g="car"><span data-i="lQty">Number of vehicles</span><span class="step"><button type="button" data-step="rq-qty:-1" aria-label="minus">−</button><input type="number" id="rq-qty" min="1" max="10" value="1" inputmode="numeric"><button type="button" data-step="rq-qty:1" aria-label="plus">+</button></span></label>
-        <label class="g" data-g="tour dining airport show"><span data-i="lAdults">Adults</span><span class="step"><button type="button" data-step="rq-adults:-1" aria-label="minus">−</button><input type="number" id="rq-adults" min="1" max="30" value="2" inputmode="numeric"><button type="button" data-step="rq-adults:1" aria-label="plus">+</button></span></label>
-        <label class="g" data-g="tour dining airport show"><span data-i="lKids">Children</span><span class="step"><button type="button" data-step="rq-kids:-1" aria-label="minus">−</button><input type="number" id="rq-kids" min="0" max="20" value="0" inputmode="numeric"><button type="button" data-step="rq-kids:1" aria-label="plus">+</button></span></label>
+        <label class="g" data-g="tour dining airport show shop"><span data-i="lAdults">Adults</span><span class="step"><button type="button" data-step="rq-adults:-1" aria-label="minus">−</button><input type="number" id="rq-adults" min="1" max="30" value="2" inputmode="numeric"><button type="button" data-step="rq-adults:1" aria-label="plus">+</button></span></label>
+        <label class="g" data-g="tour dining airport show shop"><span data-i="lKids">Children</span><span class="step"><button type="button" data-step="rq-kids:-1" aria-label="minus">−</button><input type="number" id="rq-kids" min="0" max="20" value="0" inputmode="numeric"><button type="button" data-step="rq-kids:1" aria-label="plus">+</button></span></label>
         <label class="full"><span data-i="lName">Full name (as on passport)</span><input type="text" id="rq-name" autocomplete="name"></label>
         <label class="full"><span data-i="lContact">Your phone, WhatsApp, LINE or WeChat ID</span><input type="text" id="rq-contact" autocomplete="tel"></label>
-        <label class="full g" data-g="tour car airport"><span data-i="lPickup" id="rqPickLbl">Pickup point</span><input type="text" id="rq-pickup" value="Tumi Pool Villa"></label>
+        <label class="full g" data-g="tour car airport shop"><span data-i="lPickup" id="rqPickLbl">Pickup point</span><input type="text" id="rq-pickup" value="Tumi Pool Villa"></label>
         <label class="full g" data-g="tour"><span data-i="lPay">How will you pay?</span><select id="rq-pay"></select></label>
         <p class="note full g" data-g="tour" id="rqPayNote" style="margin:-6px 0 0"></p>
         <p class="est full g" data-g="tour airport car" id="rqEst"></p>
@@ -2739,6 +2756,49 @@ document.addEventListener("click", e => {
   e.preventDefault(); e.stopPropagation();
   const g = b.closest(".pgw").querySelector(".pg"); g.scrollBy({ left: g.clientWidth * +b.dataset.gv, behavior: "smooth" });
 }, true);
+const SHOPS = [
+  { id: "gems", n: L3("Gems Gallery Chiang Mai", "Gems Gallery 清迈店", "เจมส์ แกลเลอรี่ เชียงใหม่"),
+    cui: L3("Jewellery showroom", "珠宝展厅", "โชว์รูมเครื่องประดับ"),
+    d: L3("The Chiang Mai showroom of Gems Gallery, which also has stores in Bangkok, Phuket and Pattaya. It sells rings, earrings, pendants, necklaces, bracelets, brooches and matching sets, many in 18K gold with sapphires and diamonds, as well as handicrafts. Gems Gallery states that its price and quality are guaranteed for life.",
+      "Gems Gallery 在清迈的展厅，该品牌在曼谷、普吉和芭提雅也设有门店。出售戒指、耳环、吊坠、项链、手镯、胸针和套装，许多为 18K 金镶蓝宝石和钻石，也有手工艺品。Gems Gallery 表示其价格与品质终身保证。",
+      "โชว์รูมเชียงใหม่ของเจมส์ แกลเลอรี่ ซึ่งมีสาขาที่กรุงเทพฯ ภูเก็ต และพัทยาด้วย มีแหวน ต่างหู จี้ สร้อยคอ กำไล เข็มกลัด และเครื่องประดับชุด หลายชิ้นเป็นทอง 18K ประดับไพลินและเพชร รวมถึงงานหัตถกรรม ทางร้านระบุว่ารับประกันราคาและคุณภาพตลอดชีพ"),
+    hrs: L3("Daily 08:30–16:00", "每日 08:30–16:00", "ทุกวัน 08:30–16:00 น."),
+    go: L3("Complimentary shopping shuttle offered by Gems Gallery; Boat arranges it for you", "Gems Gallery 提供免费购物接送，由 Boat 为您安排", "เจมส์ แกลเลอรี่มีรถรับส่งฟรี โบ๊ทจัดการให้"),
+    cr: "Gems Gallery",
+    pics: ["https://www.gems-gallery.com/mobile/images/store/Chiangmai_store.jpg", "https://www.gems-gallery.com/products/rings/image/A1298824724.jpg", "https://www.gems-gallery.com/products/rings/image/A1293612053.jpg", "https://www.gems-gallery.com/products/rings/image/A1298824633.jpg", "https://www.gems-gallery.com/products/rings/image/A1293611884.jpg"] },
+  { id: "silk", n: L3("Thai Silk Village", "Thai Silk Village 泰丝村", "ไทย ซิลค์ วิลเลจ"),
+    cui: L3("Silk weaving factory and shop", "丝绸织造工坊与商店", "โรงทอผ้าไหมและร้านค้า"),
+    d: L3("A Thai silk weaving factory with its own shop on the San Kamphaeng Road, Chiang Mai's handicraft road. It offers 100% Thai silk fabrics, silk clothing and accessories, home decoration and skincare products.",
+      "位于清迈手工艺之路 San Kamphaeng 路上的泰丝织造工坊，自设商店。出售 100% 泰国丝绸面料、丝绸服饰与配饰、家居装饰品和护肤品。",
+      "โรงทอผ้าไหมไทยพร้อมร้านค้า บนถนนเชียงใหม่–สันกำแพง ถนนสายหัตถกรรมของเชียงใหม่ มีผ้าไหมไทยแท้ 100% เสื้อผ้าและของใช้จากผ้าไหม ของตกแต่งบ้าน และผลิตภัณฑ์บำรุงผิว"),
+    hrs: L3("Boat will confirm the opening hours", "营业时间由 Boat 确认", "โบ๊ทจะยืนยันเวลาเปิดให้"),
+    go: L3("Boat arranges the transfer", "由 Boat 安排接送", "โบ๊ทจัดรถรับส่งให้"),
+    cr: "Thai Silk Village", pics: ["img/silk1.jpg"] }
+];
+const SHOPT = {
+  h: L3("Shopping: jewellery and Thai silk", "购物：珠宝与泰丝", "ช้อปปิ้ง: เครื่องประดับและผ้าไหมไทย"),
+  lead: L3("Two shops that Boat recommends. Please choose a shop and a day, and Boat will arrange your visit and the transfer from the villa.",
+    "Boat 推荐的两家商店。请选择商店和日期，Boat 会为您安排参观及从别墅出发的接送。",
+    "ร้านที่โบ๊ทแนะนำ 2 ร้าน เลือกร้านและวันที่ต้องการ โบ๊ทจะนัดหมายและจัดรถรับส่งจากวิลล่าให้"),
+  note: L3("Photos and product details are from each shop's own website or page. Opening hours may change; Boat will confirm every visit with the shop.",
+    "照片和商品信息来自各商店的官方网站或主页。营业时间可能变动，Boat 会与商店确认每次参观。",
+    "รูปและรายละเอียดสินค้ามาจากเว็บไซต์หรือเพจของแต่ละร้าน เวลาเปิดอาจเปลี่ยนได้ โบ๊ทจะยืนยันกับร้านทุกครั้ง"),
+  rows: [L3("What", "类型", "ประเภท"), L3("Hours", "营业时间", "เวลาเปิด"), L3("Getting there", "交通", "การเดินทาง")],
+  btn: L3("Ask Boat to arrange a visit", "请 Boat 安排参观", "ให้โบ๊ทนัดหมายให้"),
+  lShop: L3("Shop", "商店", "ร้าน"),
+  title: L3("Visit a shop", "参观商店", "นัดไปร้านค้า"),
+  sub: L3("Boat will arrange the visit and the transfer from the villa.", "Boat 会安排参观及从别墅出发的接送。", "โบ๊ทจะนัดหมายและจัดรถรับส่งจากวิลล่าให้"),
+  w: L3("I'd like to visit a shop.", "我想去参观一家商店。", "อยากไปร้านค้าครับ/ค่ะ"),
+  tShop: L3("Shopping", "购物", "ช้อปปิ้ง")
+};
+function rShops() {
+  $("tShop").textContent = t(SHOPT.tShop); $("shopH").textContent = t(SHOPT.h); $("shopLead").textContent = t(SHOPT.lead); $("shopNote").textContent = t(SHOPT.note); $("lShop").textContent = t(SHOPT.lShop);
+  $("shopGrid").innerHTML = SHOPS.map(x => `<div class="card rc">${pgHTML(x.pics, t(PHOTO_BY) + x.cr)}<div class="body"><h3>${esc(t(x.n))}</h3><p>${esc(t(x.d))}</p>
+    <ul class="ph"><li><span>${esc(t(SHOPT.rows[0]))}</span><span>${esc(t(x.cui))}</span></li><li><span>${esc(t(SHOPT.rows[1]))}</span><span>${esc(t(x.hrs))}</span></li><li><span>${esc(t(SHOPT.rows[2]))}</span><span>${esc(t(x.go))}</span></li></ul>
+    <div class="price acts"><button type="button" class="more" data-req="shop" data-shop="${x.id}">${esc(t(SHOPT.btn))} ${icon("i-arrow")}</button></div></div></div>`).join("");
+  document.querySelectorAll("#shopGrid .pgw").forEach(pgSync);
+  const v = $("rq-shop").value; $("rq-shop").innerHTML = SHOPS.map(x => `<option value="${x.id}">${esc(t(x.n))}</option>`).join(""); if (v) $("rq-shop").value = v;
+}
 function groomOptHTML() { return `<optgroup label="${esc(t(GROOM.grpCut))}">${GROOM.opts.map(o => `<option value="${o[0]}">${esc(t(o[1]))}${o[2] ? " · " + num(o[2]) + " THB" : ""}</option>`).join("")}</optgroup><optgroup label="${esc(t(GROOM.grpTat))}"><option value="tattoo">${esc(t(GROOM.tatOpt))}</option></optgroup>`; }
 function isTat() { return $("rq-gsvc").value === "tattoo"; }
 function rGroom() {
@@ -3379,6 +3439,7 @@ function qIndex() {
   (window.DOI_EVENTS || []).forEach(e => add("event", e.name, e.date_text, qtxt(e.what) + " " + qtxt(e.where), () => goSec("#events")));
   SVC.forEach((o, i) => add("req", o, null, "", () => openReq("service", { svc: i })));
   add("req", GROOM.cut.n, GROOM.cut.d, "haircut barber hair cut fade shave beard 理发 剪发 ตัดผม ช่างตัดผม โกนหนวด", () => openReq("groom", { gsvc: "cut" }));
+  SHOPS.forEach(x => add("req", x.n, x.cui, qtxt(x.d) + " shopping shop jewellery jewelry gems silk 购物 珠宝 丝绸 ช้อปปิ้ง เครื่องประดับ ผ้าไหม", () => openReq("shop", { shop: x.id })));
   add("req", GROOM.tat.n, GROOM.tat.d, "tattoo ink 纹身 刺青 สัก รอยสัก", () => openReq("groom", { gsvc: "tattoo" }));
   HOW.items.forEach(x => add("page", x[1], x[2], "", () => goSec(x[3])));
   [["#tools", "currency exchange money convert size shoe clothes 汇率 换钱 尺码 鞋 แลกเงิน ไซซ์ รองเท้า เสื้อ"], ["#sos", "hospital police ambulance emergency 医院 警察 急救 โรงพยาบาล ตำรวจ ฉุกเฉิน"], ["#cars", "tram 电车 รถราง"]].forEach(([h, kw]) => { const it = HOW.items.find(x => x[3] === h); if (it) add("page", it[1], it[2], kw, () => goSec(h)); });
@@ -3703,8 +3764,8 @@ function setKind(k) {
 }
 function labels() {
   const k = $("rq-kind").value;
-  $("rqTitle").textContent = t(k === "groom" ? GROOM.l.title : k === "service" ? UI.titleSvc : k === "show" ? UI.titleShow : k === "car" ? UI.titleCar : k === "dining" ? UI.titleDine : k === "airport" ? UI.titleAir : UI.titleTour);
-  $("rqSub").textContent = t(k === "groom" ? GROOM.l.sub : k === "service" ? UI.subSvc : UI.subReq);
+  $("rqTitle").textContent = t(k === "shop" ? SHOPT.title : k === "groom" ? GROOM.l.title : k === "service" ? UI.titleSvc : k === "show" ? UI.titleShow : k === "car" ? UI.titleCar : k === "dining" ? UI.titleDine : k === "airport" ? UI.titleAir : UI.titleTour);
+  $("rqSub").textContent = t(k === "shop" ? SHOPT.sub : k === "groom" ? GROOM.l.sub : k === "service" ? UI.subSvc : UI.subReq);
   $("lDate").textContent = t(k === "car" ? UI.lDatePick : S.lDate);
   $("lTime").textContent = t(k === "car" ? UI.lTimeDeliver : k === "dining" ? UI.lTimeDine : k === "show" ? UI.lTimeShow : k === "airport" ? ($("rq-dir").value === "from" ? UI.lFlightT : UI.lTimeAir) : S.lTime);
   document.querySelector('[data-i="lAdults"]').textContent = t(k === "dining" ? UI.lGuests : S.lAdults);
@@ -3719,8 +3780,9 @@ function openReq(k, pre = {}) {
   if (pre.show) $("rq-show").value = pre.show;
   if (pre.svc != null) $("rq-svc").value = String(pre.svc);
   if (pre.gsvc) $("rq-gsvc").value = pre.gsvc;
+  if (pre.shop) $("rq-shop").value = pre.shop;
   if (pre.car) $("rq-car").value = pre.car;
-  if (k === "airport") { $("rq-pickup").value = $("rq-pickup").value || "Tumi Pool Villa"; }
+  if (k === "airport" || k === "shop") { $("rq-pickup").value = $("rq-pickup").value || "Tumi Pool Villa"; }
   $("rqErr").textContent = ""; $("rqOk").textContent = "";
   refresh();
   showSheet("reqSheet");
@@ -3756,7 +3818,7 @@ const LB = {
   name: L3("Name", "姓名", "ชื่อ"), contact: L3("Contact", "联系方式", "ติดต่อ"), pickup: L3("Pickup", "接送地点", "จุดรับ"), drop: L3("Drop-off at", "送达地点", "จุดส่ง"), notes: L3("Notes", "备注", "หมายเหตุ")
 };
 function message() {
-  const v = vals(), x = "-", L = [t(LB.hi), t(v.k === "groom" ? (isTat() ? GROOM.l.wTat : GROOM.l.wCut) : v.k === "service" ? LB.wSvc : v.k === "show" ? SHOWK[showGroup()].w : v.k === "car" ? LB.wCar : v.k === "dining" ? LB.wDine : v.k === "airport" ? LB.wAir : (v.x && v.x.noType) ? (v.x.want || LB.wSpa) : LB.wTour)];
+  const v = vals(), x = "-", L = [t(LB.hi), t(v.k === "shop" ? SHOPT.w : v.k === "groom" ? (isTat() ? GROOM.l.wTat : GROOM.l.wCut) : v.k === "service" ? LB.wSvc : v.k === "show" ? SHOWK[showGroup()].w : v.k === "car" ? LB.wCar : v.k === "dining" ? LB.wDine : v.k === "airport" ? LB.wAir : (v.x && v.x.noType) ? (v.x.want || LB.wSpa) : LB.wTour)];
   const sep = lang === "zh" ? "：" : ": ", add = (k, val) => L.push(t(LB[k]) + sep + (val || x));
   if (v.k === "tour") {
     add("tour", v.x && t(v.x.n));
@@ -3788,6 +3850,12 @@ function message() {
     L.push(t(SHOWK[showGroup()].lbl || LB.show) + sep + ((o && o.textContent) || x));
     add("date", v.date); if (v.time) add("time", v.time);
     L.push(t(LB.ppl) + sep + (v.a || 0) + "   " + t(LB.kids) + sep + (v.c || 0));
+  } else if (v.k === "shop") {
+    const o = $("rq-shop").selectedOptions[0];
+    L.push(t(SHOPT.lShop) + sep + ((o && o.textContent) || x));
+    add("date", v.date); add("time", v.time);
+    L.push(t(LB.ppl) + sep + (v.a || 0) + "   " + t(LB.kids) + sep + (v.c || 0));
+    add("pickup", v.pickup);
   } else if (v.k === "groom") {
     const o = $("rq-gsvc").selectedOptions[0], G = GROOM.l;
     L.push(t(G.svc) + sep + ((o && o.textContent) || x));
@@ -3849,6 +3917,7 @@ function missing() {
     if (ap && ap.ahead && v.date && v.time && new Date(v.date + "T" + v.time + ":00+07:00").getTime() - Date.now() < 86400000) m.push(t(UI.ahead24));
   }
   if (v.k === "dining" && !v.time) m.push(t(UI.lTimeDine));
+  if (v.k === "shop" && !v.time) m.push(t(S.lTime));
   if (v.k === "car" && v.date && v.date < $("rq-date").min) m.push(t(UI.rentAhead));
   if (v.k === "car" && !v.time) m.push(t(UI.lTimeDeliver));
   if (v.k !== "car" && !(+v.a >= 1)) m.push(t(v.k === "dining" ? UI.lGuests : S.lAdults));
@@ -3940,7 +4009,7 @@ function setLang(l) {
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
-  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rGroom(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
+  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rGroom(); rShops(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
   if (openTour && !$("tourSheet").hidden) {
     openTourSheet(openTour.id, tsKeep());
     if (!$("cmpSheet").hidden) openCmp();
@@ -3953,7 +4022,7 @@ document.addEventListener("click", e => {
   const ch = e.target.closest("[data-cat]"); if (ch) { cat = ch.dataset.cat; rChips(); rTours(); return; }
   const tc = e.target.closest("[data-tour]"); if (tc) { openTourSheet(tc.dataset.tour); return; }
   const gb = e.target.closest("[data-gal]"); if (gb) { lbOpen(gb.dataset.gal, +gb.dataset.gi); return; }
-  const rq = e.target.closest("[data-req]"); if (rq) { e.preventDefault(); openReq(rq.dataset.req, { rest: rq.dataset.rest, car: rq.dataset.car, show: rq.dataset.show, svc: rq.dataset.svc, gsvc: rq.dataset.gsvc }); return; }
+  const rq = e.target.closest("[data-req]"); if (rq) { e.preventDefault(); openReq(rq.dataset.req, { rest: rq.dataset.rest, car: rq.dataset.car, show: rq.dataset.show, svc: rq.dataset.svc, gsvc: rq.dataset.gsvc, shop: rq.dataset.shop }); return; }
   if (e.target.closest("[data-wcclose]") || e.target.id === "wcSheet") { $("wcSheet").hidden = true; syncLock(); return; }
   const wcb = e.target.closest("[data-wc]"); if (wcb) { openWc(false); return; }
   const rc = e.target.closest("[data-rcat]"); if (rc) { rcat = rc.dataset.rcat; rDining(); return; }
