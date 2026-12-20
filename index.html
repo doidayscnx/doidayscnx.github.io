@@ -368,6 +368,18 @@ footer b{font:400 20px var(--serif);color:#efe6d8}
 .sztbl{margin:8px 0;font-size:14px}.sztbl summary{cursor:pointer;color:var(--soft)}
 table.cmp.sz{min-width:0}table.cmp.sz td,table.cmp.sz th{padding:7px 8px}
 [hidden]{display:none!important}
+.groc{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.groc>b{display:block;font-size:16px;color:var(--ink)}
+.gcat{margin:10px 0 0}
+.gcat>summary{cursor:pointer;font-weight:600;color:var(--gold);padding:6px 0;list-style:none;display:flex;justify-content:space-between}
+.gcat>summary::-webkit-details-marker{display:none}
+.gcat>summary .gcn{color:var(--soft);font-weight:400;font-size:12px}
+.gi{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px dashed var(--line);font-size:14px;color:var(--ink);font-weight:400}
+.gi span{flex:1;min-width:0}
+.gi .q{flex:none;display:flex;align-items:center;gap:6px}
+.gi .q button{width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:18px;line-height:1;cursor:pointer;padding:0}
+.gi .q output{min-width:22px;text-align:center;font-weight:600}
+.gi.on>span:first-child{color:var(--gold);font-weight:600}
 .rqph{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--soft)}
 .rqph .phbtn{align-self:flex-start}
 .rqph .note{font-weight:400}
@@ -1010,6 +1022,12 @@ html.locked #gate{display:flex}
             <label class="btn line small phbtn"><input type="file" id="rq-photo" accept="image/*" hidden><span id="addPhoto">Take or choose a photo</span></label>
             <div id="rqPhPrev" class="phprev" hidden><img id="rqPhImg" alt=""><button type="button" class="btn line small" id="rqPhX">Remove</button></div>
             <p class="note" id="rqPhNote" style="margin:6px 0 0"></p>
+          </div>
+          <div class="full groc" id="groc" hidden>
+            <b id="grocH">Your grocery list</b>
+            <p class="note" id="grocSub" style="margin:2px 0 8px"></p>
+            <div id="grocList"></div>
+            <label class="full" style="margin-top:10px"><span id="grocOtherL">Anything else</span><textarea id="rq-grocother" rows="3"></textarea></label>
           </div>
         </div>
         <div class="g gc full" data-g="airport" style="display:contents">
@@ -2500,6 +2518,43 @@ const SVCG = [
     L3("Lost something", "丢失物品", "ของหาย")
   ]]
 ];
+const GROC = [
+  ["drink", L3("Water and drinks", "水和饮料", "น้ำดื่มและเครื่องดื่ม"), [
+    ["water", L3("Drinking water (1.5 L)", "饮用水（1.5 升）", "น้ำดื่ม (1.5 ลิตร)")], ["soda", L3("Sparkling water", "气泡水", "น้ำแร่อัดแก๊ส")],
+    ["coke", L3("Coca-Cola", "可口可乐", "โคคา-โคล่า")], ["juice", L3("Orange juice", "橙汁", "น้ำส้ม")], ["milk", L3("Fresh milk", "鲜牛奶", "นมสด")],
+    ["soymilk", L3("Soy milk", "豆奶", "นมถั่วเหลือง")], ["beer", L3("Beer", "啤酒", "เบียร์")], ["wine", L3("Wine", "葡萄酒", "ไวน์")], ["ice", L3("Bag of ice", "冰块（袋）", "น้ำแข็ง (ถุง)")]]],
+  ["breakfast", L3("Breakfast", "早餐", "อาหารเช้า"), [
+    ["bread", L3("Bread", "面包", "ขนมปัง")], ["eggs", L3("Eggs (pack of 10)", "鸡蛋（10 个装）", "ไข่ไก่ (แพ็ก 10 ฟอง)")], ["butter", L3("Butter", "黄油", "เนย")],
+    ["jam", L3("Jam", "果酱", "แยม")], ["cereal", L3("Cereal", "麦片", "ซีเรียล")], ["yogurt", L3("Yogurt", "酸奶", "โยเกิร์ต")], ["tea", L3("Tea bags", "茶包", "ชาซอง")]]],
+  ["fruit", L3("Fruit", "水果", "ผลไม้"), [
+    ["banana", L3("Bananas", "香蕉", "กล้วย")], ["mango", L3("Mangoes", "芒果", "มะม่วง")], ["watermelon", L3("Watermelon", "西瓜", "แตงโม")],
+    ["pineapple", L3("Pineapple", "菠萝", "สับปะรด")], ["apple", L3("Apples", "苹果", "แอปเปิล")], ["seasonal", L3("Seasonal fruit", "时令水果", "ผลไม้ตามฤดูกาล")]]],
+  ["snack", L3("Snacks", "零食", "ขนม"), [
+    ["chips", L3("Crisps", "薯片", "มันฝรั่งทอด")], ["noodles", L3("Instant noodles", "方便面", "บะหมี่กึ่งสำเร็จรูป")], ["biscuits", L3("Biscuits", "饼干", "บิสกิต")],
+    ["choc", L3("Chocolate", "巧克力", "ช็อกโกแลต")], ["nuts", L3("Nuts", "坚果", "ถั่ว")]]],
+  ["cook", L3("For cooking", "烹饪食材", "ของทำอาหาร"), [
+    ["rice", L3("Rice", "大米", "ข้าวสาร")], ["pasta", L3("Pasta", "意大利面", "พาสต้า")], ["chicken", L3("Chicken", "鸡肉", "เนื้อไก่")], ["pork", L3("Pork", "猪肉", "เนื้อหมู")],
+    ["beef", L3("Beef", "牛肉", "เนื้อวัว")], ["fish", L3("Fish or seafood", "鱼或海鲜", "ปลาหรืออาหารทะเล")], ["veg", L3("Vegetables", "蔬菜", "ผัก")],
+    ["oil", L3("Cooking oil", "食用油", "น้ำมันพืช")], ["season", L3("Salt, pepper and sauces", "盐、胡椒和调味酱", "เกลือ พริกไทย และซอสปรุงรส")]]],
+  ["care", L3("Personal care", "个人护理", "ของใช้ส่วนตัว"), [
+    ["toothpaste", L3("Toothpaste", "牙膏", "ยาสีฟัน")], ["toothbrush", L3("Toothbrush", "牙刷", "แปรงสีฟัน")], ["sunscreen", L3("Sunscreen", "防晒霜", "ครีมกันแดด")],
+    ["repellent", L3("Mosquito repellent", "驱蚊液", "ยากันยุง")], ["tissues", L3("Tissues", "纸巾", "ทิชชู่")], ["pads", L3("Sanitary pads", "卫生巾", "ผ้าอนามัย")], ["razor", L3("Razors", "剃须刀", "มีดโกน")]]],
+  ["baby", L3("Baby items", "婴儿用品", "ของใช้เด็กเล็ก"), [
+    ["diapers", L3("Diapers (size below)", "纸尿裤（尺码请写在下方）", "ผ้าอ้อมเด็ก (ระบุไซซ์ด้านล่าง)")], ["wipes", L3("Baby wipes", "婴儿湿巾", "ทิชชู่เปียกเด็ก")],
+    ["formula", L3("Baby formula (brand below)", "婴儿奶粉（品牌请写在下方）", "นมผงเด็ก (ระบุยี่ห้อด้านล่าง)")], ["babyfood", L3("Baby food", "婴儿辅食", "อาหารเด็ก")]]]
+];
+const GR = {
+  h: L3("Your grocery list", "您的购物清单", "รายการซื้อของ"),
+  sub: L3("Choose the items and how many you need. Boat will confirm the cost with you before anything is purchased.", "请选择商品和数量。Boat 会在购买前先与您确认费用。", "เลือกของและจำนวนที่ต้องการ โบ๊ทจะแจ้งค่าใช้จ่ายให้ทราบก่อนซื้อทุกครั้ง"),
+  other: L3("Anything else (one item per line, with the quantity, brand or size)", "其他商品（每行一项，并注明数量、品牌或尺码）", "ของอื่นๆ (บรรทัดละ 1 อย่าง พร้อมจำนวน ยี่ห้อ หรือขนาด)"),
+  list: L3("Grocery list", "购物清单", "รายการซื้อของ"),
+  otherL: L3("Other items", "其他商品", "ของอื่นๆ"),
+  confirm: L3("Please confirm the total cost with me before buying.", "购买前请先与我确认总费用。", "รบกวนแจ้งค่าใช้จ่ายทั้งหมดก่อนซื้อด้วย"),
+  need: L3("at least one item on your grocery list", "购物清单中至少一件商品", "ของอย่างน้อย 1 อย่างในรายการซื้อของ"),
+  btn: L3("Make a grocery list", "填写购物清单", "ทำรายการซื้อของ"),
+  sel: L3("selected", "已选", "เลือกแล้ว")
+};
+const grocQ = {};
 const SVC_ELSE = L3("Something else", "其他", "เรื่องอื่น");
 const SVC = SVCG.flatMap(g => g[1]).concat([SVC_ELSE]);
 const PHO = {
@@ -2515,6 +2570,19 @@ const PHO = {
   inMsg: L3("I'm sending a photo with this message.", "我随消息附上一张照片。", "ส่งรูปมาพร้อมข้อความนี้")
 };
 let rqPhoto = null;
+function isGroc() { return $("rq-kind").value === "service" && SVC[+$("rq-svc").value] === SVCG[4][1][0]; }
+function grocItems() { const o = []; GROC.forEach(c => c[2].forEach(it => { if (grocQ[it[0]] > 0) o.push([t(it[1]), grocQ[it[0]]]); })); return o; }
+function grocOther() { return ($("rq-grocother").value || "").split(/\n/).map(x => x.trim()).filter(Boolean); }
+function rGroc() {
+  const open = [...document.querySelectorAll("#grocList details[open]")].map(d => d.dataset.c);
+  $("grocH").textContent = t(GR.h); $("grocSub").textContent = t(GR.sub); $("grocOtherL").textContent = t(GR.other);
+  $("grocList").innerHTML = GROC.map((c, i) => `<details class="gcat" data-c="${c[0]}"${open.includes(c[0]) || (!open.length && i === 0) ? " open" : ""}><summary><span>${esc(t(c[1]))}</span><span class="gcn" data-gcn="${c[0]}"></span></summary>${c[2].map(it => `<div class="gi" data-gi="${it[0]}"><span>${esc(t(it[1]))}</span><span class="q"><button type="button" data-gq="${it[0]}:-1" aria-label="minus">−</button><output>${grocQ[it[0]] || 0}</output><button type="button" data-gq="${it[0]}:1" aria-label="plus">+</button></span></div>`).join("")}</details>`).join("");
+  grocMarks();
+}
+function grocMarks() {
+  document.querySelectorAll("#grocList .gi").forEach(r => { const n = grocQ[r.dataset.gi] || 0; r.querySelector("output").textContent = n; r.classList.toggle("on", n > 0); });
+  GROC.forEach(c => { const n = c[2].filter(it => grocQ[it[0]] > 0).length; const el = document.querySelector(`[data-gcn="${c[0]}"]`); if (el) el.textContent = n ? n + " " + t(GR.sel) : ""; });
+}
 function canSharePhoto() { try { return !!(rqPhoto && navigator.canShare && navigator.share && navigator.canShare({ files: [rqPhoto] })); } catch (e) { return false; } }
 function rPhoto() {
   const svc = $("rq-kind").value === "service";
@@ -2902,7 +2970,7 @@ function rGuide() {
   const open = [...document.querySelectorAll("#acc details[open]")].map(d => d.dataset.id);
   $("acc").innerHTML = GUIDE.map((g, i) => `<details data-id="${g.id}"${open.includes(g.id) || (!open.length && i === 0) ? " open" : ""}><summary>${icon(g.icon)}<span>${esc(t(g.n))}</span></summary><div class="c">${
     g.li ? `<ul>${g.li.map(l => `<li>${esc(t(l))}</li>`).join("")}</ul>` : g.p ? `<p>${esc(t(g.p))}</p>` : `<p>${esc(t(g.soon))}<span class="soon">${esc(t(SOON))}</span></p>`
-  }${g.id === "rooms" ? galHTML() : ""}</div></details>`).join("");
+  }${g.id === "rooms" ? galHTML() : ""}${g.id === "grocery" ? `<p style="margin:10px 0 0"><button type="button" class="btn gold small" data-req="service" data-svc="${SVC.indexOf(SVCG[4][1][0])}">${esc(t(GR.btn))}</button></p>` : ""}</div></details>`).join("");
 }
 function rNear() {
   $("near").innerHTML = NEAR.map(gr => `<h3>${esc(t(gr.g))}</h3><div class="ngrid">${gr.items.map(n => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n[2] + " near me")}" target="_blank" rel="noopener" title="${esc(t(UI.near))}">${icon(n[0])}<span>${esc(t(n[1]))}</span></a>`).join("")}</div>`).join("");
@@ -3204,7 +3272,7 @@ function fillReqSelects() {
   $("rq-show").innerHTML = ["cab", "stadium", "school"].map(g => `<optgroup label="${esc(t(SHOWK[g].grp))}">${VENUES.filter(r => r.g === g).map(r => `<option value="${r.id}">${esc(t(r.n))}</option>`).join("")}</optgroup>`).join("") + `<option value="other">${esc(t(UI.otherShow))}</option>`;
   if (shv) $("rq-show").value = shv;
   const sv = $("rq-svc").value;
-  let si = 0; $("rq-svc").innerHTML = SVCG.map(g => `<optgroup label="${esc(t(g[0]))}">${g[1].map(o => `<option value="${si++}">${esc(t(o))}</option>`).join("")}</optgroup>`).join("") + `<option value="${si}">${esc(t(SVC_ELSE))}</option>`;
+  rGroc(); let si = 0; $("rq-svc").innerHTML = SVCG.map(g => `<optgroup label="${esc(t(g[0]))}">${g[1].map(o => `<option value="${si++}">${esc(t(o))}</option>`).join("")}</optgroup>`).join("") + `<option value="${si}">${esc(t(SVC_ELSE))}</option>`;
   if (sv) $("rq-svc").value = sv;
   $("rq-car").innerHTML = [...RENT.map(c => [c.id, t(c.n) + (c.bike ? " · " + num(c.p) + " THB" : "")]), ["driver", t(UI.withDriver)], ["any", t(UI.anyCar)]].map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("");
   if (v.tour) $("rq-tour").value = v.tour;
@@ -3253,6 +3321,7 @@ function openReq(k, pre = {}) {
   if (pre.type) $("rq-type").value = pre.type;
   if (pre.rest) $("rq-rest").value = pre.rest;
   if (pre.show) $("rq-show").value = pre.show;
+  if (pre.svc != null) $("rq-svc").value = String(pre.svc);
   if (pre.car) $("rq-car").value = pre.car;
   if (k === "airport") { $("rq-pickup").value = $("rq-pickup").value || "Tumi Pool Villa"; }
   $("rqErr").textContent = ""; $("rqOk").textContent = "";
@@ -3326,6 +3395,12 @@ function message() {
     const o = $("rq-svc").selectedOptions[0];
     add("svc", o && o.textContent);
     if (v.time) add("time", v.time);
+    if (isGroc()) {
+      const gi = grocItems(), go = grocOther();
+      if (gi.length) { L.push(t(GR.list) + ":"); gi.forEach(g => L.push("• " + g[0] + " × " + g[1])); }
+      if (go.length) { L.push(t(GR.otherL) + ":"); go.forEach(g => L.push("• " + g)); }
+      if (gi.length || go.length) L.push(t(GR.confirm));
+    }
     if (rqPhoto) L.push(t(PHO.inMsg));
   } else {
     const o = $("rq-car").selectedOptions[0], rr = RENT.find(r => r.id === v.car);
@@ -3341,6 +3416,7 @@ function message() {
 }
 function missing() {
   const v = vals(), m = [];
+  if (v.k === "service" && isGroc()) return grocItems().length || grocOther().length ? [] : [t(GR.need)];
   if (v.k === "service") return v.notes || $("rq-svc").value !== String(SVC.length - 1) ? [] : [t(S.lNotes)];
   if (!v.date) m.push(t(v.k === "car" ? UI.lDatePick : S.lDate));
   if (v.k === "tour" && v.date && v.date < $("rq-date").min) m.push(t(UI.dateAhead));
@@ -3400,6 +3476,7 @@ function refresh() {
   setSlots();
   rLeave();
   rPhoto();
+  $("groc").hidden = !isGroc();
   $("rqPickLbl").textContent = $("rq-kind").value === "car" ? t(UI.lDeliver) : $("rq-kind").value === "airport" && $("rq-dir").value === "from" ? t(LB.drop) : t(S.lPickup);
   const m = message();
   $("rqMsg").textContent = m;
@@ -3453,11 +3530,12 @@ document.addEventListener("click", e => {
   const ch = e.target.closest("[data-cat]"); if (ch) { cat = ch.dataset.cat; rChips(); rTours(); return; }
   const tc = e.target.closest("[data-tour]"); if (tc) { openTourSheet(tc.dataset.tour); return; }
   const gb = e.target.closest("[data-gal]"); if (gb) { lbOpen(gb.dataset.gal, +gb.dataset.gi); return; }
-  const rq = e.target.closest("[data-req]"); if (rq) { e.preventDefault(); openReq(rq.dataset.req, { rest: rq.dataset.rest, car: rq.dataset.car, show: rq.dataset.show }); return; }
+  const rq = e.target.closest("[data-req]"); if (rq) { e.preventDefault(); openReq(rq.dataset.req, { rest: rq.dataset.rest, car: rq.dataset.car, show: rq.dataset.show, svc: rq.dataset.svc }); return; }
   if (e.target.closest("[data-wcclose]") || e.target.id === "wcSheet") { $("wcSheet").hidden = true; syncLock(); return; }
   const wcb = e.target.closest("[data-wc]"); if (wcb) { openWc(false); return; }
   const rc = e.target.closest("[data-rcat]"); if (rc) { rcat = rc.dataset.rcat; rDining(); return; }
   const mc = e.target.closest("[data-mcat]"); if (mc) { mcat = mc.dataset.mcat; rShows(); return; }
+  const gq = e.target.closest("[data-gq]"); if (gq) { const [id, d] = gq.dataset.gq.split(":"); grocQ[id] = Math.max(0, Math.min(99, (grocQ[id] || 0) + +d)); grocMarks(); refresh(); return; }
   const sk = e.target.closest("[data-say]"); if (sk) { sayThai(sk.dataset.say, sk); return; }
   const tc2 = e.target.closest("[data-thai]"); if (tc2) { thaiCat = tc2.dataset.thai; rThai(); return; }
   if (e.target.closest("#cmpNow")) { openCmp(); return; }
