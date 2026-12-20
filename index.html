@@ -365,6 +365,15 @@ footer b{font:400 20px var(--serif);color:#efe6d8}
 .tlist li:first-child{border-top:0}
 .tpic{flex:none;width:112px;height:75px;background:var(--panel,transparent);border-radius:12px;padding:2px}
 .tip.wide{grid-column:1/-1}
+.ride .rscr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 16px}
+.ride .rscr figure{margin:0;text-align:center}
+.ride .rscr svg{width:100%;max-width:150px;height:auto}
+.ride .rscr figcaption{font-size:12px;color:var(--soft);margin-top:4px;line-height:1.35}
+.ride ol{margin:0 0 12px;padding-inline-start:20px;color:var(--soft)}
+.ride ol li{margin-bottom:8px}
+.ride ol li b{color:var(--ink)}
+.ride .warn{border:1px solid #c94a3f;border-radius:12px;padding:10px 14px;margin:0 0 12px;color:var(--ink);font-size:15px}
+.ride ul{color:var(--soft);margin:0;padding-inline-start:18px}
 .tip .chips.tg{margin:4px 0 12px}
 .trow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tout{margin:14px 0 6px;min-height:28px}.tout small{display:block;color:var(--soft);font-size:13px}
@@ -785,6 +794,7 @@ html.locked #gate{display:flex}
       </div>
     </div>
     <div class="tips" id="tipsGrid"></div>
+    <div class="tip ride" id="rideHow" style="margin-top:18px"></div>
   </div>
 </section>
 
@@ -3089,6 +3099,49 @@ function loadFx() {
 }
 loadFx();
 
+
+/* Grab and Bolt how-to (drawings are generic, not the real apps) */
+const RIDE = {
+  h: L3("How to use Grab and Bolt", "如何使用 Grab 和 Bolt", "วิธีใช้ Grab และ Bolt"),
+  sub: L3("Both apps work the same way. The pictures are simple drawings to show the idea; the real apps look a little different.", "两个应用的用法基本相同。下方为示意图，实际界面会略有不同。", "ทั้งสองแอปใช้งานคล้ายกัน ภาพด้านล่างเป็นภาพวาดอธิบายวิธีใช้ หน้าจอจริงอาจต่างไปเล็กน้อย"),
+  cap: [L3("1. Set pickup and destination", "1. 设置上车点和目的地", "1. ตั้งจุดรับและจุดหมาย"), L3("2. Choose how to pay, then book", "2. 先选择付款方式，再预订", "2. เลือกวิธีจ่ายเงินก่อน แล้วค่อยกดเรียก"), L3("3. Check the plate before you get in", "3. 上车前核对车牌", "3. ดูป้ายทะเบียนก่อนขึ้นรถ")],
+  steps: [
+    [L3("Sign up:", "注册：", "สมัคร:"), L3("download Grab or Bolt and register with your mobile number. A code is sent by SMS, so keep roaming on or use a Thai SIM.", "下载 Grab 或 Bolt，用手机号注册。验证码通过短信发送，请开启漫游或使用泰国电话卡。", "ดาวน์โหลด Grab หรือ Bolt แล้วสมัครด้วยเบอร์มือถือ ระบบจะส่งรหัสทาง SMS จึงควรเปิดโรมมิงหรือใช้ซิมไทย")],
+    [L3("Pickup and destination:", "上车点和目的地：", "จุดรับและจุดหมาย:"), L3("the app finds you by GPS. Move the pin to the villa entrance, then type where you are going.", "应用会通过 GPS 定位。请把定位针移到别墅门口，再输入目的地。", "แอปจะหาตำแหน่งจาก GPS เลื่อนหมุดไปที่หน้าประตูวิลล่า แล้วพิมพ์จุดหมาย")],
+    [L3("Choose how to pay before you book:", "预订前先选好付款方式：", "เลือกวิธีจ่ายเงินก่อนกดเรียกรถ:"), L3("tap the payment line and pick cash or a card. Once a driver accepts, the payment method cannot be changed.", "点击付款栏，选择现金或银行卡。司机接单后就无法更改付款方式。", "แตะที่แถบการชำระเงินแล้วเลือกเงินสดหรือบัตร เมื่อคนขับรับงานแล้วจะเปลี่ยนวิธีจ่ายเงินไม่ได้")],
+    [L3("Check the fare and car size:", "查看车费和车型：", "ดูค่าโดยสารและขนาดรถ:"), L3("the price is shown before you book. Choose a larger car for 5 or more people or lots of luggage.", "预订前会显示价格。5 人以上或行李较多时，请选择大一些的车型。", "แอปจะแสดงราคาก่อนกดเรียก ถ้ามา 5 คนขึ้นไปหรือกระเป๋าเยอะ ให้เลือกรถคันใหญ่")],
+    [L3("Before you get in:", "上车前：", "ก่อนขึ้นรถ:"), L3("match the plate number, car and driver photo with the app.", "请核对车牌号、车型和司机照片是否与应用一致。", "ดูป้ายทะเบียน รุ่นรถ และรูปคนขับให้ตรงกับในแอป")],
+    [L3("Paying:", "付款：", "การจ่ายเงิน:"), L3("a card is charged in the app automatically. Cash is paid to the driver at the end, in Thai baht only. Small notes help, as drivers may not have change for 1,000 baht.", "绑定银行卡会在应用内自动扣款。现金在下车时付给司机，只收泰铢。建议备好小面额钞票，司机可能找不开 1,000 泰铢。", "ถ้าจ่ายด้วยบัตร แอปจะตัดเงินให้อัตโนมัติ ถ้าจ่ายเงินสด ให้จ่ายคนขับตอนลงรถ และรับเฉพาะเงินบาทเท่านั้น ควรเตรียมแบงก์ย่อย เพราะคนขับอาจไม่มีเงินทอนแบงก์ 1,000")]
+  ],
+  warn: L3("Cash rides are paid in Thai baht only. To pay with a foreign card, add the card in the app and select it before you book.", "现金只收泰铢。如需用外国银行卡付款，请先在应用中添加银行卡，并在预订前选中它。", "จ่ายเงินสดได้เฉพาะเงินบาทเท่านั้น ถ้าจะจ่ายด้วยบัตรต่างประเทศ ให้เพิ่มบัตรในแอปและเลือกบัตรก่อนกดเรียกรถ"),
+  moreH: L3("Good to know", "小贴士", "ควรรู้"),
+  more: [
+    L3("Toll fees are not included in the fare. If the driver uses a toll road, you pay the toll separately.", "车费不含过路费。如司机走收费公路，过路费需另付。", "ค่าทางด่วนไม่รวมในค่าโดยสาร ถ้าคนขับใช้ทางด่วน ผู้โดยสารจ่ายค่าทางด่วนเอง"),
+    L3("If you chose card payment, there is no need to pay the driver in cash. If you are asked to, please report it in the app.", "如已选择银行卡付款，无需再付现金给司机。如被要求付现，请在应用内反映。", "ถ้าเลือกจ่ายด้วยบัตรแล้ว ไม่ต้องจ่ายเงินสดให้คนขับ ถ้าคนขับขอเงินสด ให้แจ้งในแอป"),
+    L3("Use \"Share my ride\" to send your live location to friends or family. Grab also has an emergency button during the ride.", "可用\"分享行程\"把实时位置发给亲友。Grab 在行程中还有紧急求助按钮。", "ใช้ปุ่มแชร์การเดินทางเพื่อส่งตำแหน่งให้เพื่อนหรือครอบครัว และใน Grab มีปุ่มฉุกเฉินระหว่างเดินทาง"),
+    L3("Motorbike taxis are the quickest and cheapest for one person, and the driver provides a helmet.", "摩托车出租最快最便宜，适合一个人，司机会提供头盔。", "มอเตอร์ไซค์รับจ้างเร็วและถูกที่สุดสำหรับคนเดียว คนขับมีหมวกกันน็อกให้")
+  ],
+  src: L3("Checked on Grab's and Bolt's own help pages, December 2026.", "依据 Grab 和 Bolt 官方帮助页面整理，2026 年 12 月。", "ตรวจจากหน้าช่วยเหลือของ Grab และ Bolt เมื่อธันวาคม 2026")
+};
+const PH = (inner) => `<svg viewBox="0 0 120 220" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="112" height="212" rx="16" fill="var(--card)"/><path d="M48 12h24"/>${inner}</svg>`;
+function rideScreens() {
+  const g = `fill="var(--gold)" fill-opacity=".25" stroke="var(--gold)"`;
+  const s1 = PH(`<path d="M12 24h96v110H12z" stroke="var(--line)" fill="var(--panel,transparent)"/><path d="M12 60q40-10 96 10M40 24v110M80 24l-20 110" stroke="var(--line)"/><path d="M60 62c-7 0-11 5-11 10 0 8 11 18 11 18s11-10 11-18c0-5-4-10-11-10z" fill="var(--gold)" stroke="var(--gold)"/><circle cx="60" cy="72" r="3" fill="var(--card)" stroke="none"/><rect x="16" y="144" width="88" height="20" rx="8" ${g}/><circle cx="26" cy="154" r="3" fill="#3f9b5f" stroke="none"/><path d="M34 154h40" stroke="var(--soft)"/><rect x="16" y="170" width="88" height="20" rx="8"/><circle cx="26" cy="180" r="3" fill="#c94a3f" stroke="none"/><path d="M34 180h50" stroke="var(--soft)"/>`);
+  const s2 = PH(`<path d="M16 30h60" stroke-width="3"/><rect x="14" y="44" width="92" height="22" rx="8"/><path d="M22 55h28" stroke="var(--soft)"/><text x="98" y="59" font-size="10" text-anchor="end" fill="var(--ink)" stroke="none">฿ 120</text><rect x="14" y="74" width="92" height="22" rx="8" fill="#c94a3f" fill-opacity=".08" stroke="#c94a3f" stroke-width="2.5"/><text x="22" y="89" font-size="10" fill="var(--ink)" stroke="none">฿ / ••••</text><path d="M94 82l4 4-4 4" stroke="#c94a3f"/><rect x="18" y="104" width="84" height="44" rx="8" fill="var(--card)" stroke="var(--line)"/><circle cx="30" cy="116" r="4"/><text x="40" y="120" font-size="10" fill="var(--ink)" stroke="none">Cash ฿</text><circle cx="30" cy="136" r="4" fill="#3f9b5f" stroke="#3f9b5f"/><text x="40" y="140" font-size="10" fill="var(--ink)" stroke="none">Card ••12</text><rect x="14" y="176" width="92" height="26" rx="13" fill="var(--gold)" stroke="var(--gold)"/><text x="60" y="193" font-size="11" text-anchor="middle" fill="#fff" stroke="none">Book</text>`);
+  const s3 = PH(`<path d="M12 24h96v70H12z" stroke="var(--line)"/><path d="M24 80q20-30 40-20t40-26" stroke="var(--gold)" stroke-dasharray="4 4"/><circle cx="30" cy="110" r="10" ${g}/><path d="M46 106h40M46 116h26" stroke="var(--soft)"/><rect x="18" y="132" width="84" height="40" rx="6" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/><text x="60" y="150" font-size="12" text-anchor="middle" fill="#111" stroke="none" font-weight="700">กข 1234</text><text x="60" y="164" font-size="8" text-anchor="middle" fill="#111" stroke="none">เชียงใหม่</text><circle cx="98" cy="128" r="9" fill="#3f9b5f" stroke="none"/><path d="M93.5 128l3 3 5-5" stroke="#fff" stroke-width="2.2"/><path d="M20 190h80" stroke="var(--line)"/>`);
+  return [s1, s2, s3];
+}
+function rRide() {
+  const el = $("rideHow"); if (!el) return;
+  const sc = rideScreens();
+  el.innerHTML = `<h3>${icon("i-car")}${esc(t(RIDE.h))}</h3><p style="color:var(--soft);margin:0 0 10px">${esc(t(RIDE.sub))}</p>
+    <div class="rscr">${sc.map((x, i) => `<figure>${x}<figcaption>${esc(t(RIDE.cap[i]))}</figcaption></figure>`).join("")}</div>
+    <p class="warn">${esc(t(RIDE.warn))}</p>
+    <ol>${RIDE.steps.map(st => `<li><b>${esc(t(st[0]))}</b> ${esc(t(st[1]))}</li>`).join("")}</ol>
+    <h4 style="margin:6px 0 6px">${esc(t(RIDE.moreH))}</h4><ul>${RIDE.more.map(m => `<li>${esc(t(m))}</li>`).join("")}</ul>
+    <p class="note" style="margin:10px 0 0">${esc(t(RIDE.src))}</p>`;
+}
+
 /* Local tips pictures: simple do / don't drawings */
 const TPX = (x, y) => `<g transform="translate(${x} ${y})"><circle r="8" fill="#c94a3f" stroke="none"/><path d="M-3.4-3.4 3.4 3.4M3.4-3.4-3.4 3.4" stroke="#fff" stroke-width="2.2"/></g>`;
 const TPOK = (x, y) => `<g transform="translate(${x} ${y})"><circle r="8" fill="#3f9b5f" stroke="none"/><path d="M-4 0-1 3 4-3" stroke="#fff" stroke-width="2.2"/></g>`;
@@ -3569,7 +3622,7 @@ function setLang(l) {
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
-  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rCars(); rTram(); rPlaces(); rTips(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
+  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
   if (openTour && !$("tourSheet").hidden) {
     openTourSheet(openTour.id, tsKeep());
     if (!$("cmpSheet").hidden) openCmp();
