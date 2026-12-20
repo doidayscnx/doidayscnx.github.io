@@ -422,6 +422,16 @@ table.cmp.sz{min-width:0}table.cmp.sz td,table.cmp.sz th{padding:7px 8px}
 .gi .q button{width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:18px;line-height:1;cursor:pointer;padding:0}
 .gi .q output{min-width:22px;text-align:center;font-weight:600}
 .gi.on>span:first-child{color:var(--gold);font-weight:600}
+.pgw{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--teak)}
+.pg{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pg::-webkit-scrollbar{display:none}
+.pg img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+.pgw .gn{position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:10px;background:#120d0ab3;color:#fff;font-size:11px;pointer-events:none}
+.pgw .cr{position:absolute;right:0;bottom:0;padding:3px 8px;background:#120d0ab3;color:#fff;font-size:11px;border-top-left-radius:8px;pointer-events:none}
+.pgw .gv{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:#120d0a99;color:#fff;display:grid;place-items:center;cursor:pointer;font-size:20px;line-height:1;z-index:2}
+.pgw .gv.l{left:8px}.pgw .gv.r{right:8px}
+.pgw .gv[hidden]{display:none!important}
+.gnote{font-size:13px;color:var(--soft);margin:6px 0 0}
 .rqph{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--soft)}
 .rqph .phbtn{align-self:flex-start}
 .rqph .note{font-weight:400}
@@ -542,6 +552,7 @@ html.locked #gate{display:flex}
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></symbol>
   <symbol id="i-glove" viewBox="0 0 24 24"><path d="M7 11V7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v5a5 5 0 0 1-5 5H9l-2 2v-4a3 3 0 0 1 0-4z"/><path d="M7 11h6M11 7v4"/></symbol>
   <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3-6h-4M14.5 6h2.5l1.5 11M9 11h3"/></symbol>
+  <symbol id="i-scis" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 20 20M8.2 15.8 20 4"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -714,6 +725,7 @@ html.locked #gate{display:flex}
       <a class="tile" href="#dining"><svg class="i"><use href="#i-dine"/></svg><span data-i="tDining">Restaurants</span></a>
       <a class="tile" href="#cars"><svg class="i"><use href="#i-car"/></svg><span data-i="tCars">Motorbike & car rental</span></a>
       <a class="tile" href="#shows"><svg class="i"><use href="#i-star"/></svg><span data-i="tShows">Cabaret & Muay Thai</span></a>
+      <a class="tile" href="#groom"><svg class="i"><use href="#i-scis"/></svg><span id="tGroom">Haircut & tattoo</span></a>
       <a class="tile" href="#stay"><svg class="i"><use href="#i-home"/></svg><span data-i="tStay">House guide</span></a>
       <a class="tile" href="#stay" data-open-acc="wifi"><svg class="i"><use href="#i-wifi"/></svg><span>Wi-Fi</span></a>
       <a class="tile" href="#" role="button" data-req="airport"><svg class="i"><use href="#i-plane"/></svg><span data-i="tAirport">Airport pick up / drop off</span></a>
@@ -801,6 +813,19 @@ html.locked #gate{display:flex}
     <div class="chips" id="muayChips"></div>
     <div class="grid" id="muayGrid"></div>
     <p class="dnote" data-i="showsNote">Review ratings are from Google Maps, checked on 20 December 2026. Prices are those published by each venue; where no price is published, Boat will confirm it when you book. Show times and fight nights may change, so Boat will confirm every booking directly with the venue.</p>
+  </div>
+</section>
+
+<section id="groom">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="groomH">Haircut and tattoo at the villa</h2>
+        <p class="lead" id="groomLead"></p>
+      </div>
+    </div>
+    <div class="grid" id="groomGrid"></div>
+    <p class="dnote" id="groomNote"></p>
   </div>
 </section>
 
@@ -1076,13 +1101,26 @@ html.locked #gate{display:flex}
         <div class="g gc full" data-g="show" style="display:contents">
           <label class="full"><span data-i="lShow">What would you like to book?</span><select id="rq-show"></select></label>
         </div>
+        <div class="g gc full" data-g="groom" style="display:contents">
+          <label class="full"><span id="lGsvc">Service</span><select id="rq-gsvc"></select></label>
+          <label class="gcut"><span id="lGpax">Number of people</span><span class="step"><button type="button" data-step="rq-gpax:-1" aria-label="minus">−</button><input type="number" id="rq-gpax" min="1" max="10" value="1" inputmode="numeric"><button type="button" data-step="rq-gpax:1" aria-label="plus">+</button></span></label>
+          <label class="full gcut"><span id="lGstyle">Style you have in mind (optional)</span><textarea id="rq-gstyle" rows="2"></textarea></label>
+          <label class="gtat"><span id="lTplace">Placement</span><select id="rq-tplace"></select></label>
+          <label class="gtat"><span id="lTsize">Approximate size</span><input type="text" id="rq-tsize" autocomplete="off"></label>
+          <label class="full gtat"><span id="lTdesign">Describe the design</span><textarea id="rq-tdesign" rows="3"></textarea></label>
+          <p class="note full" id="rqGroomNote" style="margin:-4px 0 0"></p>
+        </div>
         <div class="g gc full" data-g="service" style="display:contents">
           <label class="full"><span data-i="lSvc">What do you need?</span><select id="rq-svc"></select></label>
+        </div>
+        <div class="g gc full" data-g="service groom" style="display:contents">
           <div class="full rqph"><span id="lPhoto">Photo (optional)</span>
             <label class="btn line small phbtn"><input type="file" id="rq-photo" accept="image/*" hidden><span id="addPhoto">Take or choose a photo</span></label>
             <div id="rqPhPrev" class="phprev" hidden><img id="rqPhImg" alt=""><button type="button" class="btn line small" id="rqPhX">Remove</button></div>
             <p class="note" id="rqPhNote" style="margin:6px 0 0"></p>
           </div>
+        </div>
+        <div class="g gc full" data-g="service" style="display:contents">
           <div class="full groc" id="groc" hidden>
             <b id="grocH">Your grocery list</b>
             <p class="note" id="grocSub" style="margin:2px 0 8px"></p>
@@ -1101,7 +1139,7 @@ html.locked #gate{display:flex}
         <div class="g gc full" data-g="car" style="display:contents">
           <label class="full"><span data-i="lCar">Vehicle</span><select id="rq-car"></select></label>
         </div>
-        <label class="g" data-g="tour dining car airport show"><span id="lDate" data-i="lDate">Date</span><input type="date" id="rq-date"></label>
+        <label class="g" data-g="tour dining car airport show groom"><span id="lDate" data-i="lDate">Date</span><input type="date" id="rq-date"></label>
         <label><span id="lTime" data-i="lTime">Preferred time</span><input type="time" id="rq-time"><select id="rq-slot" hidden></select><small id="rqTimeNote" class="note" style="font-weight:400"></small></label>
         <label class="g" data-g="none"><span data-i="lDate2">Return date</span><input type="date" id="rq-date2"></label>
         <label class="g" data-g="car"><span data-i="lDays">Number of days</span><span class="step"><button type="button" data-step="rq-days:-1" aria-label="minus">−</button><input type="number" id="rq-days" min="1" max="90" value="1" inputmode="numeric"><button type="button" data-step="rq-days:1" aria-label="plus">+</button></span></label>
@@ -2630,6 +2668,100 @@ const PHO = {
   inMsg: L3("I'm sending a photo with this message.", "我随消息附上一张照片。", "ส่งรูปมาพร้อมข้อความนี้")
 };
 let rqPhoto = null;
+/* in-villa haircut and tattoo. Haircut prices: set p (THB) once Boat confirms; null shows "confirmed by Boat". */
+const GROOM = {
+  tile: L3("Haircut & tattoo", "理发与纹身", "ตัดผม & สัก"),
+  h: L3("Haircut and tattoo at the villa", "在别墅理发与纹身", "ตัดผมและสักที่วิลล่า"),
+  lead: L3("A professional barber and a professional tattoo artist can come to you at the villa, so there is no need to go into town. Please book at least one day in advance.",
+    "专业理发师和专业纹身师可上门到别墅为您服务，无需进城。请至少提前一天预订。",
+    "ช่างตัดผมและช่างสักมืออาชีพเดินทางมาให้บริการถึงวิลล่า ไม่ต้องเข้าเมือง กรุณาจองล่วงหน้าอย่างน้อย 1 วัน"),
+  note: L3("Photos show the barber's and the tattoo artist's own work. Boat will confirm the time and the price before the appointment.",
+    "照片为理发师和纹身师本人的作品。Boat 会在预约前与您确认时间和价格。",
+    "รูปเป็นผลงานจริงของช่างตัดผมและช่างสัก โบ๊ทจะยืนยันเวลาและราคากับคุณก่อนนัดหมาย"),
+  cut: { n: L3("Men's haircut at the villa", "上门男士理发", "ตัดผมชายถึงวิลล่า"),
+    d: L3("A professional barber brings all the tools to the villa. You can describe the style you would like or send a photo, and the barber will cut it for you.",
+      "专业理发师携带全套工具上门。您可以描述想要的发型或发送照片，理发师会为您打理。",
+      "ช่างตัดผมมืออาชีพนำอุปกรณ์มาครบถึงวิลล่า บอกทรงที่ต้องการหรือส่งรูปตัวอย่างมาได้เลย"),
+    pics: ["barber1", "barber2"], btn: L3("Book a haircut", "预约理发", "จองตัดผม") },
+  tat: { n: L3("Tattoo at the villa", "上门纹身", "สักถึงวิลล่า"),
+    d: L3("A professional tattoo artist comes to the villa with all the equipment. Tell Boat where you would like the tattoo and how large, and send a reference picture if you have one.",
+      "专业纹身师携带全套器材上门。请告诉 Boat 您想纹在哪里、多大，有参考图片也可以一并发送。",
+      "ช่างสักมืออาชีพมาที่วิลล่าพร้อมอุปกรณ์ครบ บอกโบ๊ทว่าอยากสักตรงไหน ขนาดเท่าไหร่ และส่งรูปตัวอย่างมาได้ถ้ามี"),
+    pics: ["tattoo1", "tattoo2", "tattoo3", "tattoo4", "tattoo5"], btn: L3("Book a tattoo", "预约纹身", "จองสัก") },
+  rows: { when: L3("Booking", "预订", "การจอง"), whenV: L3("At least 1 day in advance", "至少提前 1 天", "ล่วงหน้าอย่างน้อย 1 วัน"),
+    price: L3("Price", "价格", "ราคา"), cutAsk: L3("Confirmed by Boat when you book", "预订时由 Boat 确认", "โบ๊ทแจ้งราคาตอนจอง"),
+    tatP: L3("Quoted by Boat after he sees the design, size and placement", "Boat 看过图案、尺寸和部位后报价", "โบ๊ทแจ้งราคาหลังดูลาย ขนาด และตำแหน่ง"),
+    where: L3("Where", "地点", "สถานที่"), whereV: L3("At the villa", "别墅内", "ที่วิลล่า") },
+  care: L3("A new tattoo should be kept out of the pool and away from strong sun while it heals, usually about two weeks. The artist will explain the aftercare.",
+    "新纹身在愈合期间（通常约两周）应避免泡泳池和强烈日晒。纹身师会说明护理方法。",
+    "รอยสักใหม่ควรเลี่ยงการลงสระและแดดจัดระหว่างแผลหาย ปกติประมาณ 2 สัปดาห์ ช่างจะอธิบายวิธีดูแลให้"),
+  opts: [ // [id, label, price THB or null]
+    ["cut", L3("Men's haircut", "男士理发", "ตัดผมชาย"), null],
+    ["fade", L3("Haircut with fade", "理发 + 渐变推剪", "ตัดผม + เฟด"), null],
+    ["kid", L3("Children's haircut", "儿童理发", "ตัดผมเด็ก"), null],
+    ["shave", L3("Shave or beard trim", "剃须或修胡子", "โกนหนวด / แต่งหนวดเครา"), null],
+    ["cutshave", L3("Haircut and shave", "理发 + 剃须", "ตัดผม + โกนหนวด"), null]
+  ],
+  grpCut: L3("Haircut", "理发", "ตัดผม"), grpTat: L3("Tattoo", "纹身", "สัก"), tatOpt: L3("Tattoo", "纹身", "สัก"),
+  places: [L3("Forearm", "前臂", "แขนท่อนล่าง"), L3("Upper arm or shoulder", "上臂或肩膀", "ต้นแขนหรือไหล่"), L3("Wrist or hand", "手腕或手", "ข้อมือหรือมือ"), L3("Chest", "胸部", "หน้าอก"), L3("Back", "背部", "หลัง"), L3("Ribs or side", "肋部或侧腰", "ซี่โครงหรือสีข้าง"), L3("Thigh", "大腿", "ต้นขา"), L3("Calf or ankle", "小腿或脚踝", "น่องหรือข้อเท้า"), L3("Neck or behind the ear", "颈部或耳后", "คอหรือหลังหู"), L3("Somewhere else (please write in the design notes)", "其他部位（请写在图案说明中）", "ตำแหน่งอื่น (เขียนในช่องรายละเอียดลาย)")],
+  l: { svc: L3("Service", "服务", "บริการ"), pax: L3("Number of people", "人数", "จำนวนคน"), style: L3("Style you have in mind (optional)", "想要的发型（选填）", "ทรงผมที่อยากได้ (ไม่บังคับ)"),
+    place: L3("Placement", "纹身部位", "ตำแหน่งที่สัก"), size: L3("Approximate size", "大约尺寸", "ขนาดโดยประมาณ"), sizePh: L3("e.g. 5 × 8 cm, or palm size", "例如 5 × 8 厘米，或手掌大小", "เช่น 5 × 8 ซม. หรือประมาณฝ่ามือ"),
+    design: L3("Describe the design", "图案说明", "รายละเอียดลาย"), designPh: L3("Style, words, colour or black and grey", "风格、文字、彩色或黑灰", "สไตล์ ตัวอักษร สี หรือขาวดำ"),
+    cutNote: L3("Please book at least one day in advance. Boat will confirm the time and the price.", "请至少提前一天预订。Boat 会确认时间和价格。", "กรุณาจองล่วงหน้าอย่างน้อย 1 วัน โบ๊ทจะยืนยันเวลาและราคาให้"),
+    tatNote: L3("Please book at least one day in advance. Boat will send the price after he sees the design, size and placement.", "请至少提前一天预订。Boat 看过图案、尺寸和部位后会告知价格。", "กรุณาจองล่วงหน้าอย่างน้อย 1 วัน โบ๊ทจะแจ้งราคาหลังดูลาย ขนาด และตำแหน่ง"),
+    phCut: L3("You can add a photo of the haircut you would like.", "可以添加一张想要发型的照片。", "ใส่รูปทรงผมที่อยากได้ได้เลย"),
+    phTat: L3("You can add a picture of the design you would like.", "可以添加一张想要图案的图片。", "ใส่รูปลายที่อยากได้ได้เลย"),
+    title: L3("Book a haircut or tattoo", "预约理发或纹身", "จองตัดผมหรือสัก"),
+    sub: L3("At the villa, by a professional barber or tattoo artist. Please book at least one day in advance.", "由专业理发师或纹身师上门到别墅服务。请至少提前一天预订。", "ช่างมืออาชีพมาให้บริการที่วิลล่า กรุณาจองล่วงหน้าอย่างน้อย 1 วัน"),
+    wCut: L3("I'd like to book a haircut at the villa.", "我想预约上门理发。", "ขอจองตัดผมที่วิลล่าครับ/ค่ะ"),
+    wTat: L3("I'd like to book a tattoo at the villa.", "我想预约上门纹身。", "ขอจองสักที่วิลล่าครับ/ค่ะ"),
+    ahead: L3("Please choose a date from tomorrow onwards", "请选择明天或之后的日期", "กรุณาเลือกวันพรุ่งนี้เป็นต้นไป"),
+    needDesign: L3("Placement and a short description of the design", "纹身部位和图案简要说明", "ตำแหน่งและรายละเอียดลายสั้นๆ") }
+};
+function pgHTML(pics, credit) {
+  if (!pics || !pics.length) return "";
+  const many = pics.length > 1;
+  return `<div class="pgw"><div class="pg">${pics.map((p, i) => `<img src="${esc(p)}" alt="" loading="${i ? "lazy" : "lazy"}" referrerpolicy="no-referrer" onerror="pgErr(this)">`).join("")}</div>${many ? `<span class="gv l" role="button" tabindex="0" aria-label="previous" data-gv="-1" hidden>‹</span><span class="gv r" role="button" tabindex="0" aria-label="next" data-gv="1">›</span><span class="gn">1/${pics.length}</span>` : ""}${credit ? `<span class="cr">${esc(credit)}</span>` : ""}</div>`;
+}
+function pgErr(img) { const w = img.closest(".pgw"); img.remove(); if (w && !w.querySelector("img")) w.remove(); else if (w) pgSync(w); }
+function pgSync(w) {
+  const g = w.querySelector(".pg"), n = g.querySelectorAll("img").length, i = Math.round(g.scrollLeft / Math.max(1, g.clientWidth));
+  const c = w.querySelector(".gn"); if (c) c.textContent = (Math.min(i, n - 1) + 1) + "/" + n;
+  const l = w.querySelector(".gv.l"), r = w.querySelector(".gv.r");
+  if (n < 2) { [l, r, c].forEach(x => x && x.remove()); return; }
+  if (l) l.hidden = i <= 0; if (r) r.hidden = i >= n - 1;
+}
+document.addEventListener("scroll", e => { const g = e.target; if (g && g.classList && g.classList.contains("pg")) pgSync(g.parentNode); }, true);
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-gv]"); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const g = b.closest(".pgw").querySelector(".pg"); g.scrollBy({ left: g.clientWidth * +b.dataset.gv, behavior: "smooth" });
+}, true);
+function groomOptHTML() { return `<optgroup label="${esc(t(GROOM.grpCut))}">${GROOM.opts.map(o => `<option value="${o[0]}">${esc(t(o[1]))}${o[2] ? " · " + num(o[2]) + " THB" : ""}</option>`).join("")}</optgroup><optgroup label="${esc(t(GROOM.grpTat))}"><option value="tattoo">${esc(t(GROOM.tatOpt))}</option></optgroup>`; }
+function isTat() { return $("rq-gsvc").value === "tattoo"; }
+function rGroom() {
+  $("tGroom").textContent = t(GROOM.tile); $("groomH").textContent = t(GROOM.h); $("groomLead").textContent = t(GROOM.lead); $("groomNote").textContent = t(GROOM.note);
+  const R = GROOM.rows, lo = minOf(GROOM.opts.map(o => o[2]));
+  const card = (x, k, price, extra) => `<div class="card rc">${pgHTML(x.pics.map(p => "img/" + p + ".jpg"), "")}<div class="body"><h3>${esc(t(x.n))}</h3><p>${esc(t(x.d))}</p>
+    <ul class="ph"><li><span>${esc(t(R.where))}</span><span>${esc(t(R.whereV))}</span></li><li><span>${esc(t(R.when))}</span><span>${esc(t(R.whenV))}</span></li><li><span>${esc(t(R.price))}</span><span>${esc(price)}</span></li></ul>
+    ${extra ? `<p class="gnote">${esc(t(extra))}</p>` : ""}<div class="price acts"><button type="button" class="more" data-req="groom" data-gsvc="${k}">${esc(t(x.btn))} ${icon("i-arrow")}</button></div></div></div>`;
+  $("groomGrid").innerHTML = card(GROOM.cut, "cut", lo != null ? t(UI.from).replace("{p}", num(lo)) : t(R.cutAsk)) + card(GROOM.tat, "tattoo", t(R.tatP), GROOM.care);
+  document.querySelectorAll("#groomGrid .pgw").forEach(pgSync);
+}
+function rGroomForm() {
+  const L = GROOM.l, gv = $("rq-gsvc").value || "cut", pv = $("rq-tplace").value;
+  $("lGsvc").textContent = t(L.svc); $("lGpax").textContent = t(L.pax); $("lGstyle").textContent = t(L.style);
+  $("lTplace").textContent = t(L.place); $("lTsize").textContent = t(L.size); $("lTdesign").textContent = t(L.design);
+  $("rq-tsize").placeholder = t(L.sizePh); $("rq-tdesign").placeholder = t(L.designPh);
+  $("rq-gsvc").innerHTML = groomOptHTML(); $("rq-gsvc").value = gv;
+  $("rq-tplace").innerHTML = GROOM.places.map((p, i) => `<option value="${i}">${esc(t(p))}</option>`).join(""); if (pv) $("rq-tplace").value = pv;
+}
+function groomVis() {
+  const on = $("rq-kind").value === "groom", tat = on && isTat();
+  document.querySelectorAll("#rq .gcut").forEach(e => { e.hidden = !on || tat; });
+  document.querySelectorAll("#rq .gtat").forEach(e => { e.hidden = !on || !tat; });
+  $("rqGroomNote").textContent = on ? t(tat ? GROOM.l.tatNote : GROOM.l.cutNote) : "";
+}
 function isGroc() { return $("rq-kind").value === "service" && SVC[+$("rq-svc").value] === SVCG[4][1][0]; }
 function grocItems() { const o = []; GROC.forEach(c => c[2].forEach(it => { if (grocQ[it[0]] > 0) o.push([t(it[1]), grocQ[it[0]]]); })); return o; }
 function grocOther() { return ($("rq-grocother").value || "").split(/\n/).map(x => x.trim()).filter(Boolean); }
@@ -2645,10 +2777,10 @@ function grocMarks() {
 }
 function canSharePhoto() { try { return !!(rqPhoto && navigator.canShare && navigator.share && navigator.canShare({ files: [rqPhoto] })); } catch (e) { return false; } }
 function rPhoto() {
-  const svc = $("rq-kind").value === "service";
+  const svc = $("rq-kind").value === "service" || $("rq-kind").value === "groom";
   $("lPhoto").textContent = t(PHO.l); $("addPhoto").textContent = t(rqPhoto ? PHO.chg : PHO.add); $("rqPhX").textContent = t(PHO.rm);
   $("rqPhPrev").hidden = !rqPhoto;
-  $("rqPhNote").textContent = t(!rqPhoto ? PHO.hint : canSharePhoto() ? PHO.share : PHO.noShare);
+  $("rqPhNote").textContent = t(!rqPhoto ? ($("rq-kind").value === "groom" ? (isTat() ? GROOM.l.phTat : GROOM.l.phCut) : PHO.hint) : canSharePhoto() ? PHO.share : PHO.noShare);
   $("sendPhoto").textContent = t(PHO.btn); $("sendPhoto").hidden = !(svc && canSharePhoto());
 }
 const PHRASES = [
@@ -3243,6 +3375,8 @@ function qIndex() {
   THAI.forEach(g => g.ph.forEach(p => add("thai", L3(p[1], p[1], p[0]), p[2], p[0] + " " + p[1], () => { thaiCat = g.id; rThai(); goSec("#thai"); })));
   (window.DOI_EVENTS || []).forEach(e => add("event", e.name, e.date_text, qtxt(e.what) + " " + qtxt(e.where), () => goSec("#events")));
   SVC.forEach((o, i) => add("req", o, null, "", () => openReq("service", { svc: i })));
+  add("req", GROOM.cut.n, GROOM.cut.d, "haircut barber hair cut fade shave beard 理发 剪发 ตัดผม ช่างตัดผม โกนหนวด", () => openReq("groom", { gsvc: "cut" }));
+  add("req", GROOM.tat.n, GROOM.tat.d, "tattoo ink 纹身 刺青 สัก รอยสัก", () => openReq("groom", { gsvc: "tattoo" }));
   HOW.items.forEach(x => add("page", x[1], x[2], "", () => goSec(x[3])));
   [["#tools", "currency exchange money convert size shoe clothes 汇率 换钱 尺码 鞋 แลกเงิน ไซซ์ รองเท้า เสื้อ"], ["#sos", "hospital police ambulance emergency 医院 警察 急救 โรงพยาบาล ตำรวจ ฉุกเฉิน"], ["#cars", "tram 电车 รถราง"]].forEach(([h, kw]) => { const it = HOW.items.find(x => x[3] === h); if (it) add("page", it[1], it[2], kw, () => goSec(h)); });
   return ix;
@@ -3528,6 +3662,7 @@ function fillReqSelects() {
   const shv = $("rq-show").value;
   $("rq-show").innerHTML = ["cab", "stadium", "school"].map(g => `<optgroup label="${esc(t(SHOWK[g].grp))}">${VENUES.filter(r => r.g === g).map(r => `<option value="${r.id}">${esc(t(r.n))}</option>`).join("")}</optgroup>`).join("") + `<option value="other">${esc(t(UI.otherShow))}</option>`;
   if (shv) $("rq-show").value = shv;
+  rGroomForm();
   const sv = $("rq-svc").value;
   rGroc(); let si = 0; $("rq-svc").innerHTML = SVCG.map(g => `<optgroup label="${esc(t(g[0]))}">${g[1].map(o => `<option value="${si++}">${esc(t(o))}</option>`).join("")}</optgroup>`).join("") + `<option value="${si}">${esc(t(SVC_ELSE))}</option>`;
   if (sv) $("rq-svc").value = sv;
@@ -3556,16 +3691,17 @@ function fillProgs(keep) {
 function setKind(k) {
   $("rq-kind").value = k;
   const tm = new Date(Date.now() + 86400000), pad2 = x => String(x).padStart(2, "0"), tmw = tm.getFullYear() + "-" + pad2(tm.getMonth() + 1) + "-" + pad2(tm.getDate());
-  $("rq-date").min = k === "tour" || k === "car" ? tmw : today;
-  if ((k === "tour" || k === "car") && $("rq-date").value && $("rq-date").value < tmw) $("rq-date").value = "";
+  const ahead = k === "tour" || k === "car" || k === "groom";
+  $("rq-date").min = ahead ? tmw : today;
+  if (ahead && $("rq-date").value && $("rq-date").value < tmw) $("rq-date").value = "";
   document.querySelectorAll("#rq [data-g]").forEach(g => { g.hidden = !g.dataset.g.split(" ").includes(k); });
   document.querySelectorAll('#rq .gc').forEach(g => { g.style.display = g.hidden ? "none" : "contents"; });
   labels();
 }
 function labels() {
   const k = $("rq-kind").value;
-  $("rqTitle").textContent = t(k === "service" ? UI.titleSvc : k === "show" ? UI.titleShow : k === "car" ? UI.titleCar : k === "dining" ? UI.titleDine : k === "airport" ? UI.titleAir : UI.titleTour);
-  $("rqSub").textContent = t(k === "service" ? UI.subSvc : UI.subReq);
+  $("rqTitle").textContent = t(k === "groom" ? GROOM.l.title : k === "service" ? UI.titleSvc : k === "show" ? UI.titleShow : k === "car" ? UI.titleCar : k === "dining" ? UI.titleDine : k === "airport" ? UI.titleAir : UI.titleTour);
+  $("rqSub").textContent = t(k === "groom" ? GROOM.l.sub : k === "service" ? UI.subSvc : UI.subReq);
   $("lDate").textContent = t(k === "car" ? UI.lDatePick : S.lDate);
   $("lTime").textContent = t(k === "car" ? UI.lTimeDeliver : k === "dining" ? UI.lTimeDine : k === "show" ? UI.lTimeShow : k === "airport" ? ($("rq-dir").value === "from" ? UI.lFlightT : UI.lTimeAir) : S.lTime);
   document.querySelector('[data-i="lAdults"]').textContent = t(k === "dining" ? UI.lGuests : S.lAdults);
@@ -3579,6 +3715,7 @@ function openReq(k, pre = {}) {
   if (pre.rest) $("rq-rest").value = pre.rest;
   if (pre.show) $("rq-show").value = pre.show;
   if (pre.svc != null) $("rq-svc").value = String(pre.svc);
+  if (pre.gsvc) $("rq-gsvc").value = pre.gsvc;
   if (pre.car) $("rq-car").value = pre.car;
   if (k === "airport") { $("rq-pickup").value = $("rq-pickup").value || "Tumi Pool Villa"; }
   $("rqErr").textContent = ""; $("rqOk").textContent = "";
@@ -3616,7 +3753,7 @@ const LB = {
   name: L3("Name", "姓名", "ชื่อ"), contact: L3("Contact", "联系方式", "ติดต่อ"), pickup: L3("Pickup", "接送地点", "จุดรับ"), drop: L3("Drop-off at", "送达地点", "จุดส่ง"), notes: L3("Notes", "备注", "หมายเหตุ")
 };
 function message() {
-  const v = vals(), x = "-", L = [t(LB.hi), t(v.k === "service" ? LB.wSvc : v.k === "show" ? SHOWK[showGroup()].w : v.k === "car" ? LB.wCar : v.k === "dining" ? LB.wDine : v.k === "airport" ? LB.wAir : (v.x && v.x.noType) ? (v.x.want || LB.wSpa) : LB.wTour)];
+  const v = vals(), x = "-", L = [t(LB.hi), t(v.k === "groom" ? (isTat() ? GROOM.l.wTat : GROOM.l.wCut) : v.k === "service" ? LB.wSvc : v.k === "show" ? SHOWK[showGroup()].w : v.k === "car" ? LB.wCar : v.k === "dining" ? LB.wDine : v.k === "airport" ? LB.wAir : (v.x && v.x.noType) ? (v.x.want || LB.wSpa) : LB.wTour)];
   const sep = lang === "zh" ? "：" : ": ", add = (k, val) => L.push(t(LB[k]) + sep + (val || x));
   if (v.k === "tour") {
     add("tour", v.x && t(v.x.n));
@@ -3648,6 +3785,21 @@ function message() {
     L.push(t(SHOWK[showGroup()].lbl || LB.show) + sep + ((o && o.textContent) || x));
     add("date", v.date); if (v.time) add("time", v.time);
     L.push(t(LB.ppl) + sep + (v.a || 0) + "   " + t(LB.kids) + sep + (v.c || 0));
+  } else if (v.k === "groom") {
+    const o = $("rq-gsvc").selectedOptions[0], G = GROOM.l;
+    L.push(t(G.svc) + sep + ((o && o.textContent) || x));
+    add("date", v.date); add("time", v.time);
+    if (isTat()) {
+      const pl = $("rq-tplace").selectedOptions[0];
+      L.push(t(G.place) + sep + ((pl && pl.textContent) || x));
+      L.push(t(G.size) + sep + ($("rq-tsize").value.trim() || x));
+      L.push(t(G.design) + sep + ($("rq-tdesign").value.trim() || x));
+    } else {
+      L.push(t(G.pax) + sep + Math.max(1, +$("rq-gpax").value || 1));
+      const st = $("rq-gstyle").value.trim(); if (st) L.push(t(G.style).replace(/ ?[（(].*[)）]/, "") + sep + st);
+    }
+    L.push(t(GROOM.rows.where) + sep + t(GROOM.rows.whereV));
+    if (rqPhoto) L.push(t(PHO.inMsg));
   } else if (v.k === "service") {
     const o = $("rq-svc").selectedOptions[0];
     add("svc", o && o.textContent);
@@ -3674,6 +3826,14 @@ function message() {
 function missing() {
   const v = vals(), m = [];
   if (v.k === "service" && isGroc()) return grocItems().length || grocOther().length ? [] : [t(GR.need)];
+  if (v.k === "groom") {
+    if (!v.date) m.push(t(S.lDate)); else if (v.date < $("rq-date").min) m.push(t(GROOM.l.ahead));
+    if (!v.time) m.push(t(S.lTime));
+    if (isTat() && !$("rq-tdesign").value.trim() && !rqPhoto) m.push(t(GROOM.l.needDesign));
+    if (!v.name) m.push(t(S.lName));
+    if (!v.contact) m.push(t(S.lContact));
+    return m;
+  }
   if (v.k === "service") return v.notes || $("rq-svc").value !== String(SVC.length - 1) ? [] : [t(S.lNotes)];
   if (!v.date) m.push(t(v.k === "car" ? UI.lDatePick : S.lDate));
   if (v.k === "tour" && v.date && v.date < $("rq-date").min) m.push(t(UI.dateAhead));
@@ -3732,6 +3892,7 @@ function refresh() {
   if ($("rq-kind").value === "show") $("rqTitle").textContent = t(SHOWK[showGroup()].title || UI.titleShow);
   setSlots();
   rLeave();
+  groomVis();
   rPhoto();
   $("groc").hidden = !isGroc();
   $("rqPickLbl").textContent = $("rq-kind").value === "car" ? t(UI.lDeliver) : $("rq-kind").value === "airport" && $("rq-dir").value === "from" ? t(LB.drop) : t(S.lPickup);
@@ -3774,7 +3935,7 @@ function setLang(l) {
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
-  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
+  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rGroom(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
   if (openTour && !$("tourSheet").hidden) {
     openTourSheet(openTour.id, tsKeep());
     if (!$("cmpSheet").hidden) openCmp();
@@ -3787,7 +3948,7 @@ document.addEventListener("click", e => {
   const ch = e.target.closest("[data-cat]"); if (ch) { cat = ch.dataset.cat; rChips(); rTours(); return; }
   const tc = e.target.closest("[data-tour]"); if (tc) { openTourSheet(tc.dataset.tour); return; }
   const gb = e.target.closest("[data-gal]"); if (gb) { lbOpen(gb.dataset.gal, +gb.dataset.gi); return; }
-  const rq = e.target.closest("[data-req]"); if (rq) { e.preventDefault(); openReq(rq.dataset.req, { rest: rq.dataset.rest, car: rq.dataset.car, show: rq.dataset.show, svc: rq.dataset.svc }); return; }
+  const rq = e.target.closest("[data-req]"); if (rq) { e.preventDefault(); openReq(rq.dataset.req, { rest: rq.dataset.rest, car: rq.dataset.car, show: rq.dataset.show, svc: rq.dataset.svc, gsvc: rq.dataset.gsvc }); return; }
   if (e.target.closest("[data-wcclose]") || e.target.id === "wcSheet") { $("wcSheet").hidden = true; syncLock(); return; }
   const wcb = e.target.closest("[data-wc]"); if (wcb) { openWc(false); return; }
   const rc = e.target.closest("[data-rcat]"); if (rc) { rcat = rc.dataset.rcat; rDining(); return; }
