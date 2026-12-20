@@ -161,6 +161,34 @@ nav.top+.tools{margin-inline-start:8px}
 
 /* quick tiles (Okaeshi-style) */
 .quick{position:relative;z-index:2;margin-top:-34px}
+.srch{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 16px;margin:0 0 12px;box-shadow:0 12px 30px #0000001a}
+.srch>svg{flex:none;width:20px;height:20px;color:var(--gold)}
+.srch input{flex:1;min-width:0;border:0;background:transparent;font-size:16px;padding:8px 0;color:var(--ink);outline:none}
+.srch input::-webkit-search-cancel-button{cursor:pointer}
+.howlink{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 12px;font-size:13px;text-decoration:none}
+.howlink svg{width:16px;height:16px}
+@media(max-width:480px){.howlink span{display:none}.howlink{padding:6px}}
+#qres{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:-4px 0 12px;overflow:hidden;box-shadow:0 12px 30px #0000001a}
+#qres button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:11px 16px;cursor:pointer;color:var(--ink);font:inherit}
+#qres button:first-child{border-top:0}
+#qres button:hover,#qres button:focus{background:var(--panel,#0000000a)}
+#qres .qk{flex:none;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 8px;margin-top:2px}
+#qres .qt{flex:1;min-width:0}
+#qres .qt small{display:block;color:var(--soft);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qres .qnone{padding:14px 16px;color:var(--soft)}
+.howgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.howgrid>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:12px}
+.howgrid svg.i{flex:none;width:26px;height:26px;color:var(--gold)}
+.howgrid b{display:block;font-size:16px;margin-bottom:2px}
+.howgrid p{margin:0;color:var(--soft);font-size:14px}
+#wt{position:fixed;inset:0;z-index:200}
+#wtSpot{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px #0d0907b8;transition:all .25s ease;pointer-events:none;outline:2px solid var(--gold)}
+#wtSpot.none{left:50%;top:40%;width:0;height:0;outline:0}
+.wtbox{position:fixed;left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 32px));background:var(--card);color:var(--ink);border-radius:18px;padding:18px 20px;box-shadow:0 20px 50px #0007}
+.wtbox h3{margin:2px 0 6px;font-size:21px}
+.wtbox p{margin:0 0 12px;color:var(--soft)}
+.wtn{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)!important;margin:0!important}
+.wtb{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px #0000001f}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:96px;padding:14px 6px;background:var(--card);text-decoration:none;font-size:14px;text-align:center;color:var(--ink)}
 .tile svg{color:var(--gold);width:26px;height:26px}
@@ -514,6 +542,8 @@ html.locked #gate{display:flex}
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></symbol>
   <symbol id="i-glove" viewBox="0 0 24 24"><path d="M7 11V7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v5a5 5 0 0 1-5 5H9l-2 2v-4a3 3 0 0 1 0-4z"/><path d="M7 11h6M11 7v4"/></symbol>
   <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3-6h-4M14.5 6h2.5l1.5 11M9 11h3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
@@ -673,6 +703,12 @@ html.locked #gate{display:flex}
 
 <div class="quick">
   <div class="wrap">
+    <div class="srch" role="search">
+      <svg class="i"><use href="#i-search"/></svg>
+      <input type="search" id="q" autocomplete="off" enterkeyhint="search" aria-label="Search">
+      <a class="howlink" href="#howto" aria-label="How to use"><svg class="i"><use href="#i-help"/></svg><span id="howLinkT">How to use</span></a>
+    </div>
+    <div id="qres" hidden></div>
     <div class="tiles">
       <a class="tile" href="#tours"><svg class="i"><use href="#i-mtn"/></svg><span data-i="tTours">Tours</span></a>
       <a class="tile" href="#dining"><svg class="i"><use href="#i-dine"/></svg><span data-i="tDining">Restaurants</span></a>
@@ -899,6 +935,14 @@ html.locked #gate{display:flex}
   </div>
 </section>
 
+<section id="howto" class="alt">
+  <div class="wrap">
+    <div class="head"><div><h2 id="howH">How to use this guide</h2><p class="lead" id="howSub"></p></div>
+      <button type="button" class="btn gold" id="howReplay">Show the quick tour</button></div>
+    <div class="howgrid" id="howGrid"></div>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <div class="wrap">
     <div class="head">
@@ -942,6 +986,7 @@ html.locked #gate{display:flex}
 
 <button type="button" class="fab" data-req="service"><svg class="i"><use href="#i-chat"/></svg><span data-i="fab">Request</span></button>
 
+<div id="wt" hidden><div id="wtSpot"></div><div class="wtbox" role="dialog" aria-modal="true" aria-labelledby="wtH"><p class="wtn" id="wtN"></p><h3 id="wtH"></h3><p id="wtP"></p><div class="wtb"><button type="button" class="btn line small" id="wtSkip">Skip</button><span><button type="button" class="btn line small" id="wtBack">Back</button> <button type="button" class="btn gold small" id="wtNext">Next</button></span></div></div></div>
 <nav class="tabbar" aria-label="Menu">
   <a href="#top" class="on"><svg class="i"><use href="#i-home"/></svg><span data-i="bHome">Home</span></a>
   <a href="#tours"><svg class="i"><use href="#i-mtn"/></svg><span data-i="navTours">Tours</span></a>
@@ -3142,6 +3187,111 @@ function rRide() {
     <p class="note" style="margin:10px 0 0">${esc(t(RIDE.src))}</p>`;
 }
 
+/* site search, how-to and first-visit tour */
+const HOW = {
+  h: L3("How to use this guide", "本指南使用方法", "วิธีใช้คู่มือนี้"),
+  sub: L3("Everything in this guide in one short list. Every request you send goes to Boat, who confirms with you before anything is booked.", "本指南的全部内容一览。您发送的每个请求都会送到 Boat 手中，任何预订都会先与您确认。", "สรุปทุกส่วนของคู่มือนี้แบบสั้นๆ ทุกคำขอที่ส่งจะไปถึงโบ๊ท และโบ๊ทจะยืนยันกับท่านก่อนจองทุกครั้ง"),
+  replay: L3("Show the quick tour", "再看一次导览", "ดูวิธีใช้แบบสั้นอีกครั้ง"),
+  link: L3("How to use", "使用方法", "วิธีใช้"),
+  items: [
+    ["i-search", L3("Search", "搜索", "ค้นหา"), L3("Type anything at the top of the home page: a tour, a restaurant, Wi-Fi, a Thai phrase.", "在首页顶部输入任何内容：行程、餐厅、Wi-Fi、泰语短句。", "พิมพ์คำที่ต้องการที่ด้านบนของหน้าแรก เช่น ทัวร์ ร้านอาหาร Wi-Fi หรือประโยคภาษาไทย"), "#top"],
+    ["i-mtn", L3("Tours", "行程", "ทัวร์"), L3("Choose a trip, compare the companies, pick join or private, then send a request.", "选择行程，比较各家公司，选择拼团或包团，然后发送请求。", "เลือกทริป เปรียบเทียบบริษัท เลือกแบบจอยหรือส่วนตัว แล้วส่งคำขอ"), "#tours"],
+    ["i-dine", L3("Restaurants", "餐厅", "ร้านอาหาร"), L3("Pick a restaurant and Boat will reserve the table for you.", "选择餐厅，Boat 会为您订位。", "เลือกร้าน แล้วโบ๊ทจะจองโต๊ะให้"), "#dining"],
+    ["i-car", L3("Rentals and the tram", "租车与电车", "เช่ารถและรถราง"), L3("Motorbikes and cars delivered to the villa, plus the Chiang Mai Tram.", "摩托车和汽车可送到别墅，另有清迈观光电车信息。", "มอเตอร์ไซค์และรถยนต์ส่งถึงวิลล่า และข้อมูลรถรางเชียงใหม่"), "#cars"],
+    ["i-star", L3("Shows and Muay Thai", "表演与泰拳", "โชว์และมวยไทย"), L3("Cabaret, khantoke dinner, fight nights and classes, with fixed showtimes.", "人妖秀、康托克晚宴、泰拳比赛和课程，均有固定场次。", "คาบาเรต์ ขันโตก ชกมวย และคลาสเรียน พร้อมรอบเวลาที่กำหนด"), "#shows"],
+    ["i-home", L3("House guide", "入住指南", "คู่มือบ้าน"), L3("Wi-Fi, appliances, the pool, laundry and grocery shopping.", "Wi-Fi、电器、泳池、洗衣和代购服务。", "Wi-Fi เครื่องใช้ไฟฟ้า สระว่ายน้ำ ซักผ้า และบริการซื้อของ"), "#stay"],
+    ["i-chat", L3("The Request button", "\"请求\"按钮", "ปุ่มขอความช่วยเหลือ"), L3("Extra towels, a grocery list or something that needs repair. You can add a photo too.", "加毛巾、购物清单或需要维修的东西，也可以附上照片。", "ขอผ้าเช็ดตัว ส่งรายการซื้อของ หรือแจ้งของเสีย แนบรูปได้ด้วย"), "#top"],
+    ["i-temple", L3("Local tips and Thai phrases", "当地贴士与泰语", "เคล็ดลับและภาษาไทย"), L3("Temple manners, getting around, Grab and Bolt, and phrases you can listen to.", "寺庙礼仪、出行、Grab 和 Bolt 用法，以及可以收听发音的泰语短句。", "มารยาทในวัด การเดินทาง วิธีใช้ Grab และ Bolt และประโยคภาษาไทยที่กดฟังเสียงได้"), "#tips"],
+    ["i-swap", L3("Sizes and currency", "尺码与汇率", "ไซซ์และแลกเงิน"), L3("Convert Thai baht and find your clothing and shoe size.", "换算泰铢，查找衣服和鞋子尺码。", "แปลงค่าเงินบาท และหาไซซ์เสื้อผ้าและรองเท้า"), "#tools"],
+    ["i-target", L3("Near me", "附近", "ใกล้ฉัน"), L3("Pharmacies, ATMs, shops and more near you, opened in Google Maps.", "在 Google 地图中查看附近的药店、ATM、商店等。", "ร้านขายยา ตู้ ATM ร้านค้า และอื่นๆ ใกล้ตัว เปิดใน Google Maps"), "#nearby"],
+    ["i-sos", L3("Emergency", "紧急情况", "เหตุฉุกเฉิน"), L3("Emergency numbers and the nearest hospitals.", "紧急电话和附近的医院。", "เบอร์ฉุกเฉินและโรงพยาบาลใกล้เคียง"), "#sos"],
+    ["i-phone", L3("Sending a request", "如何发送请求", "การส่งคำขอ"), L3("Your message is prepared for you. Send it by WhatsApp, LINE, WeChat or email, and Boat will reply.", "系统会为您准备好消息，可通过 WhatsApp、LINE、微信或邮件发送，Boat 会回复您。", "ระบบจะเตรียมข้อความให้ ส่งทาง WhatsApp, LINE, WeChat หรืออีเมล แล้วโบ๊ทจะตอบกลับ"), "#contact"]
+  ]
+};
+const QS = {
+  ph: L3("Search tours, restaurants, Wi-Fi, phrases…", "搜索行程、餐厅、Wi-Fi、短句……", "ค้นหาทัวร์ ร้านอาหาร Wi-Fi ประโยค…"),
+  none: L3("Nothing found. Try another word, or send Boat a message.", "没有找到结果。请换个词，或直接给 Boat 发消息。", "ไม่พบผลลัพธ์ ลองใช้คำอื่น หรือส่งข้อความหาโบ๊ทได้เลย"),
+  k: { tour: L3("Tour", "行程", "ทัวร์"), rest: L3("Restaurant", "餐厅", "ร้านอาหาร"), show: L3("Show", "表演", "โชว์"), car: L3("Rental", "租车", "เช่ารถ"), guide: L3("House", "入住", "บ้านพัก"), tip: L3("Tip", "贴士", "เคล็ดลับ"), thai: L3("Thai", "泰语", "ภาษาไทย"), event: L3("Event", "活动", "อีเวนต์"), page: L3("Section", "栏目", "หมวด"), req: L3("Request", "请求", "คำขอ") }
+};
+const WT = [
+  [null, L3("Welcome to Doi Days", "欢迎来到 Doi Days", "ยินดีต้อนรับสู่ Doi Days"), L3("A quick look at how this guide works. It takes about 30 seconds.", "花 30 秒快速了解本指南的用法。", "แนะนำวิธีใช้คู่มือนี้แบบสั้นๆ ใช้เวลาประมาณ 30 วินาที")],
+  ["header .lang", L3("Language and text size", "语言与字体大小", "ภาษาและขนาดตัวอักษร"), L3("Choose English, 中文 or ไทย here. Aa changes the text size, and the moon switches to dark mode.", "在这里选择 English、中文或 ไทย。Aa 可调整字体大小，月亮图标可切换深色模式。", "เลือกภาษา English, 中文 หรือ ไทย ได้ที่นี่ ปุ่ม Aa ปรับขนาดตัวอักษร และปุ่มพระจันทร์เปลี่ยนเป็นโหมดมืด")],
+  [".srch", L3("Search everything", "搜索全部内容", "ค้นหาได้ทุกอย่าง"), L3("Type a tour, a restaurant, Wi-Fi or a Thai phrase, then tap a result to open it.", "输入行程、餐厅、Wi-Fi 或泰语短句，点击结果即可打开。", "พิมพ์ชื่อทัวร์ ร้านอาหาร Wi-Fi หรือประโยคภาษาไทย แล้วแตะผลลัพธ์เพื่อเปิด")],
+  [".tiles", L3("Quick links", "快捷入口", "ทางลัด"), L3("Tap a tile to go straight to tours, restaurants, rentals, the house guide and more.", "点击图标可直接进入行程、餐厅、租车、入住指南等页面。", "แตะไอคอนเพื่อไปที่ทัวร์ ร้านอาหาร เช่ารถ คู่มือบ้าน และอื่นๆ ได้ทันที")],
+  [".fab", L3("Request button", "\"请求\"按钮", "ปุ่มขอความช่วยเหลือ"), L3("Need towels, groceries, or help with something in the villa? Tap here to send Boat a message, with a photo if you like.", "需要毛巾、日用品，或别墅里有东西需要帮忙？点这里给 Boat 发消息，也可以附上照片。", "ต้องการผ้าเช็ดตัว ของใช้ หรือมีอะไรในวิลล่าต้องการความช่วยเหลือ แตะที่นี่เพื่อส่งข้อความหาโบ๊ท แนบรูปได้ด้วย")],
+  ["@nav", L3("Moving around", "页面导航", "การเลื่อนไปส่วนต่างๆ"), L3("Use this menu to move between sections. You can replay this tour any time under \"How to use\".", "用此菜单切换栏目。您可以随时在\"使用方法\"中重看本导览。", "ใช้เมนูนี้เพื่อไปยังส่วนต่างๆ ดูวิธีใช้นี้อีกครั้งได้ที่ \"วิธีใช้\"")]
+];
+const WTB = { skip: L3("Skip", "跳过", "ข้าม"), back: L3("Back", "上一步", "ย้อนกลับ"), next: L3("Next", "下一步", "ถัดไป"), done: L3("Done", "完成", "เสร็จแล้ว"), of: L3("{a} of {b}", "第 {a} / {b} 步", "{a} จาก {b}") };
+function rHow() {
+  $("howH").textContent = t(HOW.h); $("howSub").textContent = t(HOW.sub); $("howReplay").textContent = t(HOW.replay); $("howLinkT").textContent = t(HOW.link);
+  $("howGrid").innerHTML = HOW.items.map(x => `<div>${icon(x[0])}<span><b>${esc(t(x[1]))}</b><p>${esc(t(x[2]))}</p></span></div>`).join("");
+  $("q").placeholder = t(QS.ph);
+  if (!$("wt").hidden) wtShow();
+}
+const qtxt = o => typeof o === "string" ? o : o && typeof o === "object" ? [o.en, o.zh, o.th].filter(Boolean).join(" ") : "";
+let QIDX = null;
+function qIndex() {
+  const ix = [];
+  const add = (k, title, sub, hay, go) => ix.push({ k, title, sub, hay: (qtxt(title) + " " + qtxt(sub) + " " + hay).toLowerCase(), go });
+  TOURS.forEach(x => add("tour", x.n, x.d, "", () => openTourSheet(x.id)));
+  RESTS.forEach(x => add("rest", x.n, x.cui, (x.c || []).join(" ") + " " + qtxt(x.d) + " " + qtxt(x.area), () => openReq("dining", { rest: x.id })));
+  VENUES.forEach(x => add("show", x.n, x.d, qtxt(x.area), () => x.g === "shop" ? goSec("#shows") : openReq("show", { show: x.id })));
+  RENT.forEach(x => add("car", x.n, x.cc ? L3(x.cc, x.cc, x.cc) : null, qtxt(x.note), () => openReq("car", { car: x.id })));
+  GUIDE.forEach(x => add("guide", x.n, x.p || (x.li && x.li[0]) || x.soon, (x.li || []).map(qtxt).join(" ") + (x.id === "wifi" ? " wifi wi-fi internet password" : ""), () => { goSec("#stay"); const d = document.querySelector(`#acc details[data-id="${x.id}"]`); if (d) d.open = true; }));
+  TIPS.forEach(g => (g.li || []).forEach(l => add("tip", g.n, l, qtxt(l), () => goSec("#tips"))));
+  add("tip", RIDE.h, RIDE.sub, "grab bolt taxi ride app", () => goSec("#rideHow"));
+  THAI.forEach(g => g.ph.forEach(p => add("thai", L3(p[1], p[1], p[0]), p[2], p[0] + " " + p[1], () => { thaiCat = g.id; rThai(); goSec("#thai"); })));
+  (window.DOI_EVENTS || []).forEach(e => add("event", e.name, e.date_text, qtxt(e.what) + " " + qtxt(e.where), () => goSec("#events")));
+  SVC.forEach((o, i) => add("req", o, null, "", () => openReq("service", { svc: i })));
+  HOW.items.forEach(x => add("page", x[1], x[2], "", () => goSec(x[3])));
+  [["#tools", "currency exchange money convert size shoe clothes 汇率 换钱 尺码 鞋 แลกเงิน ไซซ์ รองเท้า เสื้อ"], ["#sos", "hospital police ambulance emergency 医院 警察 急救 โรงพยาบาล ตำรวจ ฉุกเฉิน"], ["#cars", "tram 电车 รถราง"]].forEach(([h, kw]) => { const it = HOW.items.find(x => x[3] === h); if (it) add("page", it[1], it[2], kw, () => goSec(h)); });
+  return ix;
+}
+function goSec(h) { hideSheets(); const el = document.querySelector(h); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+function qRun() {
+  const v = ($("q").value || "").trim().toLowerCase(), box = $("qres");
+  if (!v) { box.hidden = true; box.innerHTML = ""; return; }
+  if (!QIDX) QIDX = qIndex();
+  const words = v.split(/\s+/).filter(Boolean);
+  const hits = QIDX.map((x, i) => { if (!words.every(w => x.hay.includes(w))) return null; const tl = qtxt(x.title).toLowerCase(); return { i, sc: (tl.includes(v) ? 0 : 1) + (x.k === "req" || x.k === "tip" ? 0.5 : 0) }; }).filter(Boolean).sort((a, b) => a.sc - b.sc).slice(0, 10);
+  box.hidden = false;
+  box.innerHTML = hits.length ? hits.map(h => { const x = QIDX[h.i]; return `<button type="button" data-qi="${h.i}"><span class="qk">${esc(t(QS.k[x.k]))}</span><span class="qt">${esc(t(x.title))}${x.sub ? `<small>${esc(t(x.sub))}</small>` : ""}</span></button>`; }).join("") : `<div class="qnone">${esc(t(QS.none))}</div>`;
+}
+$("q").addEventListener("input", qRun);
+$("q").addEventListener("keydown", e => { if (e.key === "Enter") { const b = $("qres").querySelector("button"); if (b) b.click(); e.preventDefault(); } if (e.key === "Escape") { $("q").value = ""; qRun(); } });
+$("qres").addEventListener("click", e => { const b = e.target.closest("[data-qi]"); if (!b || !QIDX) return; const x = QIDX[+b.dataset.qi]; $("q").blur(); x.go(); });
+let wtI = 0;
+function wtTarget(sel) {
+  if (!sel) return null;
+  if (sel === "@nav") { const tb = document.querySelector(".tabbar"); if (tb && tb.offsetParent !== null && getComputedStyle(tb).display !== "none") return tb; return document.querySelector("nav.top"); }
+  const el = document.querySelector(sel); return el && el.getClientRects().length ? el : null;
+}
+function wtShow() {
+  const st = WT[wtI], el = wtTarget(st[0]), spot = $("wtSpot"), box = document.querySelector("#wt .wtbox");
+  $("wtN").textContent = t(WTB.of).replace("{a}", wtI + 1).replace("{b}", WT.length);
+  $("wtH").textContent = t(st[1]); $("wtP").textContent = t(st[2]);
+  $("wtSkip").textContent = t(WTB.skip); $("wtBack").textContent = t(WTB.back); $("wtBack").hidden = wtI === 0;
+  $("wtNext").textContent = t(wtI === WT.length - 1 ? WTB.done : WTB.next);
+  const place = () => {
+    if (!el) { spot.className = "none"; spot.removeAttribute("style"); box.style.top = "30%"; box.style.bottom = ""; return; }
+    const r = el.getBoundingClientRect(), pad = 6;
+    spot.className = ""; Object.assign(spot.style, { left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + pad * 2 + "px", height: r.height + pad * 2 + "px" });
+    if (r.top + r.height / 2 > innerHeight / 2) { box.style.top = Math.max(12, r.top - box.offsetHeight - 18) + "px"; box.style.bottom = ""; }
+    else { box.style.top = Math.min(innerHeight - box.offsetHeight - 12, r.bottom + 18) + "px"; box.style.bottom = ""; }
+  };
+  if (el && getComputedStyle(el).position !== "fixed" && !el.closest("header")) { el.scrollIntoView({ block: "center" }); }
+  place(); setTimeout(place, 120);
+}
+function wtOpen() { hideSheets(); wtI = 0; $("wt").hidden = false; wtShow(); $("wtNext").focus({ preventScroll: true }); }
+function wtClose() { $("wt").hidden = true; try { localStorage.setItem("doidays-wt", "1"); } catch (e) {} }
+function maybeTour() { let seen = false; try { seen = !!localStorage.getItem("doidays-wt"); } catch (e) {} if (!seen && document.documentElement.classList.contains("locked") === false) wtOpen(); }
+$("wtNext").addEventListener("click", () => { if (wtI >= WT.length - 1) { wtClose(); scrollTo(0, 0); return; } wtI++; wtShow(); });
+$("wtBack").addEventListener("click", () => { if (wtI > 0) { wtI--; wtShow(); } });
+$("wtSkip").addEventListener("click", wtClose);
+$("howReplay").addEventListener("click", () => { scrollTo(0, 0); setTimeout(wtOpen, 300); });
+addEventListener("resize", () => { if (!$("wt").hidden) wtShow(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("wt").hidden) wtClose(); });
+
 /* Local tips pictures: simple do / don't drawings */
 const TPX = (x, y) => `<g transform="translate(${x} ${y})"><circle r="8" fill="#c94a3f" stroke="none"/><path d="M-3.4-3.4 3.4 3.4M3.4-3.4-3.4 3.4" stroke="#fff" stroke-width="2.2"/></g>`;
 const TPOK = (x, y) => `<g transform="translate(${x} ${y})"><circle r="8" fill="#3f9b5f" stroke="none"/><path d="M-4 0-1 3 4-3" stroke="#fff" stroke-width="2.2"/></g>`;
@@ -3622,7 +3772,7 @@ function setLang(l) {
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
-  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
+  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
   if (openTour && !$("tourSheet").hidden) {
     openTourSheet(openTour.id, tsKeep());
     if (!$("cmpSheet").hidden) openCmp();
@@ -3838,7 +3988,7 @@ function codeState(raw) {
 let isHost = false;
 try { isHost = sessionStorage.getItem("doidays-host") === ADMIN_HASH; } catch (e) {}
 function gateView(v) { ["gGuest", "gAdminLogin", "gAdmin"].forEach(id => $(id).hidden = id !== v); }
-function unlock() { document.documentElement.classList.remove("locked"); if (typeof fabSpot === "function") setTimeout(fabSpot, 50); }
+function unlock() { document.documentElement.classList.remove("locked"); if (typeof fabSpot === "function") setTimeout(fabSpot, 50); setTimeout(maybeTour, 700); }
 function lock(v) { document.documentElement.classList.add("locked"); gateView(v || "gGuest"); }
 /* guest greeting from link (#hi-ms-li) */
 function nameFromHash() {
