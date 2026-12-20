@@ -217,7 +217,8 @@ nav.top+.tools{margin-inline-start:8px}
 /* sheet */
 .sheet{position:fixed;inset:0;z-index:60;background:#0d0907b3;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
-.panel{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;position:relative}
+.sheet{overscroll-behavior:contain}
+.panel{background:var(--bg);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:22px 22px 0 0;position:relative}
 @media(min-width:700px){.sheet{align-items:center}.panel{border-radius:22px}}
 .panel .pic{aspect-ratio:16/9}
 .x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#120d0acc;color:#fff;font-size:22px;cursor:pointer}
@@ -257,7 +258,10 @@ table.cmp .btn{margin-top:4px}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--soft)}
 .full{grid-column:1/-1}
-input,select,textarea{font:16px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:48px;width:100%}
+input,select,textarea{font:16px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:48px;width:100%;max-width:100%;min-width:0}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;text-align:start}
+input::-webkit-date-and-time-value{text-align:start;margin:0}
+html{overflow-x:clip}
 textarea{min-height:80px;resize:vertical}
 .err{grid-column:1/-1;color:var(--red);font-weight:500;min-height:1.2em;margin:0;font-size:14px}
 .out{background:var(--teak);color:#efe6d8;border-radius:16px;padding:16px;margin-top:6px}
@@ -2721,8 +2725,12 @@ function galHTML() {
   return GALS.map(g => `<h4 class="galh">${esc(t(g.n))}</h4><div class="gal">${g.ph.map((p, i) => `<button type="button" data-gal="${g.id}" data-gi="${i}"><img src="img/villa/t/${p[0]}.jpg" alt="${esc(t(p[1]))}" loading="lazy"><small>${esc(t(p[1]))}</small></button>`).join("")}</div>`).join("");
 }
 function lbShow() { const p = lbList[lbI]; $("lbImg").src = "img/villa/" + p[0] + ".jpg"; $("lbImg").alt = t(p[1]); $("lbCap").textContent = t(p[1]) + "  (" + (lbI + 1) + "/" + lbList.length + ")"; document.querySelectorAll("#lb .lbn").forEach(b => b.hidden = lbList.length < 2); }
-function lbOpen(gid, i) { const g = GALS.find(x => x.id === gid); if (!g) return; lbList = g.ph; lbI = i; lbShow(); $("lb").hidden = false; document.body.style.overflow = "hidden"; $("lb").querySelector(".lbx").focus(); }
-function lbClose() { $("lb").hidden = true; document.body.style.overflow = ""; }
+let scrollLocked = false, lockY = 0;
+function lockScroll() { if (scrollLocked) return; scrollLocked = true; lockY = window.scrollY || 0; Object.assign(document.body.style, { position: "fixed", top: -lockY + "px", left: "0", right: "0", width: "100%", overflow: "hidden" }); }
+function unlockScroll() { if (!scrollLocked) return; scrollLocked = false; Object.assign(document.body.style, { position: "", top: "", left: "", right: "", width: "", overflow: "" }); window.scrollTo({ top: lockY, left: 0, behavior: "instant" }); }
+function syncLock() { const open = !$("lb").hidden || [...document.querySelectorAll(".sheet")].some(x => !x.hidden); if (open) lockScroll(); else unlockScroll(); }
+function lbOpen(gid, i) { const g = GALS.find(x => x.id === gid); if (!g) return; lbList = g.ph; lbI = i; lbShow(); $("lb").hidden = false; lockScroll(); $("lb").querySelector(".lbx").focus({ preventScroll: true }); }
+function lbClose() { $("lb").hidden = true; syncLock(); }
 function rGuide() {
   const open = [...document.querySelectorAll("#acc details[open]")].map(d => d.dataset.id);
   $("acc").innerHTML = GUIDE.map((g, i) => `<details data-id="${g.id}"${open.includes(g.id) || (!open.length && i === 0) ? " open" : ""}><summary>${icon(g.icon)}<span>${esc(t(g.n))}</span></summary><div class="c">${
@@ -2762,8 +2770,8 @@ function rStatic() {
 }
 
 /* ---------- tour sheet ---------- */
-function showSheet(id) { const s = $(id); s.hidden = false; s.querySelector(".x").focus(); document.body.style.overflow = "hidden"; }
-function hideSheets() { document.querySelectorAll(".sheet").forEach(s => s.hidden = true); document.body.style.overflow = ""; openTour = null; }
+function showSheet(id) { const s = $(id); s.hidden = false; lockScroll(); s.querySelector(".x").focus({ preventScroll: true }); }
+function hideSheets() { document.querySelectorAll(".sheet").forEach(s => s.hidden = true); syncLock(); openTour = null; }
 function openTourSheet(id, keep) {
   const x = TOURS.find(y => y.id === id); if (!x) return;
   openTour = x;
@@ -2870,10 +2878,10 @@ function openCmp() {
   $("cmpSub").textContent = t(UI.cmpSub) + (x.noType ? "" : " " + t(UI.privExtra)) + (ASOF ? " " + t(UI.asof).replace("{d}", revDate(ASOF)) : "");
   $("cmpTbl").innerHTML = `<thead><tr><th></th>${list.map(c => `<th scope="col">${esc(coName(c))}</th>`).join("")}</tr></thead>
     <tbody>${rows}<tr><th></th>${list.map(c => `<td><button type="button" class="btn gold small" data-pickco="${esc(c.id)}">${esc(t(UI.choose))}</button></td>`).join("")}</tr></tbody>`;
-  $("cmpSheet").hidden = false;
-  $("cmpSheet").querySelector(".x").focus();
+  $("cmpSheet").hidden = false; lockScroll();
+  $("cmpSheet").querySelector(".x").focus({ preventScroll: true });
 }
-function closeCmp() { $("cmpSheet").hidden = true; const b = $("tsCmp"); if (b && !$("tourSheet").hidden) b.focus(); }
+function closeCmp() { $("cmpSheet").hidden = true; syncLock(); const b = $("tsCmp"); if (b && !$("tourSheet").hidden) b.focus(); }
 function warn() {
   const ty = document.querySelector('input[name="tst"]:checked');
   $("tsWarn").textContent = openTour && openTour.noType ? t(openTour.bookNote || UI.spaWarn) : ty && ty.value === "private" ? t(UI.privWarn) + " " + t(UI.privExtra) : t(UI.joinWarn);
@@ -3141,7 +3149,7 @@ document.addEventListener("click", e => {
   const tc = e.target.closest("[data-tour]"); if (tc) { openTourSheet(tc.dataset.tour); return; }
   const gb = e.target.closest("[data-gal]"); if (gb) { lbOpen(gb.dataset.gal, +gb.dataset.gi); return; }
   const rq = e.target.closest("[data-req]"); if (rq) { e.preventDefault(); openReq(rq.dataset.req, { rest: rq.dataset.rest, car: rq.dataset.car, show: rq.dataset.show }); return; }
-  if (e.target.closest("[data-wcclose]") || e.target.id === "wcSheet") { $("wcSheet").hidden = true; return; }
+  if (e.target.closest("[data-wcclose]") || e.target.id === "wcSheet") { $("wcSheet").hidden = true; syncLock(); return; }
   const wcb = e.target.closest("[data-wc]"); if (wcb) { openWc(false); return; }
   const rc = e.target.closest("[data-rcat]"); if (rc) { rcat = rc.dataset.rcat; rDining(); return; }
   const mc = e.target.closest("[data-mcat]"); if (mc) { mcat = mc.dataset.mcat; rShows(); return; }
@@ -3168,7 +3176,7 @@ document.addEventListener("change", e => {
     if (cb) cb.checked = e.target.checked; cmpBar(); openCmp();
   }
 });
-addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("wcSheet").hidden) $("wcSheet").hidden = true; else if (!$("cmpSheet").hidden) closeCmp(); else hideSheets(); } });
+addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("wcSheet").hidden) { $("wcSheet").hidden = true; syncLock(); } else if (!$("cmpSheet").hidden) closeCmp(); else hideSheets(); } });
 $("tsBook").addEventListener("click", () => {
   const x = openTour, ty = document.querySelector('input[name="tst"]:checked');
   const c = tsCo();
@@ -3235,7 +3243,7 @@ $("sendWa").addEventListener("click", e => {
 }));
 function openWc(withMsg) {
   $("wcTxt").textContent = t(UI.wcTxt) + (withMsg ? " " + t(UI.wcMsgCopied) : ""); $("wcOk").textContent = "";
-  $("wcSheet").hidden = false; $("wcSheet").querySelector(".x").focus();
+  $("wcSheet").hidden = false; lockScroll(); $("wcSheet").querySelector(".x").focus({ preventScroll: true });
 }
 $("wcCopy").addEventListener("click", () => { try { navigator.clipboard.writeText("boat_acp").then(() => $("wcOk").textContent = t(UI.idCopied)); } catch (e) {} });
 $("gWc").addEventListener("click", e => { e.preventDefault(); try { navigator.clipboard.writeText("boat_acp"); } catch (er) {} $("gErr").textContent = t(UI.idCopied) + ": boat_acp"; });
