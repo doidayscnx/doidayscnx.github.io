@@ -75,8 +75,8 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .step input{text-align:center}
 .step button{flex:none;width:44px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 20px/1 var(--sans);cursor:pointer}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 14px}
-.tiers div{background:var(--panel);border-radius:10px;padding:6px 8px;font-size:12px;color:var(--soft);text-align:center}
-.tiers div.on{outline:2px solid var(--gold)}
+.tiers button{background:var(--panel);border:0;border-radius:10px;padding:8px;min-height:52px;font:inherit;font-size:12px;color:var(--soft);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tiers button[aria-pressed="true"]{outline:2px solid var(--gold)}
 .tiers b{display:block;color:var(--ink);font-size:14px}
 .est{background:var(--panel);border-radius:12px;padding:10px 12px;font-size:14px;margin:0}
 .est b{font-size:17px}
@@ -2439,6 +2439,7 @@ const UI = {
   cmpBarTxt: L3("{n} selected", "已选 {n} 家", "เลือกแล้ว {n} ที่"),
   cmpMax: L3("You can compare up to 3 at a time.", "一次最多比较 3 家。", "เปรียบเทียบได้ครั้งละไม่เกิน 3 ที่"),
   tierH: L3("Price per person by group size (private tour)", "按人数计的每人价格（私人团）", "ราคาต่อคนตามจำนวนคน (ทัวร์ส่วนตัว)"),
+  tierTap: L3("Tap your group size, and the booking form will start with that number of guests.", "点选您的人数，预订表会自动填入该人数。", "แตะเลือกจำนวนคน แล้วฟอร์มจองจะใส่จำนวนคนให้ตามนั้น"),
   guests: L3("{n} guests", "{n} 人", "{n} คน"),
   guest1: L3("1 guest", "1 人", "1 คน"),
   childRule: L3("Children: under 2 complimentary, 2–6 years 50%, 7–9 years 80% of the adult price.", "儿童：2岁以下免费，2–6岁半价，7–9岁按成人价80%。", "เด็ก: อายุต่ำกว่า 2 ปีฟรี, 2–6 ปี จ่าย 50%, 7–9 ปี จ่าย 80% ของราคาผู้ใหญ่"),
@@ -3627,7 +3628,7 @@ function showSheet(id) { const s = $(id); s.hidden = false; lockScroll(); s.quer
 function hideSheets() { document.querySelectorAll(".sheet").forEach(s => s.hidden = true); syncLock(); openTour = null; }
 function openTourSheet(id, keep) {
   const x = TOURS.find(y => y.id === id); if (!x) return;
-  openTour = x;
+  openTour = x; if (!keep) tsPax = 2;
   const prev = keep || {};
   $("tsPic").innerHTML = picHTML(x.img, x.icon);
   $("tsTitle").textContent = t(x.n);
@@ -3678,13 +3679,19 @@ function tsOptions(x, c, prev = {}) {
   tsTypes(x, c, prev.t);
 }
 function tierFor(p, n) { const ts = p && p.tiers; if (!ts || !ts.length) return null; const t0 = ts.find(r => n >= r.min && n <= r.max); return t0 ? t0.price : (n > ts[ts.length - 1].max ? null : ts[0].price); }
+let tsPax = 2;
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-tier]"); if (!b) return;
+  tsPax = +b.dataset.tier; $("tsTiers").innerHTML = tiersHTML(tsProg(), tsPax);
+  const pr = document.querySelector('input[name="tst"][value="private"]'); if (pr && !pr.checked) { pr.checked = true; pr.dispatchEvent(new Event("change", { bubbles: true })); }
+});
 function tiersHTML(p, n) {
   if (!p || !p.tiers || !p.tiers.length) return "";
-  return `<strong style="font-size:14px">${esc(t(UI.tierH))}</strong><div class="tiers">${p.tiers.map(r => `<div class="${n >= r.min && n <= r.max ? "on" : ""}">${esc(r.min === r.max ? (r.min === 1 ? t(UI.guest1) : t(UI.guests).replace("{n}", r.min)) : t(UI.guests).replace("{n}", r.min + "–" + r.max))}<b>${num(r.price)}</b></div>`).join("")}</div><p class="note" style="margin:-6px 0 12px">${esc(t(UI.childRule))}</p>`;
+  return `<strong style="font-size:14px">${esc(t(UI.tierH))}</strong><div class="tiers">${p.tiers.map(r => `<button type="button" data-tier="${r.min}" aria-pressed="${n >= r.min && n <= r.max}">${esc(r.min === r.max ? (r.min === 1 ? t(UI.guest1) : t(UI.guests).replace("{n}", r.min)) : t(UI.guests).replace("{n}", r.min + "–" + r.max))}<b>${num(r.price)}</b></button>`).join("")}</div><p class="note" style="margin:-6px 0 12px">${esc(t(UI.tierTap))} ${esc(t(UI.childRule))}</p>`;
 }
 function tsTypes(x, c, keepT) {
   const p = tsProg(), sel = $("tsProgSel");
-  $("tsTiers").innerHTML = tiersHTML(p, 2);
+  $("tsTiers").innerHTML = tiersHTML(p, tsPax);
   if (sel && $("tsProgNote")) $("tsProgNote").innerHTML = (p && p.note ? esc(t(p.note)) : "") + (p && p.pick ? `<span class="pk"><b>${esc(t(UI.pickup))}</b><br>${pickHTML(p)}</span>` : "");
   const show = !x.noType;
   $("tsTypeH").hidden = !show; $("tsTypes").hidden = !show;
@@ -3810,6 +3817,7 @@ function openReq(k, pre = {}) {
   if (pre.gsvc) $("rq-gsvc").value = pre.gsvc;
   if (pre.shop) $("rq-shop").value = pre.shop;
   if (pre.car) $("rq-car").value = pre.car;
+  if (pre.a) { $("rq-adults").value = pre.a; $("rq-kids").value = 0; }
   if (k === "airport" || k === "shop") { $("rq-pickup").value = $("rq-pickup").value || "Tumi Pool Villa"; }
   $("rqErr").textContent = ""; $("rqOk").textContent = "";
   refresh();
@@ -4084,7 +4092,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("wcSheet").h
 $("tsBook").addEventListener("click", () => {
   const x = openTour, ty = document.querySelector('input[name="tst"]:checked');
   const c = tsCo();
-  openReq("tour", { tour: x.id, co: c && c.id, prog: tsProgId(), type: ty && ty.value });
+  const tp = tsProg(); openReq("tour", { tour: x.id, co: c && c.id, prog: tsProgId(), type: ty && ty.value, a: tp && tp.tiers ? tsPax : 0 });
 });
 $("rq-tour").addEventListener("change", () => fillCos());
 $("rq-co").addEventListener("change", () => fillProgs());
