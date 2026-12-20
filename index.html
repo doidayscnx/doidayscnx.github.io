@@ -2813,7 +2813,7 @@ const SHOE = {
   m: [[6, 5.5, 38.5, 24], [6.5, 6, 39, 24.5], [7, 6, 40, 25], [7.5, 6.5, 40.5, 25.5], [8, 7, 41, 26], [8.5, 7.5, 42, 26.5], [9, 8, 42.5, 27], [9.5, 8.5, 43, 27.5], [10, 9, 44, 28], [10.5, 9.5, 44.5, 28.5], [11, 10, 45, 29], [11.5, 10.5, 45.5, 29.5], [12, 11, 46, 30], [13, 12, 47.5, 31]],
   f: [[5, 2.5, 35.5, 22], [5.5, 3, 36, 22.5], [6, 3.5, 36.5, 23], [6.5, 4, 37.5, 23.5], [7, 4.5, 38, 24], [7.5, 5, 38.5, 24.5], [8, 5.5, 39, 25], [8.5, 6, 40, 25.5], [9, 6.5, 40.5, 26], [9.5, 7, 41, 26.5], [10, 7.5, 42, 27], [10.5, 8, 42.5, 27.5], [11, 8.5, 43, 28]]
 };
-let fitG = "m", shoeG = "m", fxDir = "to";
+let fitG = "m", shoeG = "m", fxDir = "to", fxFail = false;
 function pickFit(rows, h, c) {
   const near = (v, i) => rows.reduce((b, r) => Math.abs(v - (r[i] + r[i + 1]) / 2) < Math.abs(v - (b[i] + b[i + 1]) / 2) ? r : b);
   const byH = near(h, 1); if (!c) return byH[0];
@@ -2841,7 +2841,7 @@ function rTools() {
     <div class="trow"><label>${esc(fxDir === "to" ? t(TL.amt) : t(TL.amt) + " (THB)")}<input id="fxAmt" type="number" inputmode="decimal" min="0" step="any" value="${esc(amt)}"></label>
     <label>${esc(t(TL.cur))}<select id="fxCur">${FXCUR.map(([c, n]) => `<option value="${c}"${c === cur ? " selected" : ""}>${c} · ${esc(t(n))}</option>`).join("")}</select></label></div>
     <div id="fxOut" class="tout"></div>
-    <p class="note">${esc(t(FX.live ? TL.asof : TL.old).replace("{d}", FX.date))} ${esc(t(TL.fxNote))}</p>`;
+    <p class="note">${esc(t(fxFail ? TL.old : TL.asof).replace("{d}", FX.date))} ${esc(t(TL.fxNote))}</p>`;
   const tbl = rows => `<div class="tblwrap"><table class="cmp sz"><thead><tr><th>${esc(t(TL.tblSize))}</th><th>${esc(t(TL.tblH))}</th><th>${esc(t(TL.tblC))}</th></tr></thead><tbody>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}–${r[2]}</td><td>${r[3]}–${r[4]}</td></tr>`).join("")}</tbody></table></div>`;
   const hv = $("fitH") ? $("fitH").value : "", cv = $("fitC") ? $("fitC").value : "";
   $("fitBox").innerHTML = `<h3>${icon("i-users")}${esc(t(TL.fitH))}</h3>
@@ -2868,14 +2868,16 @@ document.addEventListener("click", e => {
 function loadFx() {
   try { const c = JSON.parse(localStorage.getItem("doidays-fx") || "null"); if (c && c.r && c.date >= FX.date) { FX = c; } } catch (e) {}
   if (typeof fetch !== "function") return;
+  const fail = () => { fxFail = true; rTools(); };
   fetch("https://api.frankfurter.dev/v1/latest?from=THB").then(r => r.ok ? r.json() : null).then(j => {
-    if (!j || !j.rates || !j.date) return;
+    if (!j || !j.rates || !j.date) return fail();
     const r = {}; FXCUR.forEach(([c]) => { if (j.rates[c]) r[c] = j.rates[c]; });
     FX = { date: j.date, live: true, r: Object.assign({}, FX.r, r) };
     try { localStorage.setItem("doidays-fx", JSON.stringify(Object.assign({}, FX, { live: false }))); } catch (e) {}
-    rTools();
-  }).catch(() => {});
+    fxFail = false; rTools();
+  }).catch(fail);
 }
+loadFx();
 function rTips() {
   $("tipsGrid").innerHTML = TIPS.map(g => `<div class="tip${g.wide ? " wide" : ""}"><h3>${icon(g.icon)}${esc(t(g.n))}</h3>${
     g.phrases ? `<div class="phr">${PHRASES.map(p => `<div><b>${esc(p[1])}</b><span class="th">${esc(p[0])}</span><small>${esc(t(p[2]))}</small></div>`).join("")}</div><p class="note" style="margin-top:12px">${esc(t(g.note))}</p>` : ""}${
