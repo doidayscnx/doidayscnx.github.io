@@ -3272,16 +3272,18 @@ function wtShow() {
   $("wtH").textContent = t(st[1]); $("wtP").textContent = t(st[2]);
   $("wtSkip").textContent = t(WTB.skip); $("wtBack").textContent = t(WTB.back); $("wtBack").hidden = wtI === 0;
   $("wtNext").textContent = t(wtI === WT.length - 1 ? WTB.done : WTB.next);
-  const place = () => {
+  const place = wtPlace = () => {
     if (!el) { spot.className = "none"; spot.removeAttribute("style"); box.style.top = "30%"; box.style.bottom = ""; return; }
     const r = el.getBoundingClientRect(), pad = 6;
     spot.className = ""; Object.assign(spot.style, { left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + pad * 2 + "px", height: r.height + pad * 2 + "px" });
     if (r.top + r.height / 2 > innerHeight / 2) { box.style.top = Math.max(12, r.top - box.offsetHeight - 18) + "px"; box.style.bottom = ""; }
     else { box.style.top = Math.min(innerHeight - box.offsetHeight - 12, r.bottom + 18) + "px"; box.style.bottom = ""; }
   };
-  if (el && getComputedStyle(el).position !== "fixed" && !el.closest("header")) { el.scrollIntoView({ block: "center" }); }
-  place(); setTimeout(place, 120);
+  if (el && getComputedStyle(el).position !== "fixed" && !el.closest("header")) { el.scrollIntoView({ block: "center", behavior: "instant" }); }
+  place(); [120, 350, 700, 1100].forEach(ms => setTimeout(place, ms));
 }
+let wtPlace = () => {};
+addEventListener("scroll", () => { if (!$("wt").hidden) wtPlace(); }, { passive: true });
 function wtOpen() { hideSheets(); wtI = 0; $("wt").hidden = false; wtShow(); $("wtNext").focus({ preventScroll: true }); }
 function wtClose() { $("wt").hidden = true; try { localStorage.setItem("doidays-wt", "1"); } catch (e) {} }
 function maybeTour() { let seen = false; try { seen = !!localStorage.getItem("doidays-wt"); } catch (e) {} if (!seen && document.documentElement.classList.contains("locked") === false) wtOpen(); }
