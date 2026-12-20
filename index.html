@@ -423,7 +423,7 @@ table.cmp.sz{min-width:0}table.cmp.sz td,table.cmp.sz th{padding:7px 8px}
 .gi .q output{min-width:22px;text-align:center;font-weight:600}
 .gi.on>span:first-child{color:var(--gold);font-weight:600}
 .pgw{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--teak)}
-.pg{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pg{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .pg::-webkit-scrollbar{display:none}
 .pg img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
 .pgw .gn{position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:10px;background:#120d0ab3;color:#fff;font-size:11px;pointer-events:none}
@@ -431,6 +431,7 @@ table.cmp.sz{min-width:0}table.cmp.sz td,table.cmp.sz th{padding:7px 8px}
 .pgw .gv{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:#120d0a99;color:#fff;display:grid;place-items:center;cursor:pointer;font-size:20px;line-height:1;z-index:2}
 .pgw .gv.l{left:8px}.pgw .gv.r{right:8px}
 .pgw .gv[hidden]{display:none!important}
+.ev .pgw{aspect-ratio:16/9;border-radius:10px;margin-bottom:10px}
 .gnote{font-size:13px;color:var(--soft);margin:6px 0 0}
 .rqph{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--soft)}
 .rqph .phbtn{align-self:flex-start}
@@ -3588,15 +3589,17 @@ function rThai() {
   $("thaiPol").innerHTML = pol;
   $("mueang").innerHTML = `<h3 style="font-size:20px">${esc(t(MUEANG.h))}</h3><p style="color:var(--soft);font-size:15px">${esc(t(MUEANG.p))}</p><div class="thai">${MUEANG.ph.map(phCard).join("")}</div>`;
 }
+const EPIC = {"charming-chiang-mai-flower-festival":[["https://static.thairath.co.th/media/Dtbezn3nNUxytg04ay0HnDdIwLBfbVx12fDKYCJrvhM5pT.jpg","https://static.thairath.co.th/media/Dtbezn3nNUxytg04ay0HnDdIwLBfbVx19rERNsmFnNGRWh.jpg"],"Thairath"],"new-year-countdown-2027":[["https://mychiangmaitour.com/wp-content/uploads/2019/05/chiang-mai-New-Year-Countdown-2025-002.jpg","https://mychiangmaitour.com/wp-content/uploads/2019/05/chiang-mai-New-Year-Countdown-2025-011.jpg"],"My Chiang Mai Tour"],"bo-sang-umbrella-festival":[["https://backoffice.lepetitjournal.com/sites/default/files/2026-01/IMG_2319.jpeg","https://backoffice.lepetitjournal.com/sites/default/files/inline-images/IMG_2317.jpeg","https://backoffice.lepetitjournal.com/sites/default/files/inline-images/IMG_2318.jpeg"],"Le Petit Journal"],"chiang-mai-flower-festival":[["https://cdn1.citylife.group/wp-content/uploads/2026/02/IMG_6478.jpeg","https://cdn1.citylife.group/wp-content/uploads/2026/02/IMG_6482-900x900.jpeg","https://cdn1.citylife.group/wp-content/uploads/2026/02/IMG_6483-636x900.jpeg"],"Chiang Mai CityLife"],"chiang-mai-international-jazz-day":[["https://media.timeout.com/images/106395369/750/422/image.jpg"],"Time Out"],"inthakhin-festival":[["https://cdn1.citylife.group/wp-content/uploads/2026/05/IMG_1198.jpeg","https://cdn1.citylife.group/wp-content/uploads/2026/05/IMG_1200-1350x900.jpeg","https://cdn1.citylife.group/wp-content/uploads/2026/05/IMG_1192-600x900.jpeg"],"Chiang Mai CityLife"],"doi-suthep-walk":[["https://cdn1.citylife.group/wp-content/uploads/2026/06/IMG_2121.jpeg","https://cdn1.citylife.group/wp-content/uploads/2026/06/IMG_2114-1350x900.jpeg","https://cdn1.citylife.group/wp-content/uploads/2026/06/IMG_2115-1350x900.jpeg"],"Chiang Mai CityLife"],"chiang-mai-design-week-2027":[["https://media.timeout.com/images/106469433/750/422/image.jpg"],"Time Out"],"chiang-mai-street-jazz-2027":[["https://thailand.go.th/uploads/posts/the_post_1758685605.webp"],"Amazing Thailand"],"sunday-walking-street":[["https://thailand.go.th/uploads/posts/the_post_1767843243.webp"],"Amazing Thailand"],"wualai-saturday-walking-street":[["https://media.timeout.com/images/106276123/750/422/image.jpg"],"Time Out"],"jing-jai-market":[["https://images.chiangmaicitylife.com/clg/wp-content/uploads/2021/03/IMG_6627.jpg","https://images.chiangmaicitylife.com/clg/wp-content/uploads/2021/03/IMG_6629.jpg","https://images.chiangmaicitylife.com/clg/wp-content/uploads/2021/03/IMG_6643.jpg"],"Chiang Mai CityLife"]};
 function rEvents() {
   const ev = window.DOI_EVENTS || [], now = new Date().toISOString().slice(0, 10);
   const live = ev.filter(e => e.status === "recurring" || !e.end || e.end >= now);
   const months = [...new Set(live.filter(e => e.status !== "recurring").map(e => e.month))].sort();
   const mName = m => new Date(m + "-01T00:00:00Z").toLocaleDateString(LOC[lang], { month: "long", year: "numeric", timeZone: "UTC" });
-  const card = e => `<div class="ev"><b>${esc(t(e.name))}${e.status === "expected" ? `<span class="tag">${esc(t(UI.expected))}</span>` : e.status === "recurring" ? `<span class="tag">${esc(t(UI.weekly))}</span>` : ""}</b><div class="d">${esc(t(e.date_text))}</div><div style="font-size:13px">${esc(t(e.where))}</div><p>${esc(t(e.what))}</p>${e.source ? `<a href="${esc(e.source)}" target="_blank" rel="noopener">${esc(t(UI.source))}</a>` : ""}</div>`;
+  const card = e => `<div class="ev">${EPIC[e.id] ? pgHTML(EPIC[e.id][0], t(PHOTO_BY) + EPIC[e.id][1]) : ""}<b>${esc(t(e.name))}${e.status === "expected" ? `<span class="tag">${esc(t(UI.expected))}</span>` : e.status === "recurring" ? `<span class="tag">${esc(t(UI.weekly))}</span>` : ""}</b><div class="d">${esc(t(e.date_text))}</div><div style="font-size:13px">${esc(t(e.where))}</div><p>${esc(t(e.what))}</p>${e.source ? `<a href="${esc(e.source)}" target="_blank" rel="noopener">${esc(t(UI.source))}</a>` : ""}</div>`;
   const rec = live.filter(e => e.status === "recurring");
   $("evList").innerHTML = months.map(m => `<div><h3>${esc(mName(m))}</h3><div class="evs">${live.filter(e => e.month === m && e.status !== "recurring").map(card).join("")}</div></div>`).join("")
     + (rec.length ? `<div><h3>${esc(t(UI.weekly))[0].toUpperCase() + esc(t(UI.weekly)).slice(1)}</h3><div class="evs">${rec.map(card).join("")}</div></div>` : "");
+  document.querySelectorAll("#evList .pgw").forEach(pgSync);
 }
 function rStatic() {
   document.querySelectorAll("[data-i]").forEach(el => { const o = S[el.dataset.i]; if (o) el.textContent = t(o); });
