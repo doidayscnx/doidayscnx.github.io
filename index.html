@@ -2564,6 +2564,16 @@ const SHOWK = {
   school: { w: L3("I'd like to book a Muay Thai class.", "我想预订泰拳课程。", "ขอจองคลาสมวยไทยครับ/ค่ะ"), lbl: L3("Gym", "拳馆", "ยิม"), title: L3("Muay Thai class booking request", "泰拳课程预订请求", "ส่งคำขอจองคลาสมวยไทย"), grp: L3("Muay Thai classes", "泰拳课程", "คลาสมวยไทย") },
   other: { w: L3("I'd like to make a booking.", "我想预订。", "ขอจองครับ/ค่ะ") }
 };
+const SHOWSL = (() => {
+  const sh = h => L3("Show " + h, h + " 场", "รอบ " + h), fight = L3("Fights from 21:00", "21:00 开赛", "เริ่มชก 21:00 น."), conf = L3("Boat confirms the class time", "课程时间由 Boat 确认", "โบ๊ทยืนยันเวลาเรียนให้");
+  return {
+    starganza: [sh("18:30"), sh("20:00")], miracle: [sh("20:00")], siamdragon: [sh("20:00")],
+    cmcabaret: [L3("Show at about 21:30 (doors from 19:00)", "约 21:30 开演（19:00 开门）", "รอบประมาณ 21:30 น. (เปิดประตู 19:00 น.)")],
+    cmstadium: [fight], kalare: [fight], loikroh: [fight],
+    thaphae: [L3("Group class 09:00", "团体课 09:00", "คลาสกลุ่ม 09:00 น."), L3("Group class 14:00", "团体课 14:00", "คลาสกลุ่ม 14:00 น."), L3("Group class 17:00", "团体课 17:00", "คลาสกลุ่ม 17:00 น."), L3("Private lesson (Boat confirms the time)", "私人课（时间由 Boat 确认）", "คลาสส่วนตัว (โบ๊ทยืนยันเวลาให้)")],
+    dang: [conf], cmmt: [conf]
+  };
+})();
 const showGroup = () => { const v = $("rq-show") && $("rq-show").value, r = VENUES.find(x => x.id === v); return r ? r.g : "other"; };
 const ASKP = L3("Price confirmed by Boat", "价格由 Boat 确认", "โบ๊ทจะแจ้งราคาให้ทราบ");
 const VENUES = [
@@ -3218,6 +3228,12 @@ function setSlots() {
   const v0 = $("rq-kind").value, x = rqTour(), c = rqCo(), p = progsOf(x, c).find(q => q.id === $("rq-prog").value) || progsOf(x, c)[0];
   const sl = $("rq-slot"), ti = $("rq-time"), nt = $("rqTimeNote");
   sl.hidden = true; ti.hidden = false; ti.min = ""; nt.textContent = "";
+  if (v0 === "show") {
+    const id = $("rq-show").value, r = VENUES.find(x => x.id === id), sl0 = SHOWSL[id];
+    if (sl0) { const keep = sl.value; sl.innerHTML = sl0.map(o => `<option value="${esc(t(o))}">${esc(t(o))}</option>`).join(""); if (keep && [...sl.options].some(o => o.value === keep)) sl.value = keep; sl.hidden = false; ti.hidden = true; }
+    if (r && r.hrs) nt.textContent = t(r.hrs);
+    return;
+  }
   if (v0 !== "tour") return;
   const pick = p && p.pick, wins = pickWins(pick), wl = p ? pickLines(p) : [];
   const priv = !x.noType && $("rq-type").value === "private";
