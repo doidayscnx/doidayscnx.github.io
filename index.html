@@ -2675,10 +2675,10 @@ const GROOM = {
   lead: L3("A professional barber and a professional tattoo artist can come to you at the villa, so there is no need to go into town. Please book at least one day in advance.",
     "专业理发师和专业纹身师可上门到别墅为您服务，无需进城。请至少提前一天预订。",
     "ช่างตัดผมและช่างสักมืออาชีพเดินทางมาให้บริการถึงวิลล่า ไม่ต้องเข้าเมือง กรุณาจองล่วงหน้าอย่างน้อย 1 วัน"),
-  note: L3("Photos show the barber's and the tattoo artist's own work. Boat will confirm the time and the price before the appointment.",
-    "照片为理发师和纹身师本人的作品。Boat 会在预约前与您确认时间和价格。",
-    "รูปเป็นผลงานจริงของช่างตัดผมและช่างสัก โบ๊ทจะยืนยันเวลาและราคากับคุณก่อนนัดหมาย"),
-  cut: { n: L3("Men's haircut at the villa", "上门男士理发", "ตัดผมชายถึงวิลล่า"),
+  note: L3("Photos show the barber's and the tattoo artist's own work. Boat will confirm the time before the appointment, and the tattoo price once he has seen the design.",
+    "照片为理发师和纹身师本人的作品。Boat 会在预约前确认时间，看过图案后告知纹身价格。",
+    "รูปเป็นผลงานจริงของช่างตัดผมและช่างสัก โบ๊ทจะยืนยันเวลาก่อนนัดหมาย และแจ้งราคาสักหลังดูลาย"),
+  cut: { n: L3("Haircut at the villa (men and children)", "上门理发（男士及儿童）", "ตัดผมถึงวิลล่า (ผู้ชายและเด็ก)"),
     d: L3("A professional barber brings all the tools to the villa. You can describe the style you would like or send a photo, and the barber will cut it for you.",
       "专业理发师携带全套工具上门。您可以描述想要的发型或发送照片，理发师会为您打理。",
       "ช่างตัดผมมืออาชีพนำอุปกรณ์มาครบถึงวิลล่า บอกทรงที่ต้องการหรือส่งรูปตัวอย่างมาได้เลย"),
@@ -2691,23 +2691,25 @@ const GROOM = {
   rows: { when: L3("Booking", "预订", "การจอง"), whenV: L3("At least 1 day in advance", "至少提前 1 天", "ล่วงหน้าอย่างน้อย 1 วัน"),
     price: L3("Price", "价格", "ราคา"), cutAsk: L3("Confirmed by Boat when you book", "预订时由 Boat 确认", "โบ๊ทแจ้งราคาตอนจอง"),
     tatP: L3("Quoted by Boat after he sees the design, size and placement", "Boat 看过图案、尺寸和部位后报价", "โบ๊ทแจ้งราคาหลังดูลาย ขนาด และตำแหน่ง"),
+    perP: L3("Prices are per person and include the barber's travel to the villa.", "价格按每人计算，已含理发师到别墅的路费。", "ราคาต่อคน รวมค่าเดินทางของช่างมาที่วิลล่าแล้ว"),
     where: L3("Where", "地点", "สถานที่"), whereV: L3("At the villa", "别墅内", "ที่วิลล่า") },
   care: L3("A new tattoo should be kept out of the pool and away from strong sun while it heals, usually about two weeks. The artist will explain the aftercare.",
     "新纹身在愈合期间（通常约两周）应避免泡泳池和强烈日晒。纹身师会说明护理方法。",
     "รอยสักใหม่ควรเลี่ยงการลงสระและแดดจัดระหว่างแผลหาย ปกติประมาณ 2 สัปดาห์ ช่างจะอธิบายวิธีดูแลให้"),
   opts: [ // [id, label, price THB or null]
-    ["cut", L3("Men's haircut", "男士理发", "ตัดผมชาย"), null],
-    ["fade", L3("Haircut with fade", "理发 + 渐变推剪", "ตัดผม + เฟด"), null],
-    ["kid", L3("Children's haircut", "儿童理发", "ตัดผมเด็ก"), null],
-    ["shave", L3("Shave or beard trim", "剃须或修胡子", "โกนหนวด / แต่งหนวดเครา"), null],
-    ["cutshave", L3("Haircut and shave", "理发 + 剃须", "ตัดผม + โกนหนวด"), null]
+    ["cut", L3("Adult haircut", "成人理发", "ตัดผมผู้ใหญ่"), 500],
+    ["fade", L3("Adult haircut with fade (+150)", "成人理发 + 渐变推剪（+150）", "ตัดผมผู้ใหญ่ + เฟด (+150)"), 650],
+    ["kid", L3("Children's haircut (under 12)", "儿童理发（12岁以下）", "ตัดผมเด็ก (อายุต่ำกว่า 12 ปี)"), 400],
+    ["kidfade", L3("Children's haircut with fade (+150)", "儿童理发 + 渐变推剪（+150）", "ตัดผมเด็ก + เฟด (+150)"), 550],
+    ["shave", L3("Shave or beard trim", "剃须或修胡子", "โกนหนวด / แต่งหนวดเครา"), 300],
+    ["cutshave", L3("Haircut and shave", "理发 + 剃须", "ตัดผม + โกนหนวด"), 750]
   ],
   grpCut: L3("Haircut", "理发", "ตัดผม"), grpTat: L3("Tattoo", "纹身", "สัก"), tatOpt: L3("Tattoo", "纹身", "สัก"),
   places: [L3("Forearm", "前臂", "แขนท่อนล่าง"), L3("Upper arm or shoulder", "上臂或肩膀", "ต้นแขนหรือไหล่"), L3("Wrist or hand", "手腕或手", "ข้อมือหรือมือ"), L3("Chest", "胸部", "หน้าอก"), L3("Back", "背部", "หลัง"), L3("Ribs or side", "肋部或侧腰", "ซี่โครงหรือสีข้าง"), L3("Thigh", "大腿", "ต้นขา"), L3("Calf or ankle", "小腿或脚踝", "น่องหรือข้อเท้า"), L3("Neck or behind the ear", "颈部或耳后", "คอหรือหลังหู"), L3("Somewhere else (please write in the design notes)", "其他部位（请写在图案说明中）", "ตำแหน่งอื่น (เขียนในช่องรายละเอียดลาย)")],
   l: { svc: L3("Service", "服务", "บริการ"), pax: L3("Number of people", "人数", "จำนวนคน"), style: L3("Style you have in mind (optional)", "想要的发型（选填）", "ทรงผมที่อยากได้ (ไม่บังคับ)"),
     place: L3("Placement", "纹身部位", "ตำแหน่งที่สัก"), size: L3("Approximate size", "大约尺寸", "ขนาดโดยประมาณ"), sizePh: L3("e.g. 5 × 8 cm, or palm size", "例如 5 × 8 厘米，或手掌大小", "เช่น 5 × 8 ซม. หรือประมาณฝ่ามือ"),
     design: L3("Describe the design", "图案说明", "รายละเอียดลาย"), designPh: L3("Style, words, colour or black and grey", "风格、文字、彩色或黑灰", "สไตล์ ตัวอักษร สี หรือขาวดำ"),
-    cutNote: L3("Please book at least one day in advance. Boat will confirm the time and the price.", "请至少提前一天预订。Boat 会确认时间和价格。", "กรุณาจองล่วงหน้าอย่างน้อย 1 วัน โบ๊ทจะยืนยันเวลาและราคาให้"),
+    cutNote: L3("Please book at least one day in advance. Prices are per person; if people would like different services, please note them below. Boat will confirm the time.", "请至少提前一天预订。价格按每人计算；如每人项目不同，请在下方备注。Boat 会确认时间。", "กรุณาจองล่วงหน้าอย่างน้อย 1 วัน ราคาต่อคน ถ้าแต่ละคนเลือกบริการต่างกัน เขียนไว้ในหมายเหตุได้เลย โบ๊ทจะยืนยันเวลาให้"),
     tatNote: L3("Please book at least one day in advance. Boat will send the price after he sees the design, size and placement.", "请至少提前一天预订。Boat 看过图案、尺寸和部位后会告知价格。", "กรุณาจองล่วงหน้าอย่างน้อย 1 วัน โบ๊ทจะแจ้งราคาหลังดูลาย ขนาด และตำแหน่ง"),
     phCut: L3("You can add a photo of the haircut you would like.", "可以添加一张想要发型的照片。", "ใส่รูปทรงผมที่อยากได้ได้เลย"),
     phTat: L3("You can add a picture of the design you would like.", "可以添加一张想要图案的图片。", "ใส่รูปลายที่อยากได้ได้เลย"),
@@ -2742,10 +2744,11 @@ function isTat() { return $("rq-gsvc").value === "tattoo"; }
 function rGroom() {
   $("tGroom").textContent = t(GROOM.tile); $("groomH").textContent = t(GROOM.h); $("groomLead").textContent = t(GROOM.lead); $("groomNote").textContent = t(GROOM.note);
   const R = GROOM.rows, lo = minOf(GROOM.opts.map(o => o[2]));
-  const card = (x, k, price, extra) => `<div class="card rc">${pgHTML(x.pics.map(p => "img/" + p + ".jpg"), "")}<div class="body"><h3>${esc(t(x.n))}</h3><p>${esc(t(x.d))}</p>
-    <ul class="ph"><li><span>${esc(t(R.where))}</span><span>${esc(t(R.whereV))}</span></li><li><span>${esc(t(R.when))}</span><span>${esc(t(R.whenV))}</span></li><li><span>${esc(t(R.price))}</span><span>${esc(price)}</span></li></ul>
+  const card = (x, k, price, extra, list) => `<div class="card rc">${pgHTML(x.pics.map(p => "img/" + p + ".jpg"), "")}<div class="body"><h3>${esc(t(x.n))}</h3><p>${esc(t(x.d))}</p>
+    <ul class="ph"><li><span>${esc(t(R.where))}</span><span>${esc(t(R.whereV))}</span></li><li><span>${esc(t(R.when))}</span><span>${esc(t(R.whenV))}</span></li>${price ? `<li><span>${esc(t(R.price))}</span><span>${esc(price)}</span></li>` : ""}</ul>${list || ""}
     ${extra ? `<p class="gnote">${esc(t(extra))}</p>` : ""}<div class="price acts"><button type="button" class="more" data-req="groom" data-gsvc="${k}">${esc(t(x.btn))} ${icon("i-arrow")}</button></div></div></div>`;
-  $("groomGrid").innerHTML = card(GROOM.cut, "cut", lo != null ? t(UI.from).replace("{p}", num(lo)) : t(R.cutAsk)) + card(GROOM.tat, "tattoo", t(R.tatP), GROOM.care);
+  const plist = `<ul class="ph">${GROOM.opts.map(o => `<li><span>${esc(t(o[1]))}</span><span>${o[2] ? num(o[2]) + " THB" : esc(t(R.cutAsk))}</span></li>`).join("")}</ul><p class="gnote">${esc(t(R.perP))}</p>`;
+  $("groomGrid").innerHTML = card(GROOM.cut, "cut", null, null, plist) + card(GROOM.tat, "tattoo", t(R.tatP), GROOM.care);
   document.querySelectorAll("#groomGrid .pgw").forEach(pgSync);
 }
 function rGroomForm() {
@@ -3795,7 +3798,9 @@ function message() {
       L.push(t(G.size) + sep + ($("rq-tsize").value.trim() || x));
       L.push(t(G.design) + sep + ($("rq-tdesign").value.trim() || x));
     } else {
-      L.push(t(G.pax) + sep + Math.max(1, +$("rq-gpax").value || 1));
+      const np = Math.max(1, +$("rq-gpax").value || 1), go = GROOM.opts.find(o => o[0] === $("rq-gsvc").value);
+      L.push(t(G.pax) + sep + np);
+      if (go && go[2]) add("est", num(go[2] * np) + " THB");
       const st = $("rq-gstyle").value.trim(); if (st) L.push(t(G.style).replace(/ ?[（(].*[)）]/, "") + sep + st);
     }
     L.push(t(GROOM.rows.where) + sep + t(GROOM.rows.whereV));
