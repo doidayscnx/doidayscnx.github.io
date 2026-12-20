@@ -225,7 +225,7 @@ nav.top+.tools{margin-inline-start:8px}
 .opts{display:grid;gap:8px;margin:10px 0 16px}
 .opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;cursor:pointer;background:var(--card)}
 .opt input{width:20px;height:20px;accent-color:var(--gold);margin:0}
-.opt small{display:block;color:var(--soft)}
+.opt small{display:block;color:var(--soft)}.opt small.pk,#tsProgNote .pk{display:block;margin-top:4px;color:var(--ink);line-height:1.55}
 .opt:has(input:checked){border-color:var(--gold)}
 .warn{background:var(--panel);border-inline-start:3px solid var(--gold);padding:12px 14px;border-radius:8px;font-size:14px;color:var(--soft);margin:0 0 16px}
 .list{margin:0 0 14px;padding-inline-start:18px;color:var(--soft)}
@@ -2427,15 +2427,34 @@ let lang = "en", cat = "", openTour = null;
 const t = o => (o && (o[lang] || o.en)) || "";
 const icon = id => `<svg class="i"><use href="#${id}"/></svg>`;
 const pickText = w => w || t(ASK);
+/* pickup times: one session per line, "Morning session : 07:30 - 07:45" */
+const SESS = { m: L3("Morning session", "上午场", "รอบเช้า"), a: L3("Afternoon session", "下午场", "รอบบ่าย"), e: L3("Evening session", "傍晚场", "รอบเย็น"), f: L3("Full day", "全天", "เต็มวัน"), r: L3("Round {r}", "{r} 场", "รอบ {r}") };
+const pickWins = pick => pick ? String(pick).split(/\s+or\s+|\s*,\s*/).map(w => w.trim()).filter(Boolean) : [];
+const fmtWin = w => w.replace(/\s*[–—-]\s*/g, " - ");
+function sessOf(p, w, multi) {
+  const rd = w.match(/^([A-Z])\s+(\d.*)$/);
+  if (rd) return { lbl: t(SESS.r).replace("{r}", rd[1]), time: rd[2] };
+  const h = parseInt(w, 10), key = ((p.id || "") + " " + ((p.n && p.n.en) || "")).toLowerCase();
+  let k = h < 12 ? "m" : h < 15 ? "a" : "e";
+  if (!multi) {
+    if (h >= 14 && /evening|dinner|night|sunset/.test(key)) k = "e";
+    else if (h >= 11 && /afternoon|(^|[-_ ])pm($|[-_ ])/.test(key)) k = "a";
+    else if (h < 12 && /morning|(^|[-_ ])am($|[-_ ])/.test(key)) k = "m";
+    else if (/full[ -]?day|(^|[-_ ])full($|[-_ ,])/.test(key)) k = "f";
+  }
+  return { lbl: t(SESS[k]), time: w };
+}
+const pickLines = p => { const ws = pickWins(p && p.pick); return ws.map(w => { const o = sessOf(p, w, ws.length > 1); return o.lbl + " : " + fmtWin(o.time); }); };
+const pickHTML = p => pickLines(p).map(esc).join("<br>");
 const num = n => Number(n).toLocaleString("en-US");
 const priceTxt = n => n == null ? t(UI.askPrice) : t(UI.perPerson).replace("{p}", num(n));
 const feeTxt = c => c && c.fee != null ? (+c.fee === 0 ? t(UI.noFee) : "+" + c.fee + "%") : t(UI.feeDefault);
 const listTxt = a => a && a.length ? a.map(t).join(", ") : t(UI.tbc);
-const pickOf = (x, c) => { const ps = progsOf(x, c).filter(p => p.pick); return ps.length ? [...new Set(ps.map(p => p.pick))].slice(0, 4).join(" · ") : t(UI.tbc); };
+const pickOf = (x, c) => { const ps = progsOf(x, c).filter(p => p.pick); if (!ps.length) return esc(t(UI.tbc)); const ls = [...new Set(ps.flatMap(pickLines))].sort((a, b) => (a.split(" : ").pop()).localeCompare(b.split(" : ").pop())); return ls.slice(0, 8).map(esc).join("<br>") + (ls.length > 8 ? "<br>…" : ""); };
 const yn = v => v === true ? `<span class="yes">✓ ${esc(t(UI.yes))}</span>` : v === false ? `<span class="no">✗ ${esc(t(UI.no))}</span>` : `<span class="tbc">${esc(t(UI.tbc))}</span>`;
 const coName = c => typeof c.n === "string" ? c.n : t(c.n);
 const progPrice = (c, p, priv) => priceTxt(priv ? p.priv : p.join);
-const progLine = (x, c, p) => [p.dur && t(p.dur), (p.join != null || p.priv != null) ? (p.join != null ? priceTxt(p.join) : priceTxt(p.priv) + " (" + t(TYPES.private.n) + ")") : t(UI.askPrice), p.kid != null ? t(UI.child) + " " + num(p.kid) + " THB" : "", p.pick ? t(UI.pickup) + " " + p.pick : ""].filter(Boolean).join(" · ");
+const progLine = (x, c, p) => [p.dur && t(p.dur), (p.join != null || p.priv != null) ? (p.join != null ? priceTxt(p.join) : priceTxt(p.priv) + " (" + t(TYPES.private.n) + ")") : t(UI.askPrice), p.kid != null ? t(UI.child) + " " + num(p.kid) + " THB" : ""].filter(Boolean).join(" · ");
 const fromTxt = c => { const j = coLow(c, "join"), v = coLow(c, "priv"); return j != null ? t(UI.from).replace("{p}", num(j)) : v != null ? t(UI.from).replace("{p}", num(v)) + " (" + t(TYPES.private.n) + ")" : t(UI.askPrice); };
 const chalTxt = c => c.challenge ? t(UI.chal[c.challenge.level] || L3(c.challenge.level, c.challenge.level, c.challenge.level)) + (c.challenge.basis ? ": " + t(c.challenge.basis) : "") : t(UI.tbc);
 const revDate = d => new Date(d + "T00:00:00Z").toLocaleDateString({ en: "en-GB", zh: "zh-CN", th: "th-TH" }[lang], { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -2793,8 +2812,8 @@ function tsProg() { const pr = progsOf(openTour, tsCo()); return pr.find(p => p.
 function tsOptions(x, c, prev = {}) {
   const pr = progsOf(x, c), pk = prev.p && pr.some(p => p.id === prev.p) ? prev.p : (pr[0] && pr[0].id);
   $("tsProgs").innerHTML = pr.length > 6
-    ? `<label class="full"><select id="tsProgSel">${pr.map(p => `<option value="${esc(p.id)}"${p.id === pk ? " selected" : ""}>${esc(t(p.n))} · ${esc(progLine(x, c, p))}</option>`).join("")}</select></label><p class="note" id="tsProgNote" style="margin:6px 0 0"></p>`
-    : pr.map(p => `<label class="opt"><input type="radio" name="tsp" value="${esc(p.id)}"${p.id === pk ? " checked" : ""}><span>${esc(t(p.n))}<small>${esc(progLine(x, c, p))}${p.note ? " · " + esc(t(p.note)) : ""}</small></span></label>`).join("");
+    ? `<label class="full"><select id="tsProgSel">${pr.map(p => `<option value="${esc(p.id)}"${p.id === pk ? " selected" : ""}>${esc(t(p.n))} · ${esc([progLine(x, c, p), ...pickLines(p)].join(" · "))}</option>`).join("")}</select></label><p class="note" id="tsProgNote" style="margin:6px 0 0"></p>`
+    : pr.map(p => `<label class="opt"><input type="radio" name="tsp" value="${esc(p.id)}"${p.id === pk ? " checked" : ""}><span>${esc(t(p.n))}<small>${esc(progLine(x, c, p))}${p.note ? " · " + esc(t(p.note)) : ""}</small>${p.pick ? `<small class="pk"><b>${esc(t(UI.pickup))}</b><br>${pickHTML(p)}</small>` : ""}</span></label>`).join("");
   tsTypes(x, c, prev.t);
 }
 function tierFor(p, n) { const ts = p && p.tiers; if (!ts || !ts.length) return null; const t0 = ts.find(r => n >= r.min && n <= r.max); return t0 ? t0.price : (n > ts[ts.length - 1].max ? null : ts[0].price); }
@@ -2805,7 +2824,7 @@ function tiersHTML(p, n) {
 function tsTypes(x, c, keepT) {
   const p = tsProg(), sel = $("tsProgSel");
   $("tsTiers").innerHTML = tiersHTML(p, 2);
-  if (sel && $("tsProgNote")) $("tsProgNote").textContent = p && p.note ? t(p.note) : "";
+  if (sel && $("tsProgNote")) $("tsProgNote").innerHTML = (p && p.note ? esc(t(p.note)) : "") + (p && p.pick ? `<span class="pk"><b>${esc(t(UI.pickup))}</b><br>${pickHTML(p)}</span>` : "");
   const show = !x.noType;
   $("tsTypeH").hidden = !show; $("tsTypes").hidden = !show;
   if (!show) { warn(); return; }
@@ -2841,7 +2860,7 @@ function openCmp() {
     x.id === "adventure" ? row(UI.fChal, c => esc(chalTxt(c))) : "",
     row(UI.fProgs, c => esc(String((c.progs || []).length))),
     row(UI.fAct, c => esc(listTxt(c.acts))),
-    row(UI.fPick, c => esc(pickOf(x, c)) + (c.pickup ? `<br><small class="tbc">${esc(t(c.pickup))}</small>` : "") + (c.carNote ? `<br><small>${esc(t(c.carNote))}</small>` : "")),
+    row(UI.fPick, c => pickOf(x, c) + (c.pickup ? `<br><small class="tbc">${esc(t(c.pickup))}</small>` : "") + (c.carNote ? `<br><small>${esc(t(c.carNote))}</small>` : "")),
     row(UI.fDep, c => esc(c.deposit ? t(c.deposit) : t(UI.noDep))),
     row(UI.fGroup, c => esc(c.group ? t(c.group) : t(UI.tbc))),
     row(UI.fInc, c => esc(listTxt(c.inc))),
@@ -2896,7 +2915,7 @@ function fillCos(keepCo, keepProg) {
 function fillProgs(keep) {
   const x = rqTour();
   const pr = progsOf(x, rqCo());
-  $("rq-prog").innerHTML = pr.length ? pr.map(p => `<option value="${esc(p.id)}">${esc(t(p.n))}${p.dur ? " · " + esc(t(p.dur)) : ""}${p.pick ? " · " + esc(p.pick) : ""}</option>`).join("") : `<option value="">${esc(t(UI.ask))}</option>`;
+  $("rq-prog").innerHTML = pr.length ? pr.map(p => `<option value="${esc(p.id)}">${esc(t(p.n))}${p.dur ? " · " + esc(t(p.dur)) : ""}${p.pick ? " · " + esc(pickLines(p).join(" / ")) : ""}</option>`).join("") : `<option value="">${esc(t(UI.ask))}</option>`;
   if (keep && pr.some(p => p.id === keep)) $("rq-prog").value = keep;
 }
 function setKind(k) {
@@ -2966,7 +2985,7 @@ function message() {
   if (v.k === "tour") {
     add("tour", v.x && t(v.x.n));
     if (v.co) add("co", coName(v.co));
-    add("prog", v.p && (t(v.p.n) + (v.p.dur ? ", " + t(v.p.dur) : "") + (v.x.noType ? "" : " (" + t(UI.pickup) + " " + pickText(v.p.pick) + ")")));
+    add("prog", v.p && (t(v.p.n) + (v.p.dur ? ", " + t(v.p.dur) : "") + (v.x.noType ? "" : " (" + t(UI.pickup) + " " + (v.p.pick ? pickLines(v.p).join(", ") : t(ASK)) + ")")));
     if (!v.x.noType) add("type", v.type && (t(v.type.n) + (v.p ? " (" + priceTxt(v.tkey === "private" ? v.p.priv : v.p.join) + ")" : "")));
     else if (v.p) add("price", priceTxt(v.p.join));
     add("date", v.date); if (v.time) add("time", v.time);
@@ -3037,12 +3056,12 @@ function setSlots() {
   const sl = $("rq-slot"), ti = $("rq-time"), nt = $("rqTimeNote");
   sl.hidden = true; ti.hidden = false; ti.min = ""; nt.textContent = "";
   if (v0 !== "tour") return;
-  const pick = p && p.pick, wins = pick ? String(pick).split(/\s+or\s+|\s*,\s*/).map(w => w.trim()).filter(Boolean) : [];
+  const pick = p && p.pick, wins = pickWins(pick), wl = p ? pickLines(p) : [];
   const priv = !x.noType && $("rq-type").value === "private";
   if (x.noType) { if (x.id === "khantoke") { const keep = sl.value; sl.innerHTML = `<option value="18:30">18:30–20:30</option>`; sl.hidden = false; ti.hidden = true; } return; }
   if (!priv) {
     const keep = sl.value;
-    sl.innerHTML = wins.length ? wins.map(w => `<option value="${esc(w)}">${esc(w)}</option>`).join("") : `<option value="">${esc(t(UI.slotAsk))}</option>`;
+    sl.innerHTML = wl.length ? wl.map(w => `<option value="${esc(w)}">${esc(w)}</option>`).join("") : `<option value="">${esc(t(UI.slotAsk))}</option>`;
     if (keep && [...sl.options].some(o => o.value === keep)) sl.value = keep;
     sl.hidden = false; ti.hidden = true; nt.textContent = t(UI.slotJoin);
   } else {
