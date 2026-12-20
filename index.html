@@ -367,6 +367,11 @@ footer b{font:400 20px var(--serif);color:#efe6d8}
 .fitres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fitres div{background:var(--panel);border-radius:12px;padding:10px 12px}.fitres b{display:block;font:400 28px/1.2 var(--serif);color:var(--gold)}
 .sztbl{margin:8px 0;font-size:14px}.sztbl summary{cursor:pointer;color:var(--soft)}
 table.cmp.sz{min-width:0}table.cmp.sz td,table.cmp.sz th{padding:7px 8px}
+.rqph>span{display:block;margin-bottom:6px}
+.phbtn{cursor:pointer;display:inline-flex}
+.phprev{display:flex;gap:12px;align-items:center;margin-top:10px}
+.phprev img{width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+#sendPhoto{width:100%}
 .phc{display:flex;gap:10px;align-items:flex-start}
 .phc .pt{flex:1;min-width:0}
 .phc .pl{display:flex;gap:8px;align-items:center;margin:2px 0}
@@ -998,6 +1003,11 @@ html.locked #gate{display:flex}
         </div>
         <div class="g gc full" data-g="service" style="display:contents">
           <label class="full"><span data-i="lSvc">What do you need?</span><select id="rq-svc"></select></label>
+          <div class="full rqph"><span id="lPhoto">Photo (optional)</span>
+            <label class="btn line small phbtn"><input type="file" id="rq-photo" accept="image/*" hidden><span id="addPhoto">Take or choose a photo</span></label>
+            <div id="rqPhPrev" class="phprev" hidden><img id="rqPhImg" alt=""><button type="button" class="btn line small" id="rqPhX">Remove</button></div>
+            <p class="note" id="rqPhNote" style="margin:6px 0 0"></p>
+          </div>
         </div>
         <div class="g gc full" data-g="airport" style="display:contents">
           <label class="full"><span data-i="lDir">Transfer</span><select id="rq-dir"></select></label>
@@ -1033,6 +1043,7 @@ html.locked #gate{display:flex}
       <div class="out">
         <pre id="rqMsg"></pre>
         <div class="send">
+          <button type="button" class="btn gold" id="sendPhoto" hidden>Send with photo</button>
           <a class="btn gold" id="sendWa" href="https://wa.me/66644049874" target="_blank" rel="noopener">WhatsApp</a>
           <a class="btn line" id="sendLine" href="https://line.me/ti/p/raNsQ1Kf2P" target="_blank" rel="noopener">LINE</a>
           <a class="btn line" id="sendWc" href="#">WeChat</a>
@@ -2437,17 +2448,78 @@ const UI = {
   photoBy: L3("Photo", "摄影", "ภาพ")
 };
 
-const SVC = [
-  L3("Extra towels", "加毛巾", "ผ้าเช็ดตัวเพิ่ม"),
-  L3("Cleaning or housekeeping time", "预约打扫时间", "นัดเวลาทำความสะอาด"),
-  L3("Drinking water", "饮用水", "น้ำดื่ม"),
-  L3("Coffee refill", "补充咖啡", "เติมกาแฟ"),
-  L3("Laundry", "洗衣", "ซักผ้า"),
-  L3("Grocery shopping", "代购日用品", "ซื้อของ"),
-  L3("Airport or taxi transfer", "机场或出租车接送", "รถไปสนามบินหรือแท็กซี่"),
-  L3("Something isn't working", "有东西坏了", "ของในบ้านเสีย"),
-  L3("Something else", "其他", "เรื่องอื่น")
+const SVCG = [
+  [L3("Room and linen", "客房与床品", "ห้องพักและผ้า"), [
+    L3("Extra towels", "加毛巾", "ผ้าเช็ดตัวเพิ่ม"),
+    L3("Pool towels", "泳池毛巾", "ผ้าเช็ดตัวสระว่ายน้ำ"),
+    L3("Extra pillows or blankets", "加枕头或毯子", "หมอนหรือผ้าห่มเพิ่ม"),
+    L3("Fresh bed sheets", "更换床单", "เปลี่ยนผ้าปูที่นอน"),
+    L3("Toiletries (shampoo, soap, toothbrush)", "洗漱用品（洗发水、香皂、牙刷）", "ของใช้ในห้องน้ำ (แชมพู สบู่ แปรงสีฟัน)"),
+    L3("Toilet paper or tissues", "卫生纸或纸巾", "กระดาษชำระหรือทิชชู่"),
+    L3("Hair dryer or iron", "吹风机或熨斗", "ไดร์เป่าผมหรือเตารีด"),
+    L3("Baby cot or high chair", "婴儿床或儿童餐椅", "เตียงเด็กหรือเก้าอี้เด็ก")
+  ]],
+  [L3("Housekeeping and kitchen", "清洁与厨房", "แม่บ้านและห้องครัว"), [
+    L3("Cleaning or housekeeping time", "预约打扫时间", "นัดเวลาทำความสะอาด"),
+    L3("Laundry", "洗衣", "ซักผ้า"),
+    L3("Take out the rubbish", "倒垃圾", "เก็บขยะ"),
+    L3("Drinking water", "饮用水", "น้ำดื่ม"),
+    L3("Coffee refill", "补充咖啡", "เติมกาแฟ"),
+    L3("Ice", "冰块", "น้ำแข็ง"),
+    L3("Kitchen items (plates, glasses, pots)", "厨房用品（盘子、杯子、锅）", "อุปกรณ์ครัว (จาน แก้ว หม้อ)")
+  ]],
+  [L3("Help with the villa", "别墅使用帮助", "ช่วยเรื่องในบ้าน"), [
+    L3("Wi-Fi help", "Wi-Fi 帮助", "ช่วยเรื่อง Wi-Fi"),
+    L3("TV or remote help", "电视或遥控器帮助", "ช่วยเรื่องทีวีหรือรีโมท"),
+    L3("Air-con help", "空调帮助", "ช่วยเรื่องแอร์"),
+    L3("Hot water or shower", "热水或淋浴", "น้ำอุ่นหรือฝักบัว"),
+    L3("Toilet help", "马桶使用帮助", "ช่วยเรื่องชักโครก"),
+    L3("Pool or pool heating", "泳池或泳池加热", "สระว่ายน้ำหรือระบบทำน้ำอุ่นสระ"),
+    L3("Door lock help", "门锁帮助", "ช่วยเรื่องประตูหรือกุญแจ"),
+    L3("Power or lights", "电源或灯", "ไฟดับหรือไฟไม่ติด"),
+    L3("EV charger help", "电动车充电桩帮助", "ช่วยเรื่องที่ชาร์จรถไฟฟ้า"),
+    L3("Insects or pests", "虫子或害虫", "แมลงหรือสัตว์รบกวน"),
+    L3("Something isn't working", "有东西坏了", "ของในบ้านเสีย")
+  ]],
+  [L3("Your stay", "入住安排", "การเข้าพัก"), [
+    L3("Early check-in", "提前入住", "ขอเช็กอินก่อนเวลา"),
+    L3("Late checkout", "延迟退房", "ขอเช็กเอาท์ช้า"),
+    L3("Add an extra guest", "增加一位客人", "เพิ่มผู้เข้าพัก"),
+    L3("Store luggage", "寄存行李", "ฝากกระเป๋า"),
+    L3("Parking", "停车", "ที่จอดรถ"),
+    L3("Help with a food delivery", "外卖送餐帮助", "ช่วยเรื่องสั่งอาหารเดลิเวอรี่")
+  ]],
+  [L3("Out and about", "外出", "นอกบ้าน"), [
+    L3("Grocery shopping", "代购日用品", "ซื้อของ"),
+    L3("Airport or taxi transfer", "机场或出租车接送", "รถไปสนามบินหรือแท็กซี่"),
+    L3("Pharmacy or medicine", "药店或药品", "ร้านขายยาหรือยา"),
+    L3("Doctor or hospital", "医生或医院", "หาหมอหรือโรงพยาบาล"),
+    L3("Lost something", "丢失物品", "ของหาย")
+  ]]
 ];
+const SVC_ELSE = L3("Something else", "其他", "เรื่องอื่น");
+const SVC = SVCG.flatMap(g => g[1]).concat([SVC_ELSE]);
+const PHO = {
+  l: L3("Photo (optional)", "照片（可选）", "รูปถ่าย (ไม่บังคับ)"),
+  add: L3("Take or choose a photo", "拍照或选择照片", "ถ่ายรูปหรือเลือกรูป"),
+  chg: L3("Change photo", "更换照片", "เปลี่ยนรูป"),
+  rm: L3("Remove", "移除", "ลบรูป"),
+  hint: L3("Not sure what something is, or what's wrong? Add a photo so Boat can see it.", "不知道是什么或哪里有问题？加一张照片，Boat 一看就明白。", "ไม่แน่ใจว่าคืออะไรหรือเสียตรงไหน ใส่รูปให้โบ๊ทดูได้เลย"),
+  share: L3("Tap \"Send with photo\", then pick WhatsApp, LINE or WeChat and choose Boat. Your message is copied too, so paste it if it doesn't show. Email can't carry photos.", "点\"连同照片发送\"，再选择 WhatsApp、LINE 或微信，发给 Boat。消息也已复制，如未显示请粘贴。邮件无法附带照片。", "กด \"ส่งพร้อมรูป\" แล้วเลือก WhatsApp, LINE หรือ WeChat และเลือกแชทของโบ๊ท ข้อความถูกคัดลอกไว้แล้ว ถ้าไม่ขึ้นให้วางเอง อีเมลแนบรูปไม่ได้"),
+  noShare: L3("Send your request below, then attach the photo in the same chat with Boat. Email can't carry photos.", "先用下面的按钮发送需求，再在与 Boat 的同一聊天中附上照片。邮件无法附带照片。", "ส่งคำขอด้วยปุ่มด้านล่าง แล้วแนบรูปในแชทเดียวกันกับโบ๊ท อีเมลแนบรูปไม่ได้"),
+  btn: L3("Send with photo", "连同照片发送", "ส่งพร้อมรูป"),
+  done: L3("Please check that the photo and message reached Boat's chat.", "请确认照片和消息已发到 Boat 的聊天中。", "ตรวจดูอีกทีว่ารูปและข้อความไปถึงแชทของโบ๊ทแล้ว"),
+  inMsg: L3("I'm sending a photo with this message.", "我随消息附上一张照片。", "ส่งรูปมาพร้อมข้อความนี้")
+};
+let rqPhoto = null;
+function canSharePhoto() { try { return !!(rqPhoto && navigator.canShare && navigator.share && navigator.canShare({ files: [rqPhoto] })); } catch (e) { return false; } }
+function rPhoto() {
+  const svc = $("rq-kind").value === "service";
+  $("lPhoto").textContent = t(PHO.l); $("addPhoto").textContent = t(rqPhoto ? PHO.chg : PHO.add); $("rqPhX").textContent = t(PHO.rm);
+  $("rqPhPrev").hidden = !rqPhoto;
+  $("rqPhNote").textContent = t(!rqPhoto ? PHO.hint : canSharePhoto() ? PHO.share : PHO.noShare);
+  $("sendPhoto").textContent = t(PHO.btn); $("sendPhoto").hidden = !(svc && canSharePhoto());
+}
 const PHRASES = [
   ["สวัสดีค่ะ / ครับ", "Sawasdee ka / khrap", L3("Hello", "你好", "สวัสดี")],
   ["สวัสดีเจ้า", "Sawasdee jao", L3("Hello (northern Thai)", "你好（泰北方言）", "สวัสดี (คำเมือง)")],
@@ -3129,7 +3201,7 @@ function fillReqSelects() {
   $("rq-show").innerHTML = ["cab", "stadium", "school"].map(g => `<optgroup label="${esc(t(SHOWK[g].grp))}">${VENUES.filter(r => r.g === g).map(r => `<option value="${r.id}">${esc(t(r.n))}</option>`).join("")}</optgroup>`).join("") + `<option value="other">${esc(t(UI.otherShow))}</option>`;
   if (shv) $("rq-show").value = shv;
   const sv = $("rq-svc").value;
-  $("rq-svc").innerHTML = SVC.map((o, i) => `<option value="${i}">${esc(t(o))}</option>`).join("");
+  let si = 0; $("rq-svc").innerHTML = SVCG.map(g => `<optgroup label="${esc(t(g[0]))}">${g[1].map(o => `<option value="${si++}">${esc(t(o))}</option>`).join("")}</optgroup>`).join("") + `<option value="${si}">${esc(t(SVC_ELSE))}</option>`;
   if (sv) $("rq-svc").value = sv;
   $("rq-car").innerHTML = [...RENT.map(c => [c.id, t(c.n) + (c.bike ? " · " + num(c.p) + " THB" : "")]), ["driver", t(UI.withDriver)], ["any", t(UI.anyCar)]].map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("");
   if (v.tour) $("rq-tour").value = v.tour;
@@ -3172,6 +3244,7 @@ function labels() {
 }
 function openReq(k, pre = {}) {
   hideSheets();
+  if (rqPhoto) { rqPhoto = null; $("rq-photo").value = ""; }
   setKind(k);
   if (pre.tour) { $("rq-tour").value = pre.tour; fillCos(pre.co, pre.prog); }
   if (pre.type) $("rq-type").value = pre.type;
@@ -3250,6 +3323,7 @@ function message() {
     const o = $("rq-svc").selectedOptions[0];
     add("svc", o && o.textContent);
     if (v.time) add("time", v.time);
+    if (rqPhoto) L.push(t(PHO.inMsg));
   } else {
     const o = $("rq-car").selectedOptions[0], rr = RENT.find(r => r.id === v.car);
     add("car", o && o.textContent);
@@ -3322,6 +3396,7 @@ function refresh() {
   if ($("rq-kind").value === "show") $("rqTitle").textContent = t(SHOWK[showGroup()].title || UI.titleShow);
   setSlots();
   rLeave();
+  rPhoto();
   $("rqPickLbl").textContent = $("rq-kind").value === "car" ? t(UI.lDeliver) : $("rq-kind").value === "airport" && $("rq-dir").value === "from" ? t(LB.drop) : t(S.lPickup);
   const m = message();
   $("rqMsg").textContent = m;
@@ -3454,6 +3529,22 @@ $("rq-fdep").addEventListener("input", () => { const lt = leaveTime(); if (lt) $
 $("rq").addEventListener("input", refresh);
 $("rq").addEventListener("change", refresh);
 $("rq").addEventListener("submit", e => e.preventDefault());
+$("rq-photo").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0];
+  if (f && /^image\//.test(f.type || "image/")) { rqPhoto = f; const im = $("rqPhImg"); if (im.src && im.src.startsWith("blob:")) URL.revokeObjectURL(im.src); try { im.src = URL.createObjectURL(f); } catch (err) {} }
+  refresh();
+});
+$("rqPhX").addEventListener("click", () => { rqPhoto = null; $("rq-photo").value = ""; refresh(); });
+$("sendPhoto").addEventListener("click", () => {
+  refresh();
+  if (!check() || !rqPhoto) return;
+  emailBoat("Photo share");
+  try { navigator.clipboard.writeText(message()).catch(() => {}); } catch (err) {}
+  navigator.share({ files: [rqPhoto], text: message() }).then(() => { $("rqOk").textContent = t(PHO.done); }).catch(err => {
+    if (err && err.name === "AbortError") return;
+    navigator.share({ files: [rqPhoto] }).catch(() => {});
+  });
+});
 $("sendWa").addEventListener("click", e => {
   refresh();
   if (!check()) { e.preventDefault(); return; }
