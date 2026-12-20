@@ -636,6 +636,7 @@ html.locked #gate{display:flex}
     <div class="hostgrid">
       <article class="letter" id="aboutHost"></article>
       <article class="letter" id="aboutName"></article>
+      <article class="letter" id="aboutWhy"></article>
     </div>
   </div>
 </section>
@@ -1378,6 +1379,10 @@ const TX = {
   ],
   regards: L3("Kind regards,", "此致", "ด้วยความเคารพ"),
   sign: L3("Boat", "Boat", "โบ๊ท"),
+  whyH: L3("Why I created this website", "我为什么制作这个网站", "ทำไมผมจึงทำเว็บไซต์นี้"),
+  why: L3("This website is here to make your stay easier. It does not mean you have to arrange everything yourself, and I will continue to look after you throughout your stay. I have gathered tours, restaurants, rentals and local tips in one place, so you can explore your options at your own pace. When you send a request through the website, I receive every detail at once and can arrange what you need quickly and accurately. If you would prefer to contact me directly, please do so at any time. I am always happy to help.",
+    "这个网站是为了让您的入住更加方便，并不是要您自己安排一切，我也会在您入住期间一如既往地照顾您。我把旅游、餐厅、租车和当地小贴士整理在一起，方便您随时查看各种选择。您通过网站发送请求时，我能一次收到所有细节，从而更快、更准确地为您安排。如果您更希望直接联系我，随时都可以，我很乐意为您服务。",
+    "เว็บไซต์นี้ทำขึ้นเพื่ออำนวยความสะดวกให้ท่าน ไม่ได้หมายความว่าท่านต้องจัดการทุกอย่างด้วยตนเอง และผมยังคงดูแลท่านตลอดการเข้าพักเช่นเดิม ผมได้รวบรวมทัวร์ ร้านอาหาร รถเช่า และเคล็ดลับต่างๆ ไว้ในที่เดียว เพื่อให้ท่านเลือกกิจกรรมได้ตามสะดวก เมื่อท่านส่งคำขอผ่านเว็บไซต์ ผมจะได้รับรายละเอียดครบถ้วน และจัดการตามความต้องการของท่านได้อย่างรวดเร็วและถูกต้อง หากท่านต้องการติดต่อผมโดยตรง สามารถติดต่อได้ทุกเมื่อ ผมยินดีให้บริการเสมอครับ"),
   nameH: L3("What Doi Days means", "Doi Days 的含义", "ความหมายของ Doi Days"),
   name: L3("\"Doi\" is the Northern Thai word for \"mountain\". Chiang Mai lies at the foot of Doi Suthep and is surrounded by mountains on every side. \"Days\" refers to the days you spend with us. The name reflects our wish for every day of your stay to be a memorable one, with local recommendations on where to go, what to eat and what to book, all in one place, and your host just a message away.",
     "\"Doi\" 在泰国北部方言中意为\"山\"。清迈坐落于素贴山（Doi Suthep）脚下，四面群山环抱。\"Days\" 指的是您与我们共度的每一天。这个名字寄托了我们的心愿：愿您在清迈的每一天都难忘美好。去哪里、品尝什么、预订什么，当地推荐尽在于此，房东随时恭候您的消息。",
@@ -1388,6 +1393,7 @@ function rHost() {
   const nm = guestName();
   $("aboutHost").innerHTML = `<h2>${esc(t(TX.hostH))}</h2><p>${esc(nm ? t(TX.dear).replace("{n}", nm) : t(TX.dearAny))}</p>${TX.host.map(x => `<p>${esc(t(x))}</p>`).join("")}<p style="margin-bottom:4px">${esc(t(TX.regards))}</p><p class="sig">${esc(t(TX.sign))}</p>`;
   $("aboutName").innerHTML = `<h2>${esc(t(TX.nameH))}</h2><p>${esc(t(TX.name))}</p>`;
+  if ($("aboutWhy")) $("aboutWhy").innerHTML = `<h2>${esc(t(TX.whyH))}</h2><p>${esc(t(TX.why))}</p>`;
   const nl = document.querySelector('[data-i="navHost"]'); if (nl) nl.textContent = t(TX.navHost);
 }
 const FL = {
