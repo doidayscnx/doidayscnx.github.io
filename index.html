@@ -51,6 +51,38 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 :root[data-size="3"] :is(.hero .wrap,.quick .wrap,body>section,body>footer,.panel .in,#stayBar,#gate .box){zoom:1.25}
 #sizePop{position:fixed;top:70px;right:12px;z-index:45;width:min(280px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 12px 40px #0006}
 #sizePop[hidden]{display:none}
+/* guest-stay extras: today, checkout, driver card, my requests, price currency */
+.today{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 14px;font-size:14px}
+.today[hidden]{display:none}
+.today .tw{display:flex;align-items:center;gap:10px}
+.today .tw b{font-size:22px}
+.today .aq{display:flex;align-items:center;gap:8px}
+.today .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--soft)}
+.today .dot.g1{background:#3aa7d8}.today .dot.g2{background:#4caf50}.today .dot.g3{background:#e0b000}.today .dot.g4{background:#f07c22}.today .dot.g5{background:#d9342b}
+.today .adv{flex-basis:100%;margin:0;color:var(--soft)}
+.today .src{flex-basis:100%;margin:0;font-size:12px;color:var(--soft)}
+.cocard{background:var(--card);border:2px solid var(--gold);border-radius:18px;padding:18px;margin:0 0 14px}
+.cocard[hidden]{display:none}
+.cocard h3{margin:0 0 4px;font-size:22px}
+.cocard ul{margin:10px 0 14px;padding-inline-start:20px}
+.cocard li{margin:4px 0}
+.cocard .btns{display:flex;flex-wrap:wrap;gap:8px}
+.cocard .btns .btn{flex:1 1 180px}
+.drvbig{background:#fff;color:#111;border-radius:16px;padding:18px;margin:10px 0 14px;text-align:start}
+.drvbig p{margin:0 0 8px;font-size:24px;line-height:1.45;font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif}
+.drvbig p.big{font-size:30px;font-weight:700}
+.drvbig p.pc{font-size:20px;color:#333}
+.drvbtns{display:grid;gap:8px}
+.reqlist{display:grid;gap:10px}
+.reqitem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.reqitem b{display:block;font-size:16px}
+.reqitem small{color:var(--soft);display:block;margin-top:4px}
+.fxc{font-size:.85em;color:var(--soft);white-space:nowrap;font-weight:400}
+.pcur{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pcur select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit}
+#gReview{display:block;margin:10px auto 0}
+#gReview[hidden]{display:none}
+
 #sizePop strong{display:block;font-size:14px;margin:2px 4px 8px}
 #sizePop button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;margin:0 0 6px;padding:8px 12px;background:none;color:inherit;border:1px solid var(--line);border-radius:12px;cursor:pointer;text-align:left;font-family:inherit}
 #sizePop button[aria-pressed="true"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
@@ -575,6 +607,7 @@ html.locked #gate{display:flex}
       <button type="submit" class="btn gold" data-i="gEnter">Enter</button>
       <p class="gerr" id="gErr" role="alert"></p>
     </form>
+    <a class="btn gold" id="gReview" href="https://maps.app.goo.gl/UFG7gozNQdEWD1Zq6" target="_blank" rel="noopener" hidden>Review us on Google</a>
     <p class="note" style="color:#a99c8a" data-i="gHelp">No code yet? Message Boat on WhatsApp, LINE or WeChat.</p>
     <div class="em">
       <a href="https://wa.me/66644049874" target="_blank" rel="noopener">WhatsApp</a>
@@ -721,6 +754,8 @@ html.locked #gate{display:flex}
       <a class="howlink" href="#howto" aria-label="How to use"><svg class="i"><use href="#i-help"/></svg><span id="howLinkT">How to use</span></a>
     </div>
     <div id="qres" hidden></div>
+    <div id="coCard" class="cocard" hidden></div>
+    <div id="today" class="today" hidden></div>
     <div class="tiles">
       <a class="tile" href="#tours"><svg class="i"><use href="#i-mtn"/></svg><span data-i="tTours">Tours</span></a>
       <a class="tile" href="#dining"><svg class="i"><use href="#i-dine"/></svg><span data-i="tDining">Restaurants</span></a>
@@ -734,6 +769,8 @@ html.locked #gate{display:flex}
       <a class="tile" href="#tips"><svg class="i"><use href="#i-temple"/></svg><span data-i="tTips">Local tips</span></a>
       <a class="tile" href="#tools"><svg class="i"><use href="#i-swap"/></svg><span data-i="tTools">Sizes & currency</span></a>
       <a class="tile" href="#nearby"><svg class="i"><use href="#i-target"/></svg><span data-i="tNear">Near me</span></a>
+      <a class="tile" href="#" role="button" data-drv><svg class="i"><use href="#i-pin"/></svg><span id="tDrv">Address for drivers</span></a>
+      <a class="tile" href="#myreq"><svg class="i"><use href="#i-rule"/></svg><span id="tMyReq">My requests</span></a>
       <a class="tile red" href="#sos"><svg class="i"><use href="#i-sos"/></svg><span data-i="tSos">Emergency</span></a>
     </div>
   </div>
@@ -746,6 +783,13 @@ html.locked #gate{display:flex}
       <article class="letter" id="aboutName"></article>
       <article class="letter" id="aboutWhy"></article>
     </div>
+  </div>
+</section>
+
+<section id="myreq">
+  <div class="wrap">
+    <div class="head"><div><h2 id="myreqH">My requests</h2><p class="lead" id="myreqLead"></p></div></div>
+    <div id="myreqList" class="reqlist"></div>
   </div>
 </section>
 
@@ -900,6 +944,7 @@ html.locked #gate{display:flex}
     <div class="tips">
       <div class="tip" id="fxBox"></div>
       <div class="tip" id="fitBox"></div>
+      <div class="tip wide" id="pcurBox"></div>
       <div class="tip wide" id="shoeBox"></div>
     </div>
   </div>
@@ -1068,6 +1113,28 @@ html.locked #gate{display:flex}
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <!-- wechat -->
+<div class="sheet" id="drvSheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="drvTitle">
+    <button type="button" class="x" data-drvclose aria-label="Close" style="background:var(--panel);color:var(--ink)">×</button>
+    <div class="in">
+      <h3 id="drvTitle" style="font-size:24px;padding-inline-end:48px">Address for drivers</h3>
+      <p id="drvLead" style="color:var(--soft);margin:0"></p>
+      <div class="drvbig" lang="th">
+        <p>กรุณาไปส่งที่</p>
+        <p class="big">TUMI Chiang Mai - Private Pool Villa</p>
+        <p>118, 18 หมู่ 2 ถนนป่าพร้าวนอก ซอย 3<br>ต.ป่าแดด อ.เมืองเชียงใหม่<br>จ.เชียงใหม่ 50100</p>
+        <p class="pc">Plus code: QX6R+HG</p>
+        <p class="pc">ติดต่อโบ๊ท (ผู้ดูแลที่พัก): 064-404-9874</p>
+      </div>
+      <div class="drvbtns">
+        <a class="btn gold" href="https://maps.app.goo.gl/3rohR9A6nWX7HTSXA" target="_blank" rel="noopener" id="drvMap">Open in Google Maps</a>
+        <a class="btn line" href="tel:+66644049874" id="drvCall">Call Boat</a>
+        <button type="button" class="btn line" id="drvCopy">Copy address</button>
+      </div>
+      <p class="ok" id="drvOk" style="color:var(--gold)"></p>
+    </div>
+  </div>
+</div>
 <div class="sheet" id="wcSheet" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="wcTitle">
     <button type="button" class="x" data-wcclose aria-label="Close" style="background:var(--panel);color:var(--ink)">×</button>
@@ -1187,6 +1254,7 @@ html.locked #gate{display:flex}
           <a class="btn line" id="sendWc" href="#">WeChat</a>
           <a class="btn line" id="sendMail" href="#">Email</a>
         </div>
+        <p class="note" id="rqDup" hidden></p>
         <p class="ok" id="rqOk" aria-live="polite"></p>
         <p class="note" style="color:#b9ac9a;margin:6px 0 0" data-i="sendHelp">WhatsApp opens with your request ready to send. For LINE and WeChat, the request is copied first: open the chat with Boat and paste it.</p>
       </div>
@@ -3361,7 +3429,7 @@ function loadFx() {
     const r = {}; FXCUR.forEach(([c]) => { if (j.rates[c]) r[c] = j.rates[c]; });
     FX = { date: j.date, live: true, r: Object.assign({}, FX.r, r) };
     try { localStorage.setItem("doidays-fx", JSON.stringify(Object.assign({}, FX, { live: false }))); } catch (e) {}
-    fxFail = false; rTools();
+    fxFail = false; rTools(); if (typeof pcurRender === "function") { pcurRender(); fxRemark(); }
   }).catch(fail);
 }
 loadFx();
@@ -3820,7 +3888,7 @@ function openReq(k, pre = {}) {
   if (pre.a) { $("rq-adults").value = pre.a; $("rq-kids").value = 0; }
   if (k === "airport" || k === "shop") { $("rq-pickup").value = $("rq-pickup").value || "Tumi Pool Villa"; }
   $("rqErr").textContent = ""; $("rqOk").textContent = "";
-  refresh();
+  refresh(); dupCheck();
   showSheet("reqSheet");
 }
 function vals() {
@@ -4045,7 +4113,7 @@ function setLang(l) {
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
-  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rGroom(); rShops(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar();
+  rStatic(); rHost(); rTerms(); if ($("sizePop")) rSizePop(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rGroom(); rShops(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar(); rExtra();
   if (openTour && !$("tourSheet").hidden) {
     openTourSheet(openTour.id, tsKeep());
     if (!$("cmpSheet").hidden) openCmp();
@@ -4128,15 +4196,15 @@ $("sendMail").addEventListener("click", e => {
   $("rqOk").textContent = t(UI.mailSending); $("sendMail").setAttribute("aria-disabled", "true");
   emailBoat("Email").then(ok => {
     $("sendMail").removeAttribute("aria-disabled");
-    if (ok) { $("rqOk").textContent = t(UI.mailSent); toast(t(UI.sentT), t(UI.sentMail)); return; }
+    if (ok) { reqSave("Email"); $("rqOk").textContent = t(UI.mailSent); toast(t(UI.sentT), t(UI.sentMail)); return; }
     $("rqOk").textContent = t(UI.mailFail);
     if (EMAIL) location.href = $("sendMail").href;
   });
 });
 ["rq-fdep", "rq-ftype"].forEach(id => $(id).addEventListener("change", () => { const lt = leaveTime(); if (lt) $("rq-time").value = lt.t; refresh(); }));
 $("rq-fdep").addEventListener("input", () => { const lt = leaveTime(); if (lt) $("rq-time").value = lt.t; });
-$("rq").addEventListener("input", refresh);
-$("rq").addEventListener("change", refresh);
+$("rq").addEventListener("input", () => { refresh(); dupCheck(); });
+$("rq").addEventListener("change", () => { refresh(); dupCheck(); });
 $("rq").addEventListener("submit", e => e.preventDefault());
 $("rq-photo").addEventListener("change", e => {
   const f = e.target.files && e.target.files[0];
@@ -4147,7 +4215,7 @@ $("rqPhX").addEventListener("click", () => { rqPhoto = null; $("rq-photo").value
 $("sendPhoto").addEventListener("click", () => {
   refresh();
   if (!check() || !rqPhoto) return;
-  emailBoat("Photo share");
+  emailBoat("Photo share"); reqSave("Photo");
   try { navigator.clipboard.writeText(message()).catch(() => {}); } catch (err) {}
   navigator.share({ files: [rqPhoto], text: message() }).then(() => { $("rqOk").textContent = t(PHO.done); }).catch(err => {
     if (err && err.name === "AbortError") return;
@@ -4157,14 +4225,14 @@ $("sendPhoto").addEventListener("click", () => {
 $("sendWa").addEventListener("click", e => {
   refresh();
   if (!check()) { e.preventDefault(); return; }
-  emailBoat("WhatsApp");
+  emailBoat("WhatsApp"); reqSave("WhatsApp");
   $("rqOk").textContent = t(UI.waOpen); toast(t(UI.sentT), t(UI.sentWa));
 });
 ["sendLine", "sendWc"].forEach(id => $(id).addEventListener("click", e => {
   refresh();
   if (id === "sendWc") e.preventDefault();
   if (!check()) { e.preventDefault(); return; }
-  emailBoat(id === "sendWc" ? "WeChat" : "LINE");
+  emailBoat(id === "sendWc" ? "WeChat" : "LINE"); reqSave(id === "sendWc" ? "WeChat" : "LINE");
   const done = ok => { $("rqOk").textContent = t(ok ? UI.copied : UI.copyFail); if (ok) toast(t(UI.sentT), t(UI.sentCopy)); };
   try { navigator.clipboard.writeText(message()).then(() => done(true), () => done(false)); } catch (err) { done(false); }
   if (id === "sendWc") openWc(true);
@@ -4302,7 +4370,7 @@ function checkStored() {
   const st = c ? codeState(c) : "none";
   if (st === "ok") return unlock();
   lock("gGuest");
-  if (st === "over") $("gErr").textContent = t(S.gOver);
+  if (st === "over") { $("gErr").textContent = t(S.gOver); $("gReview").hidden = false; $("gReview").textContent = t(DD.review); }
 }
 $("gForm").addEventListener("submit", e => {
   e.preventDefault();
@@ -4314,6 +4382,7 @@ $("gForm").addEventListener("submit", e => {
   const st = codeState(c);
   if (st === "ok") { try { localStorage.setItem("doidays-code", c.replace(/\D/g, "")); } catch (err) {} $("gate-pin").value = ""; $("gErr").textContent = ""; unlock(); stayBar(); scrollTo(0, 0); }
   else $("gErr").textContent = t(st === "early" ? S.gEarly : st === "over" ? S.gOver : S.gBad);
+  $("gReview").hidden = st !== "over"; if (st === "over") $("gReview").textContent = t(DD.review);
 });
 $("gHostBtn").addEventListener("click", () => { gateView(isHost ? "gAdmin" : "gAdminLogin"); });
 $("hostOpen").addEventListener("click", () => lock(isHost ? "gAdmin" : "gAdminLogin"));
@@ -4380,6 +4449,204 @@ $("xMake").addEventListener("click", () => {
 const copyX = (txt, msg) => { try { navigator.clipboard.writeText(txt).then(() => $("xCopied").textContent = msg, () => $("xCopied").textContent = "คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก"); } catch (e) { $("xCopied").textContent = "คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก"; } };
 $("xCopyCode").addEventListener("click", () => copyX($("xCode").textContent, "คัดลอกรหัสแล้ว"));
 $("xCopyMsg").addEventListener("click", () => copyX($("xMsg").textContent, "คัดลอกข้อความแล้ว"));
+
+/* ---------- guest-stay extras: today's weather and air, checkout day, driver card, my requests, prices in other currencies ---------- */
+const VILLA_LAT = 18.7614, VILLA_LNG = 98.9913;
+const REVIEW_URL = "https://maps.app.goo.gl/UFG7gozNQdEWD1Zq6";
+const DD = {
+  drv: L3("Address for drivers", "给司机看的地址", "ที่อยู่สำหรับคนขับ"),
+  drvLead: L3("Show this screen to your taxi, Grab or Bolt driver. The address is written in Thai for them.", "请把此页面给出租车、Grab 或 Bolt 司机看。地址已用泰文写好。", "เปิดหน้านี้ให้คนขับแท็กซี่ Grab หรือ Bolt ดูได้เลย"),
+  drvMap: L3("Open in Google Maps", "在 Google 地图中打开", "เปิดใน Google Maps"),
+  drvCall: L3("Call Boat", "致电 Boat", "โทรหาโบ๊ท"),
+  drvCopy: L3("Copy address", "复制地址", "คัดลอกที่อยู่"),
+  drvCopied: L3("Address copied. You can paste it into Grab or Bolt.", "地址已复制，可粘贴到 Grab 或 Bolt。", "คัดลอกที่อยู่แล้ว วางใน Grab หรือ Bolt ได้เลย"),
+  drvFail: L3("Could not copy. Press and hold the address to copy it.", "无法复制，请长按地址复制。", "คัดลอกไม่ได้ กดค้างที่ที่อยู่เพื่อคัดลอก"),
+  myH: L3("My requests", "我的请求", "คำขอของฉัน"),
+  myLead: L3("Requests you sent to Boat from this phone during your stay. Boat replies to each one, so there is no need to send the same request again.", "您在入住期间用这部手机发给 Boat 的请求。Boat 会逐一回复，无需重复发送。", "คำขอที่คุณส่งถึงโบ๊ทจากมือถือเครื่องนี้ระหว่างเข้าพัก โบ๊ทจะตอบทุกรายการ ไม่ต้องส่งซ้ำ"),
+  myNone: L3("No requests yet. When you send one, it will appear here.", "还没有请求。发送后会显示在这里。", "ยังไม่มีคำขอ เมื่อส่งแล้วจะแสดงที่นี่"),
+  sentVia: L3("Sent {t} via {c}", "{t} 通过 {c} 发送", "ส่งเมื่อ {t} ทาง {c}"),
+  opened: L3("Opened {c} {t}. If you did not press send there, Boat has not received it.", "{t} 打开了 {c}。如果您没有在那里按发送，Boat 还没有收到。", "เปิด {c} เมื่อ {t} ถ้ายังไม่ได้กดส่งในแอปนั้น โบ๊ทจะยังไม่ได้รับ"),
+  dup: L3("You already sent this request {t}. Boat will reply soon. Send it again only if something has changed.", "您已在 {t} 发送过此请求。Boat 会尽快回复。如有变更再重新发送。", "คุณส่งคำขอนี้ไปแล้วเมื่อ {t} โบ๊ทจะตอบกลับเร็วๆ นี้ ส่งใหม่เฉพาะเมื่อมีอะไรเปลี่ยน"),
+  guests: L3("{n} guests", "{n} 人", "{n} คน"),
+  todayH: L3("Today in Chiang Mai", "清迈今日", "เชียงใหม่วันนี้"),
+  hilo: L3("High {h}° · Low {l}°", "最高 {h}° · 最低 {l}°", "สูงสุด {h}° · ต่ำสุด {l}°"),
+  rain: L3("Rain {p}%", "降雨 {p}%", "โอกาสฝน {p}%"),
+  pm: L3("PM2.5 now", "当前 PM2.5", "PM2.5 ตอนนี้"),
+  aq: [L3("Very good", "非常好", "ดีมาก"), L3("Good", "良好", "ดี"), L3("Moderate", "一般", "ปานกลาง"), L3("Unhealthy for sensitive groups", "敏感人群不健康", "เริ่มมีผลต่อสุขภาพ"), L3("Unhealthy", "不健康", "มีผลต่อสุขภาพ")],
+  adv: [L3("Good air today. Enjoy your time outside.", "今天空气很好，尽情享受户外活动吧。", "อากาศดี เที่ยวข้างนอกได้สบาย"),
+    L3("Good air today. Enjoy your time outside.", "今天空气很好，尽情享受户外活动吧。", "อากาศดี เที่ยวข้างนอกได้สบาย"),
+    L3("Fine for most people. If you are sensitive to dust, take it easy on long outdoor activities.", "大多数人无碍。如对灰尘敏感，请减少长时间户外活动。", "คนทั่วไปเที่ยวได้ตามปกติ ถ้าแพ้ฝุ่นควรลดกิจกรรมกลางแจ้งนานๆ"),
+    L3("Children, older people and anyone with asthma, heart or lung conditions should limit long outdoor activities. An N95 mask helps outside. Keep windows closed and use the air conditioning.", "儿童、老人及患有哮喘、心肺疾病者应减少长时间户外活动。外出时佩戴 N95 口罩会有帮助。请关好窗户并开空调。", "เด็ก ผู้สูงอายุ และผู้มีโรคหอบหืด โรคหัวใจหรือปอด ควรลดกิจกรรมกลางแจ้งนานๆ ใส่หน้ากาก N95 เมื่อออกข้างนอก ปิดหน้าต่างและเปิดแอร์"),
+    L3("Everyone should limit time outdoors today and wear an N95 mask outside. Keep windows and doors closed. Mountain views may be hazy.", "今天所有人都应减少户外时间，外出请戴 N95 口罩。请关好门窗。山景可能会比较朦胧。", "ทุกคนควรลดเวลาอยู่กลางแจ้ง ใส่หน้ากาก N95 เมื่อออกข้างนอก ปิดประตูหน้าต่าง วิวบนดอยอาจมีหมอกควัน")],
+  src: L3("Estimates for the villa area from Open-Meteo (air quality from Copernicus CAMS), updated {t}. Official station readings are on Air4Thai.", "别墅周边的估算值，来自 Open-Meteo（空气质量数据来自 Copernicus CAMS），更新于 {t}。官方监测站数据请见 Air4Thai。", "ค่าประมาณบริเวณที่พัก จาก Open-Meteo (คุณภาพอากาศจาก Copernicus CAMS) อัปเดต {t} ค่าจากสถานีตรวจวัดทางการดูได้ที่ Air4Thai"),
+  wx: { 0: L3("Clear", "晴", "ท้องฟ้าแจ่มใส"), 1: L3("Mostly clear", "大致晴朗", "ท้องฟ้าโปร่ง"), 2: L3("Partly cloudy", "局部多云", "มีเมฆบางส่วน"), 3: L3("Cloudy", "多云", "เมฆมาก"),
+    45: L3("Fog", "雾", "หมอก"), 51: L3("Drizzle", "毛毛雨", "ฝนปรอยๆ"), 61: L3("Rain", "雨", "ฝนตก"), 80: L3("Showers", "阵雨", "ฝนตกเป็นช่วงๆ"), 95: L3("Thunderstorm", "雷雨", "พายุฝนฟ้าคะนอง") },
+  coH0: L3("Check-out is today at 12:00", "今天 12:00 退房", "วันนี้เช็กเอาต์ 12:00 น."),
+  coH1: L3("Check-out is tomorrow at 12:00", "明天 12:00 退房", "พรุ่งนี้เช็กเอาต์ 12:00 น."),
+  coLead: L3("Thank you for staying with us. A few things before you leave:", "感谢您的入住。离开前请留意以下几点：", "ขอบคุณที่มาพักกับเรา ก่อนออกจากบ้านฝากเช็กสักนิด:"),
+  coList: [L3("Check every bedroom, bathroom and both fridges for your things, especially passports, phone chargers and food in the fridge.", "请检查每间卧室、浴室和两个冰箱，别落下物品，尤其是护照、充电器和冰箱里的食物。", "เช็กของในห้องนอน ห้องน้ำ และตู้เย็นทั้งสองตู้ให้ครบ โดยเฉพาะพาสปอร์ต สายชาร์จ และของในตู้เย็น"),
+    L3("Turn off the air conditioners, lights and TV.", "请关闭空调、灯和电视。", "ปิดแอร์ ไฟ และทีวี"),
+    L3("Close the windows and doors.", "请关好门窗。", "ปิดหน้าต่างและประตู"),
+    L3("Need a ride to the airport? Ask Boat a day ahead. Rides between 22:00 and 07:00 must be booked 24 hours ahead.", "需要送机？请提前一天告诉 Boat。22:00 至 07:00 的用车需提前 24 小时预订。", "ต้องการรถไปสนามบิน แจ้งโบ๊ทล่วงหน้า 1 วัน ถ้าเดินทางช่วง 22:00–07:00 ต้องจองล่วงหน้า 24 ชั่วโมง"),
+    L3("Send Boat a message when you leave.", "离开时请给 Boat 发个消息。", "ออกจากบ้านแล้วส่งข้อความบอกโบ๊ทด้วย")],
+  coAir: L3("Book an airport drop-off", "预订送机", "จองรถไปสนามบิน"),
+  coMsg: L3("Message Boat", "联系 Boat", "ส่งข้อความหาโบ๊ท"),
+  review: L3("Review us on Google", "在 Google 上评价我们", "รีวิวเราบน Google"),
+  revLead: L3("If you enjoyed your stay, a short Google review would mean a lot to us.", "如果您住得愉快，在 Google 上留下简短评价对我们意义重大。", "ถ้าพักแล้วประทับใจ ช่วยรีวิวสั้นๆ บน Google ให้หน่อยนะ"),
+  pcH: L3("See prices in your currency", "以您的货币查看价格", "ดูราคาเป็นสกุลเงินของคุณ"),
+  pcLead: L3("Every price on this site is in Thai baht, and that is what you pay. Choose a currency to see a guide amount next to each price.", "本网站所有价格均以泰铢计，实际支付也是泰铢。选择货币后，每个价格旁会显示参考金额。", "ราคาทุกรายการในเว็บเป็นเงินบาท และจ่ายเป็นเงินบาท เลือกสกุลเงินเพื่อดูยอดโดยประมาณข้างราคา"),
+  pcNone: L3("Thai baht only", "仅显示泰铢", "แสดงแค่เงินบาท"),
+  pcNote: L3("Guide amounts use the European Central Bank rate of {d}. Banks and exchange shops use their own rates.", "参考金额按欧洲央行 {d} 的汇率计算，银行和换汇店的汇率可能不同。", "ยอดโดยประมาณใช้อัตราธนาคารกลางยุโรป วันที่ {d} ธนาคารและร้านแลกเงินใช้อัตราของตัวเอง"),
+  pcShow: L3("Prices in", "价格货币", "แสดงราคาเป็น")
+};
+const timeAgo = ms => new Date(ms).toLocaleString(LOC[lang], { weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Bangkok" });
+function stayInfo() {
+  let c = ""; try { c = localStorage.getItem("doidays-code") || ""; } catch (e) {}
+  const r = c && readCode(c); if (!r) return null;
+  const today = Math.floor((Date.now() + 7 * 3600000 - EPOCH) / DAY);
+  return { code: c, r, today, out: r.d + r.n };
+}
+/* checkout card */
+function rCheckout() {
+  const el = $("coCard"), s = stayInfo();
+  const left = s ? s.out - s.today : 99;
+  if (!s || left > 1 || left < 0) { el.hidden = true; return; }
+  el.innerHTML = `<h3>${esc(t(left === 0 ? DD.coH0 : DD.coH1))}</h3><p style="margin:0">${esc(t(DD.coLead))}</p>
+    <ul>${DD.coList.map(x => `<li>${esc(t(x))}</li>`).join("")}</ul>
+    <p style="margin:0 0 10px">${esc(t(DD.revLead))}</p>
+    <div class="btns"><a class="btn gold" href="${REVIEW_URL}" target="_blank" rel="noopener">${esc(t(DD.review))}</a>
+    <a class="btn line" href="#" role="button" data-req="airport">${esc(t(DD.coAir))}</a>
+    <a class="btn line" href="#contact">${esc(t(DD.coMsg))}</a></div>`;
+  el.hidden = false;
+}
+/* driver card */
+function rDriver() {
+  $("tDrv").textContent = t(DD.drv); $("drvTitle").textContent = t(DD.drv); $("drvLead").textContent = t(DD.drvLead);
+  $("drvMap").textContent = t(DD.drvMap); $("drvCall").textContent = t(DD.drvCall); $("drvCopy").textContent = t(DD.drvCopy);
+}
+const DRV_ADDR = "TUMI Chiang Mai - Private Pool Villa, 118, 18 หมู่ 2 ถนนป่าพร้าวนอก ซอย 3 ต.ป่าแดด อ.เมืองเชียงใหม่ จ.เชียงใหม่ 50100 (Plus code QX6R+HG)";
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-drv]")) { e.preventDefault(); $("drvOk").textContent = ""; $("drvSheet").hidden = false; lockScroll(); $("drvSheet").querySelector(".x").focus({ preventScroll: true }); return; }
+  if (e.target.closest("[data-drvclose]") || e.target.id === "drvSheet") { $("drvSheet").hidden = true; syncLock(); return; }
+  if (e.target.closest("#drvCopy")) { try { navigator.clipboard.writeText(DRV_ADDR).then(() => $("drvOk").textContent = t(DD.drvCopied), () => $("drvOk").textContent = t(DD.drvFail)); } catch (err) { $("drvOk").textContent = t(DD.drvFail); } }
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && !$("drvSheet").hidden) { $("drvSheet").hidden = true; syncLock(); } });
+/* my requests */
+function reqLoad() {
+  const s = stayInfo(); let o = null;
+  try { o = JSON.parse(localStorage.getItem("doidays-reqs") || "null"); } catch (e) {}
+  if (!o || !s || o.code !== s.code) return [];
+  return o.list || [];
+}
+function reqKey() {
+  const k = $("rq-kind").value, sel = { tour: "rq-tour", dining: "rq-rest", show: "rq-show", car: "rq-car", shop: "rq-shop", groom: "rq-gsvc", airport: "rq-dir" }[k];
+  const v = vals(); return [k, sel && $(sel) ? $(sel).value : "", k === "tour" ? $("rq-prog").value : "", v.date].join("|");
+}
+function reqSave(ch) {
+  const s = stayInfo(); if (!s) return;
+  const k = $("rq-kind").value, sel = { tour: "rq-tour", dining: "rq-rest", show: "rq-show", car: "rq-car", shop: "rq-shop", groom: "rq-gsvc", airport: "rq-dir" }[k];
+  const v = vals(), opt = sel && $(sel) && $(sel).selectedOptions[0];
+  const item = { key: reqKey(), title: $("rqTitle").textContent, what: opt ? opt.textContent.split(" · ")[0] : (v.notes || "").slice(0, 80), date: v.date, time: v.time, pax: (+v.a || 0) + (+v.c || 0), ch, at: Date.now(), email: ch === "Email" };
+  const list = reqLoad().filter(x => !(x.key === item.key && x.ch === ch));
+  list.unshift(item);
+  try { localStorage.setItem("doidays-reqs", JSON.stringify({ code: s.code, list: list.slice(0, 40) })); } catch (e) {}
+  rMyReq(); dupCheck();
+}
+function dupCheck() {
+  const el = $("rqDup"); if (!el) return;
+  const k = reqKey(), hit = reqLoad().find(x => x.key === k && x.email);
+  el.hidden = !hit; el.textContent = hit ? t(DD.dup).replace("{t}", timeAgo(hit.at)) : "";
+}
+function rMyReq() {
+  $("tMyReq").textContent = t(DD.myH); $("myreqH").textContent = t(DD.myH); $("myreqLead").textContent = t(DD.myLead);
+  const list = reqLoad();
+  $("myreqList").innerHTML = list.length ? list.map(x => {
+    const when = [x.date ? new Date(x.date + "T00:00:00Z").toLocaleDateString(LOC[lang], { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }) : "", x.time || "", x.pax ? t(DD.guests).replace("{n}", x.pax) : ""].filter(Boolean).join(" · ");
+    const sent = x.email ? t(DD.sentVia).replace("{t}", timeAgo(x.at)).replace("{c}", "email") : t(DD.opened).replace("{c}", x.ch).replace("{t}", timeAgo(x.at));
+    return `<div class="reqitem"><b>${esc(x.title)}${x.what ? ": " + esc(x.what) : ""}</b>${when ? `<span>${esc(when)}</span>` : ""}<small>${esc(sent)}</small></div>`;
+  }).join("") : `<p class="note">${esc(t(DD.myNone))}</p>`;
+}
+/* today's weather and air */
+let WX = null;
+function aqBand(v) { return v <= 15 ? 0 : v <= 25 ? 1 : v <= 37.5 ? 2 : v <= 75 ? 3 : 4; }
+function wxName(c) { const ks = [95, 80, 61, 51, 45, 3, 2, 1, 0]; const k = ks.find(x => c >= x); return DD.wx[k == null ? 0 : k]; }
+function rToday() {
+  const el = $("today"); if (!WX || (WX.temp == null && WX.pm == null)) { el.hidden = true; return; }
+  const b = WX.pm != null ? aqBand(WX.pm) : null;
+  el.innerHTML = `<strong style="flex-basis:100%">${esc(t(DD.todayH))}</strong>`
+    + (WX.temp != null ? `<span class="tw"><b>${Math.round(WX.temp)}°C</b><span>${esc(t(wxName(WX.code)))}<br><small>${esc(t(DD.hilo).replace("{h}", Math.round(WX.hi)).replace("{l}", Math.round(WX.lo)))}${WX.rain != null ? " · " + esc(t(DD.rain).replace("{p}", WX.rain)) : ""}</small></span></span>` : "")
+    + (b != null ? `<span class="aq"><span class="dot g${b + 1}"></span><span>${esc(t(DD.pm))}: <b>${Math.round(WX.pm)}</b> µg/m³<br><small>${esc(t(DD.aq[b]))}</small></span></span><p class="adv">${esc(t(DD.adv[b]))}</p>` : "")
+    + `<p class="src">${esc(t(DD.src).replace("{t}", timeAgo(WX.at)))} <a href="https://air4thai.pcd.go.th/webV3/" target="_blank" rel="noopener">Air4Thai</a></p>`;
+  el.hidden = false;
+}
+function loadToday() {
+  if (typeof fetch !== "function") return;
+  const q = `latitude=${VILLA_LAT}&longitude=${VILLA_LNG}&timezone=Asia%2FBangkok`;
+  const w = fetch(`https://api.open-meteo.com/v1/forecast?${q}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1`).then(r => r.ok ? r.json() : null).catch(() => null);
+  const a = fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}&current=pm2_5`).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([w, a]).then(([wj, aj]) => {
+    const cur = wj && wj.current, d = wj && wj.daily, ac = aj && aj.current;
+    WX = { temp: cur ? cur.temperature_2m : null, code: cur ? cur.weather_code : 0, hi: d ? d.temperature_2m_max[0] : null, lo: d ? d.temperature_2m_min[0] : null,
+      rain: d && d.precipitation_probability_max ? d.precipitation_probability_max[0] : null, pm: ac && ac.pm2_5 != null ? ac.pm2_5 : null, at: Date.now() };
+    if (cur && cur.time) { const tm = Date.parse(cur.time + ":00+07:00"); if (!isNaN(tm)) WX.at = tm; }
+    rToday();
+  });
+}
+/* prices in the guest's currency (THB stays the real price) */
+let PCUR = "";
+try { PCUR = localStorage.getItem("doidays-pcur"); } catch (e) {}
+if (PCUR == null) PCUR = "auto";
+const pcurNow = () => PCUR === "auto" ? (lang === "zh" ? "CNY" : "") : PCUR;
+const PRX = /(\d{1,3}(?:,\d{3})+|\d+)(?:\s*[–-]\s*(\d{1,3}(?:,\d{3})+|\d+))?\s*(THB|泰铢|บาท)/g;
+function fxAmt(n, c) {
+  const v = n * FX.r[c];
+  try { return new Intl.NumberFormat(LOC[lang], { style: "currency", currency: c, maximumFractionDigits: v >= 100 ? 0 : 2, minimumFractionDigits: 0 }).format(v); } catch (e) { return c + " " + v.toFixed(v >= 100 ? 0 : 2); }
+}
+const FX_SKIP = "SCRIPT,STYLE,OPTION,SELECT,TEXTAREA,INPUT,BUTTON.chip";
+let fxBusy = false;
+function fxMark() {
+  const c = pcurNow(); if (!c || !FX.r[c]) return;
+  fxBusy = true;
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => {
+    if (!n.nodeValue || !/THB|泰铢|บาท/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+    const p = n.parentElement; if (!p || p.closest(FX_SKIP) || p.closest(".fxc,#fxBox,#pcurBox,#gate,[data-nofx]")) return NodeFilter.FILTER_REJECT;
+    if (n.nextSibling && n.nextSibling.classList && n.nextSibling.classList.contains("fxc")) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT; } });
+  const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+  nodes.forEach(n => {
+    const s = n.nodeValue; PRX.lastIndex = 0; let m, last = 0; const frag = document.createDocumentFragment(); let any = false;
+    while ((m = PRX.exec(s))) {
+      const a = +m[1].replace(/,/g, ""), b = m[2] ? +m[2].replace(/,/g, "") : null; if (!a) continue;
+      any = true; frag.appendChild(document.createTextNode(s.slice(last, m.index + m[0].length)));
+      const sp = document.createElement("small"); sp.className = "fxc"; sp.textContent = " ≈ " + fxAmt(a, c) + (b ? "–" + fxAmt(b, c) : "");
+      frag.appendChild(sp); last = m.index + m[0].length;
+    }
+    if (!any) return;
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    n.parentNode.replaceChild(frag, n);
+  });
+  fxObs.takeRecords(); fxBusy = false;
+}
+function fxClear() { fxBusy = true; document.querySelectorAll(".fxc").forEach(x => { const p = x.parentNode; x.remove(); if (p) p.normalize(); }); fxObs.takeRecords(); fxBusy = false; }
+function fxRemark() { fxClear(); fxMark(); }
+let fxTm = 0;
+const fxObs = new MutationObserver(() => { if (fxBusy || !pcurNow()) return; clearTimeout(fxTm); fxTm = setTimeout(fxMark, 120); });
+fxObs.observe(document.body, { childList: true, subtree: true });
+function pcurRender() {
+  const c = pcurNow(), box = $("pcurBox"); if (!box) return;
+  box.innerHTML = `<h3>${icon("i-swap")}${esc(t(DD.pcH))}</h3><p style="margin:0 0 10px">${esc(t(DD.pcLead))}</p>
+    <div class="pcur"><label>${esc(t(DD.pcShow))} <select id="pcurSel"><option value="none"${!c ? " selected" : ""}>${esc(t(DD.pcNone))}</option>${FXCUR.filter(([k]) => FX.r[k]).map(([k, n]) => `<option value="${k}"${k === c ? " selected" : ""}>${k} · ${esc(t(n))}</option>`).join("")}</select></label></div>
+    <p class="note">${esc(t(DD.pcNote).replace("{d}", FX.date))}</p>`;
+}
+document.addEventListener("change", e => {
+  if (e.target.id !== "pcurSel") return;
+  PCUR = e.target.value === "none" ? "" : e.target.value;
+  try { localStorage.setItem("doidays-pcur", PCUR); } catch (err) {}
+  fxRemark();
+});
+function rExtra() { rDriver(); rMyReq(); rCheckout(); rToday(); pcurRender(); fxRemark(); }
+loadToday();
+setInterval(() => { rCheckout(); }, 15 * 60000);
 
 nameFromHash();
 let start = "en";
