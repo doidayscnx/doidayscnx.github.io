@@ -1932,6 +1932,7 @@ const RCAT = [
   { id: "all", n: L3("All", "全部", "ทั้งหมด") }
 ];
 const RTAG = {
+  hostfav: { g: 1, l: L3("Boat's favourite", "Boat 最爱", "ร้านโปรดของโบ๊ท") },
   star1: { g: 1, l: L3("One MICHELIN Star 2027", "2027 米其林一星", "1 ดาวมิชลิน 2027") },
   bib: { g: 1, l: L3("Bib Gourmand 2027", "2027 必比登推介", "บิบ กูร์มองด์ 2027") },
   sky: { l: L3("Rooftop", "屋顶", "รูฟท็อป") },
@@ -1947,6 +1948,12 @@ const RTAG = {
   music: { l: L3("Live music", "现场音乐", "ดนตรีสด") }
 };
 const RESTS = [
+  { id: "rosemary", n: L3("Rosemary Brasserie, Maladee Rendezvous", "Rosemary Brasserie（Maladee Rendezvous 酒店）", "Rosemary Brasserie โรงแรมมาลาดี เรนเดซวูส์"), tags: ["hostfav"], c: ["picks", "intl"], rt: "4.9", rv: "576", cui: "intl",
+    hrs: "o|07:00",
+    area: L3("Charoen Prathet Road, near the river", "Charoen Prathet 路，近宾河", "ถ.เจริญประเทศ ใกล้แม่น้ำปิง"),
+    d: L3("An all-day hotel brasserie serving Thai and international dishes, with afternoon tea and a view of the pool.",
+      "酒店全日餐厅，供应泰式及国际菜肴与下午茶，可欣赏泳池景色。",
+      "ห้องอาหารของโรงแรมที่เปิดตลอดวัน เสิร์ฟอาหารไทยและนานาชาติ พร้อมชุดน้ำชายามบ่ายและวิวสระว่ายน้ำ") },
   { id: "tubping", c: ["picks", "mich", "river", "thai"], n: L3("Tubping by Anjakinn", "Tubping by Anjakinn", "ทับปิง By อันจะกิน"), tags: ["mich27", "river"], rt: "4.7", rv: "889",
     cui: L3("Contemporary Thai", "现代泰式料理", "อาหารไทยร่วมสมัย"),
     hrs: L3("Daily 10:00–23:00", "每日 10:00–23:00", "ทุกวัน 10:00–23:00 น."),
@@ -2212,12 +2219,6 @@ const RESTS = [
     d: L3("A popular Northern Thai restaurant with a leafy terrace, known for grilled pork neck and hang lay curry.",
       "人气泰北餐厅，设有绿荫露台，以烤猪颈肉和缅式咖喱猪肉闻名。",
       "ร้านอาหารเหนือยอดนิยม มีลานนั่งร่มรื่น ขึ้นชื่อเรื่องคอหมูย่างและแกงฮังเล") },
-  { id: "rosemary", n: L3("Rosemary Brasserie, Maladee Rendezvous", "Rosemary Brasserie（Maladee Rendezvous 酒店）", "Rosemary Brasserie โรงแรมมาลาดี เรนเดซวูส์"), tags: [], c: ["picks", "intl"], rt: "4.9", rv: "573", cui: "intl",
-    hrs: "o|07:00",
-    area: L3("Charoen Prathet Road, near the river", "Charoen Prathet 路，近宾河", "ถ.เจริญประเทศ ใกล้แม่น้ำปิง"),
-    d: L3("An all-day hotel brasserie serving Thai and international dishes, with afternoon tea and a view of the pool.",
-      "酒店全日餐厅，供应泰式及国际菜肴与下午茶，可欣赏泳池景色。",
-      "ห้องอาหารของโรงแรมที่เปิดตลอดวัน เสิร์ฟอาหารไทยและนานาชาติ พร้อมชุดน้ำชายามบ่ายและวิวสระว่ายน้ำ") },
   { id: "alices", n: L3("Alice's Restaurant", "Alice's Restaurant", "Alice's Restaurant"), tags: ["veg"], c: ["picks", "thai"], rt: "4.7", rv: "2,795", cui: "thai",
     hrs: "o|12:00",
     area: L3("Loi Kroh Road, near the Night Bazaar", "洛克路，近夜市", "ถ.ลอยเคราะห์ ใกล้ไนท์บาซาร์"),
