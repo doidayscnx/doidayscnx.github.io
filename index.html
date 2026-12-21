@@ -154,6 +154,11 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .letter p{margin:0 0 12px;line-height:1.6}
 .letter .sig{font-family:var(--serif);color:var(--gold2);font-size:20px;margin:0}
 .galh{font-size:16px;margin:16px 0 8px}
+.vpics{margin:0 0 22px}
+.vpics>h3{font-size:22px;margin:0 0 2px}
+.vpics>p{margin:0 0 4px;color:var(--soft);font-size:14px}
+.tiles .tile.red{grid-column:1/-1}
+#villaPics{scroll-margin-top:76px}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
 .gal button{flex:none;width:150px;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;scroll-snap-align:start;font:inherit}
 .gal img{display:block;width:150px;height:190px;object-fit:cover;border-radius:12px;background:var(--line)}
@@ -797,6 +802,7 @@ html.locked #gate{display:flex}
       <a class="tile" href="#shopping"><svg class="i"><use href="#i-bag"/></svg><span id="tShop">Shopping</span></a>
       <a class="tile" href="#groom"><svg class="i"><use href="#i-scis"/></svg><span id="tGroom">Haircut & tattoo</span></a>
       <a class="tile" href="#stay"><svg class="i"><use href="#i-home"/></svg><span data-i="tStay">House guide</span></a>
+      <a class="tile" href="#villaPics"><svg class="i"><use href="#i-pool"/></svg><span id="tPics">Villa photos</span></a>
       <a class="tile" href="#stay" data-open-acc="wifi"><svg class="i"><use href="#i-wifi"/></svg><span>Wi-Fi</span></a>
       <a class="tile" href="#" role="button" data-req="airport"><svg class="i"><use href="#i-plane"/></svg><span data-i="tAirport">Airport pick up / drop off</span></a>
       <a class="tile" href="#tips"><svg class="i"><use href="#i-temple"/></svg><span data-i="tTips">Local tips</span></a>
@@ -1005,6 +1011,7 @@ html.locked #gate{display:flex}
         <p class="lead" data-i="stayLead">Your villa for this trip is Tumi Pool Villa. Everything about the house is here. If anything is unclear, message Boat any time.</p>
       </div>
     </div>
+    <div id="villaPics" class="vpics"></div>
     <div class="stay">
       <figure>
         <img src="img/villa.jpg" alt="Master bedroom with a high ceiling, round daybed and balcony" width="900" height="701" loading="lazy">
@@ -3389,7 +3396,7 @@ function rGuide() {
   const open = [...document.querySelectorAll("#acc details[open]")].map(d => d.dataset.id);
   $("acc").innerHTML = GUIDE.map((g, i) => `<details data-id="${g.id}"${open.includes(g.id) || (!open.length && i === 0) ? " open" : ""}><summary>${icon(g.icon)}<span>${esc(t(g.n))}</span></summary><div class="c">${
     g.li ? `<ul>${g.li.map(l => `<li>${esc(t(l))}</li>`).join("")}</ul>` : g.p ? `<p>${esc(t(g.p))}</p>` : `<p>${esc(t(g.soon))}<span class="soon">${esc(t(SOON))}</span></p>`
-  }${g.id === "rooms" ? galHTML() : ""}${g.id === "grocery" ? `<p style="margin:10px 0 0"><button type="button" class="btn gold small" data-req="service" data-svc="${SVC.indexOf(SVCG[4][1][0])}">${esc(t(GR.btn))}</button></p>` : ""}</div></details>`).join("");
+  }${g.id === "grocery" ? `<p style="margin:10px 0 0"><button type="button" class="btn gold small" data-req="service" data-svc="${SVC.indexOf(SVCG[4][1][0])}">${esc(t(GR.btn))}</button></p>` : ""}</div></details>`).join("");
 }
 function rNear() {
   $("near").innerHTML = NEAR.map(gr => `<h3>${esc(t(gr.g))}</h3><div class="ngrid">${gr.items.map(n => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n[2] + " near me")}" target="_blank" rel="noopener" title="${esc(t(UI.near))}">${icon(n[0])}<span>${esc(t(n[1]))}</span></a>`).join("")}</div>`).join("");
@@ -4711,7 +4718,9 @@ document.addEventListener("change", e => {
   try { localStorage.setItem("doidays-pcur", PCUR); } catch (err) {}
   fxRemark(); pcurRender(); rSet();
 });
-function rExtra() { rDriver(); rMyReq(); rCheckout(); rToday(); pcurRender(); fxRemark(); rSet(); }
+const VPIC = { h: L3("Villa photos", "别墅照片", "รูปภาพวิลล่า"), lead: L3("Tap a photo to see it full size, and swipe each row for more.", "点击照片可查看大图，左右滑动可看更多。", "แตะรูปเพื่อดูภาพใหญ่ และเลื่อนแต่ละแถวไปด้านข้างเพื่อดูเพิ่ม") };
+function rPics() { const b = $("villaPics"); if (b) b.innerHTML = `<h3>${esc(t(VPIC.h))}</h3><p>${esc(t(VPIC.lead))}</p>` + galHTML(); if ($("tPics")) $("tPics").textContent = t(VPIC.h); }
+function rExtra() { rPics(); rDriver(); rMyReq(); rCheckout(); rToday(); pcurRender(); fxRemark(); rSet(); }
 /* header menu: currency, language, text size, theme, sections */
 const SETS = { h: L3("Menu", "菜单", "เมนู"), cur: L3("Currency", "货币", "สกุลเงิน"), lang: L3("Language", "语言", "ภาษา"), look: L3("Appearance", "显示模式", "โหมดหน้าจอ"), light: L3("Light", "浅色", "สว่าง"), dark: L3("Dark", "深色", "มืด"), go: L3("Go to", "前往", "ไปที่หมวด"), close: L3("Close", "关闭", "ปิด"), menu: L3("Menu", "菜单", "เมนู") };
 var SET_READY = true;
