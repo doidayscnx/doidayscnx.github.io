@@ -74,7 +74,18 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .drvbig p.pc{font-size:20px;color:#333}
 .drvbtns{display:grid;gap:8px}
 .reqlist{display:grid;gap:10px}
-.reqitem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.reqitem{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--gold);border-radius:14px;padding:14px 16px;box-shadow:0 8px 22px #0000001a}
+.reqitem .st{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--ink)}
+.reqitem .st.op{background:var(--panel);color:var(--soft)}
+.reqbar{display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--gold) 16%,var(--card));border:2px solid var(--gold);border-radius:18px;padding:14px 16px;margin:0 0 14px;text-decoration:none;color:var(--ink)}
+.reqbar[hidden]{display:none}
+.reqbar .n{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#1a120b;font-weight:700;font-size:18px}
+.reqbar b{display:block;font-size:16px}
+.reqbar small{color:var(--soft)}
+.reqbar .go{margin-inline-start:auto;font-weight:600;white-space:nowrap;color:var(--gold)}
+.tile{position:relative}
+.tile .badge{position:absolute;top:8px;inset-inline-end:10px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--gold);color:#1a120b;font-size:12px;font-weight:700;display:grid;place-items:center}
+#myreq[hidden]{display:none}
 .reqitem b{display:block;font-size:16px}
 .reqitem small{color:var(--soft);display:block;margin-top:4px}
 .fxc{font-size:.85em;color:var(--soft);white-space:nowrap;font-weight:400}
@@ -755,6 +766,7 @@ html.locked #gate{display:flex}
       <a class="howlink" href="#howto" aria-label="How to use"><svg class="i"><use href="#i-help"/></svg><span id="howLinkT">How to use</span></a>
     </div>
     <div id="qres" hidden></div>
+    <a id="reqBar" class="reqbar" href="#myreq" hidden></a>
     <div id="coCard" class="cocard" hidden></div>
     <div id="today" class="today" hidden></div>
     <div class="tiles">
@@ -771,7 +783,7 @@ html.locked #gate{display:flex}
       <a class="tile" href="#tools"><svg class="i"><use href="#i-swap"/></svg><span data-i="tTools">Sizes & currency</span></a>
       <a class="tile" href="#nearby"><svg class="i"><use href="#i-target"/></svg><span data-i="tNear">Near me</span></a>
       <a class="tile" href="#" role="button" data-drv><svg class="i"><use href="#i-pin"/></svg><span id="tDrv">Address for drivers</span></a>
-      <a class="tile" href="#myreq"><svg class="i"><use href="#i-rule"/></svg><span id="tMyReq">My requests</span></a>
+      <a class="tile" href="#myreq"><svg class="i"><use href="#i-rule"/></svg><span id="tMyReq">My requests</span><span class="badge" id="tMyReqN" hidden></span></a>
       <a class="tile red" href="#sos"><svg class="i"><use href="#i-sos"/></svg><span data-i="tSos">Emergency</span></a>
     </div>
   </div>
@@ -4465,6 +4477,12 @@ const DD = {
   drvFail: L3("Could not copy. Press and hold the address to copy it.", "无法复制，请长按地址复制。", "คัดลอกไม่ได้ กดค้างที่ที่อยู่เพื่อคัดลอก"),
   myH: L3("My requests", "我的请求", "คำขอของฉัน"),
   myLead: L3("Requests you sent to Boat from this phone during your stay. Boat replies to each one, so there is no need to send the same request again.", "您在入住期间用这部手机发给 Boat 的请求。Boat 会逐一回复，无需重复发送。", "คำขอที่คุณส่งถึงโบ๊ทจากมือถือเครื่องนี้ระหว่างเข้าพัก โบ๊ทจะตอบทุกรายการ ไม่ต้องส่งซ้ำ"),
+  barOne: L3("You have 1 request with Boat", "您有 1 个请求已发给 Boat", "คุณมีคำขอที่ส่งถึงโบ๊ทแล้ว 1 รายการ"),
+  barMany: L3("You have {n} requests with Boat", "您有 {n} 个请求已发给 Boat", "คุณมีคำขอที่ส่งถึงโบ๊ทแล้ว {n} รายการ"),
+  barLast: L3("Latest: {x}", "最新：{x}", "ล่าสุด: {x}"),
+  barGo: L3("View", "查看", "ดู"),
+  stSent: L3("Sent to Boat", "已发给 Boat", "ส่งถึงโบ๊ทแล้ว"),
+  stOpen: L3("Opened {c}", "已打开 {c}", "เปิด {c} แล้ว"),
   myNone: L3("No requests yet. When you send one, it will appear here.", "还没有请求。发送后会显示在这里。", "ยังไม่มีคำขอ เมื่อส่งแล้วจะแสดงที่นี่"),
   sentVia: L3("Sent {t} via {c}", "{t} 通过 {c} 发送", "ส่งเมื่อ {t} ทาง {c}"),
   opened: L3("Opened {c} {t}. If you did not press send there, Boat has not received it.", "{t} 打开了 {c}。如果您没有在那里按发送，Boat 还没有收到。", "เปิด {c} เมื่อ {t} ถ้ายังไม่ได้กดส่งในแอปนั้น โบ๊ทจะยังไม่ได้รับ"),
@@ -4564,8 +4582,12 @@ function rMyReq() {
   $("myreqList").innerHTML = list.length ? list.map(x => {
     const when = [x.date ? new Date(x.date + "T00:00:00Z").toLocaleDateString(LOC[lang], { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }) : "", x.time || "", x.pax ? t(DD.guests).replace("{n}", x.pax) : ""].filter(Boolean).join(" · ");
     const sent = x.email ? t(DD.sentVia).replace("{t}", timeAgo(x.at)).replace("{c}", "email") : t(DD.opened).replace("{c}", x.ch).replace("{t}", timeAgo(x.at));
-    return `<div class="reqitem"><b>${esc(x.title)}${x.what ? ": " + esc(x.what) : ""}</b>${when ? `<span>${esc(when)}</span>` : ""}<small>${esc(sent)}</small></div>`;
+    return `<div class="reqitem"><b>${esc(x.title)}${x.what ? ": " + esc(x.what) : ""}</b>${when ? `<span>${esc(when)}</span>` : ""}<span class="st${x.email ? "" : " op"}">${esc(x.email ? "✓ " + t(DD.stSent) : t(DD.stOpen).replace("{c}", x.ch))}</span><small>${esc(sent)}</small></div>`;
   }).join("") : `<p class="note">${esc(t(DD.myNone))}</p>`;
+  const bdg = $("tMyReqN"); bdg.hidden = !list.length; bdg.textContent = list.length;
+  const bar = $("reqBar"); bar.hidden = !list.length;
+  if (list.length) { const x = list[0];
+    bar.innerHTML = `<span class="n">${list.length}</span><span><b>${esc(list.length === 1 ? t(DD.barOne) : t(DD.barMany).replace("{n}", list.length))}</b><small>${esc(t(DD.barLast).replace("{x}", x.title + (x.what ? ": " + x.what : "")))}</small></span><span class="go">${esc(t(DD.barGo))} ›</span>`; }
 }
 /* today's weather and air */
 let WX = null;
