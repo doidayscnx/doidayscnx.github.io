@@ -1122,7 +1122,7 @@ html.locked #gate{display:flex}
       <div class="drvbig" lang="th">
         <p>กรุณาไปส่งที่</p>
         <p class="big">TUMI Chiang Mai - Private Pool Villa</p>
-        <p>118, 18 หมู่ 2 ถนนป่าพร้าวนอก ซอย 3<br>ต.ป่าแดด อ.เมืองเชียงใหม่<br>จ.เชียงใหม่ 50100</p>
+        <p>118/18 หมู่ 2 ถนนป่าพร้าวนอก ซอย 3<br>ต.ป่าแดด อ.เมืองเชียงใหม่<br>จ.เชียงใหม่ 50100</p>
         <p class="pc">Plus code: QX6R+HG</p>
         <p class="pc">ติดต่อโบ๊ท (ผู้ดูแลที่พัก): <span style="white-space:nowrap">064-404-9874</span></p>
       </div>
@@ -4524,7 +4524,7 @@ function rDriver() {
   $("tDrv").textContent = t(DD.drv); $("drvTitle").textContent = t(DD.drv); $("drvLead").textContent = t(DD.drvLead);
   $("drvMap").textContent = t(DD.drvMap); $("drvCall").textContent = t(DD.drvCall); $("drvCopy").textContent = t(DD.drvCopy);
 }
-const DRV_ADDR = "TUMI Chiang Mai - Private Pool Villa, 118, 18 หมู่ 2 ถนนป่าพร้าวนอก ซอย 3 ต.ป่าแดด อ.เมืองเชียงใหม่ จ.เชียงใหม่ 50100 (Plus code QX6R+HG)";
+const DRV_ADDR = "TUMI Chiang Mai - Private Pool Villa, 118/18 หมู่ 2 ถนนป่าพร้าวนอก ซอย 3 ต.ป่าแดด อ.เมืองเชียงใหม่ จ.เชียงใหม่ 50100 (Plus code QX6R+HG)";
 document.addEventListener("click", e => {
   if (e.target.closest("[data-drv]")) { e.preventDefault(); $("drvOk").textContent = ""; $("drvSheet").hidden = false; lockScroll(); $("drvSheet").querySelector(".x").focus({ preventScroll: true }); return; }
   if (e.target.closest("[data-drvclose]") || e.target.id === "drvSheet") { $("drvSheet").hidden = true; syncLock(); return; }
