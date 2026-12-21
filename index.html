@@ -10,20 +10,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#faf7f2,#13100e);
---panel:light-dark(#f2ece3,#1d1814);
---card:light-dark(#ffffff,#1a1512);
---ink:light-dark(#1f1a16,#efe8de);
---soft:light-dark(#6b6157,#b5aa9c);
---line:light-dark(#e4dacb,#342b24);
---teak:#231a15;
---teak2:#2f241d;
---gold:light-dark(#a7834a,#d2b27a);
---gold2:#d2b27a;
+--bg:light-dark(#f6f4ef,#1c1b19);
+--panel:light-dark(#eeebe4,#232120);
+--card:light-dark(#ffffff,#24221f);
+--ink:light-dark(#22201c,#ece8e1);
+--soft:light-dark(#6a655c,#b3ada3);
+--line:light-dark(#e2ddd3,#3a3631);
+--teak:#262420;
+--teak2:#312e2a;
+--gold:light-dark(#87592d,#dca36c);
+--gold2:#c0864f;
+--terra:light-dark(#a84b37,#d17a63);
+--green:light-dark(#556b3a,#8fa86a);
 --red:#a3322a;
 --serif:"Marcellus","Noto Serif Thai","Noto Serif SC","Songti SC",serif;
 --sans:"Jost","Noto Sans Thai","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
---chain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14'%3E%3Cg fill='none' stroke='%23c9a86e' stroke-width='1'%3E%3Cpath d='M0 7 10 1l10 6-10 6Z'/%3E%3Cpath d='M20 7 30 1l10 6-10 6Z'/%3E%3C/g%3E%3Ccircle cx='10' cy='7' r='1.6' fill='%23c9a86e'/%3E%3Ccircle cx='30' cy='7' r='1.6' fill='%23c9a86e'/%3E%3C/svg%3E")}
+--chain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14'%3E%3Cg fill='none' stroke='%23c0864f' stroke-width='1'%3E%3Cpath d='M0 7 10 1l10 6-10 6Z'/%3E%3Cpath d='M20 7 30 1l10 6-10 6Z'/%3E%3C/g%3E%3Ccircle cx='10' cy='7' r='1.6' fill='%23c0864f'/%3E%3Ccircle cx='30' cy='7' r='1.6' fill='%23c0864f'/%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
@@ -96,12 +98,12 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .reqitem .st.op{background:var(--panel);color:var(--soft)}
 .reqbar{display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--gold) 16%,var(--card));border:2px solid var(--gold);border-radius:18px;padding:14px 16px;margin:0 0 14px;text-decoration:none;color:var(--ink)}
 .reqbar[hidden]{display:none}
-.reqbar .n{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#1a120b;font-weight:700;font-size:18px}
+.reqbar .n{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#1e1a15;font-weight:700;font-size:18px}
 .reqbar b{display:block;font-size:16px}
 .reqbar small{color:var(--soft)}
 .reqbar .go{margin-inline-start:auto;font-weight:600;white-space:nowrap;color:var(--gold)}
 .tile{position:relative}
-.tile .badge{position:absolute;top:8px;inset-inline-end:10px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--gold);color:#1a120b;font-size:12px;font-weight:700;display:grid;place-items:center}
+.tile .badge{position:absolute;top:8px;inset-inline-end:10px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--gold);color:#1e1a15;font-size:12px;font-weight:700;display:grid;place-items:center}
 #myreq[hidden]{display:none}
 .reqitem b{display:block;font-size:16px}
 .reqitem small{color:var(--soft);display:block;margin-top:4px}
@@ -111,15 +113,15 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #gReview{display:block;margin:10px auto 0}
 #gReview[hidden]{display:none}
 
-.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:2px;background:none;border:1px solid #ffffff30;color:#e6dccd;border-radius:999px;min-height:40px;min-width:40px;padding:0 10px;font:500 13px/1 var(--sans);cursor:pointer}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;gap:2px;background:none;border:1px solid #ffffff30;color:#e5e2db;border-radius:999px;min-height:40px;min-width:40px;padding:0 10px;font:500 13px/1 var(--sans);cursor:pointer}
 .tbtn svg{width:18px;height:18px}
 .tbtn small{font-size:10px}
 /* toast */
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:200;background:var(--teak);color:#fbf3e6;border:1px solid var(--gold2);border-radius:16px;padding:14px 18px;max-width:min(92vw,460px);box-shadow:0 18px 40px #0006;font-size:15px;display:flex;gap:10px;align-items:flex-start}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:200;background:var(--teak);color:#f6f4ef;border:1px solid var(--gold2);border-radius:16px;padding:14px 18px;max-width:min(92vw,460px);box-shadow:0 18px 40px #0006;font-size:15px;display:flex;gap:10px;align-items:flex-start}
 #toast[hidden]{display:none}
 #toast b{color:var(--gold2)}
 /* compare bar */
-.cmpbar{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--teak);color:#fbf3e6;border-radius:16px;padding:10px 12px 10px 16px;margin:0 0 14px;box-shadow:0 10px 30px #0005}
+.cmpbar{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--teak);color:#f6f4ef;border-radius:16px;padding:10px 12px 10px 16px;margin:0 0 14px;box-shadow:0 10px 30px #0005}
 .cmpbar[hidden]{display:none}
 .cmpbar .btn{min-height:42px;padding:0 18px}
 .cmppick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
@@ -166,7 +168,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #lb{position:fixed;inset:0;z-index:80;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 24px}
 #lb[hidden]{display:none}
 #lb img{max-width:100%;max-height:calc(100vh - 160px);border-radius:10px;object-fit:contain}
-#lb p{color:#f3ebe0;font-size:15px;text-align:center;margin:12px 8px 0;max-width:40em}
+#lb p{color:#f1ede6;font-size:15px;text-align:center;margin:12px 8px 0;max-width:40em}
 #lb .lbx,#lb .lbn{position:absolute;background:#ffffff22;color:#fff;border:0;border-radius:999px;width:48px;height:48px;font-size:26px;line-height:1;cursor:pointer}
 #lb .lbx{top:12px;right:12px}
 #lb .lbn.prev{left:10px;top:50%}
@@ -182,21 +184,21 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .ev .tag{font-size:11px;border:1px dashed var(--gold);color:var(--gold);border-radius:999px;padding:2px 8px;margin-inline-start:6px;vertical-align:middle}
 .ev a{font-size:12px;color:var(--soft)}
 /* header */
-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--teak) 92%,transparent);backdrop-filter:blur(10px);color:#f3ebe0;border-bottom:1px solid #ffffff14}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--teak) 92%,transparent);backdrop-filter:blur(10px);color:#f1ede6;border-bottom:1px solid #ffffff14}
 header .wrap{display:flex;align-items:center;gap:12px;height:64px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .logo b{font:400 22px/1 var(--serif);letter-spacing:.02em}
 .mark{width:34px;height:34px;border:1px solid var(--gold2);display:grid;place-items:center;transform:rotate(45deg)}
 .mark span{transform:rotate(-45deg);font:400 13px/1 var(--serif);color:var(--gold2)}
 nav.top{display:none;gap:2px;margin-inline-start:auto}
-nav.top a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;color:#e6dccd}
+nav.top a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;color:#e5e2db}
 nav.top a:hover{color:#fff;background:#ffffff12}
 @media(min-width:1000px){nav.top{display:flex}}
 .tools{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
 nav.top+.tools{margin-inline-start:8px}
 .lang{display:flex;border:1px solid #ffffff30;border-radius:999px;padding:2px}
-.lang button{background:none;border:0;color:#e6dccd;font:500 13px/1 var(--sans);min-height:40px;min-width:40px;padding:0 10px;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--gold2);color:#241a12}
+.lang button{background:none;border:0;color:#e5e2db;font:500 13px/1 var(--sans);min-height:40px;min-width:40px;padding:0 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold2);color:#1e1a15}
 .sos{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #e0675d;color:#ffb3ac;border-radius:999px;padding:0 14px;min-height:40px;font:600 13px/1 var(--sans);text-decoration:none;letter-spacing:.04em}
 @media(max-width:420px){.logo b{display:none}}
 @media(max-width:560px){.tools .sos{display:none}}
@@ -207,15 +209,15 @@ nav.top+.tools{margin-inline-start:8px}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d090766 0%,#0d090700 30%,#0d0907aa 70%,#0d0907f0 100%)}
 .hero .wrap{position:relative;z-index:1;padding-block:120px 48px;width:100%}
-.hello{font:400 clamp(54px,11vw,112px)/.95 var(--serif);margin:0 0 18px;color:#fbf3e6}
-.hero .sub{font-size:clamp(17px,2.2vw,20px);max-width:34em;color:#eadfce;margin-bottom:26px}
+.hello{font:400 clamp(54px,11vw,112px)/.95 var(--serif);margin:0 0 18px;color:#f6f4ef}
+.hero .sub{font-size:clamp(17px,2.2vw,20px);max-width:34em;color:#e5e1d9;margin-bottom:26px}
 .by{display:flex;align-items:center;gap:12px;color:var(--gold2);font:400 17px/1.2 var(--serif);margin-bottom:14px}
 .by::before{content:"";width:40px;height:1px;background:var(--gold2)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 24px;border-radius:999px;font:500 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
 .btn:active{transform:scale(.98)}
-.btn.gold{background:var(--gold2);color:#211810}
-.btn.gold:hover{background:#e0c393}
+.btn.gold{background:var(--gold2);color:#1e1a15}
+.btn.gold:hover{background:#d29a63}
 .btn.line{border-color:currentColor;background:transparent;color:inherit}
 .btn.dark{background:var(--ink);color:var(--bg)}
 .btn.small{min-height:44px;padding:0 18px;font-size:14px}
@@ -271,11 +273,11 @@ nav.top+.tools{margin-inline-start:8px}
 .card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #00000018}
 .pic{position:relative;aspect-ratio:4/3;background:var(--teak) var(--chain) center/40px 14px;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:cover}
-.bikepic{background:#fff}.bikepic img{object-fit:contain}.bikepic .eg{position:absolute;left:0;right:0;bottom:0;padding:5px 10px;background:#120d0ab3;color:#fff;font-size:12px;line-height:1.4;text-align:center}
+.bikepic{background:#fff}.bikepic img{object-fit:contain}.bikepic .eg{position:absolute;left:0;right:0;bottom:0;padding:5px 10px;background:#141311b3;color:#fff;font-size:12px;line-height:1.4;text-align:center}
 .pic .glyph{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold2)}
 .pic .glyph svg{width:64px;height:64px;stroke-width:1}
-.pic .glyph::before{content:"";position:absolute;inset:18px;border:1px solid #d2b27a55}
-.badge{position:absolute;top:12px;left:12px;background:#120d0acc;color:#f3e7d4;font-size:12px;border-radius:999px;padding:4px 10px}
+.pic .glyph::before{content:"";position:absolute;inset:18px;border:1px solid #c0864f55}
+.badge{position:absolute;top:12px;left:12px;background:#141311cc;color:#efebe4;font-size:12px;border-radius:999px;padding:4px 10px}
 .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card .body p{color:var(--soft);font-size:15px;margin:0}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
@@ -288,7 +290,7 @@ nav.top+.tools{margin-inline-start:8px}
 .rc .body{padding-top:20px}
 .rc .tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
 .rc .tag{font-size:12px;line-height:1.3;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--soft)}
-.rc .tag.gold{border-color:var(--gold);color:var(--gold)}
+.rc .tag.gold{border-color:var(--terra);color:var(--terra);font-weight:600}
 .rc .ph li span:last-child{opacity:1;text-align:end}
 .rc .star{color:var(--gold)}
 .rc .rnote{margin:8px 0 0;padding:10px 12px;border-left:3px solid var(--gold);background:var(--bg);border-radius:6px;font-size:13.5px;line-height:1.5;color:var(--ink)}
@@ -312,8 +314,8 @@ nav.top+.tools{margin-inline-start:8px}
 .panel{background:var(--bg);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:22px 22px 0 0;position:relative}
 @media(min-width:700px){.sheet{align-items:center}.panel{border-radius:22px}}
 .panel .pic{aspect-ratio:16/9}
-.showpic img{width:100%;height:100%;object-fit:cover;display:block}.showpic .cr{position:absolute;right:0;bottom:0;padding:3px 8px;background:#120d0ab3;color:#fff;font-size:11px;border-top-left-radius:8px}
-.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#120d0acc;color:#fff;font-size:22px;cursor:pointer}
+.showpic img{width:100%;height:100%;object-fit:cover;display:block}.showpic .cr{position:absolute;right:0;bottom:0;padding:3px 8px;background:#141311b3;color:#fff;font-size:11px;border-top-left-radius:8px}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#141311cc;color:#fff;font-size:22px;cursor:pointer}
 .panel .in{padding:22px 22px 26px}
 .opts{display:grid;gap:8px;margin:10px 0 16px}
 .opt{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;cursor:pointer;background:var(--card)}
@@ -356,13 +358,13 @@ input::-webkit-date-and-time-value{text-align:start;margin:0}
 html{overflow-x:clip}
 textarea{min-height:80px;resize:vertical}
 .err{grid-column:1/-1;color:var(--red);font-weight:500;min-height:1.2em;margin:0;font-size:14px}
-.out{background:var(--teak);color:#efe6d8;border-radius:16px;padding:16px;margin-top:6px}
-.out pre{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0 0 14px;color:#e9dfcf}
+.out{background:var(--teak);color:#ece8e1;border-radius:16px;padding:16px;margin-top:6px}
+.out pre{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0 0 14px;color:#e5e1d9}
 .send{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(min-width:560px){.send{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .send .btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
 .send .btn{padding:0 10px;font-size:14px}
-.send .btn.line{color:#efe6d8}
+.send .btn.line{color:#ece8e1}
 .ok{color:var(--gold2);font-size:13px;min-height:1.3em;margin:10px 0 0}
 @media(max-width:460px){form{grid-template-columns:minmax(0,1fr)}.send{grid-template-columns:minmax(0,1fr)}}
 .g[hidden]{display:none}
@@ -374,7 +376,7 @@ textarea{min-height:80px;resize:vertical}
 .place::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 35%,#0d0907e6)}
 .place div{position:absolute;inset:auto 0 0 0;z-index:1;padding:18px}
 .place h3{margin:0 0 4px;font-size:22px}
-.place p{margin:0;font-size:14px;color:#e8dccb;line-height:1.5}
+.place p{margin:0;font-size:14px;color:#e2ddd3;line-height:1.5}
 .place .day{display:inline-block;font-size:12px;border:1px solid #ffffff66;border-radius:999px;padding:2px 10px;margin-bottom:8px}
 @media(max-width:980px){.places{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.places{grid-template-columns:minmax(0,1fr)}.place{aspect-ratio:4/3}}
@@ -410,7 +412,7 @@ details.credits ul{margin:0;padding-inline-start:18px}
 .call b{font:400 40px/1 var(--serif)}
 .call span{font-size:14px;opacity:.92}
 .call small{font-size:12px;opacity:.8;margin-top:4px}
-.call.host{background:var(--teak);color:#f3e7d4}
+.call.host{background:var(--teak);color:#efebe4}
 .call.host b{font-size:24px;color:var(--gold2)}
 @media(max-width:760px){.sosgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .near h3{font-size:19px;margin:26px 0 10px}
@@ -422,24 +424,24 @@ details.credits ul{margin:0;padding-inline-start:18px}
 .ngrid svg{width:26px;height:26px;color:var(--gold)}
 
 /* contact */
-.contact{background:var(--teak);color:#efe6d8}
-.contact .lead{color:#c9bcaa}
+.contact{background:var(--teak);color:#ece8e1}
+.contact .lead{color:#bdb7ac}
 .cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .cc{border:1px solid #ffffff1f;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;background:#ffffff08}
-.cc h3{margin:0;font-size:22px;color:#fbf3e6}
-.cc .id{color:#c9bcaa;font-size:14px;margin-top:-8px;overflow-wrap:anywhere}
+.cc h3{margin:0;font-size:22px;color:#f6f4ef}
+.cc .id{color:#bdb7ac;font-size:14px;margin-top:-8px;overflow-wrap:anywhere}
 .qr{width:150px;height:150px;border-radius:12px;background:#fff;padding:6px;align-self:center;object-fit:contain}
 .cc .btn{margin-top:auto}
-.cc .btn.line{color:#efe6d8}
+.cc .btn.line{color:#ece8e1}
 @media(max-width:980px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .mapl{margin-top:26px}
-footer{background:#18110d;color:#b9ac9a;font-size:14px}
+footer{background:#18110d;color:#b3ada3;font-size:14px}
 footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-footer b{font:400 20px var(--serif);color:#efe6d8}
+footer b{font:400 20px var(--serif);color:#ece8e1}
 
 /* stay bar, guest hello, tips, request button */
-#stayBar{background:var(--gold2);color:#211810;font-size:14px;text-align:center;padding:9px 16px;font-weight:500}
+#stayBar{background:var(--gold2);color:#1e1a15;font-size:14px;text-align:center;padding:9px 16px;font-weight:500}
 #stayBar[hidden]{display:none}
 .guesthi{font:400 clamp(20px,3vw,26px)/1.2 var(--serif);color:var(--gold2);margin:0 0 10px}
 .guesthi[hidden]{display:none}
@@ -488,8 +490,8 @@ table.cmp.sz{min-width:0}table.cmp.sz td,table.cmp.sz th{padding:7px 8px}
 .pg{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .pg::-webkit-scrollbar{display:none}
 .pg img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
-.pgw .gn{position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:10px;background:#120d0ab3;color:#fff;font-size:11px;pointer-events:none}
-.pgw .cr{position:absolute;right:0;bottom:0;padding:3px 8px;background:#120d0ab3;color:#fff;font-size:11px;border-top-left-radius:8px;pointer-events:none}
+.pgw .gn{position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:10px;background:#141311b3;color:#fff;font-size:11px;pointer-events:none}
+.pgw .cr{position:absolute;right:0;bottom:0;padding:3px 8px;background:#141311b3;color:#fff;font-size:11px;border-top-left-radius:8px;pointer-events:none}
 .pgw .gv{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:#120d0a99;color:#fff;display:grid;place-items:center;cursor:pointer;font-size:20px;line-height:1;z-index:2}
 .pgw .gv.l{left:8px}.pgw .gv.r{right:8px}
 .pgw .gv[hidden]{display:none!important}
@@ -530,7 +532,7 @@ table.cmp.sz{min-width:0}table.cmp.sz td,table.cmp.sz th{padding:7px 8px}
 .seasons b{display:block;font:400 18px/1.2 var(--serif)}
 .seasons span{font-size:13px;color:var(--soft)}
 .seasons .haze{border:1px solid var(--red)}
-.fab{position:fixed;right:16px;bottom:88px;z-index:35;display:inline-flex;align-items:center;gap:8px;background:var(--gold2);color:#211810;border:0;border-radius:999px;min-height:52px;padding:0 20px;font:600 15px/1 var(--sans);box-shadow:0 10px 24px #0000004d;cursor:pointer}
+.fab{position:fixed;right:16px;bottom:88px;z-index:35;display:inline-flex;align-items:center;gap:8px;background:var(--gold2);color:#1e1a15;border:0;border-radius:999px;min-height:52px;padding:0 20px;font:600 15px/1 var(--sans);box-shadow:0 10px 24px #0000004d;cursor:pointer}
 @media(min-width:900px){.fab{bottom:24px}}
 .fab{transition:opacity .2s,transform .2s}
 .fab.away{opacity:0;transform:translateY(12px);pointer-events:none}
@@ -539,27 +541,27 @@ table.cmp.sz{min-width:0}table.cmp.sz td,table.cmp.sz th{padding:7px 8px}
 #gate{display:none}
 html.locked body>*:not(#gate):not(svg):not(script){display:none!important}
 html.locked #gate{display:flex}
-#gate{position:fixed;inset:0;z-index:100;background:var(--teak) var(--chain) center bottom 24px/40px 14px repeat-x;color:#efe6d8;overflow:auto;flex-direction:column;align-items:center;padding:28px 20px 60px}
+#gate{position:fixed;inset:0;z-index:100;background:var(--teak) var(--chain) center bottom 24px/40px 14px repeat-x;color:#ece8e1;overflow:auto;flex-direction:column;align-items:center;padding:28px 20px 60px}
 #gate .box{width:100%;max-width:420px;margin:auto;text-align:center}
 #gate .mark{margin:0 auto 22px;width:46px;height:46px}
-#gate h1{font:400 clamp(40px,10vw,56px)/1 var(--serif);color:#fbf3e6;margin:0 0 8px}
-#gate p{color:#c9bcaa}
-#gate input{text-align:center;font:500 26px/1 var(--sans);letter-spacing:.2em;background:#ffffff0d;border-color:#ffffff33;color:#fbf3e6;margin:18px 0 12px}
+#gate h1{font:400 clamp(40px,10vw,56px)/1 var(--serif);color:#f6f4ef;margin:0 0 8px}
+#gate p{color:#bdb7ac}
+#gate input{text-align:center;font:500 26px/1 var(--sans);letter-spacing:.2em;background:#ffffff0d;border-color:#ffffff33;color:#f6f4ef;margin:18px 0 12px}
 #gate input[type=date]{font-size:16px;letter-spacing:0;text-align:start;margin:4px 0 0}
 #gate .btn{width:100%}
 #gate .gerr{color:#ff9d94;min-height:1.4em;font-size:14px;margin:8px 0 0}
 #gate .lang{justify-content:center;width:max-content;margin:0 auto 26px}
 #gate .em{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
 #gate .em a{border:1px solid #e0675d88;color:#ffb3ac;border-radius:999px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font-size:13px}
-#gate .hostonly{display:inline-block;border:1px solid #d2b27a66;color:var(--gold2);border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:.08em;margin:0 0 16px}
+#gate .hostonly{display:inline-block;border:1px solid #c0864f66;color:var(--gold2);border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:.08em;margin:0 0 16px}
 #gate .guestback{margin-top:26px;padding-top:20px;border-top:1px solid #ffffff1f}
-#gate .guestback .btn{color:#fbf3e6;border-color:#d2b27a}
-#gate .hostlink{background:none;border:0;color:#8f8272;font:13px var(--sans);margin-top:22px;min-height:44px;cursor:pointer;text-decoration:underline}
-#gate label{color:#c9bcaa;text-align:start}
+#gate .guestback .btn{color:#f6f4ef;border-color:#c0864f}
+#gate .hostlink{background:none;border:0;color:#8f8a80;font:13px var(--sans);margin-top:22px;min-height:44px;cursor:pointer;text-decoration:underline}
+#gate label{color:#bdb7ac;text-align:start}
 #gate .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0}
 #gate .codeout{font:400 40px/1.1 var(--serif);color:var(--gold2);letter-spacing:.08em;margin:6px 0}
 #gate .card2{border:1px solid #ffffff22;border-radius:16px;padding:16px;margin-top:16px;text-align:start}
-#gate .card2 pre{white-space:pre-wrap;font:14px/1.5 var(--sans);color:#e9dfcf;margin:0 0 12px}
+#gate .card2 pre{white-space:pre-wrap;font:14px/1.5 var(--sans);color:#e5e1d9;margin:0 0 12px}
 #gate [hidden]{display:none!important}
 
 /* bottom tab bar (Okaeshi-style) */
@@ -640,7 +642,7 @@ html.locked #gate{display:flex}
       <p class="gerr" id="gErr" role="alert"></p>
     </form>
     <a class="btn gold" id="gReview" href="https://maps.app.goo.gl/UFG7gozNQdEWD1Zq6" target="_blank" rel="noopener" hidden>Review us on Google</a>
-    <p class="note" style="color:#a99c8a" data-i="gHelp">No code yet? Message Boat on WhatsApp, LINE or WeChat.</p>
+    <p class="note" style="color:#a39d93" data-i="gHelp">No code yet? Message Boat on WhatsApp, LINE or WeChat.</p>
     <div class="em">
       <a href="https://wa.me/66644049874" target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://line.me/ti/p/raNsQ1Kf2P" target="_blank" rel="noopener">LINE</a>
@@ -683,29 +685,29 @@ html.locked #gate{display:flex}
     <button type="button" class="btn gold" id="aMake">สร้างรหัส</button>
     <p class="gerr" id="aMakeErr" role="alert"></p>
     <div class="card2" id="aResult" hidden>
-      <div style="font-size:13px;color:#c9bcaa">รหัสแขก</div>
+      <div style="font-size:13px;color:#bdb7ac">รหัสแขก</div>
       <div class="codeout" id="aCode"></div>
-      <div style="font-size:13px;color:#c9bcaa;margin-bottom:12px" id="aValid"></div>
+      <div style="font-size:13px;color:#bdb7ac;margin-bottom:12px" id="aValid"></div>
       <pre id="aMsg"></pre>
       <div class="two" style="margin:0">
-        <button type="button" class="btn line small" id="aCopyCode" style="color:#efe6d8">คัดลอกรหัส</button>
-        <button type="button" class="btn line small" id="aCopyMsg" style="color:#efe6d8">คัดลอกข้อความถึงแขก</button>
+        <button type="button" class="btn line small" id="aCopyCode" style="color:#ece8e1">คัดลอกรหัส</button>
+        <button type="button" class="btn line small" id="aCopyMsg" style="color:#ece8e1">คัดลอกข้อความถึงแขก</button>
       </div>
       <p class="gerr" id="aCopied" style="color:var(--gold2)"></p>
     </div>
     <div class="card2">
-      <div style="font-size:15px;color:#efe6d8;margin-bottom:8px">ขยายเวลาเข้าพัก</div>
+      <div style="font-size:15px;color:#ece8e1;margin-bottom:8px">ขยายเวลาเข้าพัก</div>
       <label>รหัสแขกเดิม<input id="x-code" type="text" inputmode="numeric" autocomplete="off" maxlength="9" style="font-size:20px;margin:6px 0 8px"></label>
       <label>วันเช็กเอาต์ใหม่<input type="date" id="x-out"></label>
       <button type="button" class="btn gold small" id="xMake" style="margin-top:12px">สร้างรหัสใหม่</button>
       <p class="gerr" id="xErr" role="alert"></p>
       <div id="xResult" hidden>
         <div class="codeout" id="xCode"></div>
-        <div style="font-size:13px;color:#c9bcaa;margin-bottom:12px" id="xValid"></div>
+        <div style="font-size:13px;color:#bdb7ac;margin-bottom:12px" id="xValid"></div>
         <pre id="xMsg"></pre>
         <div class="two" style="margin:0">
-          <button type="button" class="btn line small" id="xCopyCode" style="color:#efe6d8">คัดลอกรหัส</button>
-          <button type="button" class="btn line small" id="xCopyMsg" style="color:#efe6d8">คัดลอกข้อความถึงแขก</button>
+          <button type="button" class="btn line small" id="xCopyCode" style="color:#ece8e1">คัดลอกรหัส</button>
+          <button type="button" class="btn line small" id="xCopyMsg" style="color:#ece8e1">คัดลอกข้อความถึงแขก</button>
         </div>
         <p class="gerr" id="xCopied" style="color:var(--gold2)"></p>
       </div>
@@ -719,14 +721,14 @@ html.locked #gate{display:flex}
       <p style="margin:4px 0 10px;font-size:13px">เปิดได้เฉพาะตอนล็อกอินบัญชีของโบ๊ท</p>
       <div style="display:grid;gap:8px">
         <a class="btn gold small" href="https://claude.ai/artifact/KXi45NGQyjYRvMYLVsqXm8" target="_blank" rel="noopener">Host notes</a>
-        <a class="btn line small" style="color:#efe6d8" href="https://outlook.live.com/mail/0/inbox" target="_blank" rel="noopener">Bookings inbox</a>
-        <a class="btn line small" style="color:#efe6d8" href="https://claude.ai/artifact/BE6WfiJMRqXPkwtvjMzLAi" target="_blank" rel="noopener">Chat templates</a>
-        <a class="btn line small" style="color:#efe6d8" href="https://claude.ai/artifact/J2XsxLegvQfVyYmrNtrDbe" target="_blank" rel="noopener">Site texts & confirmation letter</a>
+        <a class="btn line small" style="color:#ece8e1" href="https://outlook.live.com/mail/0/inbox" target="_blank" rel="noopener">Bookings inbox</a>
+        <a class="btn line small" style="color:#ece8e1" href="https://claude.ai/artifact/BE6WfiJMRqXPkwtvjMzLAi" target="_blank" rel="noopener">Chat templates</a>
+        <a class="btn line small" style="color:#ece8e1" href="https://claude.ai/artifact/J2XsxLegvQfVyYmrNtrDbe" target="_blank" rel="noopener">Site texts & confirmation letter</a>
       </div>
     </div>
     <div class="two" style="margin-top:18px">
-      <button type="button" class="btn line small" id="aOpen" style="color:#efe6d8">เปิดหน้าเว็บ</button>
-      <button type="button" class="btn line small" id="aLogout" style="color:#efe6d8">ออกจากโหมดโฮสต์</button>
+      <button type="button" class="btn line small" id="aOpen" style="color:#ece8e1">เปิดหน้าเว็บ</button>
+      <button type="button" class="btn line small" id="aLogout" style="color:#ece8e1">ออกจากโหมดโฮสต์</button>
     </div>
   </div>
 </div>
@@ -1095,7 +1097,7 @@ html.locked #gate{display:flex}
       </div>
       <div class="cc">
         <h3 data-i="phoneH">Phone</h3><div class="id">064 404 9874</div>
-        <p style="color:#c9bcaa;font-size:14px;margin:0" data-i="phoneTxt">From outside Thailand, dial +66 64 404 9874.</p>
+        <p style="color:#bdb7ac;font-size:14px;margin:0" data-i="phoneTxt">From outside Thailand, dial +66 64 404 9874.</p>
         <a class="btn line small" href="tel:+66644049874" data-i="callBoat">Call Boat</a>
       </div>
     </div>
@@ -1106,7 +1108,7 @@ html.locked #gate{display:flex}
 <footer>
   <div class="wrap">
     <span><b>Doi Days</b> · <span data-i="footHost">Your host: Boat (Achitpol Uthairoek)</span></span>
-    <span><a href="#top" style="color:var(--gold2)" data-i="top">Back to top</a> · <button type="button" id="hostOpen" style="background:none;border:0;color:#8f8272;font:inherit;cursor:pointer;min-height:44px;text-decoration:underline">For Host Only · 仅限房东 · สำหรับโฮสต์เท่านั้น</button></span>
+    <span><a href="#top" style="color:var(--gold2)" data-i="top">Back to top</a> · <button type="button" id="hostOpen" style="background:none;border:0;color:#8f8a80;font:inherit;cursor:pointer;min-height:44px;text-decoration:underline">For Host Only · 仅限房东 · สำหรับโฮสต์เท่านั้น</button></span>
   </div>
 </footer>
 
@@ -1296,7 +1298,7 @@ html.locked #gate{display:flex}
         </div>
         <p class="note" id="rqDup" hidden></p>
         <p class="ok" id="rqOk" aria-live="polite"></p>
-        <p class="note" style="color:#b9ac9a;margin:6px 0 0" data-i="sendHelp">WhatsApp opens with your request ready to send. For LINE and WeChat, the request is copied first: open the chat with Boat and paste it.</p>
+        <p class="note" style="color:#b3ada3;margin:6px 0 0" data-i="sendHelp">WhatsApp opens with your request ready to send. For LINE and WeChat, the request is copied first: open the chat with Boat and paste it.</p>
       </div>
     </div>
   </div>
