@@ -4582,8 +4582,9 @@ function rToday() {
 function loadToday() {
   if (typeof fetch !== "function") return;
   const q = `latitude=${VILLA_LAT}&longitude=${VILLA_LNG}&timezone=Asia%2FBangkok`;
-  const w = fetch(`https://api.open-meteo.com/v1/forecast?${q}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1`).then(r => r.ok ? r.json() : null).catch(() => null);
-  const a = fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}&current=pm2_5`).then(r => r.ok ? r.json() : null).catch(() => null);
+  const get = (u) => { const ac = typeof AbortController === "function" ? new AbortController() : null; if (ac) setTimeout(() => ac.abort(), 12000); return window.fetch(u, ac ? { signal: ac.signal } : {}); };
+  const w = get(`https://api.open-meteo.com/v1/forecast?${q}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1`).then(r => r.ok ? r.json() : null).catch(() => null);
+  const a = get(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}&current=pm2_5`).then(r => r.ok ? r.json() : null).catch(() => null);
   Promise.all([w, a]).then(([wj, aj]) => {
     const cur = wj && wj.current, d = wj && wj.daily, ac = aj && aj.current;
     WX = { temp: cur ? cur.temperature_2m : null, code: cur ? cur.weather_code : 0, hi: d ? d.temperature_2m_max[0] : null, lo: d ? d.temperature_2m_min[0] : null,

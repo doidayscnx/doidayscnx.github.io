@@ -1,5 +1,0 @@
-<!doctype html><meta name=robots content=noindex><body><pre id=o>running</pre><script>
-const o=document.getElementById('o');const log=s=>o.textContent+="\n"+s;
-fetch("https://api.open-meteo.com/v1/forecast?latitude=18.7614&longitude=98.9913&timezone=Asia%2FBangkok&current=temperature_2m").then(r=>r.text()).then(t=>log("wx ok "+t.slice(0,80))).catch(e=>log("wx fail "+e));
-fetch("https://api.frankfurter.dev/v1/latest?from=THB").then(r=>r.text()).then(t=>log("fx ok "+t.slice(0,80))).catch(e=>log("fx fail "+e));
-</script>
