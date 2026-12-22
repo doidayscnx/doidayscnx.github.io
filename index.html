@@ -198,13 +198,14 @@ header .wrap{display:flex;align-items:center;gap:12px;height:64px}
 .mark{width:34px;height:34px;border:1px solid var(--gold2);display:grid;place-items:center;transform:rotate(45deg)}
 .mark span{transform:rotate(-45deg);font:400 13px/1 var(--serif);color:var(--gold2)}
 nav.top{display:none;gap:2px;margin-inline-start:auto}
-nav.top a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;color:#e2e7e0}
+nav.top a{text-decoration:none;font-size:15px;line-height:1.2;padding:10px 11px;border-radius:8px;color:#e2e7e0;white-space:nowrap}
+nav.top.off{display:none}
 nav.top a:hover{color:#fbfcf9;background:#ffffff12}
 @media(min-width:1000px){nav.top{display:flex}}
-.tools{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.tools{display:flex;align-items:center;gap:8px;margin-inline-start:auto;flex:none}
 nav.top+.tools{margin-inline-start:8px}
-.lang{display:flex;border:1px solid #ffffff30;border-radius:10px;padding:2px}
-.lang button{background:none;border:0;color:#e2e7e0;font:500 13px/1 var(--sans);min-height:40px;min-width:40px;padding:0 10px;border-radius:8px;cursor:pointer}
+.lang{display:flex;border:1px solid #ffffff30;border-radius:10px;padding:2px;flex:none}
+.lang button{background:none;border:0;color:#e2e7e0;font:500 13px/1 var(--sans);min-height:40px;min-width:40px;padding:0 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
 .lang button[aria-pressed=true]{background:var(--gold2);color:#1e1a15}
 .sos{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #e0675d;color:#ffb3ac;border-radius:10px;padding:0 16px;min-height:40px;font:600 13px/1 var(--sans);text-decoration:none}
 @media(max-width:420px){.logo b{display:none}}
@@ -4230,12 +4231,21 @@ function check() {
 }
 
 /* ---------- language ---------- */
+/* header nav: show the section links only when they fit on one line next to the tools */
+function fitNav() {
+  const n = document.querySelector("nav.top"), w = document.querySelector("header .wrap"); if (!n || !w) return;
+  n.classList.remove("off");
+  if (getComputedStyle(n).display === "none") return;
+  if (w.scrollWidth > w.clientWidth + 1) n.classList.add("off");
+}
+addEventListener("resize", () => { clearTimeout(fitNav.t); fitNav.t = setTimeout(fitNav, 120); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
 function setLang(l) {
   lang = ["en", "zh", "th"].includes(l) ? l : "en";
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
-  rStatic(); rHost(); rTerms(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rGroom(); rShops(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar(); rExtra();
+  rStatic(); rHost(); rTerms(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rGroom(); rShops(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar(); rExtra(); fitNav();
   if (openTour && !$("tourSheet").hidden) {
     openTourSheet(openTour.id, tsKeep());
     if (!$("cmpSheet").hidden) openCmp();
