@@ -3097,7 +3097,7 @@ function rTours() {
   const list = TOURS.filter(x => !cat || x.cat === cat || (x.cat2 || []).includes(cat));
   $("tourGrid").innerHTML = list.map(x => {
     const cos = cosOf(x), tp = cos.length ? [] : (x.progs || []);
-    const progs = tp.map(p => t(P[p[0]])).join(", ");
+    const progs = tp.map(p => t(P[p[0]])).join(" / ");
     const pk = tp.find(p => p[1]);
     const low = minOf(cos.map(c => coLow(c, "join") ?? coLow(c, "priv")));
     return `<button type="button" class="card" data-tour="${x.id}">
