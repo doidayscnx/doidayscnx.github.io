@@ -160,7 +160,8 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .agree input{width:22px;height:22px;flex:none;margin:1px 0 0}
 .hostgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .letter{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 24px}
-.letter h2{margin-top:0}
+.letter h2{margin-top:0;font-size:clamp(26px,2.4vw + 8px,34px);word-break:keep-all}
+:lang(th) .letter h2{word-break:normal}
 .letter p{margin:0 0 12px;line-height:1.6}
 .letter .sig{font-family:var(--serif);color:var(--gold2);font-size:20px;margin:0}
 .galh{font-size:16px;margin:16px 0 8px}
@@ -206,7 +207,7 @@ nav.top.off{display:none}
 nav.top a:hover{color:#fbfcf9;background:#ffffff12}
 @media(min-width:1000px){nav.top{display:flex}}
 .tools{display:flex;align-items:center;gap:8px;margin-inline-start:auto;flex:none}
-nav.top+.tools{margin-inline-start:8px}
+@media(min-width:1000px){nav.top:not(.off)+.tools{margin-inline-start:8px}}
 .lang{display:flex;border:1px solid #ffffff30;border-radius:10px;padding:2px;flex:none}
 .lang button{background:none;border:0;color:#e2e7e0;font:500 13px/1 var(--sans);min-height:40px;min-width:40px;padding:0 10px;border-radius:8px;cursor:pointer;white-space:nowrap}
 .lang button[aria-pressed=true]{background:var(--gold2);color:#1e1a15}
@@ -269,7 +270,7 @@ nav.top+.tools{margin-inline-start:8px}
 .tile svg{color:var(--soft);width:26px;height:26px}
 .tile:hover{background:var(--panel)}
 .tile.red svg,.tile.red{color:var(--red)}
-@media(min-width:800px){.tiles{grid-template-columns:repeat(9,minmax(0,1fr))}}
+@media(min-width:800px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
 /* chips */
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px;scrollbar-width:none}
@@ -4714,7 +4715,7 @@ function rToday() {
   el.innerHTML = `<strong style="flex-basis:100%">${esc(t(DD.todayH))}</strong>`
     + (WX.temp != null ? `<span class="tw"><b>${Math.round(WX.temp)}°C</b><span>${esc(t(wxName(WX.code)))}<br><small>${esc(t(DD.hilo).replace("{h}", Math.round(WX.hi)).replace("{l}", Math.round(WX.lo)))}${WX.rain != null ? " · " + esc(t(DD.rain).replace("{p}", WX.rain)) : ""}</small></span></span>` : "")
     + (b != null ? `<span class="aq"><span class="dot g${b + 1}"></span><span>${esc(t(DD.pm))}: <b>${Math.round(WX.pm)}</b> µg/m³<br><small>${esc(t(DD.aq[b]))}</small></span></span><p class="adv">${esc(t(DD.adv[b]))}</p>` : "")
-    + `<p class="src">${esc(t(DD.src).replace("{t}", timeAgo(WX.at)))} <a href="https://air4thai.pcd.go.th/webV3/" target="_blank" rel="noopener">Air4Thai</a></p>`;
+    + `<p class="src">${esc(t(DD.src).replace("{t}", timeAgo(WX.at))).replace("Air4Thai", '<a href="https://air4thai.pcd.go.th/webV3/" target="_blank" rel="noopener">Air4Thai</a>')}</p>`;
   el.hidden = false;
 }
 function loadToday() {
