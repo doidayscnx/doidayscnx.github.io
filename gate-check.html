@@ -200,6 +200,8 @@ header .wrap{display:flex;align-items:center;gap:12px;height:64px}
 .mark span{transform:rotate(-45deg);font:400 13px/1 var(--serif);color:var(--gold2)}
 nav.top{display:none;gap:2px;margin-inline-start:auto}
 nav.top a{text-decoration:none;font-size:15px;line-height:1.2;padding:10px 11px;border-radius:8px;color:#e2e7e0;white-space:nowrap}
+nav.top a{flex:none}
+nav.top{min-width:0;overflow:hidden}
 nav.top.off{display:none}
 nav.top a:hover{color:#fbfcf9;background:#ffffff12}
 @media(min-width:1000px){nav.top{display:flex}}
@@ -560,6 +562,7 @@ html.locked #gate{display:flex}
 #gate .btn{width:100%}
 #gate .gerr{color:#ff9d94;min-height:1.4em;font-size:14px;margin:8px 0 0}
 #gate .lang{justify-content:center;width:max-content;margin:0 auto 24px}
+#gate .note{margin:16px 0 0}
 #gate .em{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
 #gate .em a{border:1px solid #e0675d88;color:#ffb3ac;border-radius:10px;padding:0 16px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font-size:13px}
 #gate .hostonly{display:inline-block;border:1px solid #e2896b66;color:var(--gold2);border-radius:999px;padding:6px 16px;font-size:13px;margin:0 0 16px}
@@ -4237,7 +4240,7 @@ function fitNav() {
   const n = document.querySelector("nav.top"), w = document.querySelector("header .wrap"); if (!n || !w) return;
   n.classList.remove("off");
   if (getComputedStyle(n).display === "none") return;
-  if (w.scrollWidth > w.clientWidth + 1) n.classList.add("off");
+  if (n.scrollWidth > n.clientWidth + 1 || w.scrollWidth > w.clientWidth + 1) n.classList.add("off");
 }
 addEventListener("resize", () => { clearTimeout(fitNav.t); fitNav.t = setTimeout(fitNav, 120); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
@@ -4246,7 +4249,7 @@ function setLang(l) {
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
-  rStatic(); rHost(); rTerms(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rGroom(); rShops(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar(); rExtra(); fitNav();
+  rStatic(); rHost(); rTerms(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rGroom(); rShops(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar(); rExtra(); fitNav(); if ($("gErr").dataset.k) gMsg($("gErr").dataset.k);
   if (openTour && !$("tourSheet").hidden) {
     openTourSheet(openTour.id, tsKeep());
     if (!$("cmpSheet").hidden) openCmp();
@@ -4490,19 +4493,24 @@ function checkStored() {
   let c = ""; try { c = localStorage.getItem("doidays-code") || ""; } catch (e) {}
   const st = "over";
   lock("gGuest");
-  if (st === "over") { $("gErr").textContent = t(S.gOver); $("gReview").hidden = false; $("gReview").textContent = t(DD.review); }
+  if (st === "over") gMsg("over");
+}
+/* guest code message, kept in step with the language */
+function gMsg(k) {
+  const e = $("gErr"); e.dataset.k = k || "";
+  e.textContent = k ? t(k === "early" ? S.gEarly : k === "over" ? S.gOver : S.gBad) : "";
+  $("gReview").hidden = k !== "over"; if (k === "over") $("gReview").textContent = t(DD.review);
 }
 $("gForm").addEventListener("submit", e => {
   e.preventDefault();
   const c = $("gate-pin").value;
   if (hashHex(c.replace(/\s/g, "")) === ADMIN_HASH) {
     isHost = true; try { sessionStorage.setItem("doidays-host", ADMIN_HASH); } catch (err) {}
-    $("gate-pin").value = ""; $("gErr").textContent = ""; gateView("gAdmin"); return;
+    $("gate-pin").value = ""; gMsg(""); gateView("gAdmin"); return;
   }
   const st = codeState(c);
-  if (st === "ok") { try { localStorage.setItem("doidays-code", c.replace(/\D/g, "")); } catch (err) {} $("gate-pin").value = ""; $("gErr").textContent = ""; unlock(); stayBar(); scrollTo(0, 0); }
-  else $("gErr").textContent = t(st === "early" ? S.gEarly : st === "over" ? S.gOver : S.gBad);
-  $("gReview").hidden = st !== "over"; if (st === "over") $("gReview").textContent = t(DD.review);
+  if (st === "ok") { try { localStorage.setItem("doidays-code", c.replace(/\D/g, "")); } catch (err) {} $("gate-pin").value = ""; gMsg(""); unlock(); stayBar(); scrollTo(0, 0); }
+  else gMsg(st === "early" || st === "over" ? st : "bad");
 });
 $("gHostBtn").addEventListener("click", () => { gateView(isHost ? "gAdmin" : "gAdminLogin"); });
 $("hostOpen").addEventListener("click", () => lock(isHost ? "gAdmin" : "gAdminLogin"));
