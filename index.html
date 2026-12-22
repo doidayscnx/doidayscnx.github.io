@@ -117,7 +117,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .fxc{font-size:.85em;color:var(--soft);white-space:nowrap;font-weight:400}
 .pcur{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pcur select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font:inherit}
-#gReview{display:block;margin:10px auto 0}
+#gReview{display:flex;width:100%;margin:12px 0 0}
 #gReview[hidden]{display:none}
 
 .tbtn{display:inline-flex;align-items:center;justify-content:center;gap:2px;background:none;border:1px solid #ffffff30;color:#e2e7e0;border-radius:10px;min-height:40px;min-width:40px;padding:0 10px;font:500 13px/1 var(--sans);cursor:pointer}
@@ -221,7 +221,7 @@ nav.top+.tools{margin-inline-start:8px}
 .by{display:flex;align-items:center;gap:12px;color:var(--gold2);font:400 17px/1.2 var(--serif);margin-bottom:16px}
 .by::before{content:"";width:40px;height:1px;background:var(--gold2)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;font:500 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),background-color .2s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;font:500 15px/1.25 var(--sans);text-align:center;padding-block:10px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),background-color .2s var(--ease)}
 .btn:active{transform:scale(.98)}
 .btn.gold{background:var(--gold2);color:#1e1a15}
 .btn.gold:hover{background:#eb9c80}
@@ -539,7 +539,7 @@ table.cmp.sz{min-width:0}table.cmp.sz td,table.cmp.sz th{padding:8px 8px}
 .seasons b{display:block;font:400 18px/1.2 var(--serif)}
 .seasons span{font-size:13px;color:var(--soft)}
 .seasons .haze{border:1px solid var(--red)}
-.fab{position:fixed;right:16px;bottom:88px;z-index:35;display:inline-flex;align-items:center;gap:8px;background:var(--gold2);color:#1e1a15;border:0;border-radius:14px;min-height:52px;padding:0 20px;font:600 15px/1 var(--sans);box-shadow:0 10px 24px #0000004d;cursor:pointer}
+.fab{position:fixed;right:16px;bottom:88px;z-index:35;display:inline-flex;align-items:center;gap:8px;background:var(--gold2);color:#1e1a15;border:0;border-radius:14px;min-height:52px;padding:0 20px;font:600 15px/1.2 var(--sans);box-shadow:0 10px 24px #0000004d;cursor:pointer}
 @media(min-width:900px){.fab{bottom:24px}}
 .fab{transition:opacity .3s var(--ease),transform .3s var(--ease)}
 .fab.away{opacity:0;transform:translateY(12px);pointer-events:none}
@@ -548,7 +548,7 @@ table.cmp.sz{min-width:0}table.cmp.sz td,table.cmp.sz th{padding:8px 8px}
 #gate{display:none}
 html.locked body>*:not(#gate):not(svg):not(script){display:none!important}
 html.locked #gate{display:flex}
-#gate{position:fixed;inset:0;z-index:100;background:var(--teak) var(--chain) center bottom 24px/40px 14px repeat-x;color:#e8ece6;overflow:auto;flex-direction:column;align-items:center;padding:28px 20px 60px}
+#gate{position:fixed;inset:0;z-index:100;background:var(--teak) var(--chain) center bottom 24px/40px 14px repeat-x local;color:#e8ece6;overflow:auto;flex-direction:column;align-items:center;padding:28px 20px 60px}
 #gate .box{width:100%;max-width:420px;margin:auto;text-align:center}
 #gate .mark{margin:0 auto 24px;width:46px;height:46px}
 #gate h1{font:400 clamp(40px,10vw,56px)/1 var(--serif);color:#f5f6f2;margin:0 0 8px}
@@ -559,7 +559,7 @@ html.locked #gate{display:flex}
 #gate .gerr{color:#ff9d94;min-height:1.4em;font-size:14px;margin:8px 0 0}
 #gate .lang{justify-content:center;width:max-content;margin:0 auto 24px}
 #gate .em{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
-#gate .em a{border:1px solid #e0675d88;color:#ffb3ac;border-radius:999px;padding:0 16px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font-size:13px}
+#gate .em a{border:1px solid #e0675d88;color:#ffb3ac;border-radius:10px;padding:0 16px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font-size:13px}
 #gate .hostonly{display:inline-block;border:1px solid #e2896b66;color:var(--gold2);border-radius:999px;padding:6px 16px;font-size:13px;margin:0 0 16px}
 #gate .guestback{margin-top:24px;padding-top:20px;border-top:1px solid #ffffff1f}
 #gate .guestback .btn{color:#f5f6f2;border-color:#e2896b}
@@ -602,6 +602,15 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
 .rvn{color:var(--soft)}
 :root[data-theme=dark] :is(.tiles,.srch,#qres,.reqitem){box-shadow:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.tiles,.srch,#qres,.reqitem){box-shadow:none}}
+
+/* text fit: one column for the guest and host code forms, room for Thai and Chinese marks */
+#gate form{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+#gate input{min-height:56px}
+#gate .btn{min-height:52px}
+.chip,.lang button,.tbtn,.sos,.curb{line-height:1.2}
+:lang(th) :is(h1,h2,h3),:lang(th) .hello{line-height:1.3}
+:lang(zh-Hans) :is(h1,h2,h3),:lang(zh-Hans) .hello{line-height:1.25}
+:lang(th) body{line-height:1.75}
 </style>
 </head>
 <body>
