@@ -4669,7 +4669,7 @@ $("gForm").addEventListener("submit", e => {
     $("gate-pin").value = ""; gMsg(""); gateView("gAdmin"); return;
   }
   const st = codeState(c);
-  if (st === "ok") { try { localStorage.setItem("doidays-code", c.replace(/\D/g, "")); } catch (err) {} $("gate-pin").value = ""; gMsg(""); unlock(); stayBar(); scrollTo(0, 0); }
+  if (st === "ok") { try { localStorage.setItem("doidays-code", c.replace(/\D/g, "")); } catch (err) {} $("gate-pin").value = ""; gMsg(""); unlock(); stayBar(); rCheckout(); scrollTo(0, 0); }
   else gMsg(st === "early" || st === "over" ? st : "bad");
 });
 $("gHostBtn").addEventListener("click", () => { gateView(isHost ? "gAdmin" : "gAdminLogin"); });
