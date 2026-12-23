@@ -3683,7 +3683,7 @@ const RIDE = {
   sub: L3("Both apps work the same way. The pictures are simple drawings to show the idea; the real apps look a little different.", "两个应用的用法基本相同。下方为示意图，实际界面会略有不同。", "ทั้งสองแอปใช้งานคล้ายกัน ภาพด้านล่างเป็นภาพวาดอธิบายวิธีใช้ หน้าจอจริงอาจต่างไปเล็กน้อย"),
   cap: [L3("1. Set pickup and destination", "1. 设置上车点和目的地", "1. ตั้งจุดรับและจุดหมาย"), L3("2. Choose how to pay, then book", "2. 先选择付款方式，再预订", "2. เลือกวิธีจ่ายเงินก่อน แล้วค่อยกดเรียก"), L3("3. Check the plate before you get in", "3. 上车前核对车牌", "3. ดูป้ายทะเบียนก่อนขึ้นรถ")],
   steps: [
-    [L3("Sign up:", "注册：", "สมัคร:"), L3("download Grab or Bolt and register with your mobile number. A code is sent by SMS, so keep roaming on or use a Thai SIM.", "下载 Grab 或 Bolt，用手机号注册。验证码通过短信发送，请开启漫游或使用泰国电话卡。", "ดาวน์โหลด Grab หรือ Bolt แล้วสมัครด้วยเบอร์มือถือ ระบบจะส่งรหัสทาง SMS จึงควรเปิดโรมมิงหรือใช้ซิมไทย")],
+    [L3("Sign up:", "注册：", "สมัคร:"), L3("follow \"Sign up without a Thai number\" above.", "请按上方\"没有泰国号码也能注册\"的步骤操作。", "ทำตามขั้นตอน \"สมัครได้แม้ไม่มีเบอร์ไทย\" ด้านบน")],
     [L3("Pickup and destination:", "上车点和目的地：", "จุดรับและจุดหมาย:"), L3("the app finds you by GPS. Move the pin to the villa entrance, then type where you are going.", "应用会通过 GPS 定位。请把定位针移到别墅门口，再输入目的地。", "แอปจะหาตำแหน่งจาก GPS เลื่อนหมุดไปที่หน้าประตูวิลล่า แล้วพิมพ์จุดหมาย")],
     [L3("Choose how to pay before you book:", "预订前先选好付款方式：", "เลือกวิธีจ่ายเงินก่อนกดเรียกรถ:"), L3("tap the payment line and pick cash or a card. Once a driver accepts, the payment method cannot be changed.", "点击付款栏，选择现金或银行卡。司机接单后就无法更改付款方式。", "แตะที่แถบการชำระเงินแล้วเลือกเงินสดหรือบัตร เมื่อคนขับรับงานแล้วจะเปลี่ยนวิธีจ่ายเงินไม่ได้")],
     [L3("Check the fare and car size:", "查看车费和车型：", "ดูค่าโดยสารและขนาดรถ:"), L3("the price is shown before you book. Choose a larger car for 5 or more people or lots of luggage.", "预订前会显示价格。5 人以上或行李较多时，请选择大一些的车型。", "แอปจะแสดงราคาก่อนกดเรียก ถ้ามา 5 คนขึ้นไปหรือกระเป๋าเยอะ ให้เลือกรถคันใหญ่")],
@@ -3691,6 +3691,20 @@ const RIDE = {
     [L3("Paying:", "付款：", "การจ่ายเงิน:"), L3("a card is charged in the app automatically. Cash is paid to the driver at the end, in Thai baht only. Small notes help, as drivers may not have change for 1,000 baht.", "绑定银行卡会在应用内自动扣款。现金在下车时付给司机，只收泰铢。建议备好小面额钞票，司机可能找不开 1,000 泰铢。", "ถ้าจ่ายด้วยบัตร แอปจะตัดเงินให้อัตโนมัติ ถ้าจ่ายเงินสด ให้จ่ายคนขับตอนลงรถ และรับเฉพาะเงินบาทเท่านั้น ควรเตรียมแบงก์ย่อย เพราะคนขับอาจไม่มีเงินทอนแบงก์ 1,000")]
   ],
   warn: L3("Cash rides are paid in Thai baht only. To pay with a foreign card, add the card in the app and select it before you book.", "现金只收泰铢。如需用外国银行卡付款，请先在应用中添加银行卡，并在预订前选中它。", "จ่ายเงินสดได้เฉพาะเงินบาทเท่านั้น ถ้าจะจ่ายด้วยบัตรต่างประเทศ ให้เพิ่มบัตรในแอปและเลือกบัตรก่อนกดเรียกรถ"),
+  suH: L3("Sign up without a Thai number", "没有泰国号码也能注册", "สมัครได้แม้ไม่มีเบอร์ไทย"),
+  suLead: L3("You can register with the mobile number you already have. Set it up on the villa Wi-Fi before you go out.", "可以直接用您现有的手机号注册。建议出门前连上别墅 Wi-Fi 先注册好。", "สมัครด้วยเบอร์มือถือที่ใช้อยู่ได้เลย แนะนำให้สมัครผ่าน Wi-Fi ที่วิลล่าก่อนออกไปข้างนอก"),
+  suCap: [L3("1. Your own number with country code", "1. 输入本国手机号和国家代码", "1. ใส่เบอร์ของคุณพร้อมรหัสประเทศ"), L3("2. Enter the 6-digit code", "2. 输入 6 位验证码", "2. ใส่รหัส 6 หลัก"), L3("3. Add a card or choose cash", "3. 添加银行卡或选择现金", "3. เพิ่มบัตรหรือเลือกเงินสด")],
+  su: [
+    [L3("Download the app:", "下载应用：", "ดาวน์โหลดแอป:"), L3("get Grab or Bolt from the App Store or Google Play. Grab is the most widely used in Chiang Mai, and it is fine to have both.", "在 App Store 或 Google Play 下载 Grab 或 Bolt。清迈用 Grab 的人最多，两个都装也可以。", "โหลด Grab หรือ Bolt จาก App Store หรือ Google Play ในเชียงใหม่คนใช้ Grab มากที่สุด จะโหลดไว้ทั้งสองแอปก็ได้")],
+    [L3("Enter your home mobile number:", "输入本国手机号：", "ใส่เบอร์มือถือของคุณ:"), L3("choose your country code (for example +86, +44 or +1) and type your usual number. Grab accepts international numbers.", "选择国家代码（例如 +86、+44 或 +1），再输入您平时用的手机号。Grab 支持境外号码注册。", "เลือกรหัสประเทศ (เช่น +86, +44 หรือ +1) แล้วพิมพ์เบอร์ที่ใช้ประจำ Grab รับเบอร์ต่างประเทศ")],
+    [L3("Get the code:", "接收验证码：", "รับรหัส:"), L3("Grab sends a 6-digit code. Numbers from China, Japan, Korea, Taiwan, Singapore, Malaysia, Cambodia, Germany, Denmark, Portugal and Belgium get it by SMS, so keep roaming on. All other countries get it on WhatsApp, which works on Wi-Fi. If no code arrives, Grab switches to a phone call.", "Grab 会发送 6 位验证码。中国、日本、韩国、台湾、新加坡、马来西亚、柬埔寨、德国、丹麦、葡萄牙和比利时的号码通过短信接收，请开启漫游；其他国家的号码通过 WhatsApp 接收，连 Wi-Fi 即可。如果收不到，Grab 会改为电话验证。", "Grab จะส่งรหัส 6 หลัก เบอร์จากจีน ญี่ปุ่น เกาหลี ไต้หวัน สิงคโปร์ มาเลเซีย กัมพูชา เยอรมนี เดนมาร์ก โปรตุเกส และเบลเยียม จะได้รับทาง SMS จึงต้องเปิดโรมมิง ประเทศอื่นได้รับทาง WhatsApp ซึ่งใช้ผ่าน Wi-Fi ได้ ถ้ารหัสไม่มา Grab จะเปลี่ยนเป็นโทรแจ้งรหัสแทน")],
+    [L3("If the code fails:", "验证码无效时：", "ถ้ารหัสใช้ไม่ได้:"), L3("use only the newest code if you asked for several, turn off SMS spam filters, and check the number is a mobile, not a landline. Bolt's code can take up to 60 seconds.", "如果请求了多次，请只用最新的验证码；关闭短信拦截；并确认填写的是手机号而不是座机。Bolt 的验证码最长可能需要 60 秒。", "ถ้าขอรหัสหลายครั้ง ให้ใช้รหัสล่าสุดเท่านั้น ปิดตัวกรอง SMS ขยะ และเช็กว่าเป็นเบอร์มือถือ ไม่ใช่เบอร์บ้าน รหัสของ Bolt อาจใช้เวลาถึง 60 วินาที")],
+    [L3("Still no code:", "仍然收不到：", "ยังไม่ได้รหัส:"), L3("a Thai tourist SIM or a Thailand eSIM gives you a Thai number that receives the code (see Money, payment apps and SIM cards). Or message Boat and he will help you get a car.", "可以办一张泰国游客卡或泰国 eSIM，用泰国号码接收验证码（见\"付款、取现与手机卡\"）。也可以发消息给 Boat，他会帮您叫车。", "ใช้ซิมนักท่องเที่ยวหรือ eSIM ไทยเพื่อรับรหัสด้วยเบอร์ไทย (ดูหัวข้อการจ่ายเงิน กดเงิน และซิมการ์ด) หรือส่งข้อความหาโบ๊ท โบ๊ทจะช่วยเรียกรถให้")],
+    [L3("Add how you pay:", "设置付款方式：", "ตั้งวิธีจ่ายเงิน:"), L3("add a credit or debit card in the app, or choose cash. Grab takes cash and cards in Thailand. Bolt offers cash only in some places, so a card is the safer choice.", "在应用中添加信用卡或借记卡，或选择现金。Grab 在泰国支持现金和银行卡；Bolt 只在部分地区支持现金，绑卡更保险。", "เพิ่มบัตรเครดิตหรือเดบิตในแอป หรือเลือกเงินสด Grab ในไทยรับทั้งเงินสดและบัตร ส่วน Bolt รับเงินสดเฉพาะบางพื้นที่ ผูกบัตรไว้จะชัวร์กว่า")],
+    [L3("Pickup at the villa:", "在别墅上车：", "ให้รถมารับที่วิลล่า:"), L3("move the pin to the villa gate. If the driver calls or cannot find you, show them \"Address for drivers\" on the home page of this guide.", "把定位针移到别墅大门。如果司机打电话或找不到您，请出示本指南首页的\"给司机看的地址\"。", "เลื่อนหมุดไปที่ประตูหน้าวิลล่า ถ้าคนขับโทรมาหรือหาไม่เจอ เปิดปุ่ม \"ที่อยู่สำหรับคนขับ\" บนหน้าแรกของเว็บนี้ให้ดู")],
+  ],
+  bookH: L3("Booking a ride", "叫车", "การเรียกรถ"),
+  suSrc: L3("From Grab's Help Centre and Bolt's support and Thailand rides pages, checked 23 December 2026. App screens change from time to time.", "依据 Grab 帮助中心以及 Bolt 支持页面和泰国乘车页面整理，2026年12月23日核对。应用界面可能会更新。", "ตรวจจากศูนย์ช่วยเหลือของ Grab และหน้าช่วยเหลือกับหน้าบริการในไทยของ Bolt เมื่อ 23 ธ.ค. 2569 หน้าจอแอปอาจเปลี่ยนได้"),
   moreH: L3("Good to know", "小贴士", "ควรรู้"),
   more: [
     L3("Toll fees are not included in the fare. If the driver uses a toll road, you pay the toll separately.", "车费不含过路费。如司机走收费公路，过路费需另付。", "ค่าทางด่วนไม่รวมในค่าโดยสาร ถ้าคนขับใช้ทางด่วน ผู้โดยสารจ่ายค่าทางด่วนเอง"),
@@ -3708,13 +3722,26 @@ function rideScreens() {
   const s3 = PH(`<path d="M12 24h96v70H12z" stroke="var(--line)"/><path d="M24 80q20-30 40-20t40-26" stroke="var(--gold)" stroke-dasharray="4 4"/><circle cx="30" cy="110" r="10" ${g}/><path d="M46 106h40M46 116h26" stroke="var(--soft)"/><rect x="18" y="132" width="84" height="40" rx="6" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/><text x="60" y="150" font-size="12" text-anchor="middle" fill="#111" stroke="none" font-weight="700">กข 1234</text><text x="60" y="164" font-size="8" text-anchor="middle" fill="#111" stroke="none">เชียงใหม่</text><circle cx="98" cy="128" r="9" fill="#3f9b5f" stroke="none"/><path d="M93.5 128l3 3 5-5" stroke="#fff" stroke-width="2.2"/><path d="M20 190h80" stroke="var(--line)"/>`);
   return [s1, s2, s3];
 }
+function signupScreens() {
+  const g = `fill="var(--gold)" fill-opacity=".25" stroke="var(--gold)"`, tx = (x, y, v, o) => `<text x="${x}" y="${y}" font-size="${(o && o.fs) || 10}" ${o && o.mid ? 'text-anchor="middle"' : ""} fill="${(o && o.c) || "var(--ink)"}" stroke="none"${o && o.b ? ' font-weight="700"' : ""}>${v}</text>`;
+  const s4 = PH(`<path d="M16 32h56" stroke-width="3"/><path d="M16 44h40" stroke="var(--soft)"/><rect x="14" y="62" width="30" height="24" rx="7" ${g}/>${tx(29, 78, "+86", { mid: 1 })}<path d="M38 72l2 3 2-3" stroke="var(--ink)" stroke-width="1.5"/><rect x="48" y="62" width="58" height="24" rx="7"/>${tx(53, 78, "138 •••• 5678", { fs: 9 })}<rect x="14" y="98" width="92" height="44" rx="8" stroke="var(--line)"/>${tx(22, 114, "+86  +44  +1", { fs: 9, c: "var(--soft)" })}${tx(22, 132, "+81  +82  +49", { fs: 9, c: "var(--soft)" })}<rect x="14" y="176" width="92" height="26" rx="13" fill="var(--gold)" stroke="var(--gold)"/>${tx(60, 193, "Next", { mid: 1, fs: 11, c: "#fff" })}`);
+  const box = i => `<rect x="${14 + i * 16}" y="70" width="12" height="18" rx="3"${i < 4 ? ` ${g}` : ""}/>${i < 4 ? tx(20 + i * 16, 83, "8426"[i], { mid: 1, b: 1 }) : ""}`;
+  const s5 = PH(`<path d="M16 32h50" stroke-width="3"/><path d="M16 44h70" stroke="var(--soft)"/>${[0, 1, 2, 3, 4, 5].map(box).join("")}<rect x="14" y="102" width="92" height="28" rx="10" fill="#3f9b5f" fill-opacity=".12" stroke="#3f9b5f"/><path d="M22 112h6v8h-6z" stroke="#3f9b5f"/><path d="M34 112h50M34 120h36" stroke="#3f9b5f"/>${tx(60, 148, "SMS / WhatsApp", { mid: 1, fs: 9, c: "var(--soft)" })}<circle cx="60" cy="176" r="12" stroke="var(--line)"/><path d="M56 172c1 5 3 7 8 8l2-2-3-2-1 1c-2-1-3-2-4-4l1-1-2-3z" stroke="var(--soft)" stroke-width="1.4"/>`);
+  const s6 = PH(`<path d="M16 32h56" stroke-width="3"/><rect x="14" y="48" width="92" height="56" rx="9" ${g}/><rect x="24" y="60" width="16" height="12" rx="2" stroke="var(--gold)"/>${tx(24, 92, "•••• •••• •••• 1234", { fs: 8 })}<rect x="14" y="116" width="92" height="22" rx="8"/>${tx(22, 131, "+ Card", { fs: 10 })}<rect x="14" y="144" width="92" height="22" rx="8"/>${tx(22, 159, "Cash ฿", { fs: 10 })}<circle cx="96" cy="155" r="4" fill="#3f9b5f" stroke="#3f9b5f"/><rect x="14" y="180" width="92" height="22" rx="11" fill="var(--gold)" stroke="var(--gold)"/>${tx(60, 195, "Save", { mid: 1, fs: 11, c: "#fff" })}`);
+  return [s4, s5, s6];
+}
 function rRide() {
   const el = $("rideHow"); if (!el) return;
-  const sc = rideScreens();
+  const sc = rideScreens(), fig = (arr, caps) => `<div class="rscr">${arr.map((x, i) => `<figure>${x}<figcaption>${esc(t(caps[i]))}</figcaption></figure>`).join("")}</div>`;
+  const ol = arr => `<ol>${arr.map(st => `<li><b>${esc(t(st[0]))}</b> ${esc(t(st[1]))}</li>`).join("")}</ol>`;
   el.innerHTML = `<h3>${icon("i-car")}${esc(t(RIDE.h))}</h3><p style="color:var(--soft);margin:0 0 10px">${esc(t(RIDE.sub))}</p>
-    <div class="rscr">${sc.map((x, i) => `<figure>${x}<figcaption>${esc(t(RIDE.cap[i]))}</figcaption></figure>`).join("")}</div>
+    <h4 style="margin:8px 0 4px">${esc(t(RIDE.suH))}</h4><p style="margin:0 0 8px">${esc(t(RIDE.suLead))}</p>
+    ${fig(signupScreens(), RIDE.suCap)}${ol(RIDE.su)}
+    <p class="note" style="margin:0 0 16px">${esc(t(RIDE.suSrc))}</p>
+    <h4 style="margin:8px 0 4px">${esc(t(RIDE.bookH))}</h4>
+    ${fig(sc, RIDE.cap)}
     <p class="warn">${esc(t(RIDE.warn))}</p>
-    <ol>${RIDE.steps.map(st => `<li><b>${esc(t(st[0]))}</b> ${esc(t(st[1]))}</li>`).join("")}</ol>
+    ${ol(RIDE.steps.slice(1))}
     <h4 style="margin:6px 0 6px">${esc(t(RIDE.moreH))}</h4><ul>${RIDE.more.map(m => `<li>${esc(t(m))}</li>`).join("")}</ul>
     <p class="note" style="margin:10px 0 0">${esc(t(RIDE.src))}</p>`;
 }
