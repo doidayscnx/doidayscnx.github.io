@@ -79,6 +79,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .curb svg{width:16px;height:16px;color:var(--gold2)}
 /* guest-stay extras: today, checkout, driver card, my requests, price currency */
 .today{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px;margin:0 0 16px;font-size:14px}
+#cars [data-rg][hidden]{display:none}
 .today[hidden]{display:none}
 .today .tw{display:flex;align-items:center;gap:10px}
 .today .tw b{font-size:22px}
@@ -377,6 +378,8 @@ html{overflow-x:clip}
 textarea{min-height:80px;resize:vertical}
 .err{grid-column:1/-1;color:var(--red);font-weight:500;min-height:1.2em;margin:0;font-size:14px}
 .out{background:var(--teak);color:#e8ece6;border-radius:16px;padding:16px;margin-top:6px}
+.rqwarn{margin:0 0 12px;padding:10px 12px;border-radius:10px;border:1px solid var(--gold);background:rgba(201,162,78,.14);color:#f3ead7;font-size:14px;line-height:1.5}
+#toast .tnc{display:inline-block;margin-top:6px;font-weight:600}
 .out pre{white-space:pre-wrap;font:14px/1.55 var(--sans);margin:0 0 16px;color:#e1e6df}
 .send{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(min-width:560px){.send{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -503,6 +506,12 @@ table.cmp.sz{min-width:0}table.cmp.sz td,table.cmp.sz th{padding:8px 8px}
 .gi .q{flex:none;display:flex;align-items:center;gap:6px}
 .gi .q button{width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:18px;line-height:1;cursor:pointer;padding:0}
 .gi .q output{min-width:22px;text-align:center;font-weight:600}
+.gadd{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.gadd>label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.gaddrow{display:flex;gap:8px;align-items:stretch}
+.gaddrow input{flex:1;min-width:0}
+.gaddrow .btn{flex:none}
+.gmh{margin:10px 0 2px;font-size:13px;color:var(--soft)}
 .gi.on>span:first-child{color:var(--gold);font-weight:600}
 .pgw{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--teak)}
 .pg{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -932,17 +941,18 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
       </div>
       <button type="button" class="btn dark" data-req="car" data-i="carsBtn">Request a rental</button>
     </div>
-    <h3 class="subh" data-i="bikesH">Motorbikes</h3>
-    <div class="grid" id="bikeGrid"></div>
-    <h3 class="subh" data-i="carsSelfH">Cars (self-drive)</h3>
-    <div class="grid" id="carGrid"></div>
-    <h3 class="subh" data-i="evcarH">Electric cars (self-drive)</h3>
-    <p class="note" id="evcarLead"></p>
-    <div class="grid" id="evGrid"></div>
-    <div class="rentnote" id="evNote"></div>
-    <div class="rentnote" id="rentNote"></div>
-    <h3 class="subh" data-i="tramH">Getting around the Old City: Chiang Mai Tram</h3>
-    <div class="grid" id="tramGrid"></div>
+    <div class="chips" id="rentChips"></div>
+    <h3 class="subh" data-rg="bike" data-i="bikesH">Motorbikes</h3>
+    <div class="grid" data-rg="bike" id="bikeGrid"></div>
+    <h3 class="subh" data-rg="car" data-i="carsSelfH">Cars (self-drive)</h3>
+    <div class="grid" data-rg="car" id="carGrid"></div>
+    <h3 class="subh" data-rg="ev" data-i="evcarH">Electric cars</h3>
+    <p class="note" data-rg="ev" id="evcarLead"></p>
+    <div class="grid" data-rg="ev" id="evGrid"></div>
+    <div class="rentnote" data-rg="ev" id="evNote"></div>
+    <div class="rentnote" data-rg="bike car" id="rentNote"></div>
+    <h3 class="subh" data-rg="tram" data-i="tramH">Getting around the Old City: Chiang Mai Tram</h3>
+    <div class="grid" data-rg="tram" id="tramGrid"></div>
   </div>
 </section>
 
@@ -1316,7 +1326,7 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
             <b id="grocH">Your grocery list</b>
             <p class="note" id="grocSub" style="margin:2px 0 8px"></p>
             <div id="grocList"></div>
-            <label class="full" style="margin-top:10px"><span id="grocOtherL">Anything else</span><textarea id="rq-grocother" rows="3"></textarea></label>
+            <div class="gadd"><label for="rq-grocadd" id="grocOtherL">Add something not on the list</label><div class="gaddrow"><input type="text" id="rq-grocadd" autocomplete="off" maxlength="80" enterkeyhint="done"><button type="button" class="btn line small" id="grocAddBtn">Add</button></div><div id="grocMine"></div></div>
           </div>
         </div>
         <div class="g gc full" data-g="airport" style="display:contents">
@@ -1351,6 +1361,7 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
         <p class="err" id="rqErr" role="alert"></p>
       </form>
       <div class="out">
+        <p class="rqwarn" id="rqNotice"></p>
         <pre id="rqMsg"></pre>
         <div class="send">
           <button type="button" class="btn gold" id="sendPhoto" hidden>Send with photo</button>
@@ -1453,7 +1464,7 @@ const S = {
   carsBtn: L3("Request a rental", "申请租车", "ส่งคำขอเช่ารถ"),
   bikesH: L3("Motorbikes", "摩托车", "มอเตอร์ไซค์"),
   carsSelfH: L3("Cars (self-drive)", "汽车（自驾）", "รถยนต์ (เช่าขับเอง)"),
-  evcarH: L3("Electric cars (self-drive)", "电动汽车（自驾）", "รถยนต์ไฟฟ้า (เช่าขับเอง)"),
+  evcarH: L3("Electric cars", "电动汽车", "รถยนต์ไฟฟ้า"),
   tramH: L3("Getting around the Old City: Chiang Mai Tram", "游览古城：清迈电车", "เที่ยวรอบคูเมือง: รถแทรมเชียงใหม่"),
   discH: L3("Discover Chiang Mai", "探索清迈", "เที่ยวเชียงใหม่"),
   discLead: L3("The old capital of the Lanna kingdom: golden temples, mountain air, night markets and some of the best food in Thailand.",
@@ -2052,6 +2063,18 @@ const RESTS = [
     d: L3("An elegant, relaxed brasserie in a garden setting, serving European and Thai dishes made with local ingredients, plus breakfast and afternoon tea.",
       "坐落于花园中的雅致餐厅，氛围轻松，以本地食材烹制欧式及泰式菜肴，并供应早餐与下午茶。",
       "ห้องอาหารบรรยากาศหรูแต่ผ่อนคลายท่ามกลางสวน เสิร์ฟอาหารยุโรปและอาหารไทยจากวัตถุดิบท้องถิ่น มีอาหารเช้าและชุดน้ำชายามบ่าย") },
+  { id: "hongs", n: L3("HONG's Chinese Restaurant", "HONG's 中餐厅", "HONG's Chinese Restaurant"), tags: [], c: ["picks", "chinese"], rt: "4.9", rv: "326", cui: "chinese",
+    hrs: "o|11:00",
+    area: L3("16th floor, InterContinental Chiang Mai The Mae Ping", "清迈湄平洲际酒店 16 楼", "ชั้น 16 โรงแรมอินเตอร์คอนติเนนตัล เชียงใหม่ แม่ปิง"),
+    d: L3("An elegant Chinese restaurant serving dim sum, Peking duck and afternoon tea, with city views.",
+      "雅致的中餐厅，供应点心、北京烤鸭及下午茶，可欣赏城市景观。",
+      "ห้องอาหารจีนบรรยากาศหรูหรา เสิร์ฟติ่มซำ เป็ดปักกิ่ง และชุดน้ำชายามบ่าย พร้อมวิวเมือง") },
+  { id: "hongsky", n: L3("HONG's Sky Bar", "HONG's Sky Bar", "HONG's Sky Bar"), tags: ["sky"], c: ["picks", "sky"], rt: "4.8", rv: "608", cui: "bar",
+    hrs: "d|16:00–24:00",
+    area: L3("Rooftop, InterContinental Chiang Mai The Mae Ping", "清迈湄平洲际酒店屋顶", "ชั้นดาดฟ้า โรงแรมอินเตอร์คอนติเนนตัล เชียงใหม่ แม่ปิง"),
+    d: L3("A rooftop bar with panoramic city views, well suited to sunset drinks.",
+      "可俯瞰城市全景的屋顶酒吧，适合欣赏日落小酌。",
+      "รูฟท็อปบาร์ชมวิวเมืองแบบพาโนรามา เหมาะสำหรับดื่มชมพระอาทิตย์ตก") },
   { id: "tigerbar", n: L3("Tiger Bar, Maladee Rendezvous", "Tiger Bar（Maladee Rendezvous 酒店）", "ไทเกอร์บาร์ โรงแรมมาลาดี เรนเดซวูส์"), tags: ["rec"], c: ["picks"], rt: "5.0", rv: "7", cui: "cocktail",
     hrs: "d|10:00–22:00",
     area: L3("Charoen Prathet Road, near the river", "Charoen Prathet 路，近宾河", "ถ.เจริญประเทศ ใกล้แม่น้ำปิง"),
@@ -2281,12 +2304,6 @@ const RESTS = [
     d: L3("A popular local shop for crispy pork roasted in clay jars.",
       "深受欢迎的本地小店，招牌为瓦缸烤脆皮猪肉。",
       "ร้านท้องถิ่นยอดนิยม ขึ้นชื่อเรื่องหมูกรอบอบโอ่ง") },
-  { id: "hongsky", n: L3("HONG's Sky Bar", "HONG's Sky Bar", "HONG's Sky Bar"), tags: ["sky"], c: ["picks", "sky"], rt: "4.8", rv: "608", cui: "bar",
-    hrs: "d|16:00–24:00",
-    area: L3("Rooftop, InterContinental Chiang Mai The Mae Ping", "清迈湄平洲际酒店屋顶", "ชั้นดาดฟ้า โรงแรมอินเตอร์คอนติเนนตัล เชียงใหม่ แม่ปิง"),
-    d: L3("A rooftop bar with panoramic city views, well suited to sunset drinks.",
-      "可俯瞰城市全景的屋顶酒吧，适合欣赏日落小酌。",
-      "รูฟท็อปบาร์ชมวิวเมืองแบบพาโนรามา เหมาะสำหรับดื่มชมพระอาทิตย์ตก") },
   { id: "maisky", n: L3("MAI The Sky Bar, Meliá Chiang Mai", "MAI The Sky Bar（清迈美利亚酒店）", "MAI The Sky Bar โรงแรมเมลิอา เชียงใหม่"), tags: ["sky", "music"], c: ["picks", "sky"], rt: "4.9", rv: "2,089", cui: "bar",
     hrs: "d|17:00–24:00",
     area: L3("Charoen Prathet Road, near the river", "Charoen Prathet 路，近宾河", "ถ.เจริญประเทศ ใกล้แม่น้ำปิง"),
@@ -2311,12 +2328,6 @@ const RESTS = [
     d: L3("Farm-to-table Thai cooking in a bright, plant-filled dining room. Reservations are recommended at weekends.",
       "采用农场直送食材的泰式料理，餐厅明亮且绿意盎然。周末建议提前预订。",
       "อาหารไทยจากวัตถุดิบฟาร์มสู่โต๊ะ ในร้านโปร่งสบายตกแต่งด้วยต้นไม้ แนะนำให้จองล่วงหน้าในวันหยุดสุดสัปดาห์") },
-  { id: "hongs", n: L3("HONG's Chinese Restaurant", "HONG's 中餐厅", "HONG's Chinese Restaurant"), tags: [], c: ["picks", "chinese"], rt: "4.9", rv: "326", cui: "chinese",
-    hrs: "o|11:00",
-    area: L3("16th floor, InterContinental Chiang Mai The Mae Ping", "清迈湄平洲际酒店 16 楼", "ชั้น 16 โรงแรมอินเตอร์คอนติเนนตัล เชียงใหม่ แม่ปิง"),
-    d: L3("An elegant Chinese restaurant serving dim sum, Peking duck and afternoon tea, with city views.",
-      "雅致的中餐厅，供应点心、北京烤鸭及下午茶，可欣赏城市景观。",
-      "ห้องอาหารจีนบรรยากาศหรูหรา เสิร์ฟติ่มซำ เป็ดปักกิ่ง และชุดน้ำชายามบ่าย พร้อมวิวเมือง") },
   { id: "tongtemtoh", n: L3("Tong Tem Toh", "Tong Tem Toh", "ต๋องเต็มโต๊ะ"), tags: ["garden"], c: ["picks", "north"], rt: "4.2", rv: "6,854", cui: "north",
     hrs: "o|08:00",
     area: L3("Nimman Soi 13", "宁曼 13 巷", "นิมมาน ซอย 13"),
@@ -2718,6 +2729,8 @@ const UI = {
   lTimeAir: L3("Pickup time", "接车时间", "เวลารถมารับ"),
   seatsOver: L3("Too many people for this car. Please choose a bigger one.", "人数超过该车座位，请选择更大的车。", "จำนวนคนเกินที่นั่งของรถคันนี้ กรุณาเลือกคันใหญ่ขึ้น"),
   sentT: L3("Sent to Boat", "已发送给 Boat", "ส่งถึงโบ๊ทแล้ว"),
+  notConf: L3("This is a request, not a confirmed booking. Boat will contact you to confirm.", "这只是请求，尚未确认预订。Boat 会联系您确认。", "นี่เป็นคำขอ ยังไม่ใช่การยืนยันการจอง โบ๊ทจะติดต่อกลับเพื่อยืนยัน"),
+  notice: L3("Please note: sending this does not confirm a booking, rental or order. It is a request for Boat to arrange it for you. Boat will contact you to confirm before anything is booked.", "请注意：发送后并不代表预订、租车或订购已确认，这只是请 Boat 为您安排的请求。Boat 会在预订前联系您确认。", "โปรดทราบ: การกดส่งยังไม่ใช่การยืนยันการจอง การเช่า หรือการสั่งซื้อ เป็นเพียงคำขอให้โบ๊ทช่วยจัดการให้ โบ๊ทจะติดต่อกลับเพื่อยืนยันก่อนจองทุกครั้ง"),
   sentMail: L3("Your request reached Boat's email. He will reply to you soon.", "您的请求已发送到 Boat 的邮箱，他会尽快回复您。", "คำขอของคุณเข้าอีเมลโบ๊ทแล้ว โบ๊ทจะตอบกลับเร็วๆ นี้"),
   sentWa: L3("Boat also got a copy by email. WhatsApp is opening: press send there.", "Boat 已通过邮件收到副本。正在打开 WhatsApp，请在那里点击发送。", "โบ๊ทได้รับสำเนาทางอีเมลแล้ว กำลังเปิด WhatsApp กดส่งในแชตได้เลย"),
   sentCopy: L3("Boat also got a copy by email. The message is copied: paste it in your chat with Boat.", "Boat 已通过邮件收到副本。消息已复制，请粘贴到与 Boat 的聊天中。", "โบ๊ทได้รับสำเนาทางอีเมลแล้ว ข้อความถูกคัดลอกแล้ว วางในแชตกับโบ๊ทได้เลย"),
@@ -2923,7 +2936,10 @@ const GROC = [
 const GR = {
   h: L3("Your grocery list", "您的购物清单", "รายการซื้อของ"),
   sub: L3("Choose the items and how many you need. Boat will confirm the cost with you before anything is purchased.", "请选择商品和数量。Boat 会在购买前先与您确认费用。", "เลือกของและจำนวนที่ต้องการ โบ๊ทจะแจ้งค่าใช้จ่ายให้ทราบก่อนซื้อทุกครั้ง"),
-  other: L3("Anything else (one item per line, with the quantity, brand or size)", "其他商品（每行一项，并注明数量、品牌或尺码）", "ของอื่นๆ (บรรทัดละ 1 อย่าง พร้อมจำนวน ยี่ห้อ หรือขนาด)"),
+  other: L3("Add something not on the list", "添加清单上没有的商品", "เพิ่มของที่ไม่มีในรายการ"),
+  ph: L3("e.g. oat milk 1 L", "例如：燕麦奶 1 升", "เช่น นมโอ๊ต 1 ลิตร"),
+  add: L3("Add", "添加", "เพิ่ม"),
+  mine: L3("Your own items", "您添加的商品", "ของที่คุณเพิ่มเอง"),
   list: L3("Grocery list", "购物清单", "รายการซื้อของ"),
   otherL: L3("Other items", "其他商品", "ของอื่นๆ"),
   confirm: L3("Please confirm the total cost with me before buying.", "购买前请先与我确认总费用。", "รบกวนแจ้งค่าใช้จ่ายทั้งหมดก่อนซื้อด้วย"),
@@ -2931,7 +2947,7 @@ const GR = {
   btn: L3("Make a grocery list", "填写购物清单", "ทำรายการซื้อของ"),
   sel: L3("selected", "已选", "เลือกแล้ว")
 };
-const grocQ = {};
+const grocQ = {}, grocC = [];
 const SVC_ELSE = L3("Something else", "其他", "เรื่องอื่น");
 const SVC = SVCG.flatMap(g => g[1]).concat([SVC_ELSE]);
 const PHO = {
@@ -3088,11 +3104,22 @@ function groomVis() {
   $("rqGroomNote").textContent = on ? t(tat ? GROOM.l.tatNote : GROOM.l.cutNote) : "";
 }
 function isGroc() { return $("rq-kind").value === "service" && SVC[+$("rq-svc").value] === SVCG[4][1][0]; }
-function grocItems() { const o = []; GROC.forEach(c => c[2].forEach(it => { if (grocQ[it[0]] > 0) o.push([t(it[1]), grocQ[it[0]]]); })); return o; }
-function grocOther() { return ($("rq-grocother").value || "").split(/\n/).map(x => x.trim()).filter(Boolean); }
+function grocItems() { const o = []; GROC.forEach(c => c[2].forEach(it => { if (grocQ[it[0]] > 0) o.push([t(it[1]), grocQ[it[0]]]); })); grocC.forEach(c => { if (c[1] > 0) o.push([c[0], c[1]]); }); return o; }
+function grocOther() { return []; }
+function grocMine() {
+  const el = $("grocMine"); if (!el) return;
+  el.innerHTML = grocC.length ? `<p class="gmh">${esc(t(GR.mine))}</p>` + grocC.map((c, i) => `<div class="gi on"><span>${esc(c[0])}</span><span class="q"><button type="button" data-gq="~${i}:-1" aria-label="minus">−</button><output>${c[1]}</output><button type="button" data-gq="~${i}:1" aria-label="plus">+</button></span></div>`).join("") : "";
+}
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target && e.target.id === "rq-grocadd") { e.preventDefault(); grocAdd(); } });
+function grocAdd() {
+  const inp = $("rq-grocadd"), v = (inp.value || "").replace(/\s+/g, " ").trim(); if (!v) { inp.focus(); return; }
+  const k = grocC.find(c => c[0].toLowerCase() === v.toLowerCase());
+  if (k) k[1] = Math.min(99, k[1] + 1); else grocC.push([v.slice(0, 80), 1]);
+  inp.value = ""; grocMine(); refresh(); inp.focus();
+}
 function rGroc() {
   const open = [...document.querySelectorAll("#grocList details[open]")].map(d => d.dataset.c);
-  $("grocH").textContent = t(GR.h); $("grocSub").textContent = t(GR.sub); $("grocOtherL").textContent = t(GR.other);
+  $("grocH").textContent = t(GR.h); $("grocSub").textContent = t(GR.sub); $("grocOtherL").textContent = t(GR.other); $("rq-grocadd").placeholder = t(GR.ph); $("grocAddBtn").textContent = t(GR.add); grocMine();
   $("grocList").innerHTML = GROC.map((c, i) => `<details class="gcat" data-c="${c[0]}"${open.includes(c[0]) || (!open.length && i === 0) ? " open" : ""}><summary><span>${esc(t(c[1]))}</span><span class="gcn" data-gcn="${c[0]}"></span></summary>${c[2].map(it => `<div class="gi" data-gi="${it[0]}"><span>${esc(t(it[1]))}</span><span class="q"><button type="button" data-gq="${it[0]}:-1" aria-label="minus">−</button><output>${grocQ[it[0]] || 0}</output><button type="button" data-gq="${it[0]}:1" aria-label="plus">+</button></span></div>`).join("")}</details>`).join("");
   grocMarks();
 }
@@ -3458,7 +3485,16 @@ function rTram() {
     <div class="price acts"><a class="more" href="${t(TRAM.url)}" target="_blank" rel="noopener">${esc(t(TRAM.buy))} ${icon("i-arrow")}</a></div>
   </div></div>`;
 }
+const RG = [["all", L3("All", "全部", "ทั้งหมด")], ["bike", L3("Motorbikes", "摩托车", "มอเตอร์ไซค์")], ["car", L3("Cars", "汽车", "รถยนต์")], ["ev", L3("Electric cars", "电动汽车", "รถยนต์ไฟฟ้า")], ["tram", L3("Old City tram", "古城电车", "รถรางเมืองเก่า")]];
+let rentG = "all";
+function rRentChips() {
+  const el = $("rentChips"); if (!el) return;
+  el.innerHTML = RG.map(g => `<button type="button" class="chip" data-rgf="${g[0]}" aria-pressed="${rentG === g[0]}">${esc(t(g[1]))}</button>`).join("");
+  document.querySelectorAll("#cars [data-rg]").forEach(x => { x.hidden = rentG !== "all" && !x.dataset.rg.split(" ").includes(rentG); });
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-rgf]"); if (!b) return; rentG = b.dataset.rgf; rRentChips(); });
 function rCars() {
+  rRentChips();
   const pr = n => num(n) + " THB";
   $("bikeGrid").innerHTML = RENT.filter(r => r.bike).map(r => `<button type="button" class="card rc" data-req="car" data-car="${r.id}">
     <div class="pic bikepic"><img src="img/bikes/${r.id}.jpg" alt="${esc(t(r.n))}" loading="lazy" width="800" height="600"><span class="eg">${esc(t(UI.bikeEg))}</span></div>
@@ -4161,6 +4197,7 @@ function setKind(k) {
 }
 function labels() {
   const k = $("rq-kind").value;
+  $("rqNotice").textContent = t(UI.notice);
   $("rqTitle").textContent = t(k === "shop" ? SHOPT.title : k === "groom" ? GROOM.l.title : k === "service" ? UI.titleSvc : k === "show" ? UI.titleShow : k === "car" ? UI.titleCar : k === "dining" ? UI.titleDine : k === "airport" ? UI.titleAir : UI.titleTour);
   $("rqSub").textContent = t(k === "shop" ? SHOPT.sub : k === "groom" ? GROOM.l.sub : k === "service" ? UI.subSvc : UI.subReq);
   $("lDate").textContent = t(k === "car" ? UI.lDatePick : S.lDate);
@@ -4434,7 +4471,10 @@ document.addEventListener("click", e => {
   const wcb = e.target.closest("[data-wc]"); if (wcb) { openWc(false); return; }
   const rc = e.target.closest("[data-rcat]"); if (rc) { rcat = rc.dataset.rcat; rDining(); return; }
   const mc = e.target.closest("[data-mcat]"); if (mc) { mcat = mc.dataset.mcat; rShows(); return; }
-  const gq = e.target.closest("[data-gq]"); if (gq) { const [id, d] = gq.dataset.gq.split(":"); grocQ[id] = Math.max(0, Math.min(99, (grocQ[id] || 0) + +d)); grocMarks(); refresh(); return; }
+  const gq = e.target.closest("[data-gq]"); if (gq) { const [id, d] = gq.dataset.gq.split(":");
+    if (id[0] === "~") { const c = grocC[+id.slice(1)]; if (c) { c[1] = Math.max(0, Math.min(99, c[1] + +d)); if (!c[1]) grocC.splice(+id.slice(1), 1); } grocMine(); refresh(); return; }
+    grocQ[id] = Math.max(0, Math.min(99, (grocQ[id] || 0) + +d)); grocMarks(); refresh(); return; }
+  if (e.target.closest("#grocAddBtn")) { grocAdd(); return; }
   const sk = e.target.closest("[data-say]"); if (sk) { sayThai(sk.dataset.say, sk); return; }
   const tc2 = e.target.closest("[data-thai]"); if (tc2) { thaiCat = tc2.dataset.thai; rThai(); return; }
   if (e.target.closest("#cmpNow")) { openCmp(); return; }
@@ -4471,8 +4511,9 @@ $("rq-dir").addEventListener("change", labels);
 /* booking email to Boat via Web3Forms (in Thai + the guest's own language) */
 let lastSent = "", inflight = null, inflightMsg = "";
 function toast(title, txt) {
-  const el = $("toast"); el.innerHTML = `<div><b>${esc(title)}</b><br>${esc(txt)}</div>`; el.hidden = false;
-  clearTimeout(toast.tm); toast.tm = setTimeout(() => { el.hidden = true; }, 6000);
+  const sent = title === t(UI.sentT);
+  const el = $("toast"); el.innerHTML = `<div><b>${esc(title)}</b><br>${esc(txt)}${sent ? `<br><span class="tnc">${esc(t(UI.notConf))}</span>` : ""}</div>`; el.hidden = false;
+  clearTimeout(toast.tm); toast.tm = setTimeout(() => { el.hidden = true; }, sent ? 9000 : 6000);
 }
 function emailBoat(ch) {
   if (!W3F_KEY) return Promise.resolve(false);
@@ -4860,7 +4901,7 @@ function dupCheck() {
   el.hidden = !hit; el.textContent = hit ? t(DD.dup).replace("{t}", timeAgo(hit.at)) : "";
 }
 function rMyReq() {
-  $("tMyReq").textContent = t(DD.myH); $("myreqH").textContent = t(DD.myH); $("myreqLead").textContent = t(DD.myLead);
+  $("tMyReq").textContent = t(DD.myH); $("myreqH").textContent = t(DD.myH); $("myreqLead").textContent = t(DD.myLead) + " " + t(UI.notConf);
   const list = reqLoad();
   $("myreqList").innerHTML = list.length ? list.map(x => {
     const when = [x.date ? new Date(x.date + "T00:00:00Z").toLocaleDateString(LOC[lang], { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }) : "", x.time || "", x.pax ? t(DD.guests).replace("{n}", x.pax) : ""].filter(Boolean).join(" · ");
