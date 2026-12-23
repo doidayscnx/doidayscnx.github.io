@@ -724,7 +724,7 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
 
   <div class="box" id="gAdmin" hidden>
     <h1 style="font-size:36px">สร้างรหัสแขก</h1>
-    <p>เลือกวันเช็กอินและวันเช็กเอาต์ รหัสใช้ได้ตั้งแต่วันเช็กอิน จนถึง 12:00 น. ของวันเช็กเอาต์ (เวลาไทย) หลังจากนั้นเข้าเว็บไม่ได้อัตโนมัติ</p>
+    <p>เลือกวันเช็กอินและวันเช็กเอาต์ รหัสใช้ได้ตั้งแต่วันเช็กอิน จนถึง 11:30 น. ของวันเช็กเอาต์ (เวลาไทย) หลังจากนั้นเข้าเว็บไม่ได้อัตโนมัติ</p>
     <div class="two">
       <label>วันเช็กอิน<input type="date" id="a-in"></label>
       <label>วันเช็กเอาต์<input type="date" id="a-out"></label>
@@ -1074,7 +1074,7 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
         <figcaption data-i="villaCap">The master bedroom</figcaption>
         <div class="facts">
           <div><b>15:00</b><span data-i="fIn">Check-in</span></div>
-          <div><b>12:00</b><span data-i="fOut">Check-out</span></div>
+          <div><b>11:30</b><span data-i="fOut">Check-out</span></div>
           <div><b>29–31°C</b><span data-i="fPool">Heated pool</span></div>
         </div>
       </figure>
@@ -1883,6 +1883,8 @@ function confirmText() {
   return L.join("\n");
 }
 
+/* Dec 23: Boat paused the paid airport booking form (villa guests get a free round-trip transfer). Set AIR_PAID = true to bring it back. */
+const AIR_PAID = false;
 /* airport transfer prices per car in THB (Boat's prices, Dec 2026) */
 const AIR = {
   to: [ // drop-off: villa to airport
@@ -2598,10 +2600,10 @@ const GUIDE = [
     li: [L3("A brand-new private pool villa with a contemporary design, local touches and a large landscaped garden.", "全新私人泳池别墅，现代设计融入本地元素，并有大面积景观花园。", "พูลวิลล่าส่วนตัวหลังใหม่ ดีไซน์ร่วมสมัยผสมกลิ่นอายท้องถิ่น พร้อมสวนขนาดใหญ่"),
       L3("3 bedrooms, 4 bathrooms, a spacious living room and a fully equipped kitchen. 314 sq m of usable space, including the pool.", "3 间卧室、4 间浴室、宽敞的客厅和设备齐全的厨房。可用面积 314 平方米（含泳池）。", "3 ห้องนอน 4 ห้องน้ำ ห้องนั่งเล่นกว้าง และครัวครบครัน พื้นที่ใช้สอย 314 ตร.ม. (รวมสระว่ายน้ำ)"),
       L3("Temperature-controlled saltwater pool with a jacuzzi, a spacious outdoor deck with a dining area and sun loungers.", "恒温海水泳池配按摩池，宽敞的户外平台设有用餐区和躺椅。", "สระว่ายน้ำระบบเกลือควบคุมอุณหภูมิ พร้อมจากุซซี่ ลานไม้กว้างมีมุมทานข้าวและเตียงอาบแดด"),
-      L3("Daily housekeeping, free high-speed Wi-Fi and air conditioning throughout.", "每日客房清洁、免费高速 Wi-Fi，全屋空调。", "แม่บ้านทำความสะอาดทุกวัน Wi-Fi ความเร็วสูงฟรี และมีแอร์ทั้งหลัง"),
+      L3("Complimentary round-trip airport transfer, daily housekeeping, free high-speed Wi-Fi, air conditioning throughout and 24-hour assistance.", "免费机场往返接送、每日客房清洁、免费高速 Wi-Fi、全屋空调及 24 小时协助。", "รถรับส่งสนามบินไปกลับฟรี แม่บ้านทำความสะอาดทุกวัน Wi-Fi ความเร็วสูงฟรี แอร์ทั้งหลัง และมีคนดูแลตลอด 24 ชั่วโมง"),
       L3("In a quiet residential neighbourhood, about 9 minutes by car from Chiang Mai International Airport and close to the Old City and Nimmanhaemin Road.", "位于安静的住宅区，距清迈国际机场约 9 分钟车程，靠近古城和宁曼路。", "อยู่ในย่านที่พักอาศัยเงียบสงบ ขับรถไปสนามบินนานาชาติเชียงใหม่ราว 9 นาที ใกล้คูเมืองและถนนนิมมานเหมินท์")] },
   { id: "checkin", icon: "i-key", n: L3("Check-in and check-out", "入住与退房", "เช็กอินและเช็กเอาต์"),
-    li: [L3("Check-in from 15:00. Check-out by 12:00.", "入住时间：15:00 起；退房时间：12:00 前。", "เช็กอินตั้งแต่ 15:00 เช็กเอาต์ก่อน 12:00"),
+    li: [L3("Check-in from 15:00. Check-out by 11:30.", "入住时间：15:00 起；退房时间：11:30 前。", "เช็กอินตั้งแต่ 15:00 เช็กเอาต์ก่อน 11:30"),
       L3("Boat meets you at the villa on arrival day and shows you around.", "入住当天 Boat 会在别墅迎接您，并带您熟悉房屋。", "วันแรกโบ๊ทจะรอรับที่วิลล่าและพาดูบ้าน"),
       L3("The door code is sent to you privately by chat, never on this page.", "门锁密码只会通过私聊发送给您，不会出现在本页面。", "รหัสประตูจะส่งให้ทางแชตส่วนตัวเท่านั้น ไม่ใส่ไว้ในหน้านี้")] },
   { id: "wifi", icon: "i-wifi", n: L3("Wi-Fi", "Wi-Fi", "Wi-Fi"), soon: L3("Network name and password", "网络名称与密码", "ชื่อเครือข่ายและรหัสผ่าน") },
@@ -2651,7 +2653,9 @@ const GUIDE = [
       L3("Nimmanhaemin Road: about 10 minutes by car, for cafés, restaurants, boutiques and nightlife.", "宁曼路：车程约 10 分钟，有咖啡馆、餐厅、精品店和夜生活。", "ถนนนิมมานเหมินท์: ขับรถประมาณ 10 นาที คาเฟ่ ร้านอาหาร ร้านค้า และสถานบันเทิง"),
       L3("Night Bazaar: about 13 minutes by car, for shopping, street food and souvenirs.", "夜市（Night Bazaar）：车程约 13 分钟，可购物、品尝街头小吃和买纪念品。", "ไนท์บาซาร์: ขับรถประมาณ 13 นาที ช้อปปิ้ง สตรีทฟู้ด และของฝาก")] },
   { id: "airport", icon: "i-plane", n: L3("Airport pick up / drop off", "机场接机 / 送机", "รับ / ส่งสนามบิน"),
-    p: L3("Kindly book your airport transfer by tapping \"Airport pick up / drop off\" on the home page. Prices are per car and depend on the time of travel. Transfers between 22:00 and 06:59 must be booked at least 24 hours in advance.", "请点击首页的\"机场接机 / 送机\"预订接送。价格按车计算，并视出行时间而定。22:00 至 06:59 之间的接送须至少提前 24 小时预订。", "กรุณาจองรถรับส่งสนามบินได้ที่ปุ่ม \"รับ / ส่งสนามบิน\" บนหน้าแรก ราคาคิดต่อคันและขึ้นอยู่กับช่วงเวลาเดินทาง การรับส่งระหว่างเวลา 22:00–06:59 น. ต้องจองล่วงหน้าอย่างน้อย 24 ชั่วโมง") },
+    li: [L3("Your stay includes a complimentary round-trip airport transfer with a professional driver: pickup when you arrive and drop-off when you leave.", "您的入住包含免费机场往返接送，由专业司机接机和送机。", "การเข้าพักรวมบริการรับส่งสนามบินไปกลับฟรี โดยคนขับมืออาชีพ รับตอนมาถึงและส่งตอนกลับ"),
+      L3("Please send Boat your flight number and arrival and departure times so the driver can be arranged.", "请把航班号以及抵达和离开时间发给 Boat，以便安排司机。", "กรุณาส่งเลขเที่ยวบิน และเวลามาถึงกับเวลาเดินทางกลับให้โบ๊ท เพื่อจัดคนขับให้"),
+      ...(AIR_PAID ? [L3("For any other airport trip, tap \"Airport pick up / drop off\" on the home page. Those trips are charged per car and depend on the time of travel. Trips between 22:00 and 06:59 must be booked at least 24 hours in advance.", "如需其他机场用车，请点击首页的\"机场接机 / 送机\"。这类行程按车收费，价格视出行时间而定。22:00 至 06:59 之间的用车须至少提前 24 小时预订。", "ถ้าต้องการรถไปสนามบินเที่ยวอื่นเพิ่ม กดปุ่ม \"รับ / ส่งสนามบิน\" บนหน้าแรก เที่ยวเพิ่มคิดราคาต่อคันตามช่วงเวลาเดินทาง ถ้าเดินทางระหว่าง 22:00–06:59 น. ต้องจองล่วงหน้าอย่างน้อย 24 ชั่วโมง")] : [])] },
   { id: "parking", icon: "i-plug", n: L3("Parking and EV charging", "停车与电动车充电", "ที่จอดรถและชาร์จรถไฟฟ้า"),
     p: L3("2 private parking spaces, each with an EV charger.", "2 个私人车位，均配有电动车充电桩。", "ที่จอดรถส่วนตัว 2 คัน มีที่ชาร์จรถไฟฟ้า") },
   { id: "rules", icon: "i-rule", n: L3("House rules", "入住须知", "กฎของบ้าน"),
@@ -2763,9 +2767,9 @@ const UI = {
   titleSvc: L3("Send Boat a request", "向 Boat 提出需求", "ส่งคำขอถึงโบ๊ท"),
   subSvc: L3("Extra towels, housekeeping, or anything that needs attention: please let Boat know here.", "需要加毛巾、预约打扫时间，或有东西坏了？在这里告诉 Boat。", "ขอผ้าเช็ดตัวเพิ่ม นัดเวลาทำความสะอาด หรือของในบ้านเสีย บอกโบ๊ทได้ที่นี่"),
   hiName: L3("Welcome, {n}", "{n}，欢迎您", "ยินดีต้อนรับ {n}"),
-  stayNight: L3("Night {k} of {n} · Check-out {d} at 12:00", "第 {k} 晚，共 {n} 晚 · 退房时间 {d} 12:00", "คืนที่ {k} จาก {n} คืน · เช็กเอาต์ {d} เวลา 12:00"),
-  stayTomorrow: L3("Check-out is tomorrow at 12:00. Please let Boat know if you would like a taxi or a late check-out.", "明天 12:00 退房。如需叫车或延迟退房，请联系 Boat。", "พรุ่งนี้เช็กเอาต์เวลา 12:00 ต้องการรถหรือขอเช็กเอาต์ช้า บอกโบ๊ทได้เลย"),
-  stayToday: L3("Check-out is today at 12:00. Thank you for staying with us.", "今天 12:00 退房，感谢您的入住！", "วันนี้เช็กเอาต์เวลา 12:00 ขอบคุณที่มาพักกับเรา"),
+  stayNight: L3("Night {k} of {n} · Check-out {d} at 11:30", "第 {k} 晚，共 {n} 晚 · 退房时间 {d} 11:30", "คืนที่ {k} จาก {n} คืน · เช็กเอาต์ {d} เวลา 11:30"),
+  stayTomorrow: L3("Check-out is tomorrow at 11:30. Please let Boat know if you would like a taxi or a late check-out.", "明天 11:30 退房。如需叫车或延迟退房，请联系 Boat。", "พรุ่งนี้เช็กเอาต์เวลา 11:30 ต้องการรถหรือขอเช็กเอาต์ช้า บอกโบ๊ทได้เลย"),
+  stayToday: L3("Check-out is today at 11:30. Thank you for staying with us.", "今天 11:30 退房，感谢您的入住！", "วันนี้เช็กเอาต์เวลา 11:30 ขอบคุณที่มาพักกับเรา"),
   stayBefore: L3("Your stay starts on {d}. Check-in from 15:00.", "您的入住从 {d} 开始，15:00 起可入住。", "การเข้าพักเริ่ม {d} เช็กอินได้ตั้งแต่ 15:00"),
   pickup: L3("Pickup", "接送", "เวลารับ"),
   price: L3("Price on request", "价格请咨询", "ราคา: สอบถามโบ๊ท"),
@@ -3535,6 +3539,18 @@ function rGuide() {
     g.li ? `<ul>${g.li.map(l => `<li>${esc(t(l))}</li>`).join("")}</ul>` : g.p ? `<p>${esc(t(g.p))}</p>` : `<p>${esc(t(g.soon))}<span class="soon">${esc(t(SOON))}</span></p>`
   }${g.id === "grocery" ? `<p style="margin:10px 0 0"><button type="button" class="btn gold small" data-req="service" data-svc="${SVC.indexOf(SVCG[4][1][0])}">${esc(t(GR.btn))}</button></p>` : ""}</div></details>`).join("");
 }
+function airTile() {
+  if (AIR_PAID) return;
+  const a = document.querySelector('.tile[data-req="airport"]'); if (!a) return;
+  a.removeAttribute("data-req"); a.removeAttribute("role"); a.href = "#stay"; a.dataset.air = "1";
+}
+airTile();
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("[data-air]"); if (!a) return;
+  e.preventDefault();
+  const d = document.querySelector('#acc details[data-id="airport"]');
+  if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); }
+});
 function rNear() {
   $("near").innerHTML = NEAR.map(gr => `<h3>${esc(t(gr.g))}</h3><div class="ngrid">${gr.items.map(n => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n[2] + " near me")}" target="_blank" rel="noopener" title="${esc(t(UI.near))}">${icon(n[0])}<span>${esc(t(n[1]))}</span></a>`).join("")}</div>`).join("");
 }
@@ -4526,8 +4542,8 @@ function readCode(raw) {
   const v = ((Number(s6) - ADD) % PR + PR) % PR * INV % PR;
   const d = Math.floor(v / 64), n = v % 64;
   if (n < 1) return null;
-  // valid from 00:00 on check-in day to 12:00 on check-out day, Thailand time (UTC+7)
-  const from = EPOCH + d * DAY - 7 * 3600000, to = EPOCH + (d + n) * DAY + 5 * 3600000;
+  // valid from 00:00 on check-in day to 11:30 on check-out day, Thailand time (UTC+7)
+  const from = EPOCH + d * DAY - 7 * 3600000, to = EPOCH + (d + n) * DAY + 4.5 * 3600000;
   return { d, n, inIso: isoOf(d), outIso: isoOf(d + n), from, to };
 }
 const fmt = c => c.slice(0, 4) + " " + c.slice(4);
@@ -4624,12 +4640,12 @@ $("aMake").addEventListener("click", () => {
   try { localStorage.setItem("doidays-hostlink", link); } catch (e) {}
   const full = link + "#g" + c + (slug ? "-hi-" + slug : "");
   $("aCode").textContent = fmt(c);
-  $("aValid").textContent = "ใช้ได้ " + thDate(a) + " ถึง " + thDate(b) + " 12:00 น. (" + n + " คืน)";
+  $("aValid").textContent = "ใช้ได้ " + thDate(a) + " ถึง " + thDate(b) + " 11:30 น. (" + n + " คืน)";
   const ml = $("a-lang").value;
   const msgs = {
-    en: (nm ? "Hi " + nm + ", welcome" : "Welcome") + " to Doi Days! Tap this link to open your guest guide: " + full + "\nYour guest code is " + fmt(c) + ". It works until " + enDate(b) + " at 12:00. Message me any time. Boat",
-    th: "สวัสดีครับ" + (nm ? " คุณ" + nm : "") + " ยินดีต้อนรับสู่ Doi Days กดลิงก์นี้เพื่อเปิดคู่มือการเข้าพัก: " + full + "\nรหัสเข้าเว็บของคุณคือ " + fmt(c) + " ใช้ได้ถึง " + thDate(b) + " เวลา 12:00 น. ทักผมได้ตลอดเวลานะครับ โบ๊ท",
-    zh: (nm ? nm + "，欢迎" : "欢迎") + "来到 Doi Days！点击链接打开您的入住指南：" + full + "\n您的访客密码是 " + fmt(c) + "，有效期至 " + b.replace(/-/g, "/") + " 12:00。如有需要请随时联系我。Boat"
+    en: (nm ? "Hi " + nm + ", welcome" : "Welcome") + " to Doi Days! Tap this link to open your guest guide: " + full + "\nYour guest code is " + fmt(c) + ". It works until " + enDate(b) + " at 11:30. Message me any time. Boat",
+    th: "สวัสดีครับ" + (nm ? " คุณ" + nm : "") + " ยินดีต้อนรับสู่ Doi Days กดลิงก์นี้เพื่อเปิดคู่มือการเข้าพัก: " + full + "\nรหัสเข้าเว็บของคุณคือ " + fmt(c) + " ใช้ได้ถึง " + thDate(b) + " เวลา 11:30 น. ทักผมได้ตลอดเวลานะครับ โบ๊ท",
+    zh: (nm ? nm + "，欢迎" : "欢迎") + "来到 Doi Days！点击链接打开您的入住指南：" + full + "\n您的访客密码是 " + fmt(c) + "，有效期至 " + b.replace(/-/g, "/") + " 11:30。如有需要请随时联系我。Boat"
   };
   $("aMsg").textContent = msgs[ml] || msgs.en;
   $("aResult").hidden = false;
@@ -4642,7 +4658,7 @@ $("a-check").addEventListener("input", () => {
   if (raw.replace(/\D/g, "").length < 8) { $("aCheckOut").textContent = ""; return; }
   if (!r) { $("aCheckOut").textContent = "รหัสนี้ไม่ถูกต้อง"; return; }
   const st = codeState(raw);
-  $("aCheckOut").textContent = thDate(r.inIso) + " ถึง " + thDate(r.outIso) + " 12:00 น. · " + (st === "ok" ? "ใช้งานได้ตอนนี้" : st === "early" ? "ยังไม่ถึงวันเช็กอิน" : "หมดอายุแล้ว");
+  $("aCheckOut").textContent = thDate(r.inIso) + " ถึง " + thDate(r.outIso) + " 11:30 น. · " + (st === "ok" ? "ใช้งานได้ตอนนี้" : st === "early" ? "ยังไม่ถึงวันเช็กอิน" : "หมดอายุแล้ว");
 });
 $("aOpen").addEventListener("click", () => { unlock(); scrollTo(0, 0); });
 $("aLogout").addEventListener("click", () => { isHost = false; try { sessionStorage.removeItem("doidays-host"); } catch (e) {} checkStored(); });
@@ -4657,8 +4673,8 @@ $("xMake").addEventListener("click", () => {
   if (n < 1 || n > 63) { $("xErr").textContent = "วันเช็กเอาต์ใหม่ต้องอยู่หลังวันเช็กอิน (" + thDate(r.inIso) + ") และไม่เกิน 63 คืน"; return; }
   const c = makeCode(r.inIso, b);
   $("xCode").textContent = fmt(c);
-  $("xValid").textContent = "เดิมหมดอายุ " + thDate(r.outIso) + " · ใหม่ใช้ได้ถึง " + thDate(b) + " 12:00 น. (" + n + " คืน)";
-  $("xMsg").textContent = "Your stay is extended! Your new guest code is " + fmt(c) + ". It works until " + enDate(b) + " at 12:00. Boat\n\n您的入住已延长！新的访客密码是 " + fmt(c) + "，有效期至 " + b.replace(/-/g, "/") + " 12:00。Boat";
+  $("xValid").textContent = "เดิมหมดอายุ " + thDate(r.outIso) + " · ใหม่ใช้ได้ถึง " + thDate(b) + " 11:30 น. (" + n + " คืน)";
+  $("xMsg").textContent = "Your stay is extended! Your new guest code is " + fmt(c) + ". It works until " + enDate(b) + " at 11:30. Boat\n\n您的入住已延长！新的访客密码是 " + fmt(c) + "，有效期至 " + b.replace(/-/g, "/") + " 11:30。Boat";
   $("xResult").hidden = false;
 });
 const copyX = (txt, msg) => { try { navigator.clipboard.writeText(txt).then(() => $("xCopied").textContent = msg, () => $("xCopied").textContent = "คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก"); } catch (e) { $("xCopied").textContent = "คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก"; } };
@@ -4702,12 +4718,13 @@ const DD = {
   src: L3("Estimates for the villa area from Open-Meteo (air quality from Copernicus CAMS), updated {t}. Official station readings are on Air4Thai.", "别墅周边的估算值，来自 Open-Meteo（空气质量数据来自 Copernicus CAMS），更新于 {t}。官方监测站数据请见 Air4Thai。", "ค่าประมาณบริเวณที่พัก จาก Open-Meteo (คุณภาพอากาศจาก Copernicus CAMS) อัปเดต {t} ค่าจากสถานีตรวจวัดทางการดูได้ที่ Air4Thai"),
   wx: { 0: L3("Clear", "晴", "ท้องฟ้าแจ่มใส"), 1: L3("Mostly clear", "大致晴朗", "ท้องฟ้าโปร่ง"), 2: L3("Partly cloudy", "局部多云", "มีเมฆบางส่วน"), 3: L3("Cloudy", "多云", "เมฆมาก"),
     45: L3("Fog", "雾", "หมอก"), 51: L3("Drizzle", "毛毛雨", "ฝนปรอยๆ"), 61: L3("Rain", "雨", "ฝนตก"), 80: L3("Showers", "阵雨", "ฝนตกเป็นช่วงๆ"), 95: L3("Thunderstorm", "雷雨", "พายุฝนฟ้าคะนอง") },
-  coH0: L3("Check-out is today at 12:00", "今天 12:00 退房", "วันนี้เช็กเอาต์ 12:00 น."),
-  coH1: L3("Check-out is tomorrow at 12:00", "明天 12:00 退房", "พรุ่งนี้เช็กเอาต์ 12:00 น."),
+  coH0: L3("Check-out is today at 11:30", "今天 11:30 退房", "วันนี้เช็กเอาต์ 11:30 น."),
+  coH1: L3("Check-out is tomorrow at 11:30", "明天 11:30 退房", "พรุ่งนี้เช็กเอาต์ 11:30 น."),
   coLead: L3("Thank you for staying with us. A few things before you leave:", "感谢您的入住。离开前请留意以下几点：", "ขอบคุณที่มาพักกับเรา ก่อนออกจากบ้านฝากเช็กสักนิด:"),
   coList: [L3("Check every bedroom, bathroom and both fridges for your things, especially passports, phone chargers and food in the fridge.", "请检查每间卧室、浴室和两个冰箱，别落下物品，尤其是护照、充电器和冰箱里的食物。", "เช็กของในห้องนอน ห้องน้ำ และตู้เย็นทั้งสองตู้ให้ครบ โดยเฉพาะพาสปอร์ต สายชาร์จ และของในตู้เย็น"),
     L3("Open the safe and check that nothing is left inside.", "请打开保险箱，确认没有遗留物品。", "เปิดตู้เซฟเช็กว่าไม่มีของลืมไว้"),
-    L3("Need a ride to the airport? Ask Boat a day ahead. Rides between 22:00 and 07:00 must be booked 24 hours ahead.", "需要送机？请提前一天告诉 Boat。22:00 至 07:00 的用车需提前 24 小时预订。", "ต้องการรถไปสนามบิน แจ้งโบ๊ทล่วงหน้า 1 วัน ถ้าเดินทางช่วง 22:00–07:00 ต้องจองล่วงหน้า 24 ชั่วโมง"),
+    AIR_PAID ? L3("Need a ride to the airport? Ask Boat a day ahead. Rides between 22:00 and 07:00 must be booked 24 hours ahead.", "需要送机？请提前一天告诉 Boat。22:00 至 07:00 的用车需提前 24 小时预订。", "ต้องการรถไปสนามบิน แจ้งโบ๊ทล่วงหน้า 1 วัน ถ้าเดินทางช่วง 22:00–07:00 ต้องจองล่วงหน้า 24 ชั่วโมง")
+      : L3("Your free airport drop-off is included. Please confirm your flight time with Boat a day ahead.", "您的免费送机服务已包含在内。请提前一天向 Boat 确认航班时间。", "รถไปส่งสนามบินฟรีรวมอยู่แล้ว กรุณายืนยันเวลาเที่ยวบินกับโบ๊ทล่วงหน้า 1 วัน"),
     L3("Send Boat a message when you leave.", "离开时请给 Boat 发个消息。", "ออกจากบ้านแล้วส่งข้อความบอกโบ๊ทด้วย")],
   coAir: L3("Book an airport drop-off", "预订送机", "จองรถไปสนามบิน"),
   coMsg: L3("Message Boat", "联系 Boat", "ส่งข้อความหาโบ๊ท"),
@@ -4735,7 +4752,7 @@ function rCheckout() {
     <ul>${DD.coList.map(x => `<li>${esc(t(x))}</li>`).join("")}</ul>
     <p style="margin:0 0 10px">${esc(t(DD.revLead))}</p>
     <div class="btns"><a class="btn gold" href="${REVIEW_URL}" target="_blank" rel="noopener">${esc(t(DD.review))}</a>
-    <a class="btn line" href="#" role="button" data-req="airport">${esc(t(DD.coAir))}</a>
+    ${AIR_PAID ? `<a class="btn line" href="#" role="button" data-req="airport">${esc(t(DD.coAir))}</a>` : ""}
     <a class="btn line" href="#contact">${esc(t(DD.coMsg))}</a></div>`;
   el.hidden = false;
 }
