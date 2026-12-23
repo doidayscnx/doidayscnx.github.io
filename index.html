@@ -284,6 +284,7 @@ nav.top a:hover{color:#fbfcf9;background:#ffffff12}
 .card:hover{border-color:color-mix(in srgb,var(--ink) 24%,transparent)}
 .pic{position:relative;aspect-ratio:4/3;background:var(--teak) var(--chain) center/40px 14px;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:cover}
+.evpic img{object-fit:cover}.evpic .eg{position:absolute;left:0;right:0;bottom:0;padding:4px 10px;background:#121713b3;color:#fbfcf9;font-size:11px;line-height:1.4;text-align:center}
 .bikepic{background:#fbfcf9}.bikepic img{object-fit:contain}.bikepic .eg{position:absolute;left:0;right:0;bottom:0;padding:4px 10px;background:#121713b3;color:#fbfcf9;font-size:12px;line-height:1.4;text-align:center}
 .pic .glyph{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold2)}
 .pic .glyph svg{width:64px;height:64px;stroke-width:1}
@@ -927,6 +928,10 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
     <div class="grid" id="bikeGrid"></div>
     <h3 class="subh" data-i="carsSelfH">Cars (self-drive)</h3>
     <div class="grid" id="carGrid"></div>
+    <h3 class="subh" data-i="evcarH">Electric cars (self-drive)</h3>
+    <p class="note" id="evcarLead"></p>
+    <div class="grid" id="evGrid"></div>
+    <div class="rentnote" id="evNote"></div>
     <div class="rentnote" id="rentNote"></div>
     <h3 class="subh" data-i="tramH">Getting around the Old City: Chiang Mai Tram</h3>
     <div class="grid" id="tramGrid"></div>
@@ -1439,6 +1444,7 @@ const S = {
   carsBtn: L3("Request a rental", "申请租车", "ส่งคำขอเช่ารถ"),
   bikesH: L3("Motorbikes", "摩托车", "มอเตอร์ไซค์"),
   carsSelfH: L3("Cars (self-drive)", "汽车（自驾）", "รถยนต์ (เช่าขับเอง)"),
+  evcarH: L3("Electric cars (self-drive)", "电动汽车（自驾）", "รถยนต์ไฟฟ้า (เช่าขับเอง)"),
   tramH: L3("Getting around the Old City: Chiang Mai Tram", "游览古城：清迈电车", "เที่ยวรอบคูเมือง: รถแทรมเชียงใหม่"),
   discH: L3("Discover Chiang Mai", "探索清迈", "เที่ยวเชียงใหม่"),
   discLead: L3("The old capital of the Lanna kingdom: golden temples, mountain air, night markets and some of the best food in Thailand.",
@@ -2479,8 +2485,37 @@ const RENT = [
   { id: "c_pickup", n: L3("Pickup truck", "皮卡", "รถกระบะ"), seats: "4–5",
     models: ["Toyota Hilux Revo Cab 2.4", "Isuzu D-Max 4-door 2.2 (2WD / 4WD)"] },
   { id: "c_van", n: L3("Van", "面包车", "รถตู้"), seats: L3("Up to 11 (Staria); other models on request", "最多 11 座（Staria）；其他车型请咨询", "สูงสุด 11 ที่นั่ง (Staria) รุ่นอื่นสอบถามได้"),
-    models: ["Hyundai Staria 2.2 (11 seats)", "Hyundai H1 2.5", "Toyota Commuter"] }
+    models: ["Hyundai Staria 2.2 (11 seats)", "Hyundai H1 2.5", "Toyota Commuter"] },
+  { id: "e_neta", ev: 1, n: L3("NETA V", "NETA V", "NETA V"), p: 900, cr: "S5A-0043 · CC BY 4.0" },
+  { id: "e_goodcat", ev: 1, n: L3("ORA Good Cat 400 Pro", "ORA Good Cat 400 Pro", "ORA Good Cat 400 Pro"), p: 1100, cr: "S5A-0043 · CC BY 4.0" },
+  { id: "e_dolphin", ev: 1, n: L3("BYD Dolphin Standard", "BYD Dolphin Standard", "BYD Dolphin Standard"), p: 1100, km: 410, cr: "MoCars · CC0" },
+  { id: "e_jaecoo5", ev: 1, n: L3("JAECOO 5 Long Range Max", "JAECOO 5 Long Range Max", "JAECOO 5 Long Range Max"), p: 1500, km: 461, top: 1, cr: "Chanokchon · CC BY-SA 4.0" },
+  { id: "e_ex5", ev: 1, n: L3("Geely EX5 Max", "Geely EX5 Max", "Geely EX5 Max"), p: 1500, cr: "JustAnotherCarDesigner · CC0" },
+  { id: "e_atto3", ev: 1, n: L3("BYD ATTO 3 Extended", "BYD ATTO 3 Extended", "BYD ATTO 3 Extended"), p: 1600, km: 480, cr: "Alexander Migl · CC BY-SA 4.0" },
+  { id: "e_aionv", ev: 1, n: L3("AION V 602 Luxury", "AION V 602 Luxury", "AION V 602 Luxury"), p: 2000, cr: "Chanokchon · CC BY-SA 4.0" },
+  { id: "e_seal", ev: 1, n: L3("BYD Seal Premium", "BYD Seal Premium", "BYD Seal Premium"), p: 2000, cr: "Mateusmatsuda · CC BY 4.0" },
+  { id: "e_sealion7", ev: 1, n: L3("BYD Sealion 7 Premium", "BYD Sealion 7 Premium", "BYD Sealion 7 Premium"), p: 2300, cr: "LuvsMG481 · CC BY-SA 4.0" },
+  { id: "e_g6", ev: 1, n: L3("XPENG G6 Performance", "XPENG G6 Performance", "XPENG G6 Performance"), p: 2500, cr: "Alexander Migl · CC BY-SA 4.0" },
+  { id: "e_zeekr7x", ev: 1, n: L3("ZEEKR 7X Performance", "ZEEKR 7X Performance", "ZEEKR 7X Performance"), p: 3500, cr: "Ethan Llamas · CC BY-SA 4.0" },
+  { id: "e_d9", ev: 1, n: L3("DENZA D9 Premium (7 seats)", "DENZA D9 Premium（7座）", "DENZA D9 Premium (7 ที่นั่ง)"), p: 3500, seats: 7, dep: 10000, cr: "JustAnotherCarDesigner · CC0",
+    note: L3("Also available with a driver for 4,500–5,000 THB per day (driver works up to 10 hours a day).", "亦可配司机，每天 4,500–5,000 泰铢（司机每天工作最多 10 小时）。", "มีแบบพร้อมคนขับด้วย วันละ 4,500–5,000 บาท (คนขับทำงานไม่เกินวันละ 10 ชั่วโมง)") }
 ];
+const EVN = {
+  lead: L3("Fully electric cars from a local EV rental company, at the prices listed on its own website (checked 23 Dec 2026). Every model has 5 seats except the DENZA D9. More models are available on request.",
+    "来自本地电动车租赁公司的纯电动汽车，价格以该公司官网所列为准（2026年12月23日查询）。除 DENZA D9 外，所有车型均为 5 座。更多车型可向 Boat 咨询。",
+    "รถยนต์ไฟฟ้า 100% จากบริษัทเช่ารถไฟฟ้าในเชียงใหม่ ราคาตามที่บริษัทแสดงบนเว็บไซต์ของตัวเอง (เช็กเมื่อ 23 ธ.ค. 2026) ทุกรุ่นมี 5 ที่นั่ง ยกเว้น DENZA D9 มีรุ่นอื่นอีก สอบถามโบ๊ทได้"),
+  h: L3("Electric cars: good to know", "电动汽车须知", "ข้อควรทราบสำหรับรถยนต์ไฟฟ้า"),
+  li: [
+    L3("The car arrives with at least 85% battery. Please return it with at least 20%; there is no need to charge it before returning.", "交车时电量不低于 85%。还车时请保留至少 20% 电量，无需充满后再还。", "รับรถพร้อมแบตเตอรี่อย่างน้อย 85% คืนรถโดยเหลือแบตอย่างน้อย 20% ไม่ต้องชาร์จก่อนคืน"),
+    L3("A fast-charge session at a public station costs about 200–300 THB, and 30% to 80% takes about 30 minutes. The rental company refunds one charging bill.", "公共快充站每次约 200–300 泰铢，从 30% 充到 80% 约需 30 分钟。租车公司报销一次充电费用。", "ชาร์จเร็วที่สถานีสาธารณะครั้งละประมาณ 200–300 บาท จาก 30% ถึง 80% ใช้เวลาราว 30 นาที บริษัทคืนค่าชาร์จให้ 1 ครั้ง"),
+    L3("Refundable deposit: 3,000 THB for cars up to 1,500 THB a day, 5,000 THB above that, 10,000 THB for the DENZA D9. It is returned by transfer to a Thai bank account, so please tell Boat if you do not have one.", "可退押金：日租 1,500 泰铢及以下的车型 3,000 泰铢，以上为 5,000 泰铢，DENZA D9 为 10,000 泰铢。押金将转账退回泰国银行账户，如您没有泰国账户，请告知 Boat。", "เงินประกันคืนได้: รถวันละไม่เกิน 1,500 บาท วาง 3,000 บาท เกินกว่านั้น 5,000 บาท DENZA D9 10,000 บาท คืนเงินโดยโอนเข้าบัญชีธนาคารไทย ถ้าไม่มีบัญชีไทย แจ้งโบ๊ทได้เลย"),
+    L3("Payment is in cash or by bank transfer when the car is delivered. Credit cards are not accepted.", "交车时以现金或银行转账付款，暂不接受信用卡。", "ชำระเป็นเงินสดหรือโอนเงินตอนรับรถ ยังไม่รับบัตรเครดิต"),
+    L3("Drivers must be 23 or older and show a passport and the original driving licence on the day. Extra drivers can be added free of charge.", "驾驶人须年满 23 岁，取车当天出示护照及驾照原件。可免费增加驾驶人。", "ผู้ขับต้องอายุ 23 ปีขึ้นไป และแสดงหนังสือเดินทางกับใบขับขี่ตัวจริงในวันรับรถ เพิ่มผู้ขับได้ฟรี"),
+    L3("Rent for 3 days or more and the price is 100 THB a day lower. Child car seats are free; please tell Boat the child's age.", "租期 3 天或以上，每天便宜 100 泰铢。儿童安全座椅免费，请告知 Boat 孩子的年龄。", "เช่า 3 วันขึ้นไป ลดวันละ 100 บาท มีคาร์ซีทเด็กให้ฟรี แจ้งอายุเด็กกับโบ๊ทได้เลย"),
+    L3("No smoking in the car (2,000 THB cleaning fee). Pets are welcome in a carrier (500 THB cleaning fee).", "车内禁止吸烟（清洁费 2,000 泰铢）。宠物须放在笼内（清洁费 500 泰铢）。", "ห้ามสูบบุหรี่ในรถ (ค่าทำความสะอาด 2,000 บาท) สัตว์เลี้ยงต้องอยู่ในกรง (ค่าทำความสะอาด 500 บาท)"),
+    L3("Unlimited kilometres within Chiang Mai, Lamphun and Lampang. Other provinces cost extra, so please tell Boat when you book.", "清迈、南奔、南邦府内不限里程。前往其他府需另付费用，请在预订时告知 Boat。", "ขับได้ไม่จำกัดระยะในเชียงใหม่ ลำพูน และลำปาง ไปจังหวัดอื่นมีค่าใช้จ่ายเพิ่ม แจ้งโบ๊ทตอนจองได้เลย")
+  ]
+};
 const RENTN = {
   h: L3("Before you rent", "租车须知", "ข้อควรทราบก่อนเช่ารถ"),
   li: [
@@ -2731,6 +2766,10 @@ const UI = {
   dep3k: L3("{p} or passport", "{p} 或护照", "{p} หรือหนังสือเดินทาง"),
   depX: L3("{p}", "{p}", "{p}"),
   onReq: L3("On request", "请咨询", "สอบถามราคา"),
+  evF: [L3("Seats", "座位", "ที่นั่ง"), L3("Range", "续航", "ระยะทางต่อการชาร์จ"), L3("Price per day", "日租价格", "ราคาต่อวัน"), L3("Deposit (refundable)", "押金（可退）", "เงินประกัน (คืนได้)")],
+  evKm: L3("{k} km (maker's figure)", "{k} 公里（官方数据）", "{k} กม. (ตามสเปก)"),
+  evEg: L3("Example photo of this model", "该车型示例图片", "รูปตัวอย่างของรุ่นนี้"),
+  evTop: L3("Most popular", "最受欢迎", "ยอดนิยม"),
   withDriver: L3("Car with a driver (please advise)", "带司机的包车（请推荐）", "รถพร้อมคนขับ (ขอคำแนะนำ)"),
   lQty: L3("Number of vehicles", "车辆数量", "จำนวนคัน"),
   lDays: L3("Number of days", "租用天数", "จำนวนวัน"),
@@ -3377,7 +3416,21 @@ function rCars() {
       ${r.note ? `<p class="rnote">${esc(t(r.note))}</p>` : ""}
       <div class="price"><b></b><span class="more">${esc(t(UI.requestCar))} ${icon("i-arrow")}</span></div>
     </div></button>`).join("");
-  $("carGrid").innerHTML = RENT.filter(r => !r.bike).map(r => `<button type="button" class="card rc" data-req="car" data-car="${r.id}">
+  $("evcarLead").textContent = t(EVN.lead);
+  $("evGrid").innerHTML = RENT.filter(r => r.ev).map(r => `<button type="button" class="card rc" data-req="car" data-car="${r.id}">
+    <div class="pic evpic"><img src="img/ev/${r.id}.jpg" alt="${esc(t(r.n))}" loading="lazy" width="500" height="375"><span class="eg">${esc(t(UI.evEg))} · ${esc(r.cr)} · Wikimedia Commons</span></div>
+    <div class="body"><h3>${esc(t(r.n))}</h3>${r.top ? `<div class="tags"><span class="tag">${esc(t(UI.evTop))}</span></div>` : ""}
+      <ul class="ph">
+        <li><span>${esc(t(UI.evF[0]))}</span><span>${r.seats || 5}</span></li>
+        ${r.km ? `<li><span>${esc(t(UI.evF[1]))}</span><span>${esc(t(UI.evKm).replace("{k}", num(r.km)))}</span></li>` : ""}
+        <li><span>${esc(t(UI.evF[2]))}</span><span><b>${pr(r.p)}</b></span></li>
+        <li><span>${esc(t(UI.evF[3]))}</span><span>${pr(r.dep || (r.p > 1500 ? 5000 : 3000))}</span></li>
+      </ul>
+      ${r.note ? `<p class="rnote">${esc(t(r.note))}</p>` : ""}
+      <div class="price"><b></b><span class="more">${esc(t(UI.requestCar))} ${icon("i-arrow")}</span></div>
+    </div></button>`).join("");
+  $("evNote").innerHTML = `<h3>${esc(t(EVN.h))}</h3><ul>${EVN.li.map(x => `<li>${esc(t(x))}</li>`).join("")}</ul>`;
+  $("carGrid").innerHTML = RENT.filter(r => !r.bike && !r.ev).map(r => `<button type="button" class="card rc" data-req="car" data-car="${r.id}">
     <div class="body"><h3>${esc(t(r.n))}</h3>
       <ul class="models">${r.models.map(m => `<li>${esc(m)}</li>`).join("")}</ul>
       <ul class="ph">
@@ -3963,7 +4016,7 @@ function fillReqSelects() {
   const sv = $("rq-svc").value;
   rGroc(); let si = 0; $("rq-svc").innerHTML = SVCG.map(g => `<optgroup label="${esc(t(g[0]))}">${g[1].map(o => `<option value="${si++}">${esc(t(o))}</option>`).join("")}</optgroup>`).join("") + `<option value="${si}">${esc(t(SVC_ELSE))}</option>`;
   if (sv) $("rq-svc").value = sv;
-  $("rq-car").innerHTML = [...RENT.map(c => [c.id, t(c.n) + (c.bike ? " · " + num(c.p) + " THB" : "")]), ["driver", t(UI.withDriver)], ["any", t(UI.anyCar)]].map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("");
+  $("rq-car").innerHTML = [...RENT.map(c => [c.id, t(c.n) + (c.bike || c.ev ? " · " + num(c.p) + " THB" : "")]), ["driver", t(UI.withDriver)], ["any", t(UI.anyCar)]].map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("");
   if (v.tour) $("rq-tour").value = v.tour;
   fillCos(v.co, v.prog);
   if (v.type) $("rq-type").value = v.type;
@@ -4123,7 +4176,7 @@ function message() {
     add("car", o && o.textContent);
     add("qty", String(v.qty)); add("start", v.date); add("days", String(v.days)); add("dtime", v.time);
     add("dloc", v.pickup);
-    if (rr && rr.bike) add("est", num(rr.p * v.days * v.qty) + " THB");
+    if (rr && (rr.bike || rr.ev)) add("est", num(rr.p * v.days * v.qty) + " THB");
   }
   if (v.k === "service") { if (v.name) add("name", v.name); if (v.contact) add("contact", v.contact); }
   else { add("name", v.name); add("contact", v.contact); }
@@ -4222,7 +4275,7 @@ function refresh() {
     est.innerHTML = ap ? `${esc(t(UI.est))}: <b>${num(ap.price)} THB</b><br><small>${esc(t(UI.estCar))}${ap.ahead ? " · " + esc(t(UI.ahead24)) : ""}</small>` : `<small>${esc(t(UI.estCar))}</small>`;
   } else if (v2.k === "car") {
     const rr = RENT.find(r => r.id === v2.car);
-    est.innerHTML = rr && rr.bike ? `${esc(t(UI.est))}: <b>${num(rr.p * v2.days * v2.qty)} THB</b><br><small>${esc(t(UI.estRent).replace("{q}", v2.qty).replace("{d}", v2.days).replace("{p}", num(rr.p)))}</small>` : `<small>${esc(t(UI.estRentAsk))}</small>`;
+    est.innerHTML = rr && (rr.bike || rr.ev) ? `${esc(t(UI.est))}: <b>${num(rr.p * v2.days * v2.qty)} THB</b><br><small>${esc(t(UI.estRent).replace("{q}", v2.qty).replace("{d}", v2.days).replace("{p}", num(rr.p)))}</small>` : `<small>${esc(t(UI.estRentAsk))}</small>`;
   } else if (v2.k === "tour") {
     const e = estimate(v2), a = +v2.a || 0, c = +v2.c || 0;
     if (!e) est.innerHTML = `<small>${esc(t(UI.estAsk))}</small>`;
