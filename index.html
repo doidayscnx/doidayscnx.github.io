@@ -642,6 +642,8 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/></symbol>
+  <symbol id="i-church" viewBox="0 0 24 24"><path d="M12 2v6M9.5 4.5h5M7 11l5-3 5 3M7 11v10h10V11M4 21h16M10.5 21v-4a1.5 1.5 0 0 1 3 0v4"/></symbol>
+  <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M7 21v-7a5 5 0 0 1 10 0v7M12 6v3M4 21V11M4 11l1-3 1 3M20 21V11M20 11l-1-3-1 3M3 21h18M10.5 21v-3a1.5 1.5 0 0 1 3 0v3"/></symbol>
   <symbol id="i-temple" viewBox="0 0 24 24"><path d="M12 2v3M8 9l4-4 4 4M5 13l7-6 7 6M4 13h16M6 13v8h12v-8M10 21v-4h4v4"/></symbol>
   <symbol id="i-ele" viewBox="0 0 24 24"><path d="M5 18v-5a6 6 0 0 1 6-6h4a5 5 0 0 1 5 5v6h-3v-3h-6v3H8v-3H6c-1 0-2 .5-2 2v2"/><path d="M5 13c-2 0-3 1.5-3 3.5S3 20 4.5 20"/><circle cx="9" cy="11" r=".6"/></symbol>
   <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16ZM4 20l9-9"/></symbol>
@@ -2590,7 +2592,8 @@ const NEAR = [
     ["i-dine", L3("Restaurants", "餐厅", "ร้านอาหาร"), "restaurants"],
     ["i-cup", L3("Cafés", "咖啡馆", "คาเฟ่"), "cafe"],
     ["i-glass", L3("Bars & pubs", "酒吧", "บาร์และผับ"), "bar"],
-    ["i-moon", L3("Night market", "夜市", "ตลาดกลางคืน"), "night market"] ] },
+    ["i-moon", L3("Night market", "夜市", "ตลาดกลางคืน"), "night market"],
+    ["i-dine", L3("Halal restaurants", "清真餐厅", "ร้านอาหารฮาลาล"), "halal restaurant"] ] },
   { g: L3("Car & money", "用车与钱款", "รถและการเงิน"), items: [
     ["i-fuel", L3("Gas station", "加油站", "ปั๊มน้ำมัน"), "gas station"],
     ["i-plug", L3("EV charging", "电动车充电站", "ที่ชาร์จรถไฟฟ้า"), "EV charging station"],
@@ -2598,8 +2601,11 @@ const NEAR = [
     ["i-swap", L3("Currency exchange", "货币兑换", "ร้านแลกเงิน"), "currency exchange"] ] },
   { g: L3("Relax & fitness", "休闲与健身", "ผ่อนคลายและออกกำลังกาย"), items: [
     ["i-leaf", L3("Massage & spa", "按摩与水疗", "นวดและสปา"), "massage spa"],
-    ["i-gym", L3("Gym & fitness", "健身房", "ยิมและฟิตเนส"), "gym fitness"],
-    ["i-temple", L3("Temples", "寺庙", "วัด"), "temple"] ] }
+    ["i-gym", L3("Gym & fitness", "健身房", "ยิมและฟิตเนส"), "gym fitness"] ] },
+  { g: L3("Places of worship", "宗教场所", "ศาสนสถาน"), items: [
+    ["i-temple", L3("Buddhist temples", "佛教寺庙", "วัด (พุทธ)"), "Buddhist temple"],
+    ["i-church", L3("Christian churches", "基督教堂", "โบสถ์คริสต์"), "church"],
+    ["i-mosque", L3("Mosques", "清真寺", "มัสยิด"), "mosque"] ] }
 ];
 const SOON = L3("coming soon", "即将公布", "เร็วๆ นี้");
 const GUIDE = [
