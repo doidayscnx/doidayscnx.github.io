@@ -505,6 +505,7 @@ table.cmp.sz{min-width:0}table.cmp.sz td,table.cmp.sz th{padding:8px 8px}
 .gi span{flex:1;min-width:0}
 .gi .q{flex:none;display:flex;align-items:center;gap:6px}
 .gi .q button{width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:18px;line-height:1;cursor:pointer;padding:0}
+.dcn{color:var(--soft)}
 .gi .q output{min-width:22px;text-align:center;font-weight:600}
 .gadd{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .gadd>label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px}
@@ -2056,6 +2057,19 @@ const RTAG = {
   fine: { l: L3("Fine dining", "精致餐饮", "ไฟน์ไดนิ่ง") },
   music: { l: L3("Live music", "现场音乐", "ดนตรีสด") }
 };
+/* Dress codes, from each venue's own page or its booking page (checked 23 Dec 2026). Venues not listed: none found. */
+const DCODE = {
+  service1921: L3("Smart casual, no shorts or sandals", "休闲正装，请勿穿短裤或凉鞋", "สมาร์ทแคชวล ห้ามกางเกงขาสั้นและรองเท้าแตะ"),
+  oxygen: L3("Smart casual", "休闲正装", "สมาร์ทแคชวล"),
+  hongsky: L3("Smart casual", "休闲正装", "สมาร์ทแคชวล"),
+  redbox: L3("Smart casual", "休闲正装", "สมาร์ทแคชวล"),
+  maisky: L3("Closed shoes", "须穿包头鞋", "สวมรองเท้าหุ้มส้น"),
+  m_khao: L3("Resort casual", "度假休闲装", "แต่งกายสบายแบบรีสอร์ต"),
+  hongs: L3("Casual", "休闲装", "แต่งกายสบาย"),
+  m_friendstable: L3("No dress code", "无着装要求", "ไม่มีการกำหนดการแต่งกาย")
+};
+const DCNONE = L3("None found", "未找到相关说明", "ไม่พบข้อมูล");
+const DCL = L3("Dress code", "着装要求", "การแต่งกาย");
 const RESTS = [
   { id: "rosemary", n: L3("Rosemary Brasserie, Maladee Rendezvous", "Rosemary Brasserie（Maladee Rendezvous 酒店）", "Rosemary Brasserie โรงแรมมาลาดี เรนเดซวูส์"), tags: ["rec"], c: ["picks", "intl"], rt: "4.9", rv: "576", cui: "intl",
     hrs: "d|07:00–22:00",
@@ -3270,6 +3284,7 @@ function rDining() {
         <li><span>${esc(t(UI.restF[1]))}</span><span>${dotBr(t(HR(r.hrs)))}</span></li>
         <li><span>${esc(t(UI.restF[2]))}</span><span>${esc(t(r.area))}</span></li>
         ${rate}
+        <li><span>${esc(t(DCL))}</span><span${DCODE[r.id] ? "" : ' class="dcn"'}>${esc(t(DCODE[r.id] || DCNONE))}</span></li>
       </ul>
       ${r.note ? `<p class="rnote">${esc(t(r.note))}</p>` : ""}
       <div class="price"><b></b>${r.direct ? `<a class="more" href="${r.direct}" target="_blank" rel="noopener">${esc(t(UI.bookDirect))} ${icon("i-arrow")}</a>` : `<span class="more">${esc(t(r.walk ? UI.askBoat : UI.bookTable))} ${icon("i-arrow")}</span>`}</div>
