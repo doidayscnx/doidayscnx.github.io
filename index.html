@@ -503,6 +503,7 @@ table.cmp.sz{min-width:0}table.cmp.sz td,table.cmp.sz th{padding:8px 8px}
 [hidden]{display:none!important}
 .groc{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
 .groc>b{display:block;font-size:16px;color:var(--ink)}
+.bfrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.bfrow label{display:flex;flex-direction:column;gap:4px}@media(max-width:520px){.bfrow{grid-template-columns:1fr 1fr}.bfrow label:first-child{grid-column:1/-1}}
 .gcat{margin:10px 0 0}
 .gcat>summary{cursor:pointer;font-weight:600;color:var(--gold);padding:6px 0;list-style:none;display:flex;justify-content:space-between}
 .gcat>summary::-webkit-details-marker{display:none}
@@ -1334,6 +1335,15 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
             <p class="note" id="grocSub" style="margin:2px 0 8px"></p>
             <div id="grocList"></div>
             <div class="gadd"><label for="rq-grocadd" id="grocOtherL">Add something not on the list</label><div class="gaddrow"><input type="text" id="rq-grocadd" autocomplete="off" maxlength="80" enterkeyhint="done"><button type="button" class="btn line small" id="grocAddBtn">Add</button></div><div id="grocMine"></div></div>
+          </div>
+          <div class="full groc" id="bfast" hidden>
+            <b id="bfH">Breakfast set</b>
+            <p class="note" id="bfSub" style="margin:2px 0 8px"></p>
+            <div class="bfrow">
+              <label><span id="lBfDate">Date</span><input type="date" id="rq-bdate"></label>
+              <label><span id="lBfAm">American</span><span class="step"><button type="button" data-step="rq-bam:-1" aria-label="minus">−</button><input type="number" id="rq-bam" min="0" max="20" value="0" inputmode="numeric"><button type="button" data-step="rq-bam:1" aria-label="plus">+</button></span></label>
+              <label><span id="lBfAs">Asian</span><span class="step"><button type="button" data-step="rq-bas:-1" aria-label="minus">−</button><input type="number" id="rq-bas" min="0" max="20" value="0" inputmode="numeric"><button type="button" data-step="rq-bas:1" aria-label="plus">+</button></span></label>
+            </div>
           </div>
         </div>
         <div class="g gc full" data-g="airport" style="display:contents">
@@ -2651,7 +2661,7 @@ const GUIDE = [
   { id: "about", icon: "i-home", n: L3("About the villa", "关于别墅", "เกี่ยวกับวิลล่า"),
     li: [L3("A brand-new private pool villa with a contemporary design, local touches and a large landscaped garden.", "全新私人泳池别墅，现代设计融入本地元素，并有大面积景观花园。", "พูลวิลล่าส่วนตัวหลังใหม่ ดีไซน์ร่วมสมัยผสมกลิ่นอายท้องถิ่น พร้อมสวนขนาดใหญ่"),
       L3("3 bedrooms, 4 bathrooms, a spacious living room and a fully equipped kitchen. 314 sq m of usable space, including the pool.", "3 间卧室、4 间浴室、宽敞的客厅和设备齐全的厨房。可用面积 314 平方米（含泳池）。", "3 ห้องนอน 4 ห้องน้ำ ห้องนั่งเล่นกว้าง และครัวครบครัน พื้นที่ใช้สอย 314 ตร.ม. (รวมสระว่ายน้ำ)"),
-      L3("Temperature-controlled saltwater pool with a jacuzzi, a spacious outdoor deck with a dining area and sun loungers.", "恒温海水泳池配按摩池，宽敞的户外平台设有用餐区和躺椅。", "สระว่ายน้ำระบบเกลือควบคุมอุณหภูมิ พร้อมจากุซซี่ ลานไม้กว้างมีมุมทานข้าวและเตียงอาบแดด"),
+      L3("Temperature-controlled saltwater pool with a jacuzzi, a spacious outdoor deck with a dining area and sun loungers.", "恒温盐水泳池配按摩池，宽敞的户外平台设有用餐区和躺椅。", "สระว่ายน้ำระบบเกลือควบคุมอุณหภูมิ พร้อมจากุซซี่ ลานไม้กว้างมีมุมทานข้าวและเตียงอาบแดด"),
       L3("Complimentary round-trip airport transfer, daily housekeeping, free high-speed Wi-Fi, air conditioning throughout and 24-hour assistance.", "免费机场往返接送、每日客房清洁、免费高速 Wi-Fi、全屋空调及 24 小时协助。", "รถรับส่งสนามบินไปกลับฟรี แม่บ้านทำความสะอาดทุกวัน Wi-Fi ความเร็วสูงฟรี แอร์ทั้งหลัง และมีคนดูแลตลอด 24 ชั่วโมง"),
       L3("In a quiet residential neighbourhood, about 9 minutes by car from Chiang Mai International Airport and close to the Old City and Nimmanhaemin Road.", "位于安静的住宅区，距清迈国际机场约 9 分钟车程，靠近古城和宁曼路。", "อยู่ในย่านที่พักอาศัยเงียบสงบ ขับรถไปสนามบินนานาชาติเชียงใหม่ราว 9 นาที ใกล้คูเมืองและถนนนิมมานเหมินท์")] },
   { id: "checkin", icon: "i-key", n: L3("Check-in and check-out", "入住与退房", "เช็กอินและเช็กเอาต์"),
@@ -2683,17 +2693,20 @@ const GUIDE = [
       L3("Coway water purifier and dispenser, plus bottled drinking water in every bedroom.", "Coway 净水饮水机，每间卧室另备瓶装饮用水。", "เครื่องกรองน้ำดื่ม Coway และมีน้ำดื่มขวดในทุกห้องนอน")] },
   { id: "appliances", icon: "i-tv", n: L3("How to use the stove, TV and A/C", "电炉、电视和空调使用方法", "วิธีใช้เตา ทีวี และแอร์"), soon: L3("Simple guides for each appliance", "各电器简易使用说明", "วิธีใช้เครื่องใช้แต่ละอย่าง") },
   { id: "pool", icon: "i-pool", n: L3("Pool, garden and living room", "泳池、花园与客厅", "สระว่ายน้ำ สวน และห้องนั่งเล่น"),
-    li: [L3("Temperature-controlled saltwater pool, kept between 29 and 31°C, with a jacuzzi.", "恒温海水泳池，水温保持在 29–31°C，配按摩池。", "สระว่ายน้ำระบบเกลือ ควบคุมอุณหภูมิ 29–31°C พร้อมจากุซซี่"),
+    li: [L3("Temperature-controlled saltwater pool, kept between 29 and 31°C, with a jacuzzi.", "恒温盐水泳池，水温保持在 29–31°C，配按摩池。", "สระว่ายน้ำระบบเกลือ ควบคุมอุณหภูมิ 29–31°C พร้อมจากุซซี่"),
       L3("Spacious outdoor deck with a 4-seat dining table and 2 sun loungers, next to a large landscaped garden.", "宽敞的户外平台，设四人餐桌和 2 张躺椅，旁边是大面积景观花园。", "ลานไม้กว้าง มีโต๊ะทานข้าว 4 ที่นั่ง และเตียงอาบแดด 2 ตัว ติดสวนขนาดใหญ่"),
       L3("Spacious living room with a large 8-seat dining table and a TV.", "宽敞的客厅，设八人大餐桌和电视。", "ห้องนั่งเล่นกว้าง มีโต๊ะทานข้าวใหญ่ 8 ที่นั่ง และทีวี")] },
   { id: "laundry", icon: "i-wash", n: L3("Laundry", "洗衣", "ซักผ้า"),
     li: [L3("All-in-one washer and dryer, with complimentary detergent and fabric softener.", "洗烘一体机，免费提供洗衣液和柔顺剂。", "เครื่องซักอบในตัว มีน้ำยาซักผ้าและน้ำยาปรับผ้านุ่มให้ฟรี"),
       L3("You can also ask our housekeeper to wash and dry your clothes free of charge; simply let Boat know.", "也可请管家免费为您洗烘衣物，告诉 Boat 即可。", "หรือให้แม่บ้านซักและอบผ้าให้ฟรี แจ้งโบ๊ทได้เลย")] },
-  /* Service charge for grocery shopping: removed until Boat and คุณแอม settle it (Dec 20) */
+  { id: "breakfast", icon: "i-pot", n: L3("Breakfast set", "早餐套餐", "อาหารเช้าเซ็ต"),
+    li: [L3("Breakfast can be prepared for you at the villa: 350 THB per set.", "可在别墅为您准备早餐：每套 350 泰铢。", "สั่งอาหารเช้าที่วิลล่าได้ เซ็ตละ 350 บาท"),
+      L3("Choose an American or an Asian set.", "可选美式或亚洲式套餐。", "เลือกได้ระหว่างเซ็ตอเมริกันและเซ็ตเอเชีย"),
+      L3("Tap the button below to send your request with the date, the time and how many sets you need. Boat will contact you to confirm.", "点击下方按钮，发送日期、时间和所需套数。Boat 会联系您确认。", "กดปุ่มด้านล่างเพื่อส่งคำขอ พร้อมวันที่ เวลา และจำนวนเซ็ต โบ๊ทจะติดต่อกลับเพื่อยืนยัน")] },
   { id: "grocery", icon: "i-bag", n: L3("Grocery shopping service", "代购日用品服务", "บริการซื้อของ"),
-    p: L3("Send Boat your shopping list and we will purchase the items for you. Boat will confirm the cost with you before any purchase is made.",
-      "把购物清单发给 Boat，我们会安排专人为您采购。购买前 Boat 会先与您确认费用。",
-      "ส่งรายการของที่ต้องการให้โบ๊ท จะมีคนไปซื้อให้ โบ๊ทจะแจ้งราคาให้ทราบก่อนซื้อทุกครั้ง") },
+    li: [L3("Send Boat your shopping list and we will purchase the items for you.", "把购物清单发给 Boat，我们会安排专人为您采购。", "ส่งรายการของที่ต้องการให้โบ๊ท จะมีคนไปซื้อให้"),
+      L3("A 30% service charge is added to the total of the shopping bill.", "代购服务费为购物账单总额的 30%。", "มีค่าบริการ 30% ของยอดรวมในบิลค่าของ"),
+      L3("Boat will confirm the cost with you before any purchase is made.", "购买前 Boat 会先与您确认费用。", "โบ๊ทจะแจ้งค่าใช้จ่ายให้ทราบก่อนซื้อทุกครั้ง")] },
   { id: "around", icon: "i-pin", n: L3("Getting around and nearby", "出行与周边", "การเดินทางและสถานที่ใกล้วิลล่า"),
     li: [L3("The villa is in a quiet residential area rather than a tourist street. Grab and Bolt are easy and affordable: download either app and book a ride whenever you need one.", "别墅位于安静的住宅区，而非热闹的旅游街。Grab 和 Bolt 叫车方便又实惠，下载任一应用即可随时叫车。", "วิลล่าอยู่ในย่านที่พักอาศัยเงียบสงบ ไม่ใช่ถนนท่องเที่ยว เรียก Grab หรือ Bolt ได้ง่ายและราคาไม่แพง ดาวน์โหลดแอปแล้วเรียกรถได้ทุกเมื่อ"),
       L3("Muchroom Café: about 4 minutes on foot, a garden café surrounded by greenery.", "Muchroom Café：步行约 4 分钟，绿意环绕的花园咖啡馆。", "Muchroom Café: เดินประมาณ 4 นาที คาเฟ่ในสวนร่มรื่น"),
@@ -2902,6 +2915,7 @@ const SVCG = [
     L3("Take out the rubbish", "倒垃圾", "เก็บขยะ"),
     L3("Drinking water", "饮用水", "น้ำดื่ม"),
     L3("Coffee refill", "补充咖啡", "เติมกาแฟ"),
+    L3("Breakfast set (350 THB per set)", "早餐套餐（每套 350 泰铢）", "อาหารเช้าเซ็ต (เซ็ตละ 350 บาท)"),
     L3("Ice", "冰块", "น้ำแข็ง"),
     L3("Kitchen items (plates, glasses, pots)", "厨房用品（盘子、杯子、锅）", "อุปกรณ์ครัว (จาน แก้ว หม้อ)")
   ]],
@@ -2961,7 +2975,7 @@ const GROC = [
 ];
 const GR = {
   h: L3("Your grocery list", "您的购物清单", "รายการซื้อของ"),
-  sub: L3("Choose the items and how many you need. Boat will confirm the cost with you before anything is purchased.", "请选择商品和数量。Boat 会在购买前先与您确认费用。", "เลือกของและจำนวนที่ต้องการ โบ๊ทจะแจ้งค่าใช้จ่ายให้ทราบก่อนซื้อทุกครั้ง"),
+  sub: L3("Choose the items and how many you need. A 30% service charge is added to the total of the shopping bill. Boat will confirm the cost with you before anything is purchased.", "请选择商品和数量。代购服务费为购物账单总额的 30%。Boat 会在购买前先与您确认费用。", "เลือกของและจำนวนที่ต้องการ มีค่าบริการ 30% ของยอดรวมในบิลค่าของ โบ๊ทจะแจ้งค่าใช้จ่ายให้ทราบก่อนซื้อทุกครั้ง"),
   other: L3("Add something not on the list", "添加清单上没有的商品", "เพิ่มของที่ไม่มีในรายการ"),
   ph: L3("e.g. oat milk 1 L", "例如：燕麦奶 1 升", "เช่น นมโอ๊ต 1 ลิตร"),
   add: L3("Add", "添加", "เพิ่ม"),
@@ -2972,6 +2986,17 @@ const GR = {
   need: L3("at least one item on your grocery list", "购物清单中至少一件商品", "ของอย่างน้อย 1 อย่างในรายการซื้อของ"),
   btn: L3("Make a grocery list", "填写购物清单", "ทำรายการซื้อของ"),
   sel: L3("selected", "已选", "เลือกแล้ว")
+};
+const BF = {
+  h: L3("Breakfast set", "早餐套餐", "อาหารเช้าเซ็ต"),
+  sub: L3("350 THB per set. Choose American or Asian, how many sets of each, the date and the time you would like it.", "每套 350 泰铢。请选择美式或亚洲式、各几套，以及日期和用餐时间。", "เซ็ตละ 350 บาท เลือกแบบอเมริกันหรือเอเชีย จำนวนเซ็ตของแต่ละแบบ วันที่ และเวลาที่ต้องการ"),
+  date: L3("Date", "日期", "วันที่"),
+  am: L3("American", "美式", "อเมริกัน"),
+  as: L3("Asian", "亚洲式", "เอเชีย"),
+  sets: L3("sets", "套", "เซ็ต"), set1: L3("set", "套", "เซ็ต"),
+  need: L3("at least 1 breakfast set", "至少 1 套早餐", "อาหารเช้าอย่างน้อย 1 เซ็ต"),
+  btn: L3("Order breakfast", "预订早餐", "สั่งอาหารเช้า"),
+  price: 350
 };
 const grocQ = {}, grocC = [];
 const SVC_ELSE = L3("Something else", "其他", "เรื่องอื่น");
@@ -3132,6 +3157,9 @@ function groomVis() {
 function isGroc() { return $("rq-kind").value === "service" && SVC[+$("rq-svc").value] === SVCG[4][1][0]; }
 function grocItems() { const o = []; GROC.forEach(c => c[2].forEach(it => { if (grocQ[it[0]] > 0) o.push([t(it[1]), grocQ[it[0]]]); })); grocC.forEach(c => { if (c[1] > 0) o.push([c[0], c[1]]); }); return o; }
 function grocOther() { return []; }
+function isBf() { return $("rq-kind").value === "service" && SVC[+$("rq-svc").value] === SVCG[1][1][5]; }
+function bfN() { return [Math.max(0, +$("rq-bam").value || 0), Math.max(0, +$("rq-bas").value || 0)]; }
+function rBf() { $("bfH").textContent = t(BF.h); $("bfSub").textContent = t(BF.sub); $("lBfDate").textContent = t(BF.date); $("lBfAm").textContent = t(BF.am); $("lBfAs").textContent = t(BF.as); }
 function grocMine() {
   const el = $("grocMine"); if (!el) return;
   el.innerHTML = grocC.length ? `<p class="gmh">${esc(t(GR.mine))}</p>` + grocC.map((c, i) => `<div class="gi on"><span>${esc(c[0])}</span><span class="q"><button type="button" data-gq="~${i}:-1" aria-label="minus">−</button><output>${c[1]}</output><button type="button" data-gq="~${i}:1" aria-label="plus">+</button></span></div>`).join("") : "";
@@ -3621,7 +3649,7 @@ function rGuide() {
   const open = [...document.querySelectorAll("#acc details[open]")].map(d => d.dataset.id);
   $("acc").innerHTML = GUIDE.map((g, i) => `<details data-id="${g.id}"${open.includes(g.id) || (!open.length && i === 0) ? " open" : ""}><summary>${icon(g.icon)}<span>${esc(t(g.n))}</span></summary><div class="c">${
     g.li ? `<ul>${g.li.map(l => `<li>${esc(t(l))}</li>`).join("")}</ul>` : g.p ? `<p>${esc(t(g.p))}</p>` : `<p>${esc(t(g.soon))}<span class="soon">${esc(t(SOON))}</span></p>`
-  }${g.id === "grocery" ? `<p style="margin:10px 0 0"><button type="button" class="btn gold small" data-req="service" data-svc="${SVC.indexOf(SVCG[4][1][0])}">${esc(t(GR.btn))}</button></p>` : ""}</div></details>`).join("");
+  }${g.id === "grocery" ? `<p style="margin:10px 0 0"><button type="button" class="btn gold small" data-req="service" data-svc="${SVC.indexOf(SVCG[4][1][0])}">${esc(t(GR.btn))}</button></p>` : g.id === "breakfast" ? `<p style="margin:10px 0 0"><button type="button" class="btn gold small" data-req="service" data-svc="${SVC.indexOf(SVCG[1][1][5])}">${esc(t(BF.btn))}</button></p>` : ""}</div></details>`).join("");
 }
 function airTile() {
   if (AIR_PAID) return;
@@ -4189,7 +4217,7 @@ function fillReqSelects() {
   if (shv) $("rq-show").value = shv;
   rGroomForm();
   const sv = $("rq-svc").value;
-  rGroc(); let si = 0; $("rq-svc").innerHTML = SVCG.map(g => `<optgroup label="${esc(t(g[0]))}">${g[1].map(o => `<option value="${si++}">${esc(t(o))}</option>`).join("")}</optgroup>`).join("") + `<option value="${si}">${esc(t(SVC_ELSE))}</option>`;
+  rGroc(); rBf(); let si = 0; $("rq-svc").innerHTML = SVCG.map(g => `<optgroup label="${esc(t(g[0]))}">${g[1].map(o => `<option value="${si++}">${esc(t(o))}</option>`).join("")}</optgroup>`).join("") + `<option value="${si}">${esc(t(SVC_ELSE))}</option>`;
   if (sv) $("rq-svc").value = sv;
   $("rq-car").innerHTML = [...RENT.map(c => [c.id, t(c.n) + (c.bike || c.ev ? " · " + num(c.p) + " THB" : "")]), ["driver", t(UI.withDriver)], ["any", t(UI.anyCar)]].map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("");
   if (v.tour) $("rq-tour").value = v.tour;
@@ -4346,6 +4374,13 @@ function message() {
       if (go.length) { L.push(t(GR.otherL) + ":"); go.forEach(g => L.push("• " + g)); }
       if (gi.length || go.length) L.push(t(GR.confirm));
     }
+    if (isBf()) {
+      const n = bfN(), d = $("rq-bdate").value;
+      L.push(t(BF.date) + sep + (d || x));
+      if (n[0]) L.push("• " + t(BF.am) + " × " + n[0] + " " + t(n[0] === 1 ? BF.set1 : BF.sets));
+      if (n[1]) L.push("• " + t(BF.as) + " × " + n[1] + " " + t(n[1] === 1 ? BF.set1 : BF.sets));
+      if (n[0] + n[1]) add("est", num(BF.price * (n[0] + n[1])) + " THB");
+    }
     if (rqPhoto) L.push(t(PHO.inMsg));
   } else {
     const o = $("rq-car").selectedOptions[0], rr = RENT.find(r => r.id === v.car);
@@ -4362,6 +4397,7 @@ function message() {
 function missing() {
   const v = vals(), m = [];
   if (v.k === "service" && isGroc()) return grocItems().length || grocOther().length ? [] : [t(GR.need)];
+  if (v.k === "service" && isBf()) { const n = bfN(), d = $("rq-bdate").value; if (!d) m.push(t(BF.date)); if (!v.time) m.push(t(S.lTime)); if (!(n[0] + n[1])) m.push(t(BF.need)); return m; }
   if (v.k === "groom") {
     if (!v.date) m.push(t(S.lDate)); else if (v.date < $("rq-date").min) m.push(t(GROOM.l.ahead));
     if (!v.time) m.push(t(S.lTime));
@@ -4432,6 +4468,7 @@ function refresh() {
   groomVis();
   rPhoto();
   $("groc").hidden = !isGroc();
+  $("bfast").hidden = !isBf();
   $("rqPickLbl").textContent = $("rq-kind").value === "car" ? t(UI.lDeliver) : $("rq-kind").value === "airport" && $("rq-dir").value === "from" ? t(LB.drop) : t(S.lPickup);
   const m = message();
   $("rqMsg").textContent = m;
@@ -4647,7 +4684,7 @@ const io = new IntersectionObserver(es => es.forEach(en => {
 secs.forEach(s => s && io.observe(s));
 
 const n = new Date(), pad = x => String(x).padStart(2, "0"), today = n.getFullYear() + "-" + pad(n.getMonth() + 1) + "-" + pad(n.getDate());
-$("rq-date").min = today; $("rq-date2").min = today;
+$("rq-date").min = today; $("rq-date2").min = today; $("rq-bdate").min = today;
 
 addEventListener("claude:export", e => e.detail.setRows("#tourGrid", TOURS.map(x => ({ Tour: x.n.en, Programs: (x.progs || []).map(p => P[p[0]].en + (p[1] ? " (pickup " + p[1] + ")" : "")).join(", "), Details: x.d.en }))));
 
