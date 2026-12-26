@@ -2687,10 +2687,16 @@ const GUIDE = [
       L3("Complimentary round-trip airport transfer, daily housekeeping, free high-speed Wi-Fi, air conditioning throughout and 24-hour assistance.", "免费机场往返接送、每日客房清洁、免费高速 Wi-Fi、全屋空调及 24 小时协助。", "รถรับส่งสนามบินไปกลับฟรี แม่บ้านทำความสะอาดทุกวัน Wi-Fi ความเร็วสูงฟรี แอร์ทั้งหลัง และมีคนดูแลตลอด 24 ชั่วโมง"),
       L3("In a quiet residential neighbourhood, about 9 minutes by car from Chiang Mai International Airport and close to the Old City and Nimmanhaemin Road.", "位于安静的住宅区，距清迈国际机场约 9 分钟车程，靠近古城和宁曼路。", "อยู่ในย่านที่พักอาศัยเงียบสงบ ขับรถไปสนามบินนานาชาติเชียงใหม่ราว 9 นาที ใกล้คูเมืองและถนนนิมมานเหมินท์")] },
   { id: "checkin", icon: "i-key", n: L3("Check-in and check-out", "入住与退房", "เช็กอินและเช็กเอาต์"),
+    ig: { s: [["cIn", L3("Arrive after 15:00", "15:00 后入住", "มาถึงหลัง 15:00 น."), L3("Your villa is ready from 15:00 on arrival day.", "入住当天 15:00 起即可入住别墅。", "วิลล่าพร้อมให้เข้าพักตั้งแต่ 15:00 น. ของวันเช็กอิน")],
+      ["cMeet", L3("Boat meets you", "Boat 迎接您", "โบ๊ทรอรับ"), L3("Boat welcomes you at the villa and shows you around. The door code comes to you privately by chat.", "Boat 在别墅迎接您并带您熟悉房屋，门锁密码会通过私聊发送给您。", "โบ๊ทรอรับที่วิลล่าและพาดูบ้าน รหัสประตูจะส่งให้ทางแชตส่วนตัว")],
+      ["cOut", L3("Leave before 12:00", "12:00 前退房", "ออกก่อน 12:00 น."), L3("On check-out day, please leave by 12:00. Remember to empty the safe and leave its door open.", "退房当天请在 12:00 前离开，记得清空保险箱并让箱门开着。", "วันเช็กเอาต์ กรุณาออกก่อน 12:00 น. อย่าลืมเอาของออกจากตู้เซฟและเปิดประตูตู้ทิ้งไว้")]] },
     li: [L3("Check-in after 15:00. Check-out before 12:00.", "入住时间：15:00 之后；退房时间：12:00 之前。", "เช็กอินหลัง 15:00 น. เช็กเอาต์ก่อน 12:00 น."),
       L3("Boat meets you at the villa on arrival day and shows you around.", "入住当天 Boat 会在别墅迎接您，并带您熟悉房屋。", "วันแรกโบ๊ทจะรอรับที่วิลล่าและพาดูบ้าน"),
       L3("The door code is sent to you privately by chat, never on this page.", "门锁密码只会通过私聊发送给您，不会出现在本页面。", "รหัสประตูจะส่งให้ทางแชตส่วนตัวเท่านั้น ไม่ใส่ไว้ในหน้านี้")] },
   { id: "wifi", icon: "i-wifi", n: L3("Wi-Fi", "Wi-Fi", "Wi-Fi"),
+    ig: { s: [["wSet", L3("Open Wi-Fi settings", "打开 Wi-Fi 设置", "เปิดการตั้งค่า Wi-Fi"), L3("On your phone or laptop, open the Wi-Fi list.", "在手机或电脑上打开 Wi-Fi 列表。", "เปิดรายการ Wi-Fi ในมือถือหรือโน้ตบุ๊ก")],
+      ["wPick", L3("Choose TUMI Villa", "选择 TUMI Villa", "เลือก TUMI Villa"), L3("Tap the network named TUMI Villa.", "点选名为 TUMI Villa 的网络。", "แตะเครือข่ายชื่อ TUMI Villa")],
+      ["wPass", L3("Enter the password", "输入密码", "ใส่รหัสผ่าน"), L3("Ask Boat for the password by chat, then type it in.", "通过聊天向 Boat 索取密码，然后输入。", "ขอรหัสผ่านจากโบ๊ททางแชต แล้วพิมพ์ใส่")]] },
     li: [L3("Network name: TUMI Villa", "网络名称：TUMI Villa", "ชื่อ Wi-Fi: TUMI Villa"),
       L3("Password: please ask your host, Boat.", "密码：请向房东 Boat 索取。", "รหัสผ่าน: สอบถามได้จากโฮสต์ (โบ๊ท)"),
       L3("Free high-speed Wi-Fi throughout the villa.", "全屋免费高速 Wi-Fi。", "Wi-Fi ความเร็วสูงฟรีทั่วทั้งวิลล่า")] },
@@ -2710,7 +2716,18 @@ const GUIDE = [
       L3("Hair dryer, shower gel, conditioning shampoo and hand wash.", "吹风机、沐浴露、二合一洗发水和洗手液。", "ไดร์เป่าผม เจลอาบน้ำ แชมพูผสมครีมนวด และสบู่ล้างมือ"),
       L3("Toothbrush and toothpaste kits, shower caps, cotton buds, combs and slippers.", "牙刷牙膏套装、浴帽、棉签、梳子和拖鞋。", "ชุดแปรงสีฟันยาสีฟัน หมวกอาบน้ำ คอตตอนบัด หวี และรองเท้าแตะ")] },
   { id: "toilet", icon: "i-rule", n: L3("How to use the smart toilet", "智能马桶使用方法", "วิธีใช้ชักโครกอัตโนมัติ"), html: () => toiletHTML(), q: "toto washlet bidet toilet wash dryer stop rear front soft 马桶 ชักโครก" },
+  { id: "safe", icon: "i-shield", n: L3("How to use the in-room safe", "房间保险箱使用方法", "วิธีใช้ตู้เซฟในห้อง"), q: "safe locker deposit box code lock 保险箱 密码 ตู้เซฟ ตู้นิรภัย",
+    ig: { s: [["sCode", L3("Enter a 4-digit code", "输入 4 位密码", "ใส่รหัส 4 หลัก"), L3("Choose any 4 digits you will remember and type them on the keypad.", "自选一个容易记住的 4 位数字，在键盘上输入。", "ตั้งรหัสตัวเลข 4 หลักที่จำได้เอง แล้วกดที่แป้นตัวเลข")],
+      ["sLock", L3("Close and press #", "关门并按 #", "ปิดประตูแล้วกด #"), L3("Hold the door closed and press # (Lock). The safe locks.", "按住门保持关闭，再按 #（Lock），保险箱即上锁。", "ดันประตูปิดไว้ แล้วกด # (Lock) ตู้จะล็อก")],
+      ["sOpen", L3("To open", "开门", "วิธีเปิด"), L3("Type the same 4-digit code and the door opens.", "输入同一个 4 位密码，箱门即可打开。", "กดรหัส 4 หลักเดิม ประตูจะเปิด")],
+      ["sOut", L3("Before check-out", "退房前", "ก่อนเช็กเอาต์"), L3("Take out all your things and leave the safe door open for the next guest.", "取出所有私人物品，并让箱门开着，方便下一位住客使用。", "เอาของออกให้หมด และเปิดประตูตู้ทิ้งไว้ให้แขกท่านต่อไป")]] },
+    li: [L3("Every safe in the villa works the same way.", "别墅内所有保险箱的使用方法都一样。", "ตู้เซฟทุกตู้ในวิลล่าใช้งานเหมือนกัน"),
+      L3("You choose your own code each time. Keep it to yourself and do not share it in chats.", "密码每次由您自己设定，请自行保管，不要在聊天中发送。", "รหัสตั้งเองได้ทุกครั้ง เก็บไว้เป็นความลับ ไม่ต้องส่งในแชต"),
+      L3("If the safe will not open, contact Boat.", "如保险箱打不开，请联系 Boat。", "ถ้าเปิดตู้ไม่ได้ ติดต่อโบ๊ท")] },
   { id: "kitchen", icon: "i-pot", n: L3("Kitchen", "厨房", "ห้องครัว"),
+    ig: { s: [["dFill", L3("Fill a bottle", "装满水瓶", "เติมน้ำใส่ขวด"), L3("Fill one of the clean reusable bottles at the water purifier in the kitchen.", "在厨房净水器给干净的可重复使用水瓶装水。", "เติมน้ำจากเครื่องกรองน้ำในครัวใส่ขวดสะอาดที่เตรียมไว้")],
+      ["dRoom", L3("Room temperature only", "只有常温水", "น้ำอุณหภูมิห้องเท่านั้น"), L3("The purifier has no hot or cold water. Keep a bottle in the fridge if you like it cold.", "净水器没有热水或冰水。喜欢喝冰水可把水瓶放进冰箱。", "เครื่องกรองไม่มีน้ำร้อนหรือน้ำเย็น ถ้าชอบน้ำเย็น แช่ขวดไว้ในตู้เย็นได้")],
+      ["dKettle", L3("Boil for hot water", "烧开热水", "ต้มน้ำร้อน"), L3("For tea, coffee or hot water, boil it in the electric kettle.", "泡茶、咖啡或需要热水时，用电热水壶烧开。", "ถ้าจะชงชา กาแฟ หรือต้องการน้ำร้อน ต้มด้วยกาต้มน้ำไฟฟ้า")]] },
     li: [L3("Fully equipped Western kitchen with an electric stove, cookware, tableware and utensils.", "设备齐全的西式厨房，配有电炉、炊具、餐具和厨房用具。", "ครัวแบบตะวันตกครบครัน เตาไฟฟ้า หม้อกระทะ ภาชนะ และอุปกรณ์ครัว"),
       L3("2 large fridges, a microwave, a toaster and an electric kettle.", "2 台大冰箱、微波炉、烤面包机和电热水壶。", "ตู้เย็นขนาดใหญ่ 2 ตู้ ไมโครเวฟ เครื่องปิ้งขนมปัง และกาต้มน้ำไฟฟ้า"),
       L3("Coffee machine with complimentary coffee capsules and tea bags. Coffee is refilled every day.", "咖啡机，免费提供咖啡胶囊和茶包，咖啡每日补充。", "เครื่องชงกาแฟ มีแคปซูลกาแฟและชาให้ฟรี เติมกาแฟให้ทุกวัน"),
@@ -2718,14 +2735,24 @@ const GUIDE = [
       L3("A water purifier in the kitchen gives drinking water at room temperature only (no hot or cold water). Clean reusable bottles are provided for you to fill whenever you like.", "厨房备有净水器，只提供常温饮用水（没有热水或冰水）。另备有干净的可重复使用水瓶，可随时装水。", "เครื่องกรองน้ำในครัวให้น้ำดื่มอุณหภูมิห้องเท่านั้น (ไม่มีน้ำร้อนหรือน้ำเย็น) มีขวดน้ำสะอาดแบบใช้ซ้ำให้เติมน้ำได้ตลอด"),
       L3("For hot water, boil it in the electric kettle.", "需要热水请用电热水壶烧开。", "ถ้าต้องการน้ำร้อน ต้มด้วยกาต้มน้ำไฟฟ้าได้เลย")] },
   { id: "pool", icon: "i-pool", n: L3("Pool, garden and living room", "泳池、花园与客厅", "สระว่ายน้ำ สวน และห้องนั่งเล่น"),
+    ig: { s: [["pTemp", L3("Pool at 30°C", "泳池 30°C", "สระ 30°C"), L3("The saltwater pool is kept at 30°C, ready to swim.", "盐水泳池保持在 30°C，随时可以游泳。", "สระน้ำเกลือรักษาอุณหภูมิไว้ที่ 30°C ลงเล่นได้เลย")],
+      ["pAsk", L3("Want it warmer or cooler?", "想调高或调低水温？", "อยากปรับอุณหภูมิ?"), L3("Tell your host between 08:00 and 17:00. The water takes a few hours to reach the new temperature.", "请在 08:00–17:00 之间告知房东，水温需要几个小时才能达到。", "แจ้งโฮสต์ระหว่าง 08:00–17:00 น. น้ำจะใช้เวลาสองสามชั่วโมงกว่าจะถึงอุณหภูมิใหม่")],
+      ["pSwitch", L3("Find the jacuzzi switch", "找到按摩池开关", "หาสวิตช์จากุซซี่"), L3("It is on the outside wall of the ground-floor bedroom.", "开关在一楼卧室的外墙上。", "อยู่ที่ผนังด้านนอกของห้องนอนชั้นล่าง")],
+      ["pOnOff", L3("Turn it on, then off", "打开，用完关闭", "เปิด แล้วปิดเมื่อเลิกใช้"), L3("Switch the jacuzzi on when you want it, and off again when you are done.", "需要时打开按摩池，用完后关闭。", "เปิดจากุซซี่เมื่อต้องการใช้ และปิดเมื่อใช้เสร็จ")]] },
     li: [L3("Temperature-controlled saltwater pool, kept at 30°C. To change the temperature, tell your host between 08:00 and 17:00, and allow a few hours for the water to reach it.", "恒温盐水泳池，水温保持在 30°C。如需调整水温，请在 08:00–17:00 之间告知房东，水温需要几个小时才能达到新的温度。", "สระว่ายน้ำระบบเกลือ ควบคุมอุณหภูมิไว้ที่ 30°C ถ้าต้องการปรับอุณหภูมิ แจ้งโฮสต์ได้ระหว่าง 08:00–17:00 น. น้ำจะใช้เวลาสองสามชั่วโมงกว่าจะถึงอุณหภูมิใหม่"),
       L3("Jacuzzi: the switch is on the outside wall of the ground-floor bedroom. Turn it on and off yourself as needed.", "按摩池：开关在一楼卧室的外墙上，请按需要自行开关。", "จากุซซี่: สวิตช์อยู่ที่ผนังด้านนอกของห้องนอนชั้นล่าง เปิดปิดเองได้ตามต้องการ"),
       L3("Spacious outdoor deck with a 4-seat dining table and 2 sun loungers, next to a large landscaped garden.", "宽敞的户外平台，设四人餐桌和 2 张躺椅，旁边是大面积景观花园。", "ลานไม้กว้าง มีโต๊ะทานข้าว 4 ที่นั่ง และเตียงอาบแดด 2 ตัว ติดสวนขนาดใหญ่"),
       L3("Spacious living room with a large 8-seat dining table and a TV.", "宽敞的客厅，设八人大餐桌和电视。", "ห้องนั่งเล่นกว้าง มีโต๊ะทานข้าวใหญ่ 8 ที่นั่ง และทีวี")] },
   { id: "laundry", icon: "i-wash", n: L3("Laundry", "洗衣", "ซักผ้า"),
+    ig: { s: [["lWash", L3("Use the washer-dryer", "使用洗烘一体机", "ใช้เครื่องซักอบ"), L3("Load your clothes into the all-in-one washer and dryer.", "把衣物放进洗烘一体机。", "ใส่เสื้อผ้าในเครื่องซักอบในตัว")],
+      ["lSoap", L3("Detergent is provided", "备有洗衣液", "มีน้ำยาซักผ้าให้"), L3("Complimentary detergent and fabric softener are provided.", "备有免费洗衣液和柔顺剂。", "มีน้ำยาซักผ้าและน้ำยาปรับผ้านุ่มให้ฟรี")],
+      ["lHelp", L3("Or let us do it", "或交给我们", "หรือให้เราช่วย"), L3("Tell Boat and the housekeeper will wash and dry your clothes for free.", "告诉 Boat，管家会免费为您洗烘衣物。", "บอกโบ๊ท แม่บ้านจะซักและอบผ้าให้ฟรี")]] },
     li: [L3("All-in-one washer and dryer, with complimentary detergent and fabric softener.", "洗烘一体机，免费提供洗衣液和柔顺剂。", "เครื่องซักอบในตัว มีน้ำยาซักผ้าและน้ำยาปรับผ้านุ่มให้ฟรี"),
       L3("You can also ask our housekeeper to wash and dry your clothes free of charge; simply let Boat know.", "也可请管家免费为您洗烘衣物，告诉 Boat 即可。", "หรือให้แม่บ้านซักและอบผ้าให้ฟรี แจ้งโบ๊ทได้เลย")] },
   { id: "breakfast", icon: "i-pot", n: L3("Breakfast set", "早餐套餐", "อาหารเช้าเซ็ต"),
+    ig: { s: [["bTap", L3("Tap Order", "点击预订", "กดปุ่มสั่ง"), L3("Use the button below and pick the date and time.", "点击下方按钮，选择日期和时间。", "กดปุ่มด้านล่าง เลือกวันและเวลา")],
+      ["bSet", L3("Choose your sets", "选择套餐", "เลือกเซ็ต"), L3("American or Asian, 350 THB per set. Choose how many of each.", "美式或亚洲式，每套 350 泰铢，选择各要几套。", "อเมริกันหรือเอเชีย เซ็ตละ 350 บาท เลือกจำนวนที่ต้องการ")],
+      ["bOk", L3("Boat confirms", "Boat 确认", "โบ๊ทยืนยัน"), L3("Boat contacts you to confirm your breakfast.", "Boat 会联系您确认早餐。", "โบ๊ทจะติดต่อกลับเพื่อยืนยัน")]] },
     li: [L3("Breakfast can be prepared for you at the villa: 350 THB per set.", "可在别墅为您准备早餐：每套 350 泰铢。", "สั่งอาหารเช้าที่วิลล่าได้ เซ็ตละ 350 บาท"),
       L3("Choose an American or an Asian set.", "可选美式或亚洲式套餐。", "เลือกได้ระหว่างเซ็ตอเมริกันและเซ็ตเอเชีย"),
       L3("Tap the button below to send your request with the date, the time and how many sets you need. Boat will contact you to confirm.", "点击下方按钮，发送日期、时间和所需套数。Boat 会联系您确认。", "กดปุ่มด้านล่างเพื่อส่งคำขอ พร้อมวันที่ เวลา และจำนวนเซ็ต โบ๊ทจะติดต่อกลับเพื่อยืนยัน")] },
@@ -2734,6 +2761,9 @@ const GUIDE = [
       L3("Pool and garden care: a gardener is on duty daily from 08:00 to 16:00 to look after the pool, plants and garden.", "泳池与花园护理：园丁每天 08:00–16:00 当班，负责打理泳池、植物和花园。", "ดูแลสระและสวน: มีคนสวนประจำทุกวัน 08:00–16:00 น. ดูแลสระว่ายน้ำ ต้นไม้ และสวน"),
       L3("If you prefer not to have these services during your stay, please let your host know in advance.", "如入住期间不需要这些服务，请提前告知房东。", "ถ้าไม่ต้องการบริการเหล่านี้ระหว่างเข้าพัก กรุณาแจ้งโฮสต์ล่วงหน้า")] },
   { id: "grocery", icon: "i-bag", n: L3("Grocery shopping service", "代购日用品服务", "บริการซื้อของ"),
+    ig: { s: [["gList", L3("Send your list", "发送清单", "ส่งรายการของ"), L3("Send Boat what you need, or use the button below.", "把需要的东西发给 Boat，或使用下方按钮。", "ส่งรายการของที่ต้องการให้โบ๊ท หรือกดปุ่มด้านล่าง")],
+      ["gCost", L3("Confirm the cost", "确认费用", "ยืนยันค่าใช้จ่าย"), L3("Boat tells you the cost first. A 30% service charge is added to the bill total.", "Boat 会先告知费用，另加账单总额 30% 的服务费。", "โบ๊ทแจ้งค่าใช้จ่ายก่อน มีค่าบริการ 30% ของยอดรวมในบิล")],
+      ["gBag", L3("Delivered to the villa", "送到别墅", "ส่งถึงวิลล่า"), L3("Someone buys the items and brings them to you.", "专人代购并送到别墅。", "มีคนไปซื้อและนำมาส่งให้ที่วิลล่า")]] },
     li: [L3("Send Boat your shopping list and we will purchase the items for you.", "把购物清单发给 Boat，我们会安排专人为您采购。", "ส่งรายการของที่ต้องการให้โบ๊ท จะมีคนไปซื้อให้"),
       L3("A 30% service charge is added to the total of the shopping bill.", "代购服务费为购物账单总额的 30%。", "มีค่าบริการ 30% ของยอดรวมในบิลค่าของ"),
       L3("Boat will confirm the cost with you before any purchase is made.", "购买前 Boat 会先与您确认费用。", "โบ๊ทจะแจ้งค่าใช้จ่ายให้ทราบก่อนซื้อทุกครั้ง")] },
@@ -2749,6 +2779,8 @@ const GUIDE = [
       L3("Nimmanhaemin Road: about 10 minutes by car, for cafés, restaurants, boutiques and nightlife.", "宁曼路：车程约 10 分钟，有咖啡馆、餐厅、精品店和夜生活。", "ถนนนิมมานเหมินท์: ขับรถประมาณ 10 นาที คาเฟ่ ร้านอาหาร ร้านค้า และสถานบันเทิง"),
       L3("Night Bazaar: about 13 minutes by car, for shopping, street food and souvenirs.", "夜市（Night Bazaar）：车程约 13 分钟，可购物、品尝街头小吃和买纪念品。", "ไนท์บาซาร์: ขับรถประมาณ 13 นาที ช้อปปิ้ง สตรีทฟู้ด และของฝาก")] },
   { id: "airport", icon: "i-plane", n: L3("Airport pick up / drop off", "机场接机 / 送机", "รับ / ส่งสนามบิน"),
+    ig: { s: [["aSend", L3("Send your flight", "发送航班信息", "ส่งข้อมูลเที่ยวบิน"), L3("Send Boat your flight number and arrival and departure times.", "把航班号以及抵达和离开时间发给 Boat。", "ส่งเลขเที่ยวบิน เวลามาถึงและเวลากลับให้โบ๊ท")],
+      ["aMeet", L3("Your driver meets you", "司机接您", "คนขับรอรับ"), L3("A driver picks you up on arrival and takes you back for your flight home. It is free for villa guests.", "司机在您抵达时接机，离开时送机，别墅住客免费。", "คนขับมารับเมื่อมาถึง และไปส่งตอนกลับ ฟรีสำหรับผู้เข้าพัก")]] },
     li: [L3("Your stay includes a complimentary round-trip airport transfer with a professional driver: pickup when you arrive and drop-off when you leave.", "您的入住包含免费机场往返接送，由专业司机接机和送机。", "การเข้าพักรวมบริการรับส่งสนามบินไปกลับฟรี โดยคนขับมืออาชีพ รับตอนมาถึงและส่งตอนกลับ"),
       L3("Please send Boat your flight number and arrival and departure times so the driver can be arranged.", "请把航班号以及抵达和离开时间发给 Boat，以便安排司机。", "กรุณาส่งเลขเที่ยวบิน และเวลามาถึงกับเวลาเดินทางกลับให้โบ๊ท เพื่อจัดคนขับให้"),
       ...(AIR_PAID ? [L3("For any other airport trip, tap \"Airport pick up / drop off\" on the home page. Those trips are charged per car and depend on the time of travel. Trips between 22:00 and 06:59 must be booked at least 24 hours in advance.", "如需其他机场用车，请点击首页的\"机场接机 / 送机\"。这类行程按车收费，价格视出行时间而定。22:00 至 06:59 之间的用车须至少提前 24 小时预订。", "ถ้าต้องการรถไปสนามบินเที่ยวอื่นเพิ่ม กดปุ่ม \"รับ / ส่งสนามบิน\" บนหน้าแรก เที่ยวเพิ่มคิดราคาต่อคันตามช่วงเวลาเดินทาง ถ้าเดินทางระหว่าง 22:00–06:59 น. ต้องจองล่วงหน้าอย่างน้อย 24 ชั่วโมง")] : [])] },
@@ -3778,6 +3810,51 @@ function evStepSVG(i) {
   ][i];
   return `<svg viewBox="0 0 160 92" aria-hidden="true">${art}</svg>`;
 }
+/* small step pictures for the house guide (viewBox 160 x 92) */
+const IGH = L3("Step by step", "分步说明", "ทำทีละขั้นตอน");
+function igArt(k) {
+  const st = `fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`, gd = `fill="var(--gold)" fill-opacity=".3" stroke="var(--gold)" stroke-width="2"`, gf = `fill="var(--gold)"`;
+  const T = (x, y, v, fs = 12, w = 700) => `<text x="${x}" y="${y}" font-size="${fs}" text-anchor="middle" font-weight="${w}" fill="var(--ink)">${v}</text>`;
+  const safe = (open) => `<rect x="34" y="12" width="76" height="68" rx="6" ${st}/>` + (open ? `<path d="M34 14l-22 10v52l22 4" ${st}/><rect x="42" y="56" width="22" height="16" rx="2" ${gd}/><circle cx="84" cy="62" r="6" ${gd}/>` : `<rect x="42" y="20" width="60" height="52" rx="4" ${st}/><rect x="50" y="28" width="26" height="10" rx="2" fill="var(--soft)" fill-opacity=".3"/>` + [0, 1, 2].map(r => [0, 1, 2].map(c => `<circle cx="${54 + c * 9}" cy="${47 + r * 8}" r="2.6" fill="var(--ink)"/>`).join("")).join("") + `<path d="M90 36v24" ${st}/>`);
+  const phone = (x, y) => `<rect x="${x}" y="${y}" width="44" height="80" rx="9" ${st}/><path d="M${x + 16} ${y + 6}h12" ${st}/>`;
+  const wifi = (cx, cy, s = 1) => `<path d="M${cx - 18 * s} ${cy - 6 * s}a26 26 0 0 1 ${36 * s} 0M${cx - 11 * s} ${cy + 1 * s}a16 16 0 0 1 ${22 * s} 0" ${st}/><circle cx="${cx}" cy="${cy + 8 * s}" r="${3 * s}" ${gf}/>`;
+  const bubble = (x, y, w, h) => `<path d="M${x + 8} ${y}h${w - 16}a8 8 0 0 1 8 8v${h - 16}a8 8 0 0 1 -8 8h-${w - 30}l-10 9v-9h-6a8 8 0 0 1 -8 -8v-${h - 16}a8 8 0 0 1 8 -8z" ${st}/>`;
+  const clock = (cx, cy, r, h, m) => `<circle cx="${cx}" cy="${cy}" r="${r}" ${st}/><path d="M${cx} ${cy}l${Math.sin(h) * r * .5} ${-Math.cos(h) * r * .5}M${cx} ${cy}l${Math.sin(m) * r * .78} ${-Math.cos(m) * r * .78}" ${st}/><circle cx="${cx}" cy="${cy}" r="2.5" ${gf}/>`;
+  const art = {
+    sCode: safe(0) + `<text x="63" y="36" font-size="10" text-anchor="middle" font-weight="700" fill="var(--ink)">• • • •</text><path d="M118 66c4-10 14-12 20-6l-6 14h-12z" ${gd}/>`,
+    sLock: safe(0) + `<path d="M8 46h18m-6-6l6 6-6 6" ${st}/><rect x="116" y="36" width="30" height="26" rx="5" ${gd}/>` + T(131, 55, "#", 18),
+    sOpen: safe(1) + `<path d="M122 30a14 14 0 0 1 24 0v10" ${st}/><rect x="118" y="40" width="32" height="26" rx="5" ${gd}/><circle cx="134" cy="53" r="3" ${gf}/>`,
+    sOut: safe(1) + `<path d="M74 46h50m-8-8l8 8-8 8" stroke="var(--gold)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="128" y="34" width="22" height="24" rx="3" ${st}/>`,
+    wSet: phone(58, 6) + wifi(80, 44, 1),
+    wPick: phone(58, 6) + `<rect x="62" y="22" width="36" height="12" rx="3" ${gd}/><text x="80" y="31" font-size="7.5" text-anchor="middle" font-weight="700" fill="var(--ink)">TUMI Villa</text><path d="M64 44h28M64 54h22M64 64h26" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>` + wifi(122, 44, .7),
+    wPass: bubble(16, 18, 72, 44) + `<path d="M34 40h36M34 50h22" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/><circle cx="118" cy="44" r="12" ${gd}/><path d="M130 44h20m-6 0v8m-6-8v6" ${st}/>`,
+    pTemp: `<path d="M8 72q12-8 24 0t24 0t24 0t24 0t24 0t24 0" ${st}/><path d="M8 82q12-8 24 0t24 0t24 0t24 0t24 0t24 0" stroke="var(--gold)" stroke-width="2" fill="none"/><rect x="24" y="8" width="14" height="46" rx="7" ${st}/><circle cx="31" cy="56" r="9" ${gd}/><path d="M31 54V22" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/>` + T(96, 46, "30°C", 26),
+    pSwitch: `<rect x="10" y="6" width="74" height="80" rx="3" fill="var(--soft)" fill-opacity=".12" stroke="var(--line)" stroke-width="2"/><path d="M18 20h20v24H18z" ${st}/><rect x="56" y="34" width="22" height="34" rx="4" ${st}/><rect x="61" y="39" width="12" height="13" rx="2" ${gd}/><path d="M92 76q12-8 24 0t24 0" ${st}/><circle cx="112" cy="50" r="4" ${st}/><circle cx="126" cy="38" r="5" ${st}/><circle cx="138" cy="56" r="3.5" ${st}/><path d="M84 51h4" ${st}/>`,
+    pOnOff: `<rect x="22" y="24" width="52" height="44" rx="22" ${gd}/><circle cx="52" cy="46" r="16" fill="var(--gold)"/>` + T(32, 50, "ON", 10) + `<rect x="88" y="24" width="52" height="44" rx="22" ${st}/><circle cx="110" cy="46" r="16" fill="var(--soft)" fill-opacity=".45"/>` + T(130, 50, "OFF", 10),
+    pAsk: bubble(10, 14, 76, 50) + T(48, 44, "08–17", 15) + clock(122, 46, 26, 1.6, 0),
+    dFill: `<rect x="20" y="8" width="54" height="78" rx="6" ${st}/><path d="M30 20h34" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/><path d="M56 40h-8v10" ${st}/><path d="M48 54c-2 3-2 5 0 6c2-1 2-3 0-6z" ${gf}/><path d="M98 30h20l4 8v42a4 4 0 0 1 -4 4h-20a4 4 0 0 1 -4 -4V38z" ${st}/><path d="M96 54h28v26a4 4 0 0 1 -4 4h-20a4 4 0 0 1 -4 -4z" ${gd}/><rect x="100" y="22" width="16" height="8" rx="2" ${st}/>`,
+    dRoom: `<path d="M80 12c-14 20-22 32-22 44a22 22 0 0 0 44 0c0-12-8-24-22-44z" ${gd}/>` + `<path d="M22 50c-4-8 6-12 2-22c8 6 12 14 6 24z" ${st}/><path d="M12 64L40 20" stroke="var(--danger,#c0392b)" stroke-width="3" stroke-linecap="round"/><path d="M134 22v32M120 30l28 16M148 30l-28 16" ${st}/><path d="M118 62L150 16" stroke="var(--danger,#c0392b)" stroke-width="3" stroke-linecap="round"/>`,
+    dKettle: `<path d="M50 40h48l6 40H44z" ${st}/><path d="M98 48c14 0 14 22 0 22" ${st}/><path d="M50 48l-14-10" ${st}/><rect x="40" y="80" width="68" height="6" rx="2" ${gd}/><path d="M64 30c-4-6 4-8 0-14M76 30c-4-6 4-8 0-14M88 30c-4-6 4-8 0-14" stroke="var(--gold)" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+    lWash: `<rect x="46" y="8" width="68" height="78" rx="6" ${st}/><path d="M46 24h68" ${st}/><circle cx="58" cy="16" r="3" ${gf}/><circle cx="80" cy="55" r="22" ${st}/><path d="M62 60q9-8 18 0t18 0" ${gd}/>`,
+    lSoap: `<path d="M60 26h28v-8h-8v-8h-12v8h-8z" ${st}/><rect x="52" y="26" width="44" height="58" rx="8" ${gd}/><path d="M64 48h20M64 58h14" ${st}/>`,
+    lHelp: bubble(10, 14, 76, 50) + `<path d="M30 30l10-6h16l10 6-6 8h-4v18H40V38h-4z" ${gd}/><path d="M110 40a12 12 0 1 1 24 0c0 8-6 10-12 12v6" ${st}/><circle cx="122" cy="68" r="2.5" ${gf}/>`,
+    cIn: clock(52, 46, 32, 2.3 * Math.PI, 0) + T(52, 90, "15:00", 11) + `<path d="M100 30h40v50h-40z" ${st}/><path d="M92 55h24m-8-8l8 8-8 8" stroke="var(--gold)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+    cOut: clock(52, 46, 32, 0, 0) + T(52, 90, "12:00", 11) + `<path d="M100 30h40v50h-40z" ${st}/><path d="M124 55h-24m8-8l-8 8 8 8" stroke="var(--gold)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+    cMeet: `<circle cx="56" cy="30" r="12" ${st}/><path d="M34 82c0-20 10-30 22-30s22 10 22 30" ${st}/><circle cx="104" cy="30" r="12" ${gd}/><path d="M82 82c0-20 10-30 22-30s22 10 22 30" ${gd}/>`,
+    gList: `<rect x="26" y="8" width="52" height="76" rx="4" ${st}/>` + [0, 1, 2, 3].map(i => `<rect x="34" y="${20 + i * 15}" width="8" height="8" rx="2" ${gd}/><path d="M48 ${24 + i * 15}h22" ${st}/>`).join("") + bubble(90, 26, 58, 36) + `<path d="M104 42h30" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>`,
+    gCost: `<path d="M40 8h56v76l-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5z" ${st}/><path d="M50 24h36M50 36h28M50 48h32" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/><rect x="100" y="34" width="50" height="26" rx="13" ${gd}/>` + T(125, 52, "+30%", 13),
+    gBag: `<path d="M50 34h60l-6 50H56z" ${gd}/><path d="M66 34v-8a14 14 0 0 1 28 0v8" ${st}/><path d="M118 70l8 8 18-22" stroke="var(--gold)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+    bTap: phone(30, 6) + `<rect x="36" y="56" width="32" height="14" rx="7" ${gd}/><path d="M80 70c4-10 14-12 20-6l-6 14h-12z" ${gd}/><path d="M112 46h30v28h-30zM112 54h30M122 40v10M132 40v10" ${st}/>`,
+    bSet: `<circle cx="50" cy="52" r="30" ${st}/><circle cx="50" cy="52" r="20" ${gd}/><path d="M42 46c4-4 12-4 16 4M44 58h12" ${st}/><path d="M100 22v40M94 22v14a6 6 0 0 0 12 0V22M132 22c-8 4-10 14-10 26h10v34M100 62v20" ${st}/>`,
+    bOk: bubble(14, 16, 80, 50) + `<path d="M36 42l10 10 22-22" stroke="var(--gold)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` + clock(128, 46, 22, 1.2, 0),
+    aSend: bubble(10, 14, 82, 50) + `<path d="M28 44l40-12-12 28-6-12z" ${gd}/><path d="M104 54l40-20M116 40l14 8M128 62l4-14" ${st}/>`,
+    aMeet: `<path d="M14 66h70l-8-20H34l-10 20" ${st}/><circle cx="34" cy="72" r="7" ${st}/><circle cx="70" cy="72" r="7" ${st}/><circle cx="120" cy="28" r="11" ${gd}/><path d="M100 82c0-18 8-28 20-28s20 10 20 28" ${gd}/><rect x="90" y="40" width="22" height="14" rx="2" ${st}/>`
+  }[k] || "";
+  return `<svg viewBox="0 0 160 92" aria-hidden="true">${art}</svg>`;
+}
+function igSteps(ig) {
+  return `<h4>${esc(t(ig.h || IGH))}</h4><ol class="igsteps">${ig.s.map((s, i) => `<li>${igArt(s[0])}<b>${igN(i + 1)}${esc(t(s[1]))}</b><p>${esc(t(s[2]))}</p></li>`).join("")}</ol>`;
+}
 function toiletHTML() {
   const li = a => a.map(x => `<li>${esc(t(x))}</li>`).join("");
   return `<div class="ig"><p>${esc(t(TOIL.sub))}</p>
@@ -3798,7 +3875,7 @@ function evHTML() {
 function rGuide() {
   const open = [...document.querySelectorAll("#acc details[open]")].map(d => d.dataset.id);
   $("acc").innerHTML = GUIDE.map((g, i) => `<details data-id="${g.id}"${open.includes(g.id) || (!open.length && i === 0) ? " open" : ""}><summary>${icon(g.icon)}<span>${esc(t(g.n))}</span></summary><div class="c">${
-    g.html ? g.html() : g.li ? `<ul>${g.li.map(l => `<li>${esc(t(l))}</li>`).join("")}</ul>` : g.p ? `<p>${esc(t(g.p))}</p>` : `<p>${esc(t(g.soon))}<span class="soon">${esc(t(SOON))}</span></p>`
+    g.html ? g.html() : (g.ig ? `<div class="ig">${igSteps(g.ig)}</div>` : "") + (g.li ? `<ul>${g.li.map(l => `<li>${esc(t(l))}</li>`).join("")}</ul>` : g.p ? `<p>${esc(t(g.p))}</p>` : g.soon ? `<p>${esc(t(g.soon))}<span class="soon">${esc(t(SOON))}</span></p>` : "")
   }${g.id === "grocery" ? `<p style="margin:10px 0 0"><button type="button" class="btn gold small" data-req="service" data-svc="${SVC.indexOf(SVCG[4][1][0])}">${esc(t(GR.btn))}</button></p>` : g.id === "breakfast" ? `<p style="margin:10px 0 0"><button type="button" class="btn gold small" data-req="service" data-svc="${SVC.indexOf(SVCG[1][1][5])}">${esc(t(BF.btn))}</button></p>` : ""}</div></details>`).join("");
 }
 function airTile() {
@@ -4007,7 +4084,7 @@ const HOW = {
     ["i-dine", L3("Restaurants", "餐厅", "ร้านอาหาร"), L3("Pick a restaurant and Boat will reserve the table for you.", "选择餐厅，Boat 会为您订位。", "เลือกร้าน แล้วโบ๊ทจะจองโต๊ะให้"), "#dining"],
     ["i-car", L3("Rentals and the tram", "租车与电车", "เช่ารถและรถราง"), L3("Motorbikes and cars delivered to the villa, plus the Chiang Mai Tram.", "摩托车和汽车可送到别墅，另有清迈观光电车信息。", "มอเตอร์ไซค์และรถยนต์ส่งถึงวิลล่า และข้อมูลรถรางเชียงใหม่"), "#cars"],
     ["i-star", L3("Shows and Muay Thai", "表演与泰拳", "โชว์และมวยไทย"), L3("Cabaret, khantoke dinner, fight nights and classes, with fixed showtimes.", "人妖秀、康托克晚宴、泰拳比赛和课程，均有固定场次。", "คาบาเรต์ ขันโตก ชกมวย และคลาสเรียน พร้อมรอบเวลาที่กำหนด"), "#shows"],
-    ["i-home", L3("House guide", "入住指南", "คู่มือบ้าน"), L3("Wi-Fi, the smart toilet, the pool, EV charging, laundry and grocery shopping.", "Wi-Fi、智能马桶、泳池、电动车充电、洗衣和代购服务。", "Wi-Fi ชักโครกอัตโนมัติ สระว่ายน้ำ ชาร์จรถไฟฟ้า ซักผ้า และบริการซื้อของ"), "#stay"],
+    ["i-home", L3("House guide", "入住指南", "คู่มือบ้าน"), L3("Wi-Fi, the smart toilet, the in-room safe, the pool, EV charging, laundry and grocery shopping.", "Wi-Fi、智能马桶、房间保险箱、泳池、电动车充电、洗衣和代购服务。", "Wi-Fi ชักโครกอัตโนมัติ ตู้เซฟ สระว่ายน้ำ ชาร์จรถไฟฟ้า ซักผ้า และบริการซื้อของ"), "#stay"],
     ["i-chat", L3("The Request button", "\"请求\"按钮", "ปุ่มขอความช่วยเหลือ"), L3("Extra towels, a grocery list or something that needs repair. You can add a photo too.", "加毛巾、购物清单或需要维修的东西，也可以附上照片。", "ขอผ้าเช็ดตัว ส่งรายการซื้อของ หรือแจ้งของเสีย แนบรูปได้ด้วย"), "#top"],
     ["i-temple", L3("Local tips and Thai phrases", "当地贴士与泰语", "เคล็ดลับและภาษาไทย"), L3("Temple manners, getting around, Grab and Bolt, and phrases you can listen to.", "寺庙礼仪、出行、Grab 和 Bolt 用法，以及可以收听发音的泰语短句。", "มารยาทในวัด การเดินทาง วิธีใช้ Grab และ Bolt และประโยคภาษาไทยที่กดฟังเสียงได้"), "#tips"],
     ["i-swap", L3("Sizes and currency", "尺码与汇率", "ไซซ์และแลกเงิน"), L3("Convert Thai baht and find your clothing and shoe size.", "换算泰铢，查找衣服和鞋子尺码。", "แปลงค่าเงินบาท และหาไซซ์เสื้อผ้าและรองเท้า"), "#tools"],
