@@ -768,7 +768,7 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
 
   <div class="box" id="gAdmin" hidden>
     <h1 style="font-size:36px">สร้างรหัสแขก</h1>
-    <p>เลือกวันเช็กอินและวันเช็กเอาต์ รหัสใช้ได้ตั้งแต่วันเช็กอิน จนถึง 11:30 น. ของวันเช็กเอาต์ (เวลาไทย) หลังจากนั้นเข้าเว็บไม่ได้อัตโนมัติ</p>
+    <p>เลือกวันเช็กอินและวันเช็กเอาต์ รหัสใช้ได้ตั้งแต่วันเช็กอิน จนถึง 12:00 น. ของวันเช็กเอาต์ (เวลาไทย) หลังจากนั้นเข้าเว็บไม่ได้อัตโนมัติ</p>
     <div class="two">
       <label>วันเช็กอิน<input type="date" id="a-in"></label>
       <label>วันเช็กเอาต์<input type="date" id="a-out"></label>
@@ -1120,8 +1120,8 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
         <figcaption data-i="villaCap">The master bedroom</figcaption>
         <div class="facts">
           <div><b>15:00</b><span data-i="fIn">Check-in</span></div>
-          <div><b>11:30</b><span data-i="fOut">Check-out</span></div>
-          <div><b>29–31°C</b><span data-i="fPool">Heated pool</span></div>
+          <div><b>12:00</b><span data-i="fOut">Check-out</span></div>
+          <div><b>30°C</b><span data-i="fPool">Heated pool</span></div>
         </div>
       </figure>
       <div class="acc" id="acc"></div>
@@ -1157,8 +1157,9 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
       <a class="call" href="tel:1155"><b>1155</b><span data-i="sTour">Tourist police</span><small data-i="sTourEn">English spoken</small></a>
       <a class="call" href="tel:199"><b>199</b><span data-i="sFire">Fire</span></a>
       <a class="call host" href="tel:+66644049874"><b>064 404 9874</b><span data-i="sBoat">Call Boat, your host</span></a>
+      <a class="call" href="tel:+66654141140"><b>065 414 1140</b><span data-i="sHot">24-hour villa hotline</span><small data-i="sHotN">Urgent, or can't reach Boat</small></a>
     </div>
-    <p class="note" style="margin-top:12px" data-i="sosNote">Villa manager hotline: coming soon.</p>
+    <p class="note" style="margin-top:12px" data-i="sosNote">Call the 24-hour villa hotline 065 414 1140 if you need urgent help, cannot reach your host, or have a concern that needs further attention.</p>
     <p style="margin-top:22px"><a class="btn line small" href="#nearby"><svg class="i"><use href="#i-target"/></svg><span data-i="nearSos">Hospitals, pharmacies and more near you</span></a></p>
   </div>
 </section>
@@ -1523,7 +1524,9 @@ const S = {
   sTourEn: L3("English spoken", "可讲英语", "พูดภาษาอังกฤษได้"),
   sFire: L3("Fire", "火警", "ดับเพลิง"),
   sBoat: L3("Call Boat, your host", "致电管家 Boat", "โทรหาโบ๊ท โฮสต์ของคุณ"),
-  sosNote: L3("Villa manager hotline: coming soon.", "别墅经理热线：即将公布。", "สายด่วนผู้จัดการวิลล่า: เร็วๆ นี้"),
+  sosNote: L3("Call the 24-hour villa hotline 065 414 1140 if you need urgent help, cannot reach your host, or have a concern that needs further attention.", "如需紧急协助、无法联系房东，或有需要进一步处理的问题，请拨打别墅 24 小时热线 065 414 1140。", "ถ้าต้องการความช่วยเหลือด่วน ติดต่อโฮสต์ไม่ได้ หรือมีเรื่องที่ต้องดูแลเพิ่มเติม โทรสายด่วนวิลล่า 24 ชั่วโมง 065 414 1140"),
+  sHot: L3("24-hour villa hotline", "别墅 24 小时热线", "สายด่วนวิลล่า 24 ชม."),
+  sHotN: L3("Urgent, or can't reach Boat", "紧急或联系不上 Boat 时", "กรณีด่วน หรือติดต่อโบ๊ทไม่ได้"),
   nearH: L3("Near me", "我附近", "ใกล้ฉัน"),
   navNear: L3("Near me", "附近", "ใกล้ฉัน"),
   tNear: L3("Near me", "附近", "ใกล้ฉัน"),
@@ -2684,7 +2687,7 @@ const GUIDE = [
       L3("Complimentary round-trip airport transfer, daily housekeeping, free high-speed Wi-Fi, air conditioning throughout and 24-hour assistance.", "免费机场往返接送、每日客房清洁、免费高速 Wi-Fi、全屋空调及 24 小时协助。", "รถรับส่งสนามบินไปกลับฟรี แม่บ้านทำความสะอาดทุกวัน Wi-Fi ความเร็วสูงฟรี แอร์ทั้งหลัง และมีคนดูแลตลอด 24 ชั่วโมง"),
       L3("In a quiet residential neighbourhood, about 9 minutes by car from Chiang Mai International Airport and close to the Old City and Nimmanhaemin Road.", "位于安静的住宅区，距清迈国际机场约 9 分钟车程，靠近古城和宁曼路。", "อยู่ในย่านที่พักอาศัยเงียบสงบ ขับรถไปสนามบินนานาชาติเชียงใหม่ราว 9 นาที ใกล้คูเมืองและถนนนิมมานเหมินท์")] },
   { id: "checkin", icon: "i-key", n: L3("Check-in and check-out", "入住与退房", "เช็กอินและเช็กเอาต์"),
-    li: [L3("Check-in from 15:00. Check-out by 11:30.", "入住时间：15:00 起；退房时间：11:30 前。", "เช็กอินตั้งแต่ 15:00 เช็กเอาต์ก่อน 11:30"),
+    li: [L3("Check-in after 15:00. Check-out before 12:00.", "入住时间：15:00 之后；退房时间：12:00 之前。", "เช็กอินหลัง 15:00 น. เช็กเอาต์ก่อน 12:00 น."),
       L3("Boat meets you at the villa on arrival day and shows you around.", "入住当天 Boat 会在别墅迎接您，并带您熟悉房屋。", "วันแรกโบ๊ทจะรอรับที่วิลล่าและพาดูบ้าน"),
       L3("The door code is sent to you privately by chat, never on this page.", "门锁密码只会通过私聊发送给您，不会出现在本页面。", "รหัสประตูจะส่งให้ทางแชตส่วนตัวเท่านั้น ไม่ใส่ไว้ในหน้านี้")] },
   { id: "wifi", icon: "i-wifi", n: L3("Wi-Fi", "Wi-Fi", "Wi-Fi"),
@@ -2712,9 +2715,11 @@ const GUIDE = [
       L3("2 large fridges, a microwave, a toaster and an electric kettle.", "2 台大冰箱、微波炉、烤面包机和电热水壶。", "ตู้เย็นขนาดใหญ่ 2 ตู้ ไมโครเวฟ เครื่องปิ้งขนมปัง และกาต้มน้ำไฟฟ้า"),
       L3("Coffee machine with complimentary coffee capsules and tea bags. Coffee is refilled every day.", "咖啡机，免费提供咖啡胶囊和茶包，咖啡每日补充。", "เครื่องชงกาแฟ มีแคปซูลกาแฟและชาให้ฟรี เติมกาแฟให้ทุกวัน"),
       L3("Welcome snacks and juices on arrival.", "入住时备有欢迎小食和果汁。", "มีขนมและน้ำผลไม้ต้อนรับเมื่อเข้าพัก"),
-      L3("Coway water purifier and dispenser, plus bottled drinking water in every bedroom.", "Coway 净水饮水机，每间卧室另备瓶装饮用水。", "เครื่องกรองน้ำดื่ม Coway และมีน้ำดื่มขวดในทุกห้องนอน")] },
+      L3("A water purifier in the kitchen gives drinking water at room temperature only (no hot or cold water). Clean reusable bottles are provided for you to fill whenever you like.", "厨房备有净水器，只提供常温饮用水（没有热水或冰水）。另备有干净的可重复使用水瓶，可随时装水。", "เครื่องกรองน้ำในครัวให้น้ำดื่มอุณหภูมิห้องเท่านั้น (ไม่มีน้ำร้อนหรือน้ำเย็น) มีขวดน้ำสะอาดแบบใช้ซ้ำให้เติมน้ำได้ตลอด"),
+      L3("For hot water, boil it in the electric kettle.", "需要热水请用电热水壶烧开。", "ถ้าต้องการน้ำร้อน ต้มด้วยกาต้มน้ำไฟฟ้าได้เลย")] },
   { id: "pool", icon: "i-pool", n: L3("Pool, garden and living room", "泳池、花园与客厅", "สระว่ายน้ำ สวน และห้องนั่งเล่น"),
-    li: [L3("Temperature-controlled saltwater pool, kept between 29 and 31°C, with a jacuzzi.", "恒温盐水泳池，水温保持在 29–31°C，配按摩池。", "สระว่ายน้ำระบบเกลือ ควบคุมอุณหภูมิ 29–31°C พร้อมจากุซซี่"),
+    li: [L3("Temperature-controlled saltwater pool, kept at 30°C. To change the temperature, tell your host between 08:00 and 17:00, and allow a few hours for the water to reach it.", "恒温盐水泳池，水温保持在 30°C。如需调整水温，请在 08:00–17:00 之间告知房东，水温需要几个小时才能达到新的温度。", "สระว่ายน้ำระบบเกลือ ควบคุมอุณหภูมิไว้ที่ 30°C ถ้าต้องการปรับอุณหภูมิ แจ้งโฮสต์ได้ระหว่าง 08:00–17:00 น. น้ำจะใช้เวลาสองสามชั่วโมงกว่าจะถึงอุณหภูมิใหม่"),
+      L3("Jacuzzi: the switch is on the outside wall of the ground-floor bedroom. Turn it on and off yourself as needed.", "按摩池：开关在一楼卧室的外墙上，请按需要自行开关。", "จากุซซี่: สวิตช์อยู่ที่ผนังด้านนอกของห้องนอนชั้นล่าง เปิดปิดเองได้ตามต้องการ"),
       L3("Spacious outdoor deck with a 4-seat dining table and 2 sun loungers, next to a large landscaped garden.", "宽敞的户外平台，设四人餐桌和 2 张躺椅，旁边是大面积景观花园。", "ลานไม้กว้าง มีโต๊ะทานข้าว 4 ที่นั่ง และเตียงอาบแดด 2 ตัว ติดสวนขนาดใหญ่"),
       L3("Spacious living room with a large 8-seat dining table and a TV.", "宽敞的客厅，设八人大餐桌和电视。", "ห้องนั่งเล่นกว้าง มีโต๊ะทานข้าวใหญ่ 8 ที่นั่ง และทีวี")] },
   { id: "laundry", icon: "i-wash", n: L3("Laundry", "洗衣", "ซักผ้า"),
@@ -2724,12 +2729,17 @@ const GUIDE = [
     li: [L3("Breakfast can be prepared for you at the villa: 350 THB per set.", "可在别墅为您准备早餐：每套 350 泰铢。", "สั่งอาหารเช้าที่วิลล่าได้ เซ็ตละ 350 บาท"),
       L3("Choose an American or an Asian set.", "可选美式或亚洲式套餐。", "เลือกได้ระหว่างเซ็ตอเมริกันและเซ็ตเอเชีย"),
       L3("Tap the button below to send your request with the date, the time and how many sets you need. Boat will contact you to confirm.", "点击下方按钮，发送日期、时间和所需套数。Boat 会联系您确认。", "กดปุ่มด้านล่างเพื่อส่งคำขอ พร้อมวันที่ เวลา และจำนวนเซ็ต โบ๊ทจะติดต่อกลับเพื่อยืนยัน")] },
+  { id: "staff", icon: "i-clock", n: L3("Housekeeping and garden care", "客房清洁与花园护理", "แม่บ้านและการดูแลสวน"),
+    li: [L3("Housekeeping: a housekeeper is on duty daily from 10:00 to 16:00 to clean the villa and keep it tidy.", "客房清洁：管家每天 10:00–16:00 当班，负责打扫和整理别墅。", "แม่บ้าน: มีแม่บ้านประจำทุกวัน 10:00–16:00 น. ทำความสะอาดและดูแลบ้านให้เรียบร้อย"),
+      L3("Pool and garden care: a gardener is on duty daily from 08:00 to 16:00 to look after the pool, plants and garden.", "泳池与花园护理：园丁每天 08:00–16:00 当班，负责打理泳池、植物和花园。", "ดูแลสระและสวน: มีคนสวนประจำทุกวัน 08:00–16:00 น. ดูแลสระว่ายน้ำ ต้นไม้ และสวน"),
+      L3("If you prefer not to have these services during your stay, please let your host know in advance.", "如入住期间不需要这些服务，请提前告知房东。", "ถ้าไม่ต้องการบริการเหล่านี้ระหว่างเข้าพัก กรุณาแจ้งโฮสต์ล่วงหน้า")] },
   { id: "grocery", icon: "i-bag", n: L3("Grocery shopping service", "代购日用品服务", "บริการซื้อของ"),
     li: [L3("Send Boat your shopping list and we will purchase the items for you.", "把购物清单发给 Boat，我们会安排专人为您采购。", "ส่งรายการของที่ต้องการให้โบ๊ท จะมีคนไปซื้อให้"),
       L3("A 30% service charge is added to the total of the shopping bill.", "代购服务费为购物账单总额的 30%。", "มีค่าบริการ 30% ของยอดรวมในบิลค่าของ"),
       L3("Boat will confirm the cost with you before any purchase is made.", "购买前 Boat 会先与您确认费用。", "โบ๊ทจะแจ้งค่าใช้จ่ายให้ทราบก่อนซื้อทุกครั้ง")] },
   { id: "around", icon: "i-pin", n: L3("Getting around and nearby", "出行与周边", "การเดินทางและสถานที่ใกล้วิลล่า"),
     li: [L3("The villa is in a quiet residential area rather than a tourist street. Grab and Bolt are easy and affordable: download either app and book a ride whenever you need one.", "别墅位于安静的住宅区，而非热闹的旅游街。Grab 和 Bolt 叫车方便又实惠，下载任一应用即可随时叫车。", "วิลล่าอยู่ในย่านที่พักอาศัยเงียบสงบ ไม่ใช่ถนนท่องเที่ยว เรียก Grab หรือ Bolt ได้ง่ายและราคาไม่แพง ดาวน์โหลดแอปแล้วเรียกรถได้ทุกเมื่อ"),
+      L3("Food, drinks and groceries can be delivered through apps such as Grab. Your host can also help order food or arrange transport on request.", "食物、饮料和日用品可通过 Grab 等外卖应用配送。如有需要，房东也可以帮您订餐或安排交通。", "สั่งอาหาร เครื่องดื่ม และของใช้ให้มาส่งได้ผ่านแอปอย่าง Grab หรือให้โฮสต์ช่วยสั่งอาหารหรือจัดรถให้ก็ได้"),
       L3("Muchroom Café: about 4 minutes on foot, a garden café surrounded by greenery.", "Muchroom Café：步行约 4 分钟，绿意环绕的花园咖啡馆。", "Muchroom Café: เดินประมาณ 4 นาที คาเฟ่ในสวนร่มรื่น"),
       L3("Mini Big C: about 8 minutes on foot, for groceries, snacks and daily essentials.", "Mini Big C：步行约 8 分钟，可买食品、零食和日用品。", "มินิบิ๊กซี: เดินประมาณ 8 นาที ซื้อของกิน ขนม และของใช้ประจำวัน"),
       L3("Petrol station and 7-Eleven: about 11 minutes on foot.", "加油站和 7-Eleven：步行约 11 分钟。", "ปั๊มน้ำมันและเซเว่น: เดินประมาณ 11 นาที"),
@@ -2854,9 +2864,9 @@ const UI = {
   titleSvc: L3("Send Boat a request", "向 Boat 提出需求", "ส่งคำขอถึงโบ๊ท"),
   subSvc: L3("Extra towels, housekeeping, or anything that needs attention: please let Boat know here.", "需要加毛巾、预约打扫时间，或有东西坏了？在这里告诉 Boat。", "ขอผ้าเช็ดตัวเพิ่ม นัดเวลาทำความสะอาด หรือของในบ้านเสีย บอกโบ๊ทได้ที่นี่"),
   hiName: L3("Welcome, {n}", "{n}，欢迎您", "ยินดีต้อนรับ {n}"),
-  stayNight: L3("Night {k} of {n} · Check-out {d} at 11:30", "第 {k} 晚，共 {n} 晚 · 退房时间 {d} 11:30", "คืนที่ {k} จาก {n} คืน · เช็กเอาต์ {d} เวลา 11:30"),
-  stayTomorrow: L3("Check-out is tomorrow at 11:30. Please let Boat know if you would like a taxi or a late check-out.", "明天 11:30 退房。如需叫车或延迟退房，请联系 Boat。", "พรุ่งนี้เช็กเอาต์เวลา 11:30 ต้องการรถหรือขอเช็กเอาต์ช้า บอกโบ๊ทได้เลย"),
-  stayToday: L3("Check-out is today at 11:30. Thank you for staying with us.", "今天 11:30 退房，感谢您的入住！", "วันนี้เช็กเอาต์เวลา 11:30 ขอบคุณที่มาพักกับเรา"),
+  stayNight: L3("Night {k} of {n} · Check-out {d} at 12:00", "第 {k} 晚，共 {n} 晚 · 退房时间 {d} 12:00", "คืนที่ {k} จาก {n} คืน · เช็กเอาต์ {d} เวลา 12:00"),
+  stayTomorrow: L3("Check-out is tomorrow at 12:00. Please let Boat know if you would like a taxi or a late check-out.", "明天 12:00 退房。如需叫车或延迟退房，请联系 Boat。", "พรุ่งนี้เช็กเอาต์เวลา 12:00 ต้องการรถหรือขอเช็กเอาต์ช้า บอกโบ๊ทได้เลย"),
+  stayToday: L3("Check-out is today at 12:00. Thank you for staying with us.", "今天 12:00 退房，感谢您的入住！", "วันนี้เช็กเอาต์เวลา 12:00 ขอบคุณที่มาพักกับเรา"),
   stayBefore: L3("Your stay starts on {d}. Check-in from 15:00.", "您的入住从 {d} 开始，15:00 起可入住。", "การเข้าพักเริ่ม {d} เช็กอินได้ตั้งแต่ 15:00"),
   pickup: L3("Pickup", "接送", "เวลารับ"),
   price: L3("Price on request", "价格请咨询", "ราคา: สอบถามโบ๊ท"),
@@ -4853,8 +4863,8 @@ function readCode(raw) {
   const v = ((Number(s6) - ADD) % PR + PR) % PR * INV % PR;
   const d = Math.floor(v / 64), n = v % 64;
   if (n < 1) return null;
-  // valid from 00:00 on check-in day to 11:30 on check-out day, Thailand time (UTC+7)
-  const from = EPOCH + d * DAY - 7 * 3600000, to = EPOCH + (d + n) * DAY + 4.5 * 3600000;
+  // valid from 00:00 on check-in day to 12:00 on check-out day, Thailand time (UTC+7)
+  const from = EPOCH + d * DAY - 7 * 3600000, to = EPOCH + (d + n) * DAY + 5 * 3600000;
   return { d, n, inIso: isoOf(d), outIso: isoOf(d + n), from, to };
 }
 const fmt = c => c.slice(0, 4) + " " + c.slice(4);
@@ -4951,12 +4961,12 @@ $("aMake").addEventListener("click", () => {
   try { localStorage.setItem("doidays-hostlink", link); } catch (e) {}
   const full = link + "#g" + c + (slug ? "-hi-" + slug : "");
   $("aCode").textContent = fmt(c);
-  $("aValid").textContent = "ใช้ได้ " + thDate(a) + " ถึง " + thDate(b) + " 11:30 น. (" + n + " คืน)";
+  $("aValid").textContent = "ใช้ได้ " + thDate(a) + " ถึง " + thDate(b) + " 12:00 น. (" + n + " คืน)";
   const ml = $("a-lang").value;
   const msgs = {
-    en: (nm ? "Hi " + nm + ", welcome" : "Welcome") + " to Doi Days! Tap this link to open your guest guide: " + full + "\nYour guest code is " + fmt(c) + ". It works until " + enDate(b) + " at 11:30. Message me any time. Boat",
-    th: "สวัสดีครับ" + (nm ? " คุณ" + nm : "") + " ยินดีต้อนรับสู่ Doi Days กดลิงก์นี้เพื่อเปิดคู่มือการเข้าพัก: " + full + "\nรหัสเข้าเว็บของคุณคือ " + fmt(c) + " ใช้ได้ถึง " + thDate(b) + " เวลา 11:30 น. ทักผมได้ตลอดเวลานะครับ โบ๊ท",
-    zh: (nm ? nm + "，欢迎" : "欢迎") + "来到 Doi Days！点击链接打开您的入住指南：" + full + "\n您的访客密码是 " + fmt(c) + "，有效期至 " + b.replace(/-/g, "/") + " 11:30。如有需要请随时联系我。Boat"
+    en: (nm ? "Hi " + nm + ", welcome" : "Welcome") + " to Doi Days! Tap this link to open your guest guide: " + full + "\nYour guest code is " + fmt(c) + ". It works until " + enDate(b) + " at 12:00. Message me any time. Boat",
+    th: "สวัสดีครับ" + (nm ? " คุณ" + nm : "") + " ยินดีต้อนรับสู่ Doi Days กดลิงก์นี้เพื่อเปิดคู่มือการเข้าพัก: " + full + "\nรหัสเข้าเว็บของคุณคือ " + fmt(c) + " ใช้ได้ถึง " + thDate(b) + " เวลา 12:00 น. ทักผมได้ตลอดเวลานะครับ โบ๊ท",
+    zh: (nm ? nm + "，欢迎" : "欢迎") + "来到 Doi Days！点击链接打开您的入住指南：" + full + "\n您的访客密码是 " + fmt(c) + "，有效期至 " + b.replace(/-/g, "/") + " 12:00。如有需要请随时联系我。Boat"
   };
   $("aMsg").textContent = msgs[ml] || msgs.en;
   $("aResult").hidden = false;
@@ -4969,7 +4979,7 @@ $("a-check").addEventListener("input", () => {
   if (raw.replace(/\D/g, "").length < 8) { $("aCheckOut").textContent = ""; return; }
   if (!r) { $("aCheckOut").textContent = "รหัสนี้ไม่ถูกต้อง"; return; }
   const st = codeState(raw);
-  $("aCheckOut").textContent = thDate(r.inIso) + " ถึง " + thDate(r.outIso) + " 11:30 น. · " + (st === "ok" ? "ใช้งานได้ตอนนี้" : st === "early" ? "ยังไม่ถึงวันเช็กอิน" : "หมดอายุแล้ว");
+  $("aCheckOut").textContent = thDate(r.inIso) + " ถึง " + thDate(r.outIso) + " 12:00 น. · " + (st === "ok" ? "ใช้งานได้ตอนนี้" : st === "early" ? "ยังไม่ถึงวันเช็กอิน" : "หมดอายุแล้ว");
 });
 $("aOpen").addEventListener("click", () => { unlock(); scrollTo(0, 0); });
 $("aLogout").addEventListener("click", () => { isHost = false; try { sessionStorage.removeItem("doidays-host"); } catch (e) {} checkStored(); });
@@ -4984,8 +4994,8 @@ $("xMake").addEventListener("click", () => {
   if (n < 1 || n > 63) { $("xErr").textContent = "วันเช็กเอาต์ใหม่ต้องอยู่หลังวันเช็กอิน (" + thDate(r.inIso) + ") และไม่เกิน 63 คืน"; return; }
   const c = makeCode(r.inIso, b);
   $("xCode").textContent = fmt(c);
-  $("xValid").textContent = "เดิมหมดอายุ " + thDate(r.outIso) + " · ใหม่ใช้ได้ถึง " + thDate(b) + " 11:30 น. (" + n + " คืน)";
-  $("xMsg").textContent = "Your stay is extended! Your new guest code is " + fmt(c) + ". It works until " + enDate(b) + " at 11:30. Boat\n\n您的入住已延长！新的访客密码是 " + fmt(c) + "，有效期至 " + b.replace(/-/g, "/") + " 11:30。Boat";
+  $("xValid").textContent = "เดิมหมดอายุ " + thDate(r.outIso) + " · ใหม่ใช้ได้ถึง " + thDate(b) + " 12:00 น. (" + n + " คืน)";
+  $("xMsg").textContent = "Your stay is extended! Your new guest code is " + fmt(c) + ". It works until " + enDate(b) + " at 12:00. Boat\n\n您的入住已延长！新的访客密码是 " + fmt(c) + "，有效期至 " + b.replace(/-/g, "/") + " 12:00。Boat";
   $("xResult").hidden = false;
 });
 const copyX = (txt, msg) => { try { navigator.clipboard.writeText(txt).then(() => $("xCopied").textContent = msg, () => $("xCopied").textContent = "คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก"); } catch (e) { $("xCopied").textContent = "คัดลอกไม่ได้ กดค้างที่ข้อความเพื่อคัดลอก"; } };
@@ -5029,8 +5039,8 @@ const DD = {
   src: L3("Estimates for the villa area from Open-Meteo (air quality from Copernicus CAMS), updated {t}. Official station readings are on Air4Thai.", "别墅周边的估算值，来自 Open-Meteo（空气质量数据来自 Copernicus CAMS），更新于 {t}。官方监测站数据请见 Air4Thai。", "ค่าประมาณบริเวณที่พัก จาก Open-Meteo (คุณภาพอากาศจาก Copernicus CAMS) อัปเดต {t} ค่าจากสถานีตรวจวัดทางการดูได้ที่ Air4Thai"),
   wx: { 0: L3("Clear", "晴", "ท้องฟ้าแจ่มใส"), 1: L3("Mostly clear", "大致晴朗", "ท้องฟ้าโปร่ง"), 2: L3("Partly cloudy", "局部多云", "มีเมฆบางส่วน"), 3: L3("Cloudy", "多云", "เมฆมาก"),
     45: L3("Fog", "雾", "หมอก"), 51: L3("Drizzle", "毛毛雨", "ฝนปรอยๆ"), 61: L3("Rain", "雨", "ฝนตก"), 80: L3("Showers", "阵雨", "ฝนตกเป็นช่วงๆ"), 95: L3("Thunderstorm", "雷雨", "พายุฝนฟ้าคะนอง") },
-  coH0: L3("Check-out is today at 11:30", "今天 11:30 退房", "วันนี้เช็กเอาต์ 11:30 น."),
-  coH1: L3("Check-out is tomorrow at 11:30", "明天 11:30 退房", "พรุ่งนี้เช็กเอาต์ 11:30 น."),
+  coH0: L3("Check-out is today at 12:00", "今天 12:00 退房", "วันนี้เช็กเอาต์ 12:00 น."),
+  coH1: L3("Check-out is tomorrow at 12:00", "明天 12:00 退房", "พรุ่งนี้เช็กเอาต์ 12:00 น."),
   coLead: L3("Thank you for staying with us. A few things before you leave:", "感谢您的入住。离开前请留意以下几点：", "ขอบคุณที่มาพักกับเรา ก่อนออกจากบ้านฝากเช็กสักนิด:"),
   coList: [L3("Check every bedroom, bathroom and both fridges for your things, especially passports, phone chargers and food in the fridge.", "请检查每间卧室、浴室和两个冰箱，别落下物品，尤其是护照、充电器和冰箱里的食物。", "เช็กของในห้องนอน ห้องน้ำ และตู้เย็นทั้งสองตู้ให้ครบ โดยเฉพาะพาสปอร์ต สายชาร์จ และของในตู้เย็น"),
     L3("Open the safe and check that nothing is left inside.", "请打开保险箱，确认没有遗留物品。", "เปิดตู้เซฟเช็กว่าไม่มีของลืมไว้"),
