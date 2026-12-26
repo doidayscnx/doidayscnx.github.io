@@ -1026,6 +1026,15 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
     </div>
     <div class="grid" id="shopGrid"></div>
     <p class="dnote" id="shopNote"></p>
+    <div class="head" id="crafts" style="margin-top:40px">
+      <div>
+        <h2 id="craftH">Handmade crafts and family workshops</h2>
+        <p class="lead" id="craftLead"></p>
+      </div>
+    </div>
+    <div class="grid" id="craftGrid"></div>
+    <p class="dnote" id="craftMore"></p>
+    <p class="dnote" id="craftNote"></p>
   </div>
 </section>
 
@@ -3182,13 +3191,79 @@ const SHOPT = {
   w: L3("I'd like to visit a shop.", "我想去参观一家商店。", "อยากไปร้านค้าครับ/ค่ะ"),
   tShop: L3("Shopping", "购物", "ช้อปปิ้ง")
 };
+const CRAFTS = [
+  { id: "c-poo", n: L3("Elephant PooPooPaper Park", "大象便便纸公园（Elephant PooPooPaper Park）", "สวนกระดาษมูลช้าง (Elephant PooPooPaper Park)"),
+    a: L3("Mae Rim, north of the city", "湄林（Mae Rim），城北", "อำเภอแม่ริม ทางเหนือของตัวเมือง"),
+    d: L3("An outdoor park that shows, step by step, how paper is made from elephant dung. After the guided walk, children and adults can decorate their own paper crafts in the DIY studio. There is also a café, a playground and a gift shop.", "户外公园，一步步展示如何用大象粪便造纸。导览结束后，大人小孩都可以在手作工坊装饰自己的纸艺作品。园内还有咖啡馆、儿童游乐区和礼品店。", "สวนกลางแจ้งที่พาดูวิธีทำกระดาษจากมูลช้างทีละขั้นตอน เดินชมกับไกด์แล้ว ทั้งเด็กและผู้ใหญ่ตกแต่งงานกระดาษของตัวเองได้ที่มุม DIY มีคาเฟ่ สนามเด็กเล่น และร้านของฝาก"),
+    pr: L3("150 THB per person for the guided tour (English, Thai or Chinese). Children aged 4 and under are free. Some DIY items may cost extra at the park.", "导览每人 150 泰铢（英语、泰语或中文）。4 岁及以下儿童免费。部分手作材料可能需在园内另付。", "ทัวร์พร้อมไกด์ คนละ 150 บาท (อังกฤษ ไทย หรือจีน) เด็กอายุ 4 ปีลงมาเข้าฟรี ของ DIY บางอย่างอาจมีค่าใช้จ่ายเพิ่มที่สวน"),
+    h: L3("Daily 09:00–17:00. The last guided tour starts at 16:00.", "每日 09:00–17:00，最后一场导览 16:00 开始。", "ทุกวัน 09:00–17:00 น. ทัวร์รอบสุดท้ายเริ่ม 16:00 น."),
+    b: L3("Walk in, or book a time on the park's website. Allow 1 to 2 hours.", "可直接前往，或在官网预约时段。建议预留 1–2 小时。", "เดินเข้าไปได้เลย หรือจองรอบในเว็บไซต์ของสวน ใช้เวลาประมาณ 1–2 ชั่วโมง"),
+    k: L3("Very good for families with children.", "非常适合带孩子的家庭。", "เหมาะมากสำหรับครอบครัวที่มีเด็ก"),
+    map: "https://www.google.com/maps/search/?api=1&query=Elephant+PooPooPaper+Park+Chiang+Mai" },
+  { id: "c-umb", n: L3("Bo Sang Umbrella Making Centre", "博桑纸伞制作中心", "ศูนย์อุตสาหกรรมทำร่ม บ่อสร้าง"),
+    a: L3("Bo Sang, San Kamphaeng, east of the city", "博桑村（Bo Sang），城东山甘烹", "บ้านบ่อสร้าง อำเภอสันกำแพง ทางตะวันออกของตัวเมือง"),
+    d: L3("Watch craftspeople make Bo Sang paper and cotton umbrellas by hand, from the bamboo frame to the painting. You can buy umbrellas, fans, lamps and other souvenirs, and the centre's artists can paint a design on an umbrella, fan, bag or shirt for you.", "观看匠人手工制作博桑纸伞和棉布伞，从竹骨架到彩绘。可选购纸伞、扇子、灯具等纪念品，中心的画师还可以在伞、扇子、包或衣服上为您彩绘图案。", "ชมช่างทำร่มบ่อสร้างจากกระดาษสาและผ้าฝ้ายด้วยมือ ตั้งแต่โครงไม้ไผ่จนถึงการวาดลาย ซื้อร่ม พัด โคมไฟ และของฝากได้ และให้ช่างวาดลายบนร่ม พัด กระเป๋า หรือเสื้อให้ได้ด้วย"),
+    pr: L3("Free entry. The painting price depends on the item and is set at the centre; Boat will confirm it for you.", "免费入场。彩绘价格视物品而定，以现场为准，Boat 可为您确认。", "เข้าชมฟรี ค่าวาดลายขึ้นอยู่กับชิ้นงาน ราคาตามที่ศูนย์กำหนด โบ๊ทจะยืนยันให้"),
+    h: L3("Daily 08:30–17:00", "每日 08:30–17:00", "ทุกวัน 08:30–17:00 น."),
+    b: L3("Walk in, no booking needed. For a group workshop, Boat contacts the centre in advance.", "无需预约，直接前往即可。如需团体手作课，Boat 会提前联系中心。", "เดินเข้าไปได้เลย ไม่ต้องจอง ถ้าต้องการเวิร์กช็อปแบบกลุ่ม โบ๊ทจะติดต่อศูนย์ล่วงหน้าให้"),
+    k: L3("Good for all ages.", "适合所有年龄。", "เหมาะกับทุกวัย"),
+    map: "https://www.google.com/maps/search/?api=1&query=Umbrella+Making+Centre+Bo+Sang+Chiang+Mai" },
+  { id: "c-clay", n: L3("Mitt Studio pottery (Sip & Clay)", "Mitt Studio 陶艺手作（Sip & Clay）", "ปั้นเซรามิกที่ Mitt Studio (Sip & Clay)"),
+    a: L3("Chiang Mai", "清迈市区", "ในเมืองเชียงใหม่"),
+    d: L3("A relaxed hand-building class: make your own pottery with pinch pots, slabs and coils. The studio glazes and fires one piece for you. Fired pieces are ready 1 to 2 weeks later, so this suits longer stays.", "轻松的手捏陶艺课：用捏塑、泥板和泥条做出自己的陶器。工作室会为您上釉并烧制一件作品。烧好的作品需 1–2 周后领取，较适合长住的客人。", "คลาสปั้นดินด้วยมือแบบสบายๆ ขึ้นรูปด้วยการบีบ แผ่นดิน และขดดิน ทางสตูดิโอเคลือบและเผาให้ 1 ชิ้น ชิ้นงานที่เผาแล้วได้รับหลัง 1–2 สัปดาห์ จึงเหมาะกับผู้ที่พักนาน"),
+    pr: L3("850 THB per person, including 1 drink and 1 glazed piece. Extra pieces cost a little more.", "每人 850 泰铢，含 1 杯饮料和 1 件上釉作品，多做的作品需另加少量费用。", "คนละ 850 บาท รวมเครื่องดื่ม 1 แก้วและชิ้นงานเคลือบ 1 ชิ้น ชิ้นเพิ่มมีค่าใช้จ่ายเล็กน้อย"),
+    h: L3("Wednesday, Friday and Sunday, 14:00–16:30. These times are from the studio's 2024 listing, so Boat will confirm them.", "周三、周五、周日 14:00–16:30。时间来自工作室 2024 年的信息，Boat 会再次确认。", "วันพุธ ศุกร์ และอาทิตย์ 14:00–16:30 น. เวลานี้มาจากประกาศของสตูดิโอปี 2024 โบ๊ทจะยืนยันให้อีกครั้ง"),
+    b: L3("Booking needed; Boat books it for you.", "需要预约，由 Boat 为您预订。", "ต้องจองล่วงหน้า โบ๊ทจองให้"),
+    k: L3("No experience needed. The studio doesn't state a minimum age.", "无需经验。工作室未注明最低年龄。", "ไม่ต้องมีพื้นฐาน สตูดิโอไม่ได้ระบุอายุขั้นต่ำ"),
+    map: "https://www.google.com/maps/search/?api=1&query=Mitt+Studio+Chiangmai" },
+  { id: "c-silver", n: L3("Nova ArtLab silver jewellery class", "Nova ArtLab 银饰制作课", "คลาสทำเครื่องประดับเงิน Nova ArtLab"),
+    a: L3("Tha Phae Road, near the Old City", "塔佩路，近古城", "ถนนท่าแพ ใกล้คูเมือง"),
+    d: L3("A full-day class with a silversmith. You make your own silver ring or pendant from start to finish: sawing, filing, soldering and polishing.", "与银匠一起上的全天课程，从头到尾亲手做出自己的银戒指或吊坠：锯切、锉磨、焊接和抛光。", "คลาสเต็มวันกับช่างเงิน ทำแหวนหรือจี้เงินของตัวเองตั้งแต่ต้นจนเสร็จ ทั้งเลื่อย ตะไบ เชื่อม และขัดเงา"),
+    pr: L3("3,500 THB per person for the class, plus the silver at 110 THB per gram, weighed and paid at the end.", "课程每人 3,500 泰铢，银料另计每克 110 泰铢，下课时称重付款。", "ค่าเรียนคนละ 3,500 บาท บวกค่าเนื้อเงินกรัมละ 110 บาท ชั่งและจ่ายตอนจบคลาส"),
+    h: L3("Monday to Friday 10:30–16:30, Saturday and Sunday 11:30–17:30, with a 1-hour lunch break.", "周一至周五 10:30–16:30，周六、周日 11:30–17:30，含 1 小时午休。", "จันทร์–ศุกร์ 10:30–16:30 น. เสาร์–อาทิตย์ 11:30–17:30 น. พักกลางวัน 1 ชั่วโมง"),
+    b: L3("Booking needed. The class fee is paid when booking and isn't refunded; the date can be moved with 24 hours' notice.", "需要预约。预订时须付清课程费，取消不退款；提前 24 小时可改期。", "ต้องจองล่วงหน้า ชำระค่าเรียนตอนจองและไม่คืนเงินถ้ายกเลิก เลื่อนวันได้ถ้าแจ้งล่วงหน้า 24 ชั่วโมง"),
+    k: L3("Ages 12 and up only.", "仅限 12 岁及以上。", "รับเฉพาะอายุ 12 ปีขึ้นไป"),
+    map: "https://www.google.com/maps/search/?api=1&query=Nova+Collection+Jewelry+Tha+Phae+Road+Chiang+Mai" },
+  { id: "c-tawai", n: L3("Baan Tawai woodcarving village", "班塔瓦木雕村（Baan Tawai）", "หมู่บ้านหัตถกรรมบ้านถวาย"),
+    a: L3("Hang Dong, south of the city", "杭东（Hang Dong），城南", "อำเภอหางดง ทางใต้ของตัวเมือง"),
+    d: L3("A craft village of shops selling hand-carved wood, rattan, red-and-gold lacquerware and home decoration.", "手工艺村，众多店铺出售手工木雕、藤编、红金漆器和家居装饰品。", "หมู่บ้านหัตถกรรมที่มีร้านขายงานไม้แกะสลัก งานหวาย เครื่องเขินสีแดงทอง และของตกแต่งบ้าน"),
+    pr: L3("Free to walk around. Prices vary by shop.", "可免费逛，价格因店而异。", "เดินชมฟรี ราคาแตกต่างกันแต่ละร้าน"),
+    h: L3("Daily, about 09:00–17:00. Each shop keeps its own hours.", "每日约 09:00–17:00，各店营业时间不同。", "ทุกวัน ราว 09:00–17:00 น. แต่ละร้านเปิดปิดไม่เท่ากัน"),
+    b: L3("No booking needed.", "无需预约。", "ไม่ต้องจอง"),
+    k: L3("All ages; this is mainly a shopping stop.", "适合所有年龄，以购物为主。", "ทุกวัย เน้นเดินช้อปปิ้ง"),
+    map: "https://www.google.com/maps/search/?api=1&query=Baan+Tawai+Village+Hang+Dong+Chiang+Mai" },
+  { id: "c-bkw", n: L3("Baan Kang Wat artists' village", "Baan Kang Wat 艺术村", "หมู่บ้านศิลปิน บ้านข้างวัด"),
+    a: L3("Beside Wat Umong, west of the city", "城西悠孟寺旁", "ข้างวัดอุโมงค์ ฝั่งตะวันตกของเมือง"),
+    d: L3("Wooden houses where local artists sell handmade ceramics, silver, candles, clothes and notebooks. Many studios run short workshops such as pottery, painting, silver jewellery, candle making and bookbinding.", "本地艺术家在木屋里出售手作陶瓷、银饰、蜡烛、服饰和手账本。许多工作室开设短时手作课，例如陶艺、绘画、银饰、蜡烛制作和手工装订。", "บ้านไม้ที่ศิลปินท้องถิ่นขายเซรามิกทำมือ เครื่องเงิน เทียน เสื้อผ้า และสมุด หลายสตูดิโอมีเวิร์กช็อปสั้นๆ เช่น ปั้นเซรามิก วาดภาพ ทำเครื่องประดับเงิน ทำเทียน และเย็บสมุด"),
+    pr: L3("Free entry. Each studio sets its own workshop price.", "免费入场，各工作室自定手作课价格。", "เข้าฟรี ค่าเวิร์กช็อปแต่ละสตูดิโอกำหนดเอง"),
+    h: L3("Tuesday to Sunday, about 10:00–18:00. Closed Mondays.", "周二至周日约 10:00–18:00，周一休息。", "อังคาร–อาทิตย์ ราว 10:00–18:00 น. ปิดวันจันทร์"),
+    b: L3("Walk in. Some workshops ask you to book ahead; Boat can check for you.", "直接前往即可，部分手作课需提前预约，Boat 可代为确认。", "เดินเข้าไปได้เลย บางเวิร์กช็อปต้องจองก่อน โบ๊ทเช็กให้ได้"),
+    k: L3("Good for families.", "适合家庭。", "เหมาะกับครอบครัว"),
+    map: "https://www.google.com/maps/search/?api=1&query=Baan+Kang+Wat+Chiang+Mai" }
+];
+const CRAFTT = {
+  h: L3("Handmade crafts and family workshops", "手工艺与亲子手作体验", "งานแฮนด์เมดและเวิร์กช็อปงานคราฟต์สำหรับครอบครัว"),
+  lead: L3("Places where you can buy handmade goods or make something yourself, a fun activity for the whole family. Choose a place and a day, and Boat can book it and arrange the transfer from the villa.", "可以选购手工艺品或亲手制作的地方，适合全家一起参与。选好地点和日期，Boat 可为您预订并安排从别墅出发的接送。", "ที่ซื้อของทำมือ หรือลงมือทำเองได้ เป็นกิจกรรมสนุกสำหรับทั้งครอบครัว เลือกที่และวันที่ต้องการ โบ๊ทจองและจัดรถรับส่งจากวิลล่าให้ได้"),
+  rows: [L3("Where", "地点", "ที่ตั้ง"), L3("Price", "价格", "ราคา"), L3("Hours", "营业时间", "เวลาเปิด"), L3("Booking", "预约", "การจอง"), L3("Children", "儿童", "เด็ก")],
+  more: L3("Handmade goods are also sold at the Saturday Wualai and Sunday Thapae walking streets and at the Night Bazaar; see Discover Chiang Mai.", "周六瓦莱步行街、周日塔佩步行街和夜市也有很多手工艺品，详见“探索清迈”。", "ของทำมือยังมีขายที่ถนนคนเดินวัวลาย (วันเสาร์) ถนนคนเดินท่าแพ (วันอาทิตย์) และไนท์บาซาร์ ดูได้ในหัวข้อเที่ยวเชียงใหม่"),
+  note: L3("Prices and hours are from each place's own website or listing, checked in December 2026, and may change. Where a detail couldn't be confirmed, it says so, and Boat will confirm before you go.", "价格和营业时间来自各地的官网或公开信息（2026 年 12 月查询），可能会变动。无法确认的信息已注明，出发前 Boat 会再次确认。", "ราคาและเวลาเปิดมาจากเว็บไซต์หรือประกาศของแต่ละที่ ตรวจสอบเมื่อธันวาคม 2026 และอาจเปลี่ยนได้ ข้อมูลที่ยืนยันไม่ได้มีระบุไว้ และโบ๊ทจะยืนยันให้ก่อนไป"),
+  btn: L3("Ask Boat to book", "请 Boat 预订", "ให้โบ๊ทจองให้"),
+  grp: L3("Crafts and workshops", "手工艺与手作体验", "งานคราฟต์และเวิร์กช็อป")
+};
+function rCrafts() {
+  $("craftH").textContent = t(CRAFTT.h); $("craftLead").textContent = t(CRAFTT.lead); $("craftMore").textContent = t(CRAFTT.more); $("craftNote").textContent = t(CRAFTT.note);
+  const R = CRAFTT.rows;
+  $("craftGrid").innerHTML = CRAFTS.map(x => `<div class="card rc"><div class="body"><h3>${esc(t(x.n))}</h3><p>${esc(t(x.d))}</p>
+    <ul class="ph"><li><span>${esc(t(R[0]))}</span><span>${esc(t(x.a))}</span></li><li><span>${esc(t(R[1]))}</span><span>${esc(t(x.pr))}</span></li><li><span>${esc(t(R[2]))}</span><span>${esc(t(x.h))}</span></li><li><span>${esc(t(R[3]))}</span><span>${esc(t(x.b))}</span></li><li><span>${esc(t(R[4]))}</span><span>${esc(t(x.k))}</span></li></ul>
+    <div class="price acts"><a class="more" href="${x.map}" target="_blank" rel="noopener">${esc(t(UI.openMap))} ${icon("i-pin")}</a><button type="button" class="more" data-req="shop" data-shop="${x.id}">${esc(t(CRAFTT.btn))} ${icon("i-arrow")}</button></div></div></div>`).join("");
+}
 function rShops() {
   $("tShop").textContent = t(SHOPT.tShop); $("shopH").textContent = t(SHOPT.h); $("shopLead").textContent = t(SHOPT.lead); $("shopNote").textContent = t(SHOPT.note); $("lShop").textContent = t(SHOPT.lShop);
   $("shopGrid").innerHTML = SHOPS.map(x => `<div class="card rc">${pgHTML(x.pics, t(PHOTO_BY) + x.cr)}<div class="body"><h3>${esc(t(x.n))}</h3><p>${esc(t(x.d))}</p>
     <ul class="ph"><li><span>${esc(t(SHOPT.rows[0]))}</span><span>${esc(t(x.cui))}</span></li><li><span>${esc(t(SHOPT.rows[1]))}</span><span>${dotBr(t(x.hrs))}</span></li><li><span>${esc(t(SHOPT.rows[2]))}</span><span>${esc(t(x.go))}</span></li></ul>
     <div class="price acts"><button type="button" class="more" data-req="shop" data-shop="${x.id}">${esc(t(SHOPT.btn))} ${icon("i-arrow")}</button></div></div></div>`).join("");
   document.querySelectorAll("#shopGrid .pgw").forEach(pgSync);
-  const v = $("rq-shop").value; $("rq-shop").innerHTML = SHOPS.map(x => `<option value="${x.id}">${esc(t(x.n))}</option>`).join(""); if (v) $("rq-shop").value = v;
+  const v = $("rq-shop").value; $("rq-shop").innerHTML = `<optgroup label="${esc(t(SHOPT.tShop))}">${SHOPS.map(x => `<option value="${x.id}">${esc(t(x.n))}</option>`).join("")}</optgroup><optgroup label="${esc(t(CRAFTT.grp))}">${CRAFTS.map(x => `<option value="${x.id}">${esc(t(x.n))}</option>`).join("")}</optgroup>`; if (v) $("rq-shop").value = v;
 }
 function groomOptHTML() { return `<optgroup label="${esc(t(GROOM.grpCut))}">${GROOM.opts.map(o => `<option value="${o[0]}">${esc(t(o[1]))}${o[2] ? " · " + num(o[2]) + " THB" : ""}</option>`).join("")}</optgroup><optgroup label="${esc(t(GROOM.grpTat))}"><option value="tattoo">${esc(t(GROOM.tatOpt))}</option></optgroup>`; }
 function isTat() { return $("rq-gsvc").value === "tattoo"; }
@@ -4131,6 +4206,7 @@ function qIndex() {
   SVC.forEach((o, i) => add("req", o, null, "", () => openReq("service", { svc: i })));
   add("req", GROOM.cut.n, GROOM.cut.d, "haircut barber hair cut fade shave beard 理发 剪发 ตัดผม ช่างตัดผม โกนหนวด", () => openReq("groom", { gsvc: "cut" }));
   SHOPS.forEach(x => add("req", x.n, x.cui, qtxt(x.d) + " shopping shop jewellery jewelry gems silk 购物 珠宝 丝绸 ช้อปปิ้ง เครื่องประดับ ผ้าไหม", () => openReq("shop", { shop: x.id })));
+  CRAFTS.forEach(x => add("req", x.n, x.a, qtxt(x.d) + " handmade craft workshop diy family kids pottery umbrella paper elephant silver wood 手工 手作 陶艺 纸伞 大象 银饰 木雕 งานคราฟต์ ทำมือ เวิร์กช็อป ปั้น ร่ม กระดาษ ช้าง เครื่องเงิน งานไม้", () => openReq("shop", { shop: x.id })));
   add("req", GROOM.tat.n, GROOM.tat.d, "tattoo ink 纹身 刺青 สัก รอยสัก", () => openReq("groom", { gsvc: "tattoo" }));
   HOW.items.forEach(x => add("page", x[1], x[2], "", () => goSec(x[3])));
   [["#tools", "currency exchange money convert size shoe clothes 汇率 换钱 尺码 鞋 แลกเงิน ไซซ์ รองเท้า เสื้อ"], ["#sos", "hospital police ambulance emergency 医院 警察 急救 โรงพยาบาล ตำรวจ ฉุกเฉิน"], ["#cars", "tram 电车 รถราง"]].forEach(([h, kw]) => { const it = HOW.items.find(x => x[3] === h); if (it) add("page", it[1], it[2], kw, () => goSec(h)); });
@@ -4745,7 +4821,7 @@ function setLang(l) {
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
-  rStatic(); rHost(); rTerms(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rGroom(); rShops(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar(); rExtra(); fitNav(); if ($("gErr").dataset.k) gMsg($("gErr").dataset.k);
+  rStatic(); rHost(); rTerms(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rGroom(); rShops(); rCrafts(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar(); rExtra(); fitNav(); if ($("gErr").dataset.k) gMsg($("gErr").dataset.k);
   if (openTour && !$("tourSheet").hidden) {
     openTourSheet(openTour.id, tsKeep());
     if (!$("cmpSheet").hidden) openCmp();
