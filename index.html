@@ -713,6 +713,7 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
   <symbol id="i-gym" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol>
   <symbol id="i-glove" viewBox="0 0 24 24"><path d="M7 11V7a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v5a5 5 0 0 1-5 5H9l-2 2v-4a3 3 0 0 1 0-4z"/><path d="M7 11h6M11 7v4"/></symbol>
   <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h6l3-6h-4M14.5 6h2.5l1.5 11M9 11h3"/></symbol>
+  <symbol id="i-nail" viewBox="0 0 24 24"><path d="M10 3h4v4h-4ZM8 7h8l1 3v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9Z"/><path d="M9.5 13h5"/></symbol>
   <symbol id="i-scis" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 20 20M8.2 15.8 20 4"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
@@ -2691,6 +2692,10 @@ const NEAR = [
   { g: L3("Relax & fitness", "休闲与健身", "ผ่อนคลายและออกกำลังกาย"), items: [
     ["i-leaf", L3("Massage & spa", "按摩与水疗", "นวดและสปา"), "massage spa"],
     ["i-gym", L3("Gym & fitness", "健身房", "ยิมและฟิตเนส"), "gym fitness"] ] },
+  { g: L3("Hair & nails", "美发与美甲", "ทำผมและทำเล็บ"), items: [
+    ["i-scis", L3("Hair salon", "美发店", "ร้านทำผม"), "hair salon"],
+    ["i-nail", L3("Nail salon", "美甲店", "ร้านทำเล็บ"), "nail salon"] ],
+    tip: L3("Prefer a haircut at the villa? Boat can arrange one: see Haircut & tattoo.", "想在别墅里理发？Boat 可以安排，详见“理发与纹身”。", "อยากตัดผมที่วิลล่า? โบ๊ทจัดช่างมาให้ได้ ดูที่หัวข้อตัดผม & สัก"), href: "#groom" },
   { g: L3("Places of worship", "宗教场所", "ศาสนสถาน"), items: [
     ["i-temple", L3("Buddhist temples", "佛教寺庙", "วัด (พุทธ)"), "Buddhist temple"],
     ["i-church", L3("Christian churches", "基督教堂", "โบสถ์คริสต์"), "church"],
@@ -4036,7 +4041,7 @@ document.addEventListener("click", e => {
   if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); }
 });
 function rNear() {
-  $("near").innerHTML = NEAR.map(gr => `<h3>${esc(t(gr.g))}</h3><div class="ngrid">${gr.items.map(n => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n[2] + " near me")}" target="_blank" rel="noopener" title="${esc(t(UI.near))}">${icon(n[0])}<span>${esc(t(n[1]))}</span></a>`).join("")}</div>`).join("");
+  $("near").innerHTML = NEAR.map(gr => `<h3>${esc(t(gr.g))}</h3><div class="ngrid">${gr.items.map(n => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n[2] + " near me")}" target="_blank" rel="noopener" title="${esc(t(UI.near))}">${icon(n[0])}<span>${esc(t(n[1]))}</span></a>`).join("")}</div>${gr.tip ? `<p class="dnote"><a href="${gr.href}">${esc(t(gr.tip))}</a></p>` : ""}`).join("");
 }
 /* sizes and currency */
 const FXCUR = [["USD", L3("US dollar", "美元", "ดอลลาร์สหรัฐ")], ["CNY", L3("Chinese yuan", "人民币", "หยวนจีน")], ["EUR", L3("Euro", "欧元", "ยูโร")], ["GBP", L3("British pound", "英镑", "ปอนด์อังกฤษ")], ["JPY", L3("Japanese yen", "日元", "เยนญี่ปุ่น")], ["KRW", L3("Korean won", "韩元", "วอนเกาหลี")], ["HKD", L3("Hong Kong dollar", "港币", "ดอลลาร์ฮ่องกง")], ["SGD", L3("Singapore dollar", "新加坡元", "ดอลลาร์สิงคโปร์")], ["MYR", L3("Malaysian ringgit", "马来西亚林吉特", "ริงกิตมาเลเซีย")], ["AUD", L3("Australian dollar", "澳元", "ดอลลาร์ออสเตรเลีย")], ["NZD", L3("New Zealand dollar", "新西兰元", "ดอลลาร์นิวซีแลนด์")], ["CAD", L3("Canadian dollar", "加元", "ดอลลาร์แคนาดา")], ["CHF", L3("Swiss franc", "瑞士法郎", "ฟรังก์สวิส")], ["INR", L3("Indian rupee", "印度卢比", "รูปีอินเดีย")], ["IDR", L3("Indonesian rupiah", "印尼盾", "รูเปียห์อินโดนีเซีย")], ["PHP", L3("Philippine peso", "菲律宾比索", "เปโซฟิลิปปินส์")]];
