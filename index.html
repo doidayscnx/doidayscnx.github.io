@@ -1036,6 +1036,14 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
     <div class="grid" id="craftGrid"></div>
     <p class="dnote" id="craftMore"></p>
     <p class="dnote" id="craftNote"></p>
+    <div class="head" id="markets" style="margin-top:40px">
+      <div>
+        <h2 id="mktH">Weekend markets</h2>
+        <p class="lead" id="mktLead"></p>
+      </div>
+    </div>
+    <div class="grid" id="mktGrid"></div>
+    <p class="dnote" id="mktNote"></p>
   </div>
 </section>
 
@@ -3258,6 +3266,53 @@ const CRAFTT = {
   btn: L3("Ask Boat to book", "请 Boat 预订", "ให้โบ๊ทจองให้"),
   grp: L3("Crafts and workshops", "手工艺与手作体验", "งานคราฟต์และเวิร์กช็อป")
 };
+const MARKETS = [
+  { id: "k-jingjai", n: L3("Jing Jai Market (JJ Market)", "真心市集 Jing Jai Market（JJ Market）", "ตลาดจริงใจ (จริงใจมาร์เก็ต)"),
+    a: L3("Atsadathon Road, just north of the Old City", "Atsadathon 路，古城以北", "ถนนอัษฎาธร ทางเหนือของคูเมือง"),
+    d: L3("A shady, relaxed market run by Central Group. On weekend mornings it fills with a farmers' market of organic and chemical-free produce, ready-to-eat food and home baking, plus a handmade zone with crafts, home decor, vintage finds, coffee and live music. Cafés, restaurants, the Tops Green organic grocery and the Good Goods design shop are open every day.",
+      "由尚泰集团（Central Group）经营的绿荫市集。周末早上有农夫市集，出售有机和无农药的农产品、熟食和自制烘焙，还有手作区，汇集手工艺品、家居装饰、古着、咖啡和现场音乐。咖啡馆、餐厅、Tops Green 有机超市和 Good Goods 设计商店每天营业。",
+      "ตลาดร่มรื่นบรรยากาศสบายๆ ของกลุ่มเซ็นทรัล เช้าวันเสาร์และอาทิตย์มีตลาดเกษตรกร ขายผักผลไม้ออร์แกนิกและปลอดสารเคมี อาหารพร้อมทาน และขนมอบโฮมเมด พร้อมโซนสินค้าแฮนด์เมด ของแต่งบ้าน ของวินเทจ กาแฟ และดนตรีสด ส่วนคาเฟ่ ร้านอาหาร ซูเปอร์มาร์เก็ต Tops Green และร้าน Good Goods เปิดทุกวัน"),
+    h: L3("Weekend market: Saturday and Sunday 06:30–15:00. Go early for the best choice. Cafés and shops: Monday to Friday 09:00–22:00, Saturday and Sunday 06:30–22:00.",
+      "周末市集：周六、周日 06:30–15:00，越早去选择越多。咖啡馆和商店：周一至周五 09:00–22:00，周六、周日 06:30–22:00。",
+      "ตลาดนัดเสาร์–อาทิตย์ 06:30–15:00 น. ไปเช้าจะมีของให้เลือกมากที่สุด ร้านค้าและคาเฟ่ จันทร์–ศุกร์ 09:00–22:00 น. เสาร์–อาทิตย์ 06:30–22:00 น."),
+    pr: L3("Free to walk in; no entry fee is listed.", "可自由入场，未列明门票。", "เดินเข้าชมได้ ไม่มีการระบุค่าเข้า"),
+    v: L3("About 6 km, around 15 to 20 minutes by car (approximate).", "约 6 公里，车程约 15–20 分钟（估算）。", "ประมาณ 6 กม. ขับรถราว 15–20 นาที (ระยะโดยประมาณ)"),
+    src: L3("Hours from Jing Jai Central's own website.", "营业时间来自 Jing Jai Central 官网。", "เวลาเปิดจากเว็บไซต์ของจริงใจ เซ็นทรัล"),
+    map: "https://www.google.com/maps/search/?api=1&query=Jing+Jai+Market+Chiang+Mai+Atsadathon+Road" },
+  { id: "k-coconut", n: L3("Coconut Market (Kad Ba Pao)", "椰林集市 Coconut Market（Kad Ba Pao）", "กาดบะป๊าว (Coconut Market)"),
+    a: L3("Fa Ham, north-east of the city, in Soi Ban Tong 2 near the Ruam Chok junction", "城东北法罕（Fa Ham），Ban Tong 2 巷，近 Ruam Chok 路口", "ตำบลฟ้าฮ่าม ซอยบ้านโต้ง 2 ใกล้แยกรวมโชค"),
+    d: L3("A small morning market in a coconut grove beside a canal, with bamboo huts and wooden walkways that make lovely photos. Most stalls sell food and drinks: fresh coconut water, coconut ice cream, khanom krok (coconut pancakes), fruit smoothies and local dishes. There is some handmade clothing and crafts, and sometimes live music.",
+      "位于运河边椰林里的小型早市，竹屋和木栈道很适合拍照。大多数摊位卖吃喝：新鲜椰子水、椰子冰淇淋、椰奶小煎饼（khanom krok）、水果冰沙和本地菜。也有少量手工服饰和手工艺品，有时有现场音乐。",
+      "ตลาดเช้าเล็กๆ ในสวนมะพร้าวริมลำเหมือง มีกระท่อมไม้ไผ่และสะพานไม้ ถ่ายรูปสวย ส่วนใหญ่เป็นร้านอาหารและเครื่องดื่ม เช่น น้ำมะพร้าวสด ไอศกรีมมะพร้าว ขนมครก น้ำผลไม้ปั่น และอาหารพื้นเมือง มีเสื้อผ้าแฮนด์เมดและงานฝีมือบ้าง บางวันมีดนตรีสด"),
+    h: L3("Saturday and Sunday, about 07:00 to 15:00. Some 2026 guides also list Fridays. Many stalls start packing up from about 13:30, so a morning visit is best.",
+      "周六、周日约 07:00–15:00。部分 2026 年攻略写周五也开。很多摊位约 13:30 开始收摊，建议上午去。",
+      "เสาร์–อาทิตย์ ประมาณ 07:00–15:00 น. คู่มือท่องเที่ยวปี 2569 บางแห่งระบุว่าเปิดวันศุกร์ด้วย หลายร้านเริ่มเก็บของราว 13:30 น. ควรไปช่วงเช้า"),
+    pr: L3("Free entry.", "免费入场。", "เข้าฟรี"),
+    v: L3("About 9 km, around 20 to 25 minutes by car (approximate).", "约 9 公里，车程约 20–25 分钟（估算）。", "ประมาณ 9 กม. ขับรถราว 20–25 นาที (ระยะโดยประมาณ)"),
+    src: L3("The market has no official website, so its hours are from Wongnai and travel guides (2025–2026). Boat will confirm before you go.",
+      "该市集没有官方网站，营业时间来自 Wongnai 及旅游攻略（2025–2026 年），出发前 Boat 会再确认。",
+      "ตลาดนี้ไม่มีเว็บไซต์ทางการ เวลาเปิดมาจาก Wongnai และคู่มือท่องเที่ยว (ปี 2568–2569) โบ๊ทจะยืนยันให้ก่อนไป"),
+    map: "https://www.google.com/maps/search/?api=1&query=Coconut+Market+Chiang+Mai+Fa+Ham" }
+];
+const MKTT = {
+  h: L3("Weekend markets", "周末市集", "ตลาดนัดสุดสัปดาห์"),
+  lead: L3("Two relaxed morning markets that locals love, for breakfast, coffee, local food and handmade finds. Boat can arrange a car from the villa.",
+    "两个本地人喜爱的轻松早市，适合吃早餐、喝咖啡、品尝本地美食和挑选手作好物。Boat 可安排从别墅出发的车。",
+    "ตลาดเช้าบรรยากาศสบายๆ ที่คนเชียงใหม่ชอบ 2 แห่ง ไปกินมื้อเช้า กาแฟ อาหารพื้นเมือง และเลือกของแฮนด์เมด โบ๊ทจัดรถจากวิลล่าให้ได้"),
+  rows: [L3("Where", "地点", "ที่ตั้ง"), L3("Open", "开放时间", "วันเวลาเปิด"), L3("Entry", "门票", "ค่าเข้า"), L3("From the villa", "距别墅", "ระยะจากวิลล่า"), L3("Source", "来源", "ที่มา")],
+  note: L3("Checked on 26 December 2026. Neither market has announced special hours for the New Year. Friday 1 January 2027 is a public holiday but not a weekend market day, so please ask Boat before you go on a holiday. Hours can change at any time.",
+    "核对日期：2026 年 12 月 26 日。两个市集都未公布新年特别营业时间。2027 年 1 月 1 日（周五）是公众假期，但不是周末市集日，假期前往前请先问 Boat。营业时间可能随时变动。",
+    "ตรวจสอบเมื่อ 26 ธันวาคม 2569 ทั้งสองตลาดยังไม่ได้ประกาศเวลาพิเศษช่วงปีใหม่ วันศุกร์ที่ 1 มกราคม 2570 เป็นวันหยุดราชการ แต่ไม่ใช่วันที่ตลาดนัดเปิด ถ้าจะไปช่วงวันหยุด สอบถามโบ๊ทก่อนนะ เวลาเปิดอาจเปลี่ยนได้ทุกเมื่อ"),
+  btn: L3("Ask Boat for a car", "请 Boat 安排车", "ให้โบ๊ทจัดรถให้"),
+  grp: L3("Weekend markets", "周末市集", "ตลาดนัดสุดสัปดาห์")
+};
+function rMarkets() {
+  $("mktH").textContent = t(MKTT.h); $("mktLead").textContent = t(MKTT.lead); $("mktNote").textContent = t(MKTT.note);
+  const R = MKTT.rows, li = (k, v) => `<li><span>${esc(t(k))}</span><span>${esc(t(v))}</span></li>`;
+  $("mktGrid").innerHTML = MARKETS.map(x => `<div class="card rc"><div class="body"><h3>${esc(t(x.n))}</h3><p>${esc(t(x.d))}</p>
+    <ul class="ph phs">${li(R[0], x.a)}${li(R[1], x.h)}${li(R[2], x.pr)}${li(R[3], x.v)}${li(R[4], x.src)}</ul>
+    <div class="price acts"><a class="more" href="${x.map}" target="_blank" rel="noopener">${esc(t(UI.openMap))} ${icon("i-pin")}</a><button type="button" class="more" data-req="shop" data-shop="${x.id}">${esc(t(MKTT.btn))} ${icon("i-arrow")}</button></div></div></div>`).join("");
+}
 function rCrafts() {
   $("craftH").textContent = t(CRAFTT.h); $("craftLead").textContent = t(CRAFTT.lead); $("craftMore").textContent = t(CRAFTT.more); $("craftNote").textContent = t(CRAFTT.note);
   const R = CRAFTT.rows;
@@ -3271,7 +3326,7 @@ function rShops() {
     <ul class="ph"><li><span>${esc(t(SHOPT.rows[0]))}</span><span>${esc(t(x.cui))}</span></li><li><span>${esc(t(SHOPT.rows[1]))}</span><span>${dotBr(t(x.hrs))}</span></li><li><span>${esc(t(SHOPT.rows[2]))}</span><span>${esc(t(x.go))}</span></li></ul>
     <div class="price acts"><button type="button" class="more" data-req="shop" data-shop="${x.id}">${esc(t(SHOPT.btn))} ${icon("i-arrow")}</button></div></div></div>`).join("");
   document.querySelectorAll("#shopGrid .pgw").forEach(pgSync);
-  const v = $("rq-shop").value; $("rq-shop").innerHTML = `<optgroup label="${esc(t(SHOPT.tShop))}">${SHOPS.map(x => `<option value="${x.id}">${esc(t(x.n))}</option>`).join("")}</optgroup><optgroup label="${esc(t(CRAFTT.grp))}">${CRAFTS.map(x => `<option value="${x.id}">${esc(t(x.n))}</option>`).join("")}</optgroup>`; if (v) $("rq-shop").value = v;
+  const v = $("rq-shop").value; $("rq-shop").innerHTML = `<optgroup label="${esc(t(SHOPT.tShop))}">${SHOPS.map(x => `<option value="${x.id}">${esc(t(x.n))}</option>`).join("")}</optgroup><optgroup label="${esc(t(CRAFTT.grp))}">${CRAFTS.map(x => `<option value="${x.id}">${esc(t(x.n))}</option>`).join("")}</optgroup><optgroup label="${esc(t(MKTT.grp))}">${MARKETS.map(x => `<option value="${x.id}">${esc(t(x.n))}</option>`).join("")}</optgroup>`; if (v) $("rq-shop").value = v;
 }
 function groomOptHTML() { return `<optgroup label="${esc(t(GROOM.grpCut))}">${GROOM.opts.map(o => `<option value="${o[0]}">${esc(t(o[1]))}${o[2] ? " · " + num(o[2]) + " THB" : ""}</option>`).join("")}</optgroup><optgroup label="${esc(t(GROOM.grpTat))}"><option value="tattoo">${esc(t(GROOM.tatOpt))}</option></optgroup>`; }
 function isTat() { return $("rq-gsvc").value === "tattoo"; }
@@ -4859,7 +4914,7 @@ function setLang(l) {
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
-  rStatic(); rHost(); rTerms(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rGroom(); rShops(); rCrafts(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar(); rExtra(); fitNav(); if ($("gErr").dataset.k) gMsg($("gErr").dataset.k);
+  rStatic(); rHost(); rTerms(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rGroom(); rCrafts(); rMarkets(); rShops(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); fillReqSelects(); labels(); refresh(); greet(); stayBar(); rExtra(); fitNav(); if ($("gErr").dataset.k) gMsg($("gErr").dataset.k);
   if (openTour && !$("tourSheet").hidden) {
     openTourSheet(openTour.id, tsKeep());
     if (!$("cmpSheet").hidden) openCmp();
