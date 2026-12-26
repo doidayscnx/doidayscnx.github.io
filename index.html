@@ -325,6 +325,7 @@ nav.top a:hover{color:#fbfcf9;background:#ffffff12}
 .rc .models{margin:6px 0 0;padding:0;list-style:none;font-size:14px;color:var(--soft);line-height:1.55}
 .ph li{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding:8px 0}
 .ph li span:last-child{color:var(--ink);opacity:.45}
+.ph.phs li{display:block}.ph.phs li span:first-child{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}.rc .ph.phs li span:last-child{display:block;text-align:start}
 
 /* sheet */
 .sheet{position:fixed;inset:0;z-index:60;background:#0d0907b3;display:flex;align-items:flex-end;justify-content:center}
@@ -3254,7 +3255,7 @@ function rCrafts() {
   $("craftH").textContent = t(CRAFTT.h); $("craftLead").textContent = t(CRAFTT.lead); $("craftMore").textContent = t(CRAFTT.more); $("craftNote").textContent = t(CRAFTT.note);
   const R = CRAFTT.rows;
   $("craftGrid").innerHTML = CRAFTS.map(x => `<div class="card rc"><div class="body"><h3>${esc(t(x.n))}</h3><p>${esc(t(x.d))}</p>
-    <ul class="ph"><li><span>${esc(t(R[0]))}</span><span>${esc(t(x.a))}</span></li><li><span>${esc(t(R[1]))}</span><span>${esc(t(x.pr))}</span></li><li><span>${esc(t(R[2]))}</span><span>${esc(t(x.h))}</span></li><li><span>${esc(t(R[3]))}</span><span>${esc(t(x.b))}</span></li><li><span>${esc(t(R[4]))}</span><span>${esc(t(x.k))}</span></li></ul>
+    <ul class="ph phs"><li><span>${esc(t(R[0]))}</span><span>${esc(t(x.a))}</span></li><li><span>${esc(t(R[1]))}</span><span>${esc(t(x.pr))}</span></li><li><span>${esc(t(R[2]))}</span><span>${esc(t(x.h))}</span></li><li><span>${esc(t(R[3]))}</span><span>${esc(t(x.b))}</span></li><li><span>${esc(t(R[4]))}</span><span>${esc(t(x.k))}</span></li></ul>
     <div class="price acts"><a class="more" href="${x.map}" target="_blank" rel="noopener">${esc(t(UI.openMap))} ${icon("i-pin")}</a><button type="button" class="more" data-req="shop" data-shop="${x.id}">${esc(t(CRAFTT.btn))} ${icon("i-arrow")}</button></div></div></div>`).join("");
 }
 function rShops() {
