@@ -444,6 +444,11 @@ details.credits ul{margin:0;padding-inline-start:20px}
 .igkeys li{display:flex;align-items:flex-start;margin:0}.igkeys code{font:700 13px/1.4 var(--sans);color:var(--ink);letter-spacing:.02em}
 .igfacts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.igfacts span{border:1px solid var(--gold);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--ink)}
 .ignote{border-inline-start:3px solid var(--gold);background:var(--panel);border-radius:8px;padding:10px 14px;margin-top:16px}.ignote b{color:var(--ink)}.ignote ul{margin:6px 0 0}
+.igtree{display:grid;grid-template-columns:1fr auto 1.4fr;gap:10px;align-items:stretch}
+.igway{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}.igway>b{display:flex;align-items:center;gap:8px;color:var(--ink);margin-bottom:8px}.igway>b svg{color:var(--gold);width:20px;height:20px}.igway p{margin:0}
+.igor{display:grid;place-items:center}.igor span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:13px}
+.igchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px 32px}.igchips span{background:#3f9b5f;color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+@media(max-width:700px){.igtree{grid-template-columns:1fr}.igor span{width:auto;height:auto;padding:2px 14px;border-radius:999px}}
 @media(max-width:520px){.acc .c:has(.ig){padding-inline-start:0}}
 .soon{display:inline-block;font-size:12px;border:1px dashed var(--gold);color:var(--gold);border-radius:6px;padding:1px 10px;margin-inline-start:6px}
 
@@ -3707,15 +3712,20 @@ const EVG = {
     [L3("Open the cabinet", "打开柜门", "เปิดตู้"), L3("On the right side of the cabinet, press the round button and place any finger on it. No code or registration needed.", "在柜子右侧按下圆形按钮，放上任意手指即可，无需密码或登记。", "ด้านขวาของตู้ กดปุ่มกลมแล้ววางนิ้วไหนก็ได้ ไม่ต้องใส่รหัสหรือลงทะเบียน")],
     [L3("Switch on", "打开电源", "เปิดสวิตช์"), L3("In the white box at the top, push the switch up to ON.", "把上方白色盒子里的开关往上推到 ON。", "ในกล่องสีขาวด้านบน ดันสวิตช์ขึ้นให้เป็น ON")],
     [L3("Plug in your car", "连接车辆", "เสียบสายเข้ารถ"), L3("Take the cable off the hook and plug it into your car.", "从挂钩上取下充电枪，插入车辆充电口。", "หยิบสายชาร์จจากที่แขวน แล้วเสียบเข้ากับรถ")],
-    [L3("Start charging", "开始充电", "เริ่มชาร์จ"), L3("Tap the key card with the blue tag on the card symbol at the bottom of the charger. Or use your phone (below).", "把挂蓝色牌子的感应卡贴在充电桩下方的卡片标志上，或用手机（见下方）。", "แตะคีย์การ์ดที่มีป้ายสีฟ้าตรงสัญลักษณ์บัตรด้านล่างของเครื่องชาร์จ หรือใช้มือถือ (ดูด้านล่าง)")]
+    [L3("Start charging", "开始充电", "เริ่มชาร์จ"), L3("Choose one of 2 ways: tap the key card, or scan the QR code with your phone. See the chart below.", "二选一：刷感应卡，或用手机扫描二维码。见下方图示。", "เลือก 1 ใน 2 วิธี: แตะคีย์การ์ด หรือสแกน QR Code ด้วยมือถือ ดูผังด้านล่าง")]
   ],
-  phoneH: L3("Or charge with your phone", "或用手机充电", "หรือชาร์จด้วยมือถือ"),
-  phone: [
-    L3("Scan the QR code on the charger screen with your phone camera.", "用手机相机扫描充电桩屏幕上的二维码。", "สแกน QR Code บนหน้าจอเครื่องชาร์จด้วยกล้องมือถือ"),
+  treeH: L3("Start charging: choose 1 of 2 ways", "开始充电：二选一", "เริ่มชาร์จ: เลือก 1 ใน 2 วิธี"),
+  w1: L3("Way 1: Key card", "方式 1：感应卡", "วิธีที่ 1: คีย์การ์ด"),
+  w1d: L3("Tap the key card with the blue tag on the card symbol at the bottom of the charger. Charging starts.", "把挂蓝色牌子的感应卡贴在充电桩下方的卡片标志上，即开始充电。", "แตะคีย์การ์ดที่มีป้ายสีฟ้าตรงสัญลักษณ์บัตรด้านล่างของเครื่องชาร์จ แล้วเริ่มชาร์จได้เลย"),
+  w2: L3("Way 2: Scan the QR code", "方式 2：扫描二维码", "วิธีที่ 2: สแกน QR Code"),
+  w2s: [
+    L3("Scan the QR code on the charger screen with your phone camera. A website opens.", "用手机相机扫描充电桩屏幕上的二维码，会打开一个网页。", "สแกน QR Code บนหน้าจอเครื่องชาร์จด้วยกล้องมือถือ จะเข้าสู่หน้าเว็บไซต์"),
     L3("Enter your own email and tap Get Code. A 4-digit code is sent to that email.", "输入您自己的邮箱并点击 Get Code，4 位验证码会发送到该邮箱。", "ใส่อีเมลของคุณเอง แล้วกด Get Code ระบบจะส่งรหัส 4 หลักไปที่อีเมลนั้น"),
-    L3("Enter the code and tap Login. The page then offers 3 ways to connect, each on its own green button: Bluetooth Scan, QR Scan or Reconnect Last Charger. Choose just one of them.", "输入验证码并点击 Login，页面会提供 3 种连接方式，每种一个绿色按钮：Bluetooth Scan、QR Scan 或 Reconnect Last Charger。任选其中一种即可。", "ใส่รหัสแล้วกด Login หน้าเว็บจะมีวิธีเชื่อมต่อให้เลือก 3 วิธี เป็นปุ่มสีเขียววิธีละปุ่ม: Bluetooth Scan, QR Scan หรือ Reconnect Last Charger เลือกใช้วิธีใดวิธีหนึ่ง"),
-    L3("You can also download the NBPower app and scan the charger's QR code in the app.", "也可以下载 NBPower 应用，在应用内扫描充电桩二维码。", "หรือดาวน์โหลดแอป NBPower แล้วสแกน QR Code ของเครื่องชาร์จในแอปได้เลย")
+    L3("Enter the code and tap Login.", "输入验证码并点击 Login。", "ใส่รหัสแล้วกด Login"),
+    L3("The website offers 3 ways to connect, each on a green button. Choose one:", "网页提供 3 种连接方式，每种一个绿色按钮，任选其一：", "หน้าเว็บจะมีวิธีเชื่อมต่อให้เลือก 3 วิธี เป็นปุ่มสีเขียว เลือกวิธีใดวิธีหนึ่ง:")
   ],
+  app: L3("You can also download the NBPower app and scan the charger's QR code in the app.", "也可以下载 NBPower 应用，在应用内扫描充电桩二维码。", "หรือดาวน์โหลดแอป NBPower แล้วสแกน QR Code ของเครื่องชาร์จในแอปได้เลย"),
+  or: L3("or", "或", "หรือ"),
   afterH: L3("When you finish", "充电结束后", "ชาร์จเสร็จแล้ว"),
   after: [
     L3("Unplug the cable and hang it back on the hook.", "拔下充电枪，挂回挂钩。", "ถอดสายชาร์จแล้วแขวนกลับที่เดิม"),
@@ -3769,7 +3779,7 @@ function evHTML() {
   const li = a => a.map(x => `<li>${esc(t(x))}</li>`).join("");
   return `<div class="ig"><p>${esc(t(EVG.sub))}</p><div class="igfacts">${EVG.facts.map(f => `<span>${esc(t(f))}</span>`).join("")}</div><p class="igsm">${esc(t(EVG.slow))}</p>
 <h4>${esc(t(EVG.stepsH))}</h4><ol class="igsteps">${EVG.steps.map((s, i) => `<li>${evStepSVG(i)}<b>${igN(i + 1)}${esc(t(s[0]))}</b><p>${esc(t(s[1]))}</p></li>`).join("")}</ol>
-<h4>${esc(t(EVG.phoneH))}</h4><ol class="igkeys">${EVG.phone.map((x, i) => `<li>${igN(String.fromCharCode(65 + i))}<span>${esc(t(x))}</span></li>`).join("")}</ol>
+<h4>${esc(t(EVG.treeH))}</h4><div class="igtree"><div class="igway"><b>${icon("i-key")}${esc(t(EVG.w1))}</b><p>${esc(t(EVG.w1d))}</p></div><div class="igor"><span>${esc(t(EVG.or))}</span></div><div class="igway"><b>${icon("i-phone")}${esc(t(EVG.w2))}</b><ol class="igkeys">${EVG.w2s.map((x, i) => `<li>${igN(i + 1)}<span>${esc(t(x))}</span></li>`).join("")}</ol><div class="igchips">${["Bluetooth Scan", "QR Scan", "Reconnect Last Charger"].map(c => `<span>${c}</span>`).join("")}</div><p class="igsm">${esc(t(EVG.app))}</p></div></div>
 <h4>${esc(t(EVG.afterH))}</h4><ul>${li(EVG.after)}</ul>
 <div class="ignote"><ul><li>${esc(t(EVG.red))}</li></ul></div></div>`;
 }
