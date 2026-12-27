@@ -58,8 +58,8 @@ section.alt{background:var(--panel)}
 svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
 /* text size + theme */
-:root[data-size="2"] :is(.hero .wrap,.quick .wrap,body>section,body>footer,.panel .in,#stayBar,#gate .box){zoom:1.12}
-:root[data-size="3"] :is(.hero .wrap,.quick .wrap,body>section,body>footer,.panel .in,#stayBar,#gate .box){zoom:1.25}
+:root[data-size="2"] :is(.hero .wrap,.quick .wrap,body>section,body>footer,.panel .in,#stayBar){zoom:1.12}
+:root[data-size="3"] :is(.hero .wrap,.quick .wrap,body>section,body>footer,.panel .in,#stayBar){zoom:1.25}
 .sheet.side{justify-content:flex-end;align-items:stretch}
 .drawer{width:min(380px,92vw);max-width:none;height:100%;max-height:none;border-radius:22px 0 0 22px}
 @media(min-width:700px){.sheet.side{align-items:stretch}.drawer{border-radius:22px 0 0 22px}}
@@ -837,6 +837,15 @@ html{overscroll-behavior-y:contain}
 .bfc .step input{min-width:0!important;width:100%!important;padding:8px 2px!important;text-align:center}
 .bfc.on{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)}
 @media (max-width:640px){.bfcards{grid-template-columns:1fr}.bfc{display:grid;grid-template-columns:112px 1fr;column-gap:12px;align-items:start}.bfc img{grid-row:1/4}.bfc .step{grid-column:2}}
+
+/* GATE2: guest code page steady on iPhone */
+html.locked,html.locked body{background:var(--teak);overflow:hidden;height:100%}
+#gate{background:var(--teak);height:100vh;height:100dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;justify-content:flex-start;padding:calc(28px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left))}
+#gate .box{margin:0 auto;flex:none;zoom:1!important}
+#gate::after{content:"";display:block;flex:none;width:min(420px,100%);height:14px;margin:28px auto 0;background:var(--chain) center/40px 14px repeat-x;opacity:.8}
+#gate .mark{transform:rotate(45deg) translateZ(0);backface-visibility:hidden}
+#gate input{padding-left:calc(12px + .2em)}
+#gate input::placeholder{letter-spacing:.2em;opacity:.55}
 </style>
 </head>
 <body>
@@ -5458,7 +5467,7 @@ function stayBar() {
   bar.textContent = txt; bar.hidden = false;
 }
 function checkStored() {
-  /* GATE1 */ if (/[?&]gate(&|=|$)/.test(location.search)) { lock("gGuest"); return; }
+  /* GATE1 */ /* GATE2 */ if (/[?&]gate(&|=|$)/.test(location.search)) { lock("gGuest"); return; }
   if (isHost) return unlock();
   let c = ""; try { c = localStorage.getItem("doidays-code") || ""; } catch (e) {}
   const st = c ? codeState(c) : "none";
