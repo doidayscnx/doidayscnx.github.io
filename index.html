@@ -663,6 +663,90 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
 /* labels default to a column; these are rows (box beside its text) */
 .co .top,.agree,.opt{flex-direction:row}
 :lang(zh-Hans) :is(.co .pr b,.price){word-break:keep-all}
+
+/* ===== UI kit (Dec 2026): carousel, tabs, dropdown, switch, toast, tables ===== */
+.hslides{position:absolute;inset:0;overflow:hidden}
+.hero .hs{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.1s var(--ease)}
+.hero .hs.on{opacity:1}
+@media (prefers-reduced-motion:no-preference){.hero .hs.on img{animation:hkb 9s ease-out both}}
+@keyframes hkb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hbar{display:flex;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.hdots{display:flex;gap:2px}
+.hdots button{width:30px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.hdots button::before{content:"";width:8px;height:8px;border-radius:99px;background:#ffffff70;transition:width .35s var(--ease),background .35s}
+.hdots button[aria-selected=true]::before{width:26px;background:var(--gold2)}
+.hcap{font-size:13px;color:#eef1ec;text-decoration:none;border:1px solid #ffffff38;border-radius:99px;padding:7px 14px;background:#0d090760;backdrop-filter:blur(6px);display:inline-flex;align-items:center;gap:6px}
+.hcap svg{width:14px;height:14px}
+.harr{position:absolute;top:44%;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff44;background:#0d090760;color:#fff;font-size:26px;line-height:1;cursor:pointer;display:none;backdrop-filter:blur(6px)}
+.harr.prev{left:18px}.harr.next{right:18px}
+.harr:hover{background:#0d0907a0}
+@media (min-width:900px){.harr{display:grid;place-items:center}}
+header{transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 24px #0d090738}
+nav.top a.on{background:#ffffff18;color:#fff}
+.dd{position:fixed;z-index:70;width:min(300px,calc(100vw - 24px));max-height:min(62vh,440px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 44px #0d090740;padding:6px;animation:ddIn .18s var(--ease)}
+.dd[hidden]{display:none}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.dd h4{margin:6px 12px 6px;font:500 13px/1.3 var(--sans);color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.dd button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:none;color:inherit;font:inherit;text-align:start;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px}
+.dd button:hover,.dd button:focus-visible{background:var(--panel);outline:none}
+.dd button[aria-checked=true]{color:var(--gold);font-weight:600}
+.dd button[aria-checked=true]::after{content:"✓";margin-inline-start:auto}
+.dd .ddc{font-weight:600;min-width:44px}
+.dd .ddm{color:var(--soft);font-size:14px}
+.dd .ddn{font-size:12px;line-height:1.5;color:var(--soft);padding:8px 12px 6px;margin:4px 0 0;border-top:1px solid var(--line)}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
+.swrow+.swrow{border-top:1px solid var(--line)}
+.swrow>span{display:flex;flex-direction:column;gap:2px}
+.swrow>span small{color:var(--soft);font-size:13px}
+.sw{position:relative;flex:none;width:54px;height:32px;border-radius:99px;border:1px solid var(--line);background:var(--panel);cursor:pointer;padding:0;transition:background .25s,border-color .25s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0005;transition:transform .25s var(--ease)}
+.sw[aria-checked=true]{background:var(--gold);border-color:var(--gold)}
+.sw[aria-checked=true]::after{transform:translateX(22px)}
+.sw:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.tabs{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 0 6px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:none;color:var(--soft);font:500 15px/1.2 var(--sans);padding:12px 12px 13px;cursor:pointer;display:flex;align-items:center;gap:7px;border-radius:10px 10px 0 0}
+.tabs button svg{width:18px;height:18px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button[aria-selected=true] svg{color:var(--gold)}
+.tabs .n{font-size:11px;min-width:20px;height:20px;border-radius:99px;background:var(--panel);display:grid;place-items:center;padding:0 6px}
+.tabs .ind{position:absolute;bottom:0;left:0;width:0;height:3px;border-radius:3px 3px 0 0;background:var(--gold);transition:left .3s var(--ease),width .3s var(--ease)}
+.acc details[hidden]{display:none}
+.acc details>div{animation:accIn .28s var(--ease)}
+@keyframes accIn{from{opacity:0;transform:translateY(-4px)}}
+.letter details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.letter details>summary::-webkit-details-marker{display:none}
+.letter details>summary h2{margin:0}
+.letter details>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .25s var(--ease);margin:0 6px 6px 0}
+.letter details[open]>summary::after{transform:rotate(-135deg);margin:6px 6px 0 0}
+.letter details[open]>p{margin-top:14px;animation:accIn .28s var(--ease)}
+.tile svg{color:var(--gold);width:46px;height:46px;padding:10px;border-radius:14px;background:color-mix(in srgb,var(--gold) 11%,transparent);box-sizing:border-box;transition:transform .2s var(--ease)}
+.tile:hover svg{transform:translateY(-2px)}
+.tblwrap{border:1px solid var(--line);border-radius:14px;margin:12px 0 0;padding:0;background:var(--card)}
+table.cmp tbody tr:nth-child(even)>*{background:color-mix(in srgb,var(--panel) 55%,var(--card))}
+table.cmp tbody tr>*{background:var(--card)}
+table.cmp tbody tr:nth-child(even)>*{background:color-mix(in srgb,var(--panel) 55%,var(--card))}
+table.cmp tbody tr:hover>*{background:color-mix(in srgb,var(--gold) 9%,var(--card))}
+table.cmp tr>:first-child{position:sticky;left:0;z-index:1}
+table.cmp thead th{position:sticky;top:0;z-index:2}
+table.cmp thead th:first-child{z-index:3}
+.sheet{backdrop-filter:blur(3px)}
+.sheet:not([hidden]) .panel{animation:shIn .32s var(--ease)}
+@keyframes shIn{from{opacity:0;transform:translateY(18px)}}
+.sheet.side:not([hidden]) .panel{animation:sdIn .3s var(--ease)}
+@keyframes sdIn{from{opacity:0;transform:translateX(28px)}}
+#toast{overflow:hidden;align-items:center;animation:tIn .35s var(--ease)}
+@keyframes tIn{from{opacity:0;transform:translate(-50%,14px)}}
+#toast .tic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold2);color:#1e1a15}
+#toast .tic svg{width:18px;height:18px}
+#toast .tx{flex:none;align-self:flex-start;border:0;background:none;color:#f5f6f2aa;font-size:22px;line-height:1;cursor:pointer;padding:0 0 0 6px;margin-inline-start:auto}
+#toast .tpb{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold2);transform-origin:left;animation:tpb linear forwards}
+@keyframes tpb{to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.hero .hs,.tabs .ind,.sw::after{transition:none}#toast,.dd,.sheet .panel,.acc details>div{animation:none}}
+.setnav a{display:flex;align-items:center;gap:10px}
+.setnav a svg{width:20px;height:20px;color:var(--gold);flex:none}
 </style>
 </head>
 <body>
@@ -719,6 +803,8 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></symbol>
 </svg>
 
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gTitle">
@@ -851,7 +937,7 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
         <button type="button" data-lang="zh" aria-pressed="false">中文</button>
         <button type="button" data-lang="th" aria-pressed="false">ไทย</button>
       </div>
-      <button type="button" class="tbtn curb" id="curBtn" data-setopen="cur" aria-haspopup="dialog" aria-label="Currency"><svg class="i"><use href="#i-swap"/></svg><span id="curLbl">THB</span></button>
+      <button type="button" class="tbtn curb" id="curBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="curDD" aria-label="Currency"><svg class="i"><use href="#i-swap"/></svg><span id="curLbl">THB</span></button>
       <button type="button" class="tbtn" id="menuBtn" data-setopen="top" aria-haspopup="dialog" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
       <a class="sos" href="#sos">SOS</a>
     </div>
@@ -865,11 +951,13 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
     <div class="in" id="setIn"></div>
   </div>
 </div>
+<div class="dd" id="curDD" role="menu" hidden></div>
 <div id="stayBar" role="status" hidden></div>
 
 <a class="skip" href="#content" data-i="skipTo">Skip to content</a>
 <div class="hero" id="top">
-  <img src="img/hero.jpg" alt="Sky lanterns at the Yi Peng festival in Chiang Mai" width="1295" height="678">
+  <div class="hslides" id="hslides" aria-roledescription="carousel"><figure class="hs on"><img src="img/hero.jpg" alt="Sky lanterns at the Yi Peng festival in Chiang Mai" width="1295" height="678" fetchpriority="high"></figure></div>
+  <button type="button" class="harr prev" id="hPrev" aria-label="Previous photo">‹</button><button type="button" class="harr next" id="hNext" aria-label="Next photo">›</button>
   <div class="wrap">
     <h1 class="hello" data-i="hello">Sawasdee Jao!</h1>
     <p class="guesthi" id="heroHi" hidden></p>
@@ -878,6 +966,7 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
       <a class="btn gold" href="#tours"><span data-i="ctaTours">Explore tours</span><svg class="i"><use href="#i-arrow"/></svg></a>
       <a class="btn line" href="#contact" data-i="ctaMsg">Message Boat</a>
     </div>
+    <div class="hbar"><div class="hdots" id="hdots" role="tablist"></div><a class="hcap" id="hcap" href="#discover"></a></div>
   </div>
 </div>
 
@@ -1143,7 +1232,7 @@ button:disabled,.btn[disabled],.btn[aria-disabled=true],input:disabled,select:di
           <div><b>30°C</b><span data-i="fPool">Heated pool</span></div>
         </div>
       </figure>
-      <div class="acc" id="acc"></div>
+      <div class="accw"><div class="tabs" id="accTabs" role="tablist"></div><div class="acc" id="acc"></div></div>
     </div>
   </div>
 </section>
@@ -1840,8 +1929,8 @@ function guestName() { try { return localStorage.getItem("doidays-name") || ""; 
 function rHost() {
   const nm = guestName();
   $("aboutHost").innerHTML = `<h2>${esc(t(TX.hostH))}</h2><p>${esc(nm ? t(TX.dear).replace("{n}", nm) : t(TX.dearAny))}</p>${TX.host.map(x => `<p>${esc(t(x))}</p>`).join("")}<p style="margin-bottom:4px">${esc(t(TX.regards))}</p><p class="sig">${esc(t(TX.sign))}</p>`;
-  $("aboutName").innerHTML = `<h2>${esc(t(TX.nameH))}</h2><p>${esc(t(TX.name))}</p>`;
-  if ($("aboutWhy")) $("aboutWhy").innerHTML = `<h2>${esc(t(TX.whyH))}</h2><p>${esc(t(TX.why))}</p>`;
+  $("aboutName").innerHTML = `<details><summary><h2>${esc(t(TX.nameH))}</h2></summary><p>${esc(t(TX.name))}</p></details>`;
+  if ($("aboutWhy")) $("aboutWhy").innerHTML = `<details><summary><h2>${esc(t(TX.whyH))}</h2></summary><p>${esc(t(TX.why))}</p></details>`;
   const nl = document.querySelector('[data-i="navHost"]'); if (nl) nl.textContent = t(TX.navHost);
 }
 const FL = {
@@ -4035,6 +4124,7 @@ function rGuide() {
   $("acc").innerHTML = GUIDE.map((g, i) => `<details data-id="${g.id}"${open.includes(g.id) || (!open.length && i === 0) ? " open" : ""}><summary>${icon(g.icon)}<span>${esc(t(g.n))}</span></summary><div class="c">${
     g.html ? g.html() : (g.ig ? `<div class="ig">${igSteps(g.ig)}</div>` : "") + (g.li ? `<ul>${g.li.map(l => `<li>${esc(t(l))}</li>`).join("")}</ul>` : g.p ? `<p>${esc(t(g.p))}</p>` : g.soon ? `<p>${esc(t(g.soon))}<span class="soon">${esc(t(SOON))}</span></p>` : "")
   }${g.id === "grocery" ? `<p style="margin:10px 0 0"><button type="button" class="btn gold small" data-req="service" data-svc="${SVC.indexOf(SVCG[4][1][0])}">${esc(t(GR.btn))}</button></p>` : g.id === "breakfast" ? `<p style="margin:10px 0 0"><button type="button" class="btn gold small" data-req="service" data-svc="${SVC.indexOf(SVCG[1][1][5])}">${esc(t(BF.btn))}</button></p>` : ""}</div></details>`).join("");
+  rAccTabs();
 }
 function airTile() {
   if (AIR_PAID) return;
@@ -5020,7 +5110,7 @@ function setLang(l) {
   document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   try { localStorage.setItem("doidays-lang", lang); } catch (e) {}
-  rStatic(); rHost(); rTerms(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rGroom(); rCrafts(); rMarkets(); rShops(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); rSalons(); fillReqSelects(); labels(); refresh(); greet(); stayBar(); rExtra(); fitNav(); if ($("gErr").dataset.k) gMsg($("gErr").dataset.k);
+  rStatic(); rHost(); rHero(); rTerms(); rThai(); rEvents(); rChips(); rTours(); rDining(); rShows(); rGroom(); rCrafts(); rMarkets(); rShops(); rCars(); rTram(); rPlaces(); rTips(); rRide(); rHow(); QIDX = null; qRun(); rTools(); rGuide(); rNear(); rSalons(); fillReqSelects(); labels(); refresh(); greet(); stayBar(); rExtra(); fitNav(); if ($("gErr").dataset.k) gMsg($("gErr").dataset.k);
   if (openTour && !$("tourSheet").hidden) {
     openTourSheet(openTour.id, tsKeep());
     if (!$("cmpSheet").hidden) openCmp();
@@ -5079,8 +5169,8 @@ $("rq-dir").addEventListener("change", labels);
 let lastSent = "", inflight = null, inflightMsg = "";
 function toast(title, txt) {
   const sent = title === t(UI.sentT);
-  const el = $("toast"); el.innerHTML = `<div><b>${esc(title)}</b><br>${esc(txt)}${sent ? `<br><span class="tnc">${esc(t(UI.notConf))}</span>` : ""}</div>`; el.hidden = false;
-  clearTimeout(toast.tm); toast.tm = setTimeout(() => { el.hidden = true; }, sent ? 9000 : 6000);
+  const el = $("toast"), ms = sent ? 9000 : 6000; el.innerHTML = `<span class="tic">${icon("i-check")}</span><div><b>${esc(title)}</b><br>${esc(txt)}${sent ? `<br><span class="tnc">${esc(t(UI.notConf))}</span>` : ""}</div><button type="button" class="tx" aria-label="Close">×</button><i class="tpb" style="animation-duration:${ms}ms"></i>`; el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; el.hidden = false;
+  clearTimeout(toast.tm); toast.tm = setTimeout(() => { el.hidden = true; }, ms);
 }
 function emailBoat(ch) {
   if (!W3F_KEY) return Promise.resolve(false);
@@ -5566,6 +5656,149 @@ function rExtra() { rPics(); rDriver(); rMyReq(); rCheckout(); rToday(); pcurRen
 /* header menu: currency, language, text size, theme, sections */
 const SETS = { h: L3("Menu", "菜单", "เมนู"), cur: L3("Currency", "货币", "สกุลเงิน"), lang: L3("Language", "语言", "ภาษา"), look: L3("Appearance", "显示模式", "โหมดหน้าจอ"), light: L3("Light", "浅色", "สว่าง"), dark: L3("Dark", "深色", "มืด"), go: L3("Go to", "前往", "ไปที่หมวด"), close: L3("Close", "关闭", "ปิด"), menu: L3("Menu", "菜单", "เมนู") };
 var SET_READY = true;
+
+/* ===== UI kit (Dec 2026) ===== */
+const UIX = {
+  dark: L3("Dark mode", "深色模式", "โหมดมืด"),
+  darkS: L3("Easier on the eyes at night", "夜间看更舒适", "ถนอมสายตาตอนกลางคืน"),
+  auto: L3("Photo slideshow", "首页照片轮播", "สไลด์รูปหน้าแรก"),
+  autoS: L3("Changes the top photo every few seconds", "首页大图每隔几秒自动切换", "เปลี่ยนรูปด้านบนอัตโนมัติทุกไม่กี่วินาที"),
+  curH: L3("Show prices in", "价格显示", "แสดงราคาเป็น"),
+  curT: L3("Currency", "货币", "สกุลเงิน"),
+  curOn: L3("Prices now also show in {c}, as a guide amount. You still pay in Thai baht.", "价格旁将显示 {c} 参考金额，实际仍以泰铢支付。", "ราคาจะแสดงเป็น {c} ด้วยเป็นค่าประมาณ ส่วนการจ่ายยังเป็นเงินบาท"),
+  curThb: L3("Prices show in Thai baht only.", "价格仅以泰铢显示。", "แสดงราคาเป็นเงินบาทอย่างเดียว"),
+  see: L3("See more", "查看", "ดูเพิ่ม"),
+  prev: L3("Previous photo", "上一张", "รูปก่อนหน้า"),
+  next: L3("Next photo", "下一张", "รูปถัดไป"),
+  slide: L3("Photo {n} of {m}", "第 {n} 张，共 {m} 张", "รูปที่ {n} จาก {m}")
+};
+const NAVI = { "#host": "i-users", "#tours": "i-mtn", "#dining": "i-dine", "#cars": "i-car", "#shows": "i-star", "#groom": "i-scis", "#shopping": "i-bag", "#discover": "i-temple", "#tips": "i-help", "#thai": "i-chat", "#tools": "i-swap", "#events": "i-clock", "#stay": "i-home", "#nearby": "i-pin", "#sos": "i-sos", "#howto": "i-help", "#contact": "i-phone" };
+/* carousel */
+const HSL = [
+  { img: "hero", w: 1295, h: 678, alt: "Sky lanterns at the Yi Peng festival in Chiang Mai", c: L3("Yi Peng sky lanterns", "清迈天灯节", "โคมลอยประเพณียี่เป็ง"), href: "#discover" },
+  { img: "doisuthep", w: 900, h: 718, alt: "The golden chedi of Wat Phra That Doi Suthep", c: L3("Wat Phra That Doi Suthep", "素贴山双龙寺", "วัดพระธาตุดอยสุเทพ"), href: "#tours" },
+  { img: "inthanon", w: 900, h: 503, alt: "The twin pagodas on Doi Inthanon", c: L3("Doi Inthanon, the highest peak in Thailand", "因他侬山，泰国最高峰", "ดอยอินทนนท์ ยอดเขาสูงที่สุดในไทย"), href: "#tours" },
+  { img: "elephant", w: 900, h: 674, alt: "An elephant in the forest at Mae Wang", c: L3("Elephants in Mae Wang", "湄旺的大象", "ช้างที่แม่วาง"), href: "#tours" },
+  { img: "phrasingh", w: 900, h: 599, alt: "Wat Phra Singh in the Old City", c: L3("Wat Phra Singh, Old City", "老城帕辛寺", "วัดพระสิงห์ ในเมืองเก่า"), href: "#discover" }
+];
+let hIdx = 0, hTm = null, hHover = false, hSeen = true;
+const hReduce = matchMedia("(prefers-reduced-motion: reduce)");
+function hAutoOn() { try { return localStorage.getItem("doidays-auto") !== "0"; } catch (e) { return true; } }
+function hBuild() {
+  const box = $("hslides"); if (!box || box.dataset.ok) return; box.dataset.ok = "1";
+  box.insertAdjacentHTML("beforeend", HSL.slice(1).map(x => `<figure class="hs"><img src="img/${x.img}.jpg" alt="${esc(x.alt)}" width="${x.w}" height="${x.h}" loading="lazy" decoding="async"></figure>`).join(""));
+}
+function rHero() {
+  const d = $("hdots"); if (!d) return;
+  d.innerHTML = HSL.map((x, i) => `<button type="button" role="tab" data-hgo="${i}" aria-selected="${i === hIdx}" aria-label="${esc(t(UIX.slide).replace("{n}", i + 1).replace("{m}", HSL.length))}"></button>`).join("");
+  const c = $("hcap"), x = HSL[hIdx]; c.href = x.href; c.innerHTML = `${icon("i-photo")}<span>${esc(t(x.c))}</span>`;
+  $("hPrev").setAttribute("aria-label", t(UIX.prev)); $("hNext").setAttribute("aria-label", t(UIX.next));
+}
+function hGo(i) {
+  hBuild(); const f = document.querySelectorAll("#hslides .hs"); if (!f.length) return;
+  hIdx = (i + HSL.length) % HSL.length; f.forEach((el, k) => el.classList.toggle("on", k === hIdx)); rHero(); hPlay();
+}
+function hPlay() {
+  clearTimeout(hTm);
+  if (!hAutoOn() || hReduce.matches || hHover || !hSeen || document.hidden) return;
+  hTm = setTimeout(() => hGo(hIdx + 1), 6000);
+}
+(function () {
+  const h = document.querySelector(".hero"); if (!h) return;
+  let x0 = null, y0 = null;
+  h.addEventListener("pointerdown", e => { if (e.target.closest("a,button")) return; x0 = e.clientX; y0 = e.clientY; });
+  h.addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) hGo(hIdx + (dx < 0 ? 1 : -1)); });
+  h.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hHover = true; hPlay(); } });
+  h.addEventListener("pointerleave", () => { hHover = false; hPlay(); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { hSeen = es[0].isIntersecting; hPlay(); }).observe(h);
+  document.addEventListener("visibilitychange", hPlay);
+  setTimeout(hBuild, 1200);
+})();
+/* tabs over the house guide */
+const ACCT = [
+  { k: "all", icon: "i-home", n: L3("All", "全部", "ทั้งหมด"), ids: null },
+  { k: "arrive", icon: "i-key", n: L3("Arrival", "入住", "การเข้าพัก"), ids: ["about", "checkin", "wifi", "guests", "airport", "parking"] },
+  { k: "house", icon: "i-bed", n: L3("In the house", "屋内设施", "ภายในบ้าน"), ids: ["rooms", "amenities", "toilet", "safe", "kitchen", "pool", "laundry"] },
+  { k: "svc", icon: "i-pot", n: L3("Services", "服务", "บริการ"), ids: ["breakfast", "staff", "grocery", "around"] },
+  { k: "rules", icon: "i-rule", n: L3("Rules and safety", "规则与安全", "กฎและความปลอดภัย"), ids: ["rules", "safety"] }
+];
+let accTab = "all";
+function rAccTabs() {
+  const b = $("accTabs"); if (!b) return;
+  b.innerHTML = ACCT.map(x => `<button type="button" role="tab" data-acct="${x.k}" aria-selected="${x.k === accTab}">${icon(x.icon)}<span>${esc(t(x.n))}</span><span class="n">${x.ids ? x.ids.length : GUIDE.length}</span></button>`).join("") + `<i class="ind" aria-hidden="true"></i>`;
+  accApply();
+}
+function accApply() {
+  const x = ACCT.find(a => a.k === accTab) || ACCT[0];
+  document.querySelectorAll("#acc details").forEach(d => { d.hidden = !!x.ids && !x.ids.includes(d.dataset.id); });
+  document.querySelectorAll("#accTabs [data-acct]").forEach(b => b.setAttribute("aria-selected", b.dataset.acct === accTab));
+  requestAnimationFrame(accInd);
+}
+function accInd() {
+  const b = document.querySelector('#accTabs [aria-selected="true"]'), i = document.querySelector("#accTabs .ind"); if (!b || !i) return;
+  i.style.left = b.offsetLeft + "px"; i.style.width = b.offsetWidth + "px";
+}
+if ($("acc")) new MutationObserver(ms => { for (const m of ms) if (m.target.open && m.target.hidden) { accTab = "all"; accApply(); return; } }).observe($("acc"), { attributes: true, subtree: true, attributeFilter: ["open"] });
+addEventListener("resize", () => { accInd(); curDDClose(); });
+/* currency dropdown */
+function curDDOpen() {
+  const dd = $("curDD"), btn = $("curBtn"); if (!dd || !btn) return;
+  const c = pcurNow() || "none";
+  const list = [["none", "THB", t(DD.pcNone)]].concat(FXCUR.filter(([k]) => FX.r[k]).map(([k, n]) => [k, k, t(n)]));
+  dd.innerHTML = `<h4>${esc(t(UIX.curH))}</h4>` + list.map(([v, k, n]) => `<button type="button" role="menuitemradio" data-cur="${v}" aria-checked="${v === c}"><span class="ddc">${esc(k)}</span><span class="ddm">${esc(n)}</span></button>`).join("") + `<p class="ddn">${esc(t(DD.pcLead))}</p>`;
+  const r = btn.getBoundingClientRect(); dd.hidden = false;
+  dd.style.top = Math.round(r.bottom + 8) + "px"; dd.style.right = Math.max(12, Math.round(innerWidth - r.right)) + "px";
+  btn.setAttribute("aria-expanded", "true");
+  const on = dd.querySelector('[aria-checked="true"]') || dd.querySelector("button"); if (on) on.focus({ preventScroll: true });
+}
+function curDDClose(focus) {
+  const dd = $("curDD"); if (!dd || dd.hidden) return; dd.hidden = true;
+  $("curBtn").setAttribute("aria-expanded", "false"); if (focus) $("curBtn").focus({ preventScroll: true });
+}
+function curPick(v) {
+  PCUR = v === "none" ? "" : v;
+  try { localStorage.setItem("doidays-pcur", PCUR); } catch (err) {}
+  fxRemark(); pcurRender(); rSet(); curDDClose(true);
+  toast(t(UIX.curT), PCUR ? t(UIX.curOn).replace("{c}", PCUR) : t(UIX.curThb));
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("#curBtn")) { e.preventDefault(); e.stopPropagation(); if ($("curDD").hidden) curDDOpen(); else curDDClose(); return; }
+  const it = e.target.closest("#curDD [data-cur]"); if (it) { e.stopPropagation(); curPick(it.dataset.cur); return; }
+  if (!e.target.closest("#curDD")) curDDClose();
+}, true);
+document.addEventListener("keydown", e => {
+  const dd = $("curDD"); if (!dd || dd.hidden) return;
+  if (e.key === "Escape") { e.preventDefault(); curDDClose(true); return; }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault(); const bs = [...dd.querySelectorAll("button")], i = bs.indexOf(document.activeElement);
+    bs[(i + (e.key === "ArrowDown" ? 1 : -1) + bs.length) % bs.length].focus();
+  }
+});
+/* clicks: carousel, tabs, switches, toast close */
+document.addEventListener("click", e => {
+  if (e.target.closest("#hPrev")) { hGo(hIdx - 1); return; }
+  if (e.target.closest("#hNext")) { hGo(hIdx + 1); return; }
+  const hd = e.target.closest("[data-hgo]"); if (hd) { hGo(+hd.dataset.hgo); return; }
+  const at = e.target.closest("[data-acct]"); if (at) { accTab = at.dataset.acct; accApply(); return; }
+  if (e.target.closest("[data-swauto]")) { try { localStorage.setItem("doidays-auto", hAutoOn() ? "0" : "1"); } catch (err) {} rSet(); hPlay(); return; }
+  if (e.target.closest("#toast .tx")) { $("toast").hidden = true; clearTimeout(toast.tm); return; }
+  const oa = e.target.closest("[data-open-acc]"); if (oa) { const g = ACCT.find(a => a.ids && a.ids.includes(oa.dataset.openAcc)); accTab = g ? g.k : "all"; accApply(); }
+});
+document.addEventListener("keydown", e => {
+  const tb = e.target.closest && e.target.closest("#accTabs [data-acct]"); if (!tb || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+  const bs = [...document.querySelectorAll("#accTabs [data-acct]")], i = bs.indexOf(tb), n = bs[(i + (e.key === "ArrowRight" ? 1 : -1) + bs.length) % bs.length];
+  n.focus(); n.click();
+});
+/* navbar: shadow on scroll and the current section */
+(function () {
+  const hd = document.querySelector("header"); if (!hd) return;
+  const onS = () => hd.classList.toggle("scrolled", scrollY > 8); addEventListener("scroll", onS, { passive: true }); onS();
+  if (!("IntersectionObserver" in window)) return;
+  const links = [...document.querySelectorAll("nav.top a[href^='#']")];
+  const io = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id)); }); }, { rootMargin: "-45% 0px -50% 0px" });
+  links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
+})();
+rHero(); hPlay();
 function rSet() {
   const c = pcurNow(), lbl = $("curLbl"); if (lbl) lbl.textContent = c || "THB";
   if ($("curBtn")) $("curBtn").setAttribute("aria-label", t(SETS.cur) + ": " + (c || "THB"));
@@ -5573,7 +5806,7 @@ function rSet() {
   const box = $("setIn"); if (!box) return;
   const sz = document.documentElement.dataset.size || "1";
   const th = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const links = [...document.querySelectorAll("nav.top a")].map(a => `<a href="${a.getAttribute("href")}" data-setgo="${a.getAttribute("href")}">${esc(a.textContent)}</a>`).join("");
+  const links = [...document.querySelectorAll("nav.top a")].map(a => `<a href="${a.getAttribute("href")}" data-setgo="${a.getAttribute("href")}">${icon(NAVI[a.getAttribute("href")] || "i-arrow")}<span>${esc(a.textContent)}</span></a>`).join("");
   const sos = document.querySelector(".tools .sos");
   box.innerHTML = `<h3 id="setH">${esc(t(SETS.h))}</h3>
     <div class="setg" id="setCurG"><strong>${esc(t(SETS.cur))}</strong>
@@ -5581,7 +5814,8 @@ function rSet() {
       <p class="note">${esc(t(DD.pcLead))}</p></div>
     <div class="setg"><strong>${esc(t(SETS.lang))}</strong><div class="seg lang">${[["en", "EN"], ["zh", "中文"], ["th", "ไทย"]].map(([k, n]) => `<button type="button" data-lang="${k}" aria-pressed="${lang === k}">${n}</button>`).join("")}</div></div>
     <div class="setg"><strong>${esc(t(SZ.h))}</strong><div class="seg">${SZ.n.map((n, i) => `<button type="button" data-size="${i + 1}" aria-pressed="${sz === String(i + 1)}"><span style="font-size:${[15, 17, 19][i]}px">Aa</span><small>${esc(t(n))}</small></button>`).join("")}</div></div>
-    <div class="setg"><strong>${esc(t(SETS.look))}</strong><div class="seg">${["light", "dark"].map(k => `<button type="button" data-settheme="${k}" aria-pressed="${th === k}"><svg class="i" style="width:16px;height:16px;vertical-align:-3px"><use href="#${k === "dark" ? "i-moon" : "i-sun"}"/></svg> ${esc(t(SETS[k]))}</button>`).join("")}</div></div>
+    <div class="setg"><strong>${esc(t(SETS.look))}</strong><div class="swrow"><span>${esc(t(UIX.dark))}<small>${esc(t(UIX.darkS))}</small></span><button type="button" class="sw" role="switch" aria-checked="${th === "dark"}" aria-label="${esc(t(UIX.dark))}" data-settheme="${th === "dark" ? "light" : "dark"}"></button></div>
+      <div class="swrow"><span>${esc(t(UIX.auto))}<small>${esc(t(UIX.autoS))}</small></span><button type="button" class="sw" role="switch" aria-checked="${hAutoOn()}" aria-label="${esc(t(UIX.auto))}" data-swauto></button></div></div>
     <div class="setg"><strong>${esc(t(SETS.go))}</strong><div class="setnav">${links}${sos ? `<a href="#sos" data-setgo="#sos" class="sosl">${esc(sos.textContent)}</a>` : ""}</div></div>`;
   document.querySelector("#setSheet .x").setAttribute("aria-label", t(SETS.close));
 }
