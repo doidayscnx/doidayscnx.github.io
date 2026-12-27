@@ -694,8 +694,8 @@ nav.top a.on{background:#ffffff18;color:#fff}
 .dd button:hover,.dd button:focus-visible{background:var(--panel);outline:none}
 .dd button[aria-checked=true]{color:var(--gold);font-weight:600}
 .dd button[aria-checked=true]::after{content:"✓";margin-inline-start:auto}
-.dd .cc{font-weight:600;min-width:44px}
-.dd .nm{color:var(--soft);font-size:14px}
+.dd .ddc{font-weight:600;min-width:44px}
+.dd .ddm{color:var(--soft);font-size:14px}
 .dd .ddn{font-size:12px;line-height:1.5;color:var(--soft);padding:8px 12px 6px;margin:4px 0 0;border-top:1px solid var(--line)}
 .swrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
 .swrow+.swrow{border-top:1px solid var(--line)}
@@ -5747,7 +5747,7 @@ function curDDOpen() {
   const dd = $("curDD"), btn = $("curBtn"); if (!dd || !btn) return;
   const c = pcurNow() || "none";
   const list = [["none", "THB", t(DD.pcNone)]].concat(FXCUR.filter(([k]) => FX.r[k]).map(([k, n]) => [k, k, t(n)]));
-  dd.innerHTML = `<h4>${esc(t(UIX.curH))}</h4>` + list.map(([v, k, n]) => `<button type="button" role="menuitemradio" data-cur="${v}" aria-checked="${v === c}"><span class="cc">${esc(k)}</span><span class="nm">${esc(n)}</span></button>`).join("") + `<p class="ddn">${esc(t(DD.pcLead))}</p>`;
+  dd.innerHTML = `<h4>${esc(t(UIX.curH))}</h4>` + list.map(([v, k, n]) => `<button type="button" role="menuitemradio" data-cur="${v}" aria-checked="${v === c}"><span class="ddc">${esc(k)}</span><span class="ddm">${esc(n)}</span></button>`).join("") + `<p class="ddn">${esc(t(DD.pcLead))}</p>`;
   const r = btn.getBoundingClientRect(); dd.hidden = false;
   dd.style.top = Math.round(r.bottom + 8) + "px"; dd.style.right = Math.max(12, Math.round(innerWidth - r.right)) + "px";
   btn.setAttribute("aria-expanded", "true");
