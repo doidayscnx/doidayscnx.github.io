@@ -825,6 +825,16 @@ html{overscroll-behavior-y:contain}
 #ptr.spin svg{animation:miSpin .8s linear infinite}
 #ptr.back{transition:transform .3s var(--ease),opacity .3s}
 @media (prefers-reduced-motion:reduce){.mi-pop,.mi-bump,.mi-shake{animation:none}}
+
+/* BF3 */
+.bfcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.bfc{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 10px;transition:border-color .2s,box-shadow .2s}
+.bfc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--panel)}
+.bfc .bfn{font-weight:600;font-size:15px;margin-top:4px}
+.bfc .bfd{color:var(--soft);font-size:12.5px;line-height:1.45;flex:1}
+.bfc .step{margin-top:6px}
+.bfc.on{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)}
+@media (max-width:640px){.bfcards{grid-template-columns:1fr}.bfc{display:grid;grid-template-columns:112px 1fr;column-gap:12px;align-items:start}.bfc img{grid-row:1/4}.bfc .step{grid-column:2}}
 </style>
 </head>
 <body>
@@ -1555,11 +1565,8 @@ html{overscroll-behavior-y:contain}
           <div class="full groc" id="bfast" hidden>
             <b id="bfH">Breakfast set</b>
             <p class="note" id="bfSub" style="margin:2px 0 8px"></p>
-            <div class="bfrow">
-              <label><span id="lBfDate">Date</span><input type="date" id="rq-bdate"></label>
-              <label><span id="lBfAm">American</span><span class="step"><button type="button" data-step="rq-bam:-1" aria-label="minus">−</button><input type="number" id="rq-bam" min="0" max="20" value="0" inputmode="numeric"><button type="button" data-step="rq-bam:1" aria-label="plus">+</button></span></label>
-              <label><span id="lBfAs">Asian</span><span class="step"><button type="button" data-step="rq-bas:-1" aria-label="minus">−</button><input type="number" id="rq-bas" min="0" max="20" value="0" inputmode="numeric"><button type="button" data-step="rq-bas:1" aria-label="plus">+</button></span></label>
-            </div>
+            <div class="bfrow"><label class="bfdate"><span id="lBfDate">Date</span><input type="date" id="rq-bdate"></label></div>
+            <div class="bfcards"><label class="bfc"><img src="img/bf-american.jpg" alt="American breakfast set" loading="lazy" width="1448" height="1086"><span class="bfn" id="lBfAm"></span><small class="bfd" id="dBfAm"></small><span class="step"><button type="button" data-step="rq-bam:-1" aria-label="minus">−</button><input type="number" id="rq-bam" min="0" max="20" value="0" inputmode="numeric"><button type="button" data-step="rq-bam:1" aria-label="plus">+</button></span></label><label class="bfc"><img src="img/bf-asian.jpg" alt="Asian breakfast set" loading="lazy" width="1448" height="1086"><span class="bfn" id="lBfAs"></span><small class="bfd" id="dBfAs"></small><span class="step"><button type="button" data-step="rq-bas:-1" aria-label="minus">−</button><input type="number" id="rq-bas" min="0" max="20" value="0" inputmode="numeric"><button type="button" data-step="rq-bas:1" aria-label="plus">+</button></span></label><label class="bfc"><img src="img/bf-continental.jpg" alt="Continental breakfast set" loading="lazy" width="1448" height="1086"><span class="bfn" id="lBfCo"></span><small class="bfd" id="dBfCo"></small><span class="step"><button type="button" data-step="rq-bco:-1" aria-label="minus">−</button><input type="number" id="rq-bco" min="0" max="20" value="0" inputmode="numeric"><button type="button" data-step="rq-bco:1" aria-label="plus">+</button></span></label></div>
           </div>
         </div>
         <div class="g gc full" data-g="airport" style="display:contents">
@@ -1764,6 +1771,8 @@ const S = {
   lAdults: L3("Adults", "成人", "ผู้ใหญ่"),
   lKids: L3("Children", "儿童", "เด็ก"),
   lName: L3("Full name (as on passport)", "姓名（与护照一致）", "ชื่อ-นามสกุล (ตามพาสปอร์ต)"),
+  lNameOpt: L3("Your name (optional)", "您的姓名（选填）", "ชื่อของคุณ (ไม่บังคับ)"),
+  lContactOpt: L3("Phone, WhatsApp, LINE or WeChat ID (optional)", "电话、WhatsApp、LINE 或微信号（选填）", "เบอร์โทร หรือไอดี WhatsApp, LINE, WeChat (ไม่บังคับ)"),
   lContact: L3("Your phone, WhatsApp, LINE or WeChat ID", "您的电话、WhatsApp、LINE 或微信号", "เบอร์โทร หรือไอดี WhatsApp, LINE, WeChat ของคุณ"),
   lPickup: L3("Pickup point", "接送地点", "จุดรับ"),
   lNotes: L3("Notes (children's ages, allergies, anything else)", "备注（儿童年龄、过敏或其他需求）", "หมายเหตุ (อายุเด็ก อาหารที่แพ้ หรืออื่นๆ)"),
@@ -2962,10 +2971,10 @@ const GUIDE = [
       L3("You can also ask our housekeeper to wash and dry your clothes free of charge; simply let Boat know.", "也可请管家免费为您洗烘衣物，告诉 Boat 即可。", "หรือให้แม่บ้านซักและอบผ้าให้ฟรี แจ้งโบ๊ทได้เลย")] },
   { id: "breakfast", icon: "i-pot", n: L3("Breakfast set", "早餐套餐", "อาหารเช้าเซ็ต"),
     ig: { s: [["bTap", L3("Tap Order", "点击预订", "กดปุ่มสั่ง"), L3("Use the button below and pick the date and time.", "点击下方按钮，选择日期和时间。", "กดปุ่มด้านล่าง เลือกวันและเวลา")],
-      ["bSet", L3("Choose your sets", "选择套餐", "เลือกเซ็ต"), BL(L3("American or Asian, 290 THB per set. Choose how many of each.", "美式或亚洲式，每套 290 泰铢，选择各要几套。", "อเมริกันหรือเอเชีย เซ็ตละ 290 บาท เลือกจำนวนที่ต้องการ"), L3("American or Asian, free as our opening promotion. Choose how many of each.", "美式或亚洲式，开业优惠免费，选择各要几套。", "อเมริกันหรือเอเชีย ฟรีช่วงโปรโมชั่นเปิดใหม่ เลือกจำนวนที่ต้องการ"))],
+      ["bSet", L3("Choose your sets", "选择套餐", "เลือกเซ็ต"), BL(L3("American, Asian or Continental, 290 THB per set. Choose how many of each.", "美式、亚洲式或欧陆式，每套 290 泰铢，选择各要几套。", "อเมริกัน เอเชีย หรือคอนติเนนตัล เซ็ตละ 290 บาท เลือกจำนวนที่ต้องการ"), L3("American, Asian or Continental, free as our opening promotion. Choose how many of each.", "美式、亚洲式或欧陆式，开业优惠免费，选择各要几套。", "อเมริกัน เอเชีย หรือคอนติเนนตัล ฟรีช่วงโปรโมชั่นเปิดใหม่ เลือกจำนวนที่ต้องการ"))],
       ["bOk", L3("Boat confirms", "Boat 确认", "โบ๊ทยืนยัน"), L3("Boat contacts you to confirm your breakfast.", "Boat 会联系您确认早餐。", "โบ๊ทจะติดต่อกลับเพื่อยืนยัน")]] },
     li: [BL(L3("Breakfast can be prepared for you at the villa: 290 THB per set.", "可在别墅为您准备早餐：每套 290 泰铢。", "สั่งอาหารเช้าที่วิลล่าได้ เซ็ตละ 290 บาท"), L3("Opening promotion: breakfast at the villa is free.", "开业优惠：别墅早餐免费。", "โปรโมชั่นเปิดใหม่ ได้อาหารเช้าที่วิลล่าฟรี")),
-      L3("Choose an American or an Asian set.", "可选美式或亚洲式套餐。", "เลือกได้ระหว่างเซ็ตอเมริกันและเซ็ตเอเชีย"),
+      L3("Choose an American, Asian or Continental set. Each comes with fruit, salad and coffee.", "可选美式、亚洲式或欧陆式套餐，均附水果、沙拉和咖啡。", "เลือกได้ 3 แบบ: เซ็ตอเมริกัน เซ็ตเอเชีย และเซ็ตคอนติเนนตัล ทุกเซ็ตมีผลไม้ สลัด และกาแฟ"),
       L3("Tap the button below to send your request with the date, the time and how many sets you need. Boat will contact you to confirm.", "点击下方按钮，发送日期、时间和所需套数。Boat 会联系您确认。", "กดปุ่มด้านล่างเพื่อส่งคำขอ พร้อมวันที่ เวลา และจำนวนเซ็ต โบ๊ทจะติดต่อกลับเพื่อยืนยัน")] },
   { id: "staff", icon: "i-clock", n: L3("Housekeeping and garden care", "客房清洁与花园护理", "แม่บ้านและการดูแลสวน"),
     li: [L3("Housekeeping: a housekeeper is on duty daily from 10:00 to 16:00 to clean the villa and keep it tidy.", "客房清洁：管家每天 10:00–16:00 当班，负责打扫和整理别墅。", "แม่บ้าน: มีแม่บ้านประจำทุกวัน 10:00–16:00 น. ทำความสะอาดและดูแลบ้านให้เรียบร้อย"),
@@ -3262,11 +3271,15 @@ const GR = {
 };
 const BF = {
   h: L3("Breakfast set", "早餐套餐", "อาหารเช้าเซ็ต"),
-  sub: BL(L3("290 THB per set. Choose American or Asian, how many sets of each, the date and the time you would like it.", "每套 290 泰铢。请选择美式或亚洲式、各几套，以及日期和用餐时间。", "เซ็ตละ 290 บาท เลือกแบบอเมริกันหรือเอเชีย จำนวนเซ็ตของแต่ละแบบ วันที่ และเวลาที่ต้องการ"), L3("Opening promotion: breakfast is free. Choose American or Asian, how many sets of each, the date and the time you would like it.", "开业优惠：早餐免费。请选择美式或亚洲式、各几套，以及日期和用餐时间。", "โปรโมชั่นเปิดใหม่ ได้อาหารเช้าฟรี เลือกแบบอเมริกันหรือเอเชีย จำนวนเซ็ตของแต่ละแบบ วันที่ และเวลาที่ต้องการ")),
+  sub: BL(L3("290 THB per set. Choose how many of each set, the date and the time you would like it.", "每套 290 泰铢。请选择各套餐的数量，以及日期和用餐时间。", "เซ็ตละ 290 บาท เลือกจำนวนของแต่ละเซ็ต วันที่ และเวลาที่ต้องการ"), L3("Opening promotion: breakfast is free. Choose how many of each set, the date and the time you would like it.", "开业优惠：早餐免费。请选择各套餐的数量，以及日期和用餐时间。", "โปรโมชั่นเปิดใหม่ ได้อาหารเช้าฟรี เลือกจำนวนของแต่ละเซ็ต วันที่ และเวลาที่ต้องการ")),
   free: L3("Free (opening promotion)", "免费（开业优惠）", "ฟรี (โปรโมชั่นเปิดใหม่)"),
   date: L3("Date", "日期", "วันที่"),
   am: L3("American", "美式", "อเมริกัน"),
   as: L3("Asian", "亚洲式", "เอเชีย"),
+  co: L3("Continental", "欧陆式", "คอนติเนนตัล"),
+  dAm: L3("Fried eggs, ham, sausages and toast, with fruit, salad and coffee.", "煎蛋、火腿、香肠和吐司，附水果、沙拉和咖啡。", "ไข่ดาว แฮม ไส้กรอก และขนมปังปิ้ง พร้อมผลไม้ สลัด และกาแฟ"),
+  dAs: L3("Rice porridge with pork, soft-boiled egg, Chinese doughnuts and soy milk, with fruit, salad and coffee.", "猪肉粥、温泉蛋、油条和豆浆，附水果、沙拉和咖啡。", "โจ๊กหมู ไข่ลวก ปาท่องโก๋ และน้ำเต้าหู้ พร้อมผลไม้ สลัด และกาแฟ"),
+  dCo: L3("Croissants with butter and honey, yogurt and granola, with fruit, salad and coffee.", "牛角包配黄油和蜂蜜、酸奶和燕麦脆，附水果、沙拉和咖啡。", "ครัวซองต์กับเนยและน้ำผึ้ง โยเกิร์ต และกราโนล่า พร้อมผลไม้ สลัด และกาแฟ"),
   sets: L3("sets", "套", "เซ็ต"), set1: L3("set", "套", "เซ็ต"),
   need: L3("at least 1 breakfast set", "至少 1 套早餐", "อาหารเช้าอย่างน้อย 1 เซ็ต"),
   btn: L3("Order breakfast", "预订早餐", "สั่งอาหารเช้า"),
@@ -3545,8 +3558,10 @@ function isGroc() { return $("rq-kind").value === "service" && SVC[+$("rq-svc").
 function grocItems() { const o = []; GROC.forEach(c => c[2].forEach(it => { if (grocQ[it[0]] > 0) o.push([t(it[1]), grocQ[it[0]]]); })); grocC.forEach(c => { if (c[1] > 0) o.push([c[0], c[1]]); }); return o; }
 function grocOther() { return []; }
 function isBf() { return $("rq-kind").value === "service" && SVC[+$("rq-svc").value] === SVCG[1][1][5]; }
-function bfN() { return [Math.max(0, +$("rq-bam").value || 0), Math.max(0, +$("rq-bas").value || 0)]; }
-function rBf() { $("bfH").textContent = t(BF.h); $("bfSub").textContent = t(BF.sub); $("lBfDate").textContent = t(BF.date); $("lBfAm").textContent = t(BF.am); $("lBfAs").textContent = t(BF.as); }
+/* BF3 */ function bfN() { return ["rq-bam", "rq-bas", "rq-bco"].map(id => Math.max(0, +$(id).value || 0)); }
+const bfSum = n => n[0] + n[1] + n[2];
+function bfMark() { document.querySelectorAll(".bfc").forEach(c => { const i = c.querySelector("input"); c.classList.toggle("on", +i.value > 0); }); }
+function rBf() { $("bfH").textContent = t(BF.h); $("bfSub").textContent = t(BF.sub); $("lBfDate").textContent = t(BF.date); $("lBfAm").textContent = t(BF.am); $("lBfAs").textContent = t(BF.as); $("lBfCo").textContent = t(BF.co); $("dBfAm").textContent = t(BF.dAm); $("dBfAs").textContent = t(BF.dAs); $("dBfCo").textContent = t(BF.dCo); }
 function grocMine() {
   const el = $("grocMine"); if (!el) return;
   el.innerHTML = grocC.length ? `<p class="gmh">${esc(t(GR.mine))}</p>` + grocC.map((c, i) => `<div class="gi on"><span>${esc(c[0])}</span><span class="q"><button type="button" data-gq="~${i}:-1" aria-label="minus">−</button><output>${c[1]}</output><button type="button" data-gq="~${i}:1" aria-label="plus">+</button></span></div>`).join("") : "";
@@ -4936,6 +4951,8 @@ function labels() {
   $("lDate").textContent = t(k === "car" ? UI.lDatePick : S.lDate);
   $("lTime").textContent = t(k === "car" ? UI.lTimeDeliver : k === "dining" ? UI.lTimeDine : k === "show" ? UI.lTimeShow : k === "airport" ? ($("rq-dir").value === "from" ? UI.lFlightT : UI.lTimeAir) : S.lTime);
   document.querySelector('[data-i="lAdults"]').textContent = t(k === "dining" ? UI.lGuests : S.lAdults);
+  document.querySelector('[data-i="lName"]').textContent = t(k === "tour" ? S.lName : S.lNameOpt);
+  document.querySelector('[data-i="lContact"]').textContent = t(k === "tour" ? S.lContact : S.lContactOpt);
 }
 function openReq(k, pre = {}) {
   hideSheets();
@@ -5056,7 +5073,8 @@ function message() {
       L.push(t(BF.date) + sep + (d || x));
       if (n[0]) L.push("• " + t(BF.am) + " × " + n[0] + " " + t(n[0] === 1 ? BF.set1 : BF.sets));
       if (n[1]) L.push("• " + t(BF.as) + " × " + n[1] + " " + t(n[1] === 1 ? BF.set1 : BF.sets));
-      if (n[0] + n[1]) add("est", bfFree() ? t(BF.free) : num(BF.price * (n[0] + n[1])) + " THB");
+      if (n[2]) L.push("• " + t(BF.co) + " × " + n[2] + " " + t(n[2] === 1 ? BF.set1 : BF.sets));
+      if (bfSum(n)) add("est", bfFree() ? t(BF.free) : num(BF.price * bfSum(n)) + " THB");
     }
     if (rqPhoto) L.push(t(PHO.inMsg));
   } else {
@@ -5074,13 +5092,11 @@ function message() {
 function missing() {
   const v = vals(), m = [];
   if (v.k === "service" && isGroc()) return grocItems().length || grocOther().length ? [] : [t(GR.need)];
-  if (v.k === "service" && isBf()) { const n = bfN(), d = $("rq-bdate").value; if (!d) m.push(t(BF.date)); if (!v.time) m.push(t(S.lTime)); if (!(n[0] + n[1])) m.push(t(BF.need)); return m; }
+  if (v.k === "service" && isBf()) { const n = bfN(), d = $("rq-bdate").value; if (!d) m.push(t(BF.date)); if (!v.time) m.push(t(S.lTime)); if (!bfSum(n)) m.push(t(BF.need)); return m; }
   if (v.k === "groom") {
     if (!v.date) m.push(t(S.lDate)); else if (v.date < $("rq-date").min) m.push(t(GROOM.l.ahead));
     if (!v.time) m.push(t(S.lTime));
     if (isTat() && !$("rq-tdesign").value.trim() && !rqPhoto) m.push(t(GROOM.l.needDesign));
-    if (!v.name) m.push(t(S.lName));
-    if (!v.contact) m.push(t(S.lContact));
     return m;
   }
   if (v.k === "service") return v.notes || $("rq-svc").value !== String(SVC.length - 1) ? [] : [t(S.lNotes)];
@@ -5099,8 +5115,8 @@ function missing() {
   if (v.k !== "car" && !(+v.a >= 1)) m.push(t(v.k === "dining" ? UI.lGuests : S.lAdults));
   if (v.k === "tour" && v.x && !v.x.noType && !$("rq-time").hidden && !v.time) m.push(t(S.lTime));
   if ((v.k === "tour" || v.k === "airport" || v.k === "car") && !$("rq-agree").checked) m.push(t(TX.needAgree));
-  if (!v.name) m.push(t(S.lName));
-  if (!v.contact) m.push(t(S.lContact));
+  if (v.k === "tour" && !v.name) m.push(t(S.lName));
+  if (v.k === "tour" && !v.contact) m.push(t(S.lContact));
   return m;
 }
 /* time slots: join = company times only; private = from earliest start */
@@ -5290,7 +5306,7 @@ $("sendMail").addEventListener("click", e => {
 });
 ["rq-fdep", "rq-ftype"].forEach(id => $(id).addEventListener("change", () => { const lt = leaveTime(); if (lt) $("rq-time").value = lt.t; refresh(); }));
 $("rq-fdep").addEventListener("input", () => { const lt = leaveTime(); if (lt) $("rq-time").value = lt.t; });
-$("rq").addEventListener("input", () => { refresh(); dupCheck(); });
+$("rq").addEventListener("input", () => { refresh(); dupCheck(); bfMark(); });
 $("rq").addEventListener("change", () => { refresh(); dupCheck(); });
 $("rq").addEventListener("submit", e => e.preventDefault());
 $("rq-photo").addEventListener("change", e => {
