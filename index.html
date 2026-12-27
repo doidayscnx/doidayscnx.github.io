@@ -1543,6 +1543,10 @@ const W3F_KEY = "3c68a30b-ed14-4ad3-9e05-56c525a644c0";
 // While it is empty, the Email button shows "coming soon" and sends nothing.
 const EMAIL = "boat.doidays@hotmail.com";
 const L3 = (en, zh, th) => ({ en, zh, th });
+// Opening promotion: breakfast free until the end of 1 Jan 2027 (Bangkok); hides itself from 2 Jan 00:00 Bangkok (= 1 Jan 17:00 UTC)
+const BF_PROMO_END = Date.UTC(2027, 0, 1, 17, 0, 0);
+const bfFree = () => Date.now() < BF_PROMO_END;
+const BL = (base, promo) => ({ get en() { return (bfFree() ? promo : base).en; }, get zh() { return (bfFree() ? promo : base).zh; }, get th() { return (bfFree() ? promo : base).th; } });
 
 /* ---------- static text ---------- */
 const S = {
@@ -2878,9 +2882,9 @@ const GUIDE = [
       L3("You can also ask our housekeeper to wash and dry your clothes free of charge; simply let Boat know.", "也可请管家免费为您洗烘衣物，告诉 Boat 即可。", "หรือให้แม่บ้านซักและอบผ้าให้ฟรี แจ้งโบ๊ทได้เลย")] },
   { id: "breakfast", icon: "i-pot", n: L3("Breakfast set", "早餐套餐", "อาหารเช้าเซ็ต"),
     ig: { s: [["bTap", L3("Tap Order", "点击预订", "กดปุ่มสั่ง"), L3("Use the button below and pick the date and time.", "点击下方按钮，选择日期和时间。", "กดปุ่มด้านล่าง เลือกวันและเวลา")],
-      ["bSet", L3("Choose your sets", "选择套餐", "เลือกเซ็ต"), L3("American or Asian, 350 THB per set. Choose how many of each.", "美式或亚洲式，每套 350 泰铢，选择各要几套。", "อเมริกันหรือเอเชีย เซ็ตละ 350 บาท เลือกจำนวนที่ต้องการ")],
+      ["bSet", L3("Choose your sets", "选择套餐", "เลือกเซ็ต"), BL(L3("American or Asian, 290 THB per set. Choose how many of each.", "美式或亚洲式，每套 290 泰铢，选择各要几套。", "อเมริกันหรือเอเชีย เซ็ตละ 290 บาท เลือกจำนวนที่ต้องการ"), L3("American or Asian, free as our opening promotion. Choose how many of each.", "美式或亚洲式，开业优惠免费，选择各要几套。", "อเมริกันหรือเอเชีย ฟรีช่วงโปรโมชั่นเปิดใหม่ เลือกจำนวนที่ต้องการ"))],
       ["bOk", L3("Boat confirms", "Boat 确认", "โบ๊ทยืนยัน"), L3("Boat contacts you to confirm your breakfast.", "Boat 会联系您确认早餐。", "โบ๊ทจะติดต่อกลับเพื่อยืนยัน")]] },
-    li: [L3("Breakfast can be prepared for you at the villa: 350 THB per set.", "可在别墅为您准备早餐：每套 350 泰铢。", "สั่งอาหารเช้าที่วิลล่าได้ เซ็ตละ 350 บาท"),
+    li: [BL(L3("Breakfast can be prepared for you at the villa: 290 THB per set.", "可在别墅为您准备早餐：每套 290 泰铢。", "สั่งอาหารเช้าที่วิลล่าได้ เซ็ตละ 290 บาท"), L3("Opening promotion: breakfast at the villa is free.", "开业优惠：别墅早餐免费。", "โปรโมชั่นเปิดใหม่ ได้อาหารเช้าที่วิลล่าฟรี")),
       L3("Choose an American or an Asian set.", "可选美式或亚洲式套餐。", "เลือกได้ระหว่างเซ็ตอเมริกันและเซ็ตเอเชีย"),
       L3("Tap the button below to send your request with the date, the time and how many sets you need. Boat will contact you to confirm.", "点击下方按钮，发送日期、时间和所需套数。Boat 会联系您确认。", "กดปุ่มด้านล่างเพื่อส่งคำขอ พร้อมวันที่ เวลา และจำนวนเซ็ต โบ๊ทจะติดต่อกลับเพื่อยืนยัน")] },
   { id: "staff", icon: "i-clock", n: L3("Housekeeping and garden care", "客房清洁与花园护理", "แม่บ้านและการดูแลสวน"),
@@ -3104,7 +3108,7 @@ const SVCG = [
     L3("Take out the rubbish", "倒垃圾", "เก็บขยะ"),
     L3("Drinking water", "饮用水", "น้ำดื่ม"),
     L3("Coffee refill", "补充咖啡", "เติมกาแฟ"),
-    L3("Breakfast set (350 THB per set)", "早餐套餐（每套 350 泰铢）", "อาหารเช้าเซ็ต (เซ็ตละ 350 บาท)"),
+    BL(L3("Breakfast set (290 THB per set)", "早餐套餐（每套 290 泰铢）", "อาหารเช้าเซ็ต (เซ็ตละ 290 บาท)"), L3("Breakfast set (free, opening promotion)", "早餐套餐（开业优惠免费）", "อาหารเช้าเซ็ต (ฟรี โปรโมชั่นเปิดใหม่)")),
     L3("Ice", "冰块", "น้ำแข็ง"),
     L3("Kitchen items (plates, glasses, pots)", "厨房用品（盘子、杯子、锅）", "อุปกรณ์ครัว (จาน แก้ว หม้อ)")
   ]],
@@ -3178,14 +3182,15 @@ const GR = {
 };
 const BF = {
   h: L3("Breakfast set", "早餐套餐", "อาหารเช้าเซ็ต"),
-  sub: L3("350 THB per set. Choose American or Asian, how many sets of each, the date and the time you would like it.", "每套 350 泰铢。请选择美式或亚洲式、各几套，以及日期和用餐时间。", "เซ็ตละ 350 บาท เลือกแบบอเมริกันหรือเอเชีย จำนวนเซ็ตของแต่ละแบบ วันที่ และเวลาที่ต้องการ"),
+  sub: BL(L3("290 THB per set. Choose American or Asian, how many sets of each, the date and the time you would like it.", "每套 290 泰铢。请选择美式或亚洲式、各几套，以及日期和用餐时间。", "เซ็ตละ 290 บาท เลือกแบบอเมริกันหรือเอเชีย จำนวนเซ็ตของแต่ละแบบ วันที่ และเวลาที่ต้องการ"), L3("Opening promotion: breakfast is free. Choose American or Asian, how many sets of each, the date and the time you would like it.", "开业优惠：早餐免费。请选择美式或亚洲式、各几套，以及日期和用餐时间。", "โปรโมชั่นเปิดใหม่ ได้อาหารเช้าฟรี เลือกแบบอเมริกันหรือเอเชีย จำนวนเซ็ตของแต่ละแบบ วันที่ และเวลาที่ต้องการ")),
+  free: L3("Free (opening promotion)", "免费（开业优惠）", "ฟรี (โปรโมชั่นเปิดใหม่)"),
   date: L3("Date", "日期", "วันที่"),
   am: L3("American", "美式", "อเมริกัน"),
   as: L3("Asian", "亚洲式", "เอเชีย"),
   sets: L3("sets", "套", "เซ็ต"), set1: L3("set", "套", "เซ็ต"),
   need: L3("at least 1 breakfast set", "至少 1 套早餐", "อาหารเช้าอย่างน้อย 1 เซ็ต"),
   btn: L3("Order breakfast", "预订早餐", "สั่งอาหารเช้า"),
-  price: 350
+  price: 290
 };
 const grocQ = {}, grocC = [];
 const SVC_ELSE = L3("Something else", "其他", "เรื่องอื่น");
@@ -4971,7 +4976,7 @@ function message() {
       L.push(t(BF.date) + sep + (d || x));
       if (n[0]) L.push("• " + t(BF.am) + " × " + n[0] + " " + t(n[0] === 1 ? BF.set1 : BF.sets));
       if (n[1]) L.push("• " + t(BF.as) + " × " + n[1] + " " + t(n[1] === 1 ? BF.set1 : BF.sets));
-      if (n[0] + n[1]) add("est", num(BF.price * (n[0] + n[1])) + " THB");
+      if (n[0] + n[1]) add("est", bfFree() ? t(BF.free) : num(BF.price * (n[0] + n[1])) + " THB");
     }
     if (rqPhoto) L.push(t(PHO.inMsg));
   } else {
