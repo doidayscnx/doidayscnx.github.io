@@ -16,6 +16,7 @@
 <meta name="claude:search" content="Doi Days: a private guest website in English, Chinese and Thai for guests of a Chiang Mai host. Guests browse Chiang Mai tours with pickup times and join or private options, request restaurant bookings and car rental, read the house guide, find emergency numbers to tap and call, and send requests to the host on WhatsApp, LINE or WeChat. Elegant dark teak and gold look with photos of temples, lanterns and mountains, like a luxury hotel concierge page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&text=0123456789&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
@@ -32,7 +33,7 @@
 --terra:light-dark(#a84b37,#d17a63);
 --green:light-dark(#3d6b45,#8fc49a);
 --red:#a3322a;
---serif:"Marcellus","Noto Serif Thai","Noto Serif SC","Songti SC",serif;
+--serif:"Cinzel","Marcellus","Noto Serif Thai","Noto Serif SC","Songti SC",serif;
 --sans:"Jost","Noto Sans Thai","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
 --chain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14'%3E%3Cg fill='none' stroke='%23e2896b' stroke-width='1'%3E%3Cpath d='M0 7 10 1l10 6-10 6Z'/%3E%3Cpath d='M20 7 30 1l10 6-10 6Z'/%3E%3C/g%3E%3Ccircle cx='10' cy='7' r='1.6' fill='%23e2896b'/%3E%3Ccircle cx='30' cy='7' r='1.6' fill='%23e2896b'/%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -846,6 +847,13 @@ html.locked,html.locked body{background:var(--teak);overflow:hidden;height:100%}
 #gate .mark{transform:rotate(45deg) translateZ(0);backface-visibility:hidden}
 #gate input{padding-left:calc(12px + .2em)}
 #gate input::placeholder{letter-spacing:.2em;opacity:.55}
+
+/* FD1: Frontend Design skill pass */
+/* quick-link grid: keep its hairlines 1px when the larger text sizes zoom the page */
+:root[data-size="2"] .tiles{gap:calc(1px / 1.12)}
+:root[data-size="3"] .tiles{gap:.8px}
+/* serif figures sit on the line with the Thai and Chinese text */
+h1,h2,h3,.codeout{font-variant-numeric:lining-nums}
 </style>
 </head>
 <body>
@@ -1329,7 +1337,7 @@ html.locked,html.locked body{background:var(--teak);overflow:hidden;height:100%}
         <div class="facts">
           <div><b>15:00</b><span data-i="fIn">Check-in</span></div>
           <div><b>12:00</b><span data-i="fOut">Check-out</span></div>
-          <div><b>30°C</b><span data-i="fPool">Heated pool</span></div>
+          <div><b>32°C</b><span data-i="fPool">Heated pool</span></div>
         </div>
       </figure>
       <div class="accw"><div class="tabs" id="accTabs" role="tablist"></div><div class="acc" id="acc"></div></div>
@@ -2907,7 +2915,7 @@ const GUIDE = [
   { id: "about", icon: "i-home", n: L3("About the villa", "关于别墅", "เกี่ยวกับวิลล่า"),
     li: [L3("A brand-new private pool villa with a contemporary design, local touches and a large landscaped garden.", "全新私人泳池别墅，现代设计融入本地元素，并有大面积景观花园。", "พูลวิลล่าส่วนตัวหลังใหม่ ดีไซน์ร่วมสมัยผสมกลิ่นอายท้องถิ่น พร้อมสวนขนาดใหญ่"),
       L3("3 bedrooms, 4 bathrooms, a spacious living room and a fully equipped kitchen. 314 sq m of usable space, including the pool.", "3 间卧室、4 间浴室、宽敞的客厅和设备齐全的厨房。可用面积 314 平方米（含泳池）。", "3 ห้องนอน 4 ห้องน้ำ ห้องนั่งเล่นกว้าง และครัวครบครัน พื้นที่ใช้สอย 314 ตร.ม. (รวมสระว่ายน้ำ)"),
-      L3("Temperature-controlled saltwater pool with a jacuzzi, a spacious outdoor deck with a dining area and sun loungers.", "恒温盐水泳池配按摩池，宽敞的户外平台设有用餐区和躺椅。", "สระว่ายน้ำระบบเกลือควบคุมอุณหภูมิ พร้อมจากุซซี่ ลานไม้กว้างมีมุมทานข้าวและเตียงอาบแดด"),
+      L3("Heated infinity-edge pool, 11.70 m long, 3.58 m wide and 1.21 m deep, with a salt chlorine system, bubble jets and a jacuzzi. A spacious outdoor deck has a dining area and sun loungers.", "无边际恒温泳池，长 11.70 米、宽 3.58 米、深 1.21 米，采用盐氯系统，设有气泡按摩和按摩池。宽敞的户外平台设有用餐区和躺椅。", "สระน้ำล้นแบบอินฟินิตี้ น้ำอุ่นทั้งสระ ยาว 11.70 ม. กว้าง 3.58 ม. ลึก 1.21 ม. ใช้ระบบเกลือคลอรีน มีบับเบิลและจากุซซี่ ลานไม้กว้างมีมุมทานข้าวและเตียงอาบแดด"),
       L3("Complimentary round-trip airport transfer, daily housekeeping, free high-speed Wi-Fi, air conditioning throughout and 24-hour assistance.", "免费机场往返接送、每日客房清洁、免费高速 Wi-Fi、全屋空调及 24 小时协助。", "รถรับส่งสนามบินไปกลับฟรี แม่บ้านทำความสะอาดทุกวัน Wi-Fi ความเร็วสูงฟรี แอร์ทั้งหลัง และมีคนดูแลตลอด 24 ชั่วโมง"),
       L3("In a quiet residential neighbourhood, about 9 minutes by car from Chiang Mai International Airport and close to the Old City and Nimmanhaemin Road.", "位于安静的住宅区，距清迈国际机场约 9 分钟车程，靠近古城和宁曼路。", "อยู่ในย่านที่พักอาศัยเงียบสงบ ขับรถไปสนามบินนานาชาติเชียงใหม่ราว 9 นาที ใกล้คูเมืองและถนนนิมมานเหมินท์")] },
   { id: "checkin", icon: "i-key", n: L3("Check-in and check-out", "入住与退房", "เช็กอินและเช็กเอาต์"),
@@ -2966,11 +2974,12 @@ const GUIDE = [
       L3("A water purifier in the kitchen gives drinking water at room temperature only (no hot or cold water). Clean reusable bottles are provided for you to fill whenever you like.", "厨房备有净水器，只提供常温饮用水（没有热水或冰水）。另备有干净的可重复使用水瓶，可随时装水。", "เครื่องกรองน้ำในครัวให้น้ำดื่มอุณหภูมิห้องเท่านั้น (ไม่มีน้ำร้อนหรือน้ำเย็น) มีขวดน้ำสะอาดแบบใช้ซ้ำให้เติมน้ำได้ตลอด"),
       L3("For hot water, boil it in the electric kettle.", "需要热水请用电热水壶烧开。", "ถ้าต้องการน้ำร้อน ต้มด้วยกาต้มน้ำไฟฟ้าได้เลย")] },
   { id: "pool", icon: "i-pool", n: L3("Pool, garden and living room", "泳池、花园与客厅", "สระว่ายน้ำ สวน และห้องนั่งเล่น"),
-    ig: { s: [["pTemp", L3("Pool at 30°C", "泳池 30°C", "สระ 30°C"), L3("The saltwater pool is kept at 30°C, ready to swim.", "盐水泳池保持在 30°C，随时可以游泳。", "สระน้ำเกลือรักษาอุณหภูมิไว้ที่ 30°C ลงเล่นได้เลย")],
+    ig: { s: [["pTemp", L3("Pool at 32°C", "泳池 32°C", "สระ 32°C"), L3("The whole pool is heated and kept at 32°C, ready to swim.", "整个泳池均为恒温，水温保持在 32°C，随时可以游泳。", "น้ำอุ่นทั้งสระ รักษาอุณหภูมิไว้ที่ 32°C ลงเล่นได้เลย")],
       ["pAsk", L3("Want it warmer or cooler?", "想调高或调低水温？", "อยากปรับอุณหภูมิ?"), L3("Tell your host between 08:00 and 17:00. The water takes a few hours to reach the new temperature.", "请在 08:00–17:00 之间告知房东，水温需要几个小时才能达到。", "แจ้งโฮสต์ระหว่าง 08:00–17:00 น. น้ำจะใช้เวลาสองสามชั่วโมงกว่าจะถึงอุณหภูมิใหม่")],
       ["pSwitch", L3("Find the jacuzzi switch", "找到按摩池开关", "หาสวิตช์จากุซซี่"), L3("It is on the outside wall of the ground-floor bedroom.", "开关在一楼卧室的外墙上。", "อยู่ที่ผนังด้านนอกของห้องนอนชั้นล่าง")],
       ["pOnOff", L3("Turn it on, then off", "打开，用完关闭", "เปิด แล้วปิดเมื่อเลิกใช้"), L3("Switch the jacuzzi on when you want it, and off again when you are done.", "需要时打开按摩池，用完后关闭。", "เปิดจากุซซี่เมื่อต้องการใช้ และปิดเมื่อใช้เสร็จ")]] },
-    li: [L3("Temperature-controlled saltwater pool, kept at 30°C. To change the temperature, tell your host between 08:00 and 17:00, and allow a few hours for the water to reach it.", "恒温盐水泳池，水温保持在 30°C。如需调整水温，请在 08:00–17:00 之间告知房东，水温需要几个小时才能达到新的温度。", "สระว่ายน้ำระบบเกลือ ควบคุมอุณหภูมิไว้ที่ 30°C ถ้าต้องการปรับอุณหภูมิ แจ้งโฮสต์ได้ระหว่าง 08:00–17:00 น. น้ำจะใช้เวลาสองสามชั่วโมงกว่าจะถึงอุณหภูมิใหม่"),
+    li: [L3("Infinity-edge pool, heated throughout and kept at 32°C. To change the temperature, tell your host between 08:00 and 17:00, and allow a few hours for the water to reach it.", "无边际泳池，整池恒温，水温保持在 32°C。如需调整水温，请在 08:00–17:00 之间告知房东，水温需要几个小时才能达到新的温度。", "สระน้ำล้นแบบอินฟินิตี้ น้ำอุ่นทั้งสระ อุณหภูมิ 32°C ถ้าต้องการปรับอุณหภูมิ แจ้งโฮสต์ได้ระหว่าง 08:00–17:00 น. น้ำจะใช้เวลาสองสามชั่วโมงกว่าจะถึงอุณหภูมิใหม่"),
+      /* POOL32 */ L3("Size: 11.70 m long, 3.58 m wide and 1.21 m deep. Salt chlorine system, with bubble jets.", "尺寸：长 11.70 米、宽 3.58 米、深 1.21 米。采用盐氯系统，设有气泡按摩。", "ขนาด: ยาว 11.70 ม. กว้าง 3.58 ม. ลึก 1.21 ม. ใช้ระบบเกลือคลอรีน มีบับเบิล"),
       L3("Jacuzzi: the switch is on the outside wall of the ground-floor bedroom. Turn it on and off yourself as needed.", "按摩池：开关在一楼卧室的外墙上，请按需要自行开关。", "จากุซซี่: สวิตช์อยู่ที่ผนังด้านนอกของห้องนอนชั้นล่าง เปิดปิดเองได้ตามต้องการ"),
       L3("Spacious outdoor deck with a 4-seat dining table and 2 sun loungers, next to a large landscaped garden.", "宽敞的户外平台，设四人餐桌和 2 张躺椅，旁边是大面积景观花园。", "ลานไม้กว้าง มีโต๊ะทานข้าว 4 ที่นั่ง และเตียงอาบแดด 2 ตัว ติดสวนขนาดใหญ่"),
       L3("Spacious living room with a large 8-seat dining table and a TV.", "宽敞的客厅，设八人大餐桌和电视。", "ห้องนั่งเล่นกว้าง มีโต๊ะทานข้าวใหญ่ 8 ที่นั่ง และทีวี")] },
@@ -4182,7 +4191,7 @@ function igArt(k) {
     wSet: phone(58, 6) + wifi(80, 44, 1),
     wPick: phone(58, 6) + `<rect x="62" y="22" width="36" height="12" rx="3" ${gd}/><text x="80" y="31" font-size="7.5" text-anchor="middle" font-weight="700" fill="var(--ink)">TUMI Villa</text><path d="M64 44h28M64 54h22M64 64h26" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/>` + wifi(122, 44, .7),
     wPass: bubble(16, 18, 72, 44) + `<path d="M34 40h36M34 50h22" stroke="var(--soft)" stroke-width="3" stroke-linecap="round"/><circle cx="118" cy="44" r="12" ${gd}/><path d="M130 44h20m-6 0v8m-6-8v6" ${st}/>`,
-    pTemp: `<path d="M8 72q12-8 24 0t24 0t24 0t24 0t24 0t24 0" ${st}/><path d="M8 82q12-8 24 0t24 0t24 0t24 0t24 0t24 0" stroke="var(--gold)" stroke-width="2" fill="none"/><rect x="24" y="8" width="14" height="46" rx="7" ${st}/><circle cx="31" cy="56" r="9" ${gd}/><path d="M31 54V22" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/>` + T(96, 46, "30°C", 26),
+    pTemp: `<path d="M8 72q12-8 24 0t24 0t24 0t24 0t24 0t24 0" ${st}/><path d="M8 82q12-8 24 0t24 0t24 0t24 0t24 0t24 0" stroke="var(--gold)" stroke-width="2" fill="none"/><rect x="24" y="8" width="14" height="46" rx="7" ${st}/><circle cx="31" cy="56" r="9" ${gd}/><path d="M31 54V22" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/>` + T(96, 46, "32°C", 26),
     pSwitch: `<rect x="10" y="6" width="74" height="80" rx="3" fill="var(--soft)" fill-opacity=".12" stroke="var(--line)" stroke-width="2"/><path d="M18 20h20v24H18z" ${st}/><rect x="56" y="34" width="22" height="34" rx="4" ${st}/><rect x="61" y="39" width="12" height="13" rx="2" ${gd}/><path d="M92 76q12-8 24 0t24 0" ${st}/><circle cx="112" cy="50" r="4" ${st}/><circle cx="126" cy="38" r="5" ${st}/><circle cx="138" cy="56" r="3.5" ${st}/><path d="M84 51h4" ${st}/>`,
     pOnOff: `<rect x="14" y="26" width="62" height="40" rx="20" ${gd}/><circle cx="56" cy="46" r="15" fill="var(--gold)"/>` + T(31, 50, "ON", 11) + `<rect x="86" y="26" width="62" height="40" rx="20" ${st}/><circle cx="106" cy="46" r="15" fill="var(--soft)" fill-opacity=".45"/>` + T(132, 50, "OFF", 11),
     pAsk: bubble(10, 14, 76, 50) + T(48, 44, "08–17", 15) + clock(122, 46, 26, 1.6, 0),
