@@ -5423,9 +5423,23 @@ function makeCode(inIso, outIso) {
   const v = d * 64 + n, s6 = String((v * MUL + ADD) % PR).padStart(6, "0");
   return s6 + String(fnv(SALT + s6) % 100).padStart(2, "0");
 }
+/* STAY1 */
+// Stays that use the phone-style code: 4 digits the guest knows + check-in day and month (DDMM).
+// Only dates live here. The first 4 digits are never stored, so they can't be checked.
+const STAYS = [["2027-01-02", "2027-01-05"]];
+function readStayCode(c) {
+  const dm = c.slice(4, 6) + c.slice(6, 8), now = Date.now();
+  const hits = STAYS.filter(([i]) => i.slice(8, 10) + i.slice(5, 7) === dm).map(([i, o]) => {
+    const d = dayIdx(i), n = dayIdx(o) - d;
+    return { d, n, inIso: i, outIso: o, from: EPOCH + d * DAY - 7 * 3600000, to: EPOCH + (d + n) * DAY + 5 * 3600000 };
+  }).filter(r => r.n >= 1);
+  if (!hits.length) return null;
+  return hits.find(r => now >= r.from && now <= r.to) || hits.filter(r => r.from > now).sort((a, b) => a.from - b.from)[0] || hits.sort((a, b) => b.to - a.to)[0];
+}
 function readCode(raw) {
   const c = String(raw).replace(/\D/g, "");
   if (c.length !== 8) return null;
+  const st = readStayCode(c); if (st) return st;
   const s6 = c.slice(0, 6);
   if (String(fnv(SALT + s6) % 100).padStart(2, "0") !== c.slice(6)) return null;
   const v = ((Number(s6) - ADD) % PR + PR) % PR * INV % PR;
